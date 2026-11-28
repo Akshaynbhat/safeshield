@@ -44,6 +44,13 @@ SUBDOMAIN_PLATFORMS = frozenset({
     "codesandbox.io", "csb.app", "ipfs.io", "dweb.link", "tiiny.site", "site123.me", "ucraft.net", "webwave.dev", "myshopify.com",
 })
 # The author's page is in the path. True: it is only an ID. False: the author picks a readable name.
+# Notes, clipboard and paste sites (29 November 2026): the address is an ID, and the note behind it is the content. A
+# lookalike-free six-letter domain with a code made klipit.in read as a company short link before.
+NOTES_HOSTS = frozenset({
+    "klipit.in", "pastebin.com", "justpaste.it", "rentry.co", "rentry.org", "controlc.com", "dpaste.org", "dpaste.com", "hastebin.com",
+    "hastebin.skyra.pw", "paste.ee", "anotepad.com", "notes.io", "write.as", "pastelink.net", "privatebin.net", "textbin.net",
+    "pastes.io", "paste.rs", "ghostbin.site", "telegra.ph", "shrib.com", "cl1p.net", "onlineclipboard.org", "copypaste.me",
+})
 PATH_PLATFORMS: dict[str, bool] = {
     "docs.google.com": True, "forms.gle": True, "drive.google.com": True, "script.google.com": True, "sites.google.com": False,
     "storage.googleapis.com": False, "firebasestorage.googleapis.com": False, "groups.google.com": False, "forms.office.com": True,
@@ -52,7 +59,14 @@ PATH_PLATFORMS: dict[str, bool] = {
     "jotform.com": True, "form.jotform.com": True, "surveymonkey.com": True, "forms.app": False, "tally.so": True,
     "raw.githubusercontent.com": False, "gist.github.com": True, "pastebin.com": True, "telegra.ph": False, "linktr.ee": False,
     "canva.com": True, "t.me": False, "wa.me": True, "s3.amazonaws.com": False, "notion.so": False,
+    **{host: True for host in NOTES_HOSTS if host not in ("telegra.ph",)},
 }
+
+
+def is_notes_host(url_or_host: str) -> bool:
+    """Whether an address (or a bare host) is on a notes, clipboard or paste site."""
+    host = normalize(url_or_host)[0] if "/" in url_or_host or ":" in url_or_host else url_or_host.casefold().removeprefix("www.")
+    return host in NOTES_HOSTS
 # A stranger can't register under these. A site on them can still be hacked, so they aren't exempt.
 VETTED_SUFFIXES = (".gov.in", ".nic.in", ".bank.in", ".fin.in", ".ac.in", ".edu.in", ".res.in", ".mil.in", ".gov", ".gov.uk", ".edu", ".mil")
 _READABLE = re.compile(r"[a-z]{3,}")

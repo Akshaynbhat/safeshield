@@ -241,6 +241,8 @@ class LinkPage(BaseModel):
     asks_for_payment: bool = False
     asks_for_code: bool = False
     form_posts_to: list[str] = Field(default_factory=list)
+    # The page's text, for reading a note on a notes site. Written by the page; never stored or returned (exclude).
+    text: str | None = Field(default=None, exclude=True)
 
 
 class LinkLookalike(BaseModel):
@@ -381,6 +383,9 @@ class LinkAnalysis(BaseModel):
     host_operator: str | None = None
     # True for a short link that wasn't followed, or an ID on a shared platform: the address holds no evidence.
     address_unjudgeable: bool = False
+    # A notes, clipboard or paste site (the address is an ID), and whether its note was read and checked as a message.
+    notes_site: bool = False
+    note_read: bool = False
     # True when the user allowed live checks but some could not finish, which is not a clean result.
     live_failed: bool = False
     signs: list[LinkSign] = Field(default_factory=list)

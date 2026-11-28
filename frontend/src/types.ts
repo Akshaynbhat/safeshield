@@ -142,6 +142,8 @@ export interface LinkAnalysis {
   host_kind?: string | null;
   host_operator?: string | null;
   address_unjudgeable?: boolean;
+  notes_site?: boolean;
+  note_read?: boolean;
   lookalike: LinkPart & { host: string; owned_by?: string | null; brand?: string | null; strength?: string | null; how?: string | null };
   redirects: LinkPart & { hops: { url: string; host: string; status: number }[]; final_host?: string | null };
   domain: LinkPart & { domain?: string | null; registered_on?: string | null; age_days?: number | null };

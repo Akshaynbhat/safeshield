@@ -23,8 +23,14 @@ export function plainVerdict(report: AnalysisResponse): PlainVerdict {
   } else if (scam) {
     why.push({ good: false, text: "The scam-message model didn't run, so only the rules were used and this can't be called low risk." });
   }
-  if (report.link_analysis?.address_unjudgeable) {
-    why.push({ good: false, text: `The link is ${report.link_analysis.host_kind === 'shortener' ? 'a short link that hides where it goes' : `an ID on ${report.link_analysis.host_operator}, where anyone can publish`}, so its address can't be judged.` });
+  const link = report.link_analysis;
+  if (link?.notes_site) {
+    // A notes or paste site: the address is an ID, and the note decides (29 November 2026).
+    why.push(link.note_read
+      ? { good: true, text: `The link opens a note on ${link.host_operator || link.requested_host}. The note was read and checked like a message.` }
+      : { good: false, text: `The link opens a note on ${link.host_operator || link.requested_host}, which couldn't be read here. Paste the note's text into the message box to check it.` });
+  } else if (link?.address_unjudgeable) {
+    why.push({ good: false, text: `The link is ${link.host_kind === 'shortener' ? 'a short link that hides where it goes' : `an ID on ${link.host_operator}, where anyone can publish`}, so its address can't be judged.` });
   }
   (report.link_analysis?.signs || []).filter(sign => sign.strength !== 'context').slice(0, 3).forEach(sign => why.push({ good: false, text: sign.why }));
   if ((report.extracted_urls || []).length && report.link_analysis) {

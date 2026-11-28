@@ -120,7 +120,9 @@ export function keyReasons(report: AnalysisResponse): string[] {
   }
   // The AI's own reading is a reason only when it points the same way as the result. When it disagrees, say that.
   const context = report.contextual_analysis;
-  if (context?.is_language_model && context.verdict_reason && out.length < 3) {
+  // When the AI's verdict was set aside because a link came with nothing else to read, its reason isn't a reason for the result.
+  const setAside = (report.final_assessment?.steps || []).some(step => step.stage === 'Contextual AI' && step.outcome.includes('a link sent on its own'));
+  if (context?.is_language_model && context.verdict_reason && out.length < 3 && !setAside) {
     const aiSafe = context.verdict === 'likely_safe';
     const resultSafe = kind === 'likely_safe';
     if (aiSafe === resultSafe) add(context.verdict_reason);

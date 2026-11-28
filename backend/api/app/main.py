@@ -93,8 +93,10 @@ from backend.api.app.sender_check import check_sender
 from backend.api.app.store import RecentCases, default_store, recent_cases_limit
 from backend.text import scam_classifier
 from backend.text.analysis import analyze_text, analyze_url, expand_shortener
+from backend.text.host_kind import host_kind, is_notes_host
 from backend.text.links import DEFAULT_FEEDS, investigate_link
 from backend.text.message import (
+    LINKED_NOTE,
     SOURCE_LABELS,
     USER_TEXT,
     Segment,
@@ -268,6 +270,22 @@ def _report_pdf(report: dict[str, Any]) -> bytes:
 
 
 MAX_SEARCHED_CASES = 500
+
+
+def _read_note(link: LinkAnalysis | None, url: str | None, segments: list[Segment]) -> None:
+    """On a notes, clipboard or paste site the address is only an ID: the note is the content (29 November 2026). When the
+    page was opened, its note goes through the scam checks as typed text would. When it wasn't, say what would decide it."""
+    if link is None or not url or not is_notes_host(url):
+        return
+    link.notes_site = True
+    note = (link.page.text or "").strip() if link.page.status is ModuleStatus.COMPLETE else ""
+    if len(note.split()) >= 3:
+        segments.append(Segment(LINKED_NOTE, note[:20_000]))
+        link.note_read = True
+        return
+    why = link.page.reason or "the page wasn't opened"
+    link.limitations.append(f"This link opens a note on {host_kind(url).name or link.host_operator or 'a notes site'}. What matters is the note, which couldn't be read here "
+                            f"({why[0].lower() + why[1:].rstrip('.')}). Paste the note's text into the message box to check it.")
 
 
 def _check_link(url: str | None, search_web: bool) -> LinkAnalysis | None:
@@ -526,6 +544,7 @@ def analyze_case(request: AnalyzeRequest) -> AnalysisResponse:
         url_result = analyze_url(url, destination, follow_tried=not _replay_mode()) if url else None
         link_analysis = _check_link(url, True)
     _note_found_link(url_result, link_analysis, given, url, segments)
+    _read_note(link_analysis, url, segments)
     return _store_case(
         text_result, url_result, claims=claims, link_analysis=link_analysis, submission=submission,
         segments=segments, extracted_urls=found, link_url=url, search_web=request.search_web,

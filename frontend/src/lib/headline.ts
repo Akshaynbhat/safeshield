@@ -50,6 +50,7 @@ export function headline(report: AnalysisResponse): Headline {
 
 export const SOURCE_WORDS: Record<string, string> = {
   user_text: 'typed text',
+  linked_note: 'the note the link opens',
 };
 
 /** The scam component as shown to a person: a 0-100 figure and what kind of figure it is. */

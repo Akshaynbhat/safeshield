@@ -19,11 +19,13 @@ USER_TEXT = "user_text"
 SCREENSHOT_OCR = "screenshot_ocr"
 VIDEO_OCR = "video_ocr"
 SPEECH = "speech_transcript"
+LINKED_NOTE = "linked_note"
 SOURCE_LABELS = {
     USER_TEXT: "the text you entered",
     SCREENSHOT_OCR: "text read from the screenshot",
     VIDEO_OCR: "text read from video frames",
     SPEECH: "speech in the media",
+    LINKED_NOTE: "the note the link opens",
 }
 # Below this mean OCR confidence (0-100) the words may well be misread. The reader knows Latin script only: on rendered
 # Hindi screenshots it was 58 to 90.4, on English ones 98.9 or more, and 91 to 97 after heavy JPEG re-saving.

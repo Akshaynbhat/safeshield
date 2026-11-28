@@ -244,6 +244,11 @@ def _link(analysis: LinkAnalysis | None, url: ModuleResult | None, weights: Mapp
         score = max(score, _WEAK)
         evidence.append(f"The link model scored this host {analysis.model_score * 100:.2f} out of 100, above its line of {LINK_MODEL_LINE * 100:.0f}.")
     evidence += [line for line in (url.evidence if url else []) if not line.startswith("Link warning sign:")] if rules >= _WEAK else []
+    if analysis.address_unjudgeable and not names & _EXACT_LISTINGS and analysis.note_read:
+        # A notes site's address is only an ID, but its note was read and checked as a message: the content decides.
+        note = (f"The address is an ID on {analysis.host_operator or 'a notes site'}, a notes site, so it says nothing by itself. The note it opens "
+                "was read and checked like a message, and that decides the result.")
+        return RiskComponent(status=ModuleStatus.COMPLETE, counted=True, score=score, evidence=evidence, note=note, **base)
     if analysis.address_unjudgeable and not names & _EXACT_LISTINGS:
         where = f"{analysis.host_operator or 'this service'}"
         note = (

@@ -390,8 +390,11 @@ class _PageReader(HTMLParser):
         self.has_card = False
         self.has_code = False
         self.script_tags = 0
+        # Text inside <textarea> and <pre>: where notes and paste sites put the note itself.
+        self.boxed: list[str] = []
         self._in_title = False
         self._hidden_depth = 0
+        self._boxed_depth = 0
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = {name.casefold(): (value or "") for name, value in attrs}
@@ -401,6 +404,8 @@ class _PageReader(HTMLParser):
         elif tag in self._HIDDEN:
             self._hidden_depth += 1
             self.script_tags += tag == "script"
+        elif tag in ("textarea", "pre"):
+            self._boxed_depth += 1
         elif tag == "form":
             self.forms.append(values.get("action", ""))
         elif tag == "meta" and values.get("http-equiv", "").casefold() == "refresh":
@@ -418,12 +423,16 @@ class _PageReader(HTMLParser):
             self._in_title = False
         elif tag in self._HIDDEN and self._hidden_depth:
             self._hidden_depth -= 1
+        elif tag in ("textarea", "pre") and self._boxed_depth:
+            self._boxed_depth -= 1
 
     def handle_data(self, data: str) -> None:
         if self._in_title:
             self.title.append(data)
         elif not self._hidden_depth:
             self.text.append(data)
+            if self._boxed_depth:
+                self.boxed.append(data)
 
 
 def _charset(response: HttpResponse) -> str:
@@ -585,7 +594,10 @@ def _page_record(
         elif _is_ip(target) or _registered_domain(target) != own_domain:
             posts_to.append(target)
     words = " ".join(reader.text)
+    boxed = " ".join(" ".join(reader.boxed).split())
     return LinkPage(
+        # Kept for the notes check (main.py) and never stored with the case: the note in its box, else the visible text.
+        text=(boxed if len(_words(boxed)) >= 3 else " ".join(words.split()))[:20_000],
         status=ModuleStatus.COMPLETE,
         http_status=200,
         title=_clean_title(reader.title),
