@@ -110,8 +110,22 @@ export function keyReasons(report: AnalysisResponse): string[] {
   if (sender && ['spoofed', 'impersonation', 'verified'].includes(sender.status)) add(sender.why);
   (report.scam_analysis?.signs || []).filter(sign => sign.strength !== 'context').slice(0, 2).forEach(sign => add(sign.why));
   (report.link_analysis?.signs || []).filter(sign => sign.strength !== 'context').slice(0, 1).forEach(sign => add(sign.why));
+  // The wording model alone, with no specific sign behind it, says so plainly rather than leaving the reasons empty.
+  const kind = classOf(report);
+  const wording = report.unified_risk?.components.find(item => item.name === 'scam' && item.counted && (item.score || 0) >= 0.3);
+  const signsFound = (report.scam_analysis?.signs || []).some(sign => sign.strength !== 'context');
+  if (wording && !signsFound && kind !== 'likely_safe') {
+    const raw = report.scam_analysis?.scam_score;
+    add(`The wording resembles messages the scam model learned from${raw != null ? ` (it scored ${Math.round(raw * 100)} out of 100)` : ''}, but no specific warning sign was found.`);
+  }
+  // The AI's own reading is a reason only when it points the same way as the result. When it disagrees, say that.
   const context = report.contextual_analysis;
-  if (context?.is_language_model && context.verdict_reason && out.length < 3) add(context.verdict_reason);
+  if (context?.is_language_model && context.verdict_reason && out.length < 3) {
+    const aiSafe = context.verdict === 'likely_safe';
+    const resultSafe = kind === 'likely_safe';
+    if (aiSafe === resultSafe) add(context.verdict_reason);
+    else if (aiSafe) add(`The AI reading thought it ${context.verdict_confidence != null ? `was likely safe (${Math.round(context.verdict_confidence * 100)}% sure)` : 'was likely safe'}, but the AI alone can't lower a result.`);
+  }
   if (out.length < 2) plainVerdict(report).why.filter(item => !item.text.startsWith('Lowers') && !item.text.startsWith('Raises')).forEach(item => add(item.text));
   if (!out.length) add(report.final_assessment?.explanation);
   return out.slice(0, 3);
