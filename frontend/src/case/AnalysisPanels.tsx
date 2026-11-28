@@ -107,6 +107,36 @@ function ContentReading({ title, reading, read }: { title: string; reading: Cont
 }
 
 /** The email model and the website HTML model. Subjects, senders, titles and addresses come from outside and are shown as text. */
+const LINK_AI_WORDS: Record<string, string> = {
+  phishing: 'Reads as a phishing page', suspicious: 'Reads as suspicious', legitimate: 'Reads as a legitimate page', unclear: "Couldn't tell from the page",
+};
+
+/** The AI's reading of the opened page. Its words come from a model, so they are shown as plain text. */
+export function LinkAIPanel({ report }: { report: AnalysisResponse }) {
+  const reading = report.link_ai;
+  if (!reading) return null;
+  const brand = reading.impersonated_brand
+    ? reading.brand_verified === false ? null
+      : `Imitates ${reading.impersonated_brand}${reading.brand_verified ? ', and the link is not on its official domains' : ' (not a brand on our list, so not checked)'}.`
+    : null;
+  return (
+    <Section title="AI reading of the page" kind="estimate" lead="Shown, not scored: a language model read the opened page and the checks' findings. It hasn't been measured on labelled pages yet, so it can hold a result for review but never sets the score.">
+      {reading.status === 'complete' ? (
+        <p>
+          <strong>{LINK_AI_WORDS[reading.verdict || ''] || reading.verdict}</strong>
+          {reading.confidence != null ? ` (${Math.round(reading.confidence * 100)}% confident, ${reading.model}).` : '.'}
+          {reading.holds_low ? ' This holds the result for a person to review.' : ''}
+        </p>
+      ) : <p>Not read. {reading.reason || ''}</p>}
+      {brand && <p>{brand}</p>}
+      {reading.reasons.length > 0 && <Lines items={reading.reasons} className={reading.holds_low ? 'lines lines-concern' : 'lines'} />}
+      {reading.note && <p className="fineprint">{reading.note}</p>}
+      {reading.injection_suspected && <p className="fineprint">The page seemed written to steer an automated reader, so this reading isn't relied on.</p>}
+      <Limits items={reading.limitations} />
+    </Section>
+  );
+}
+
 export function ContentModelPanels({ report }: { report: AnalysisResponse }) {
   const email = report.email_analysis;
   const page = report.page_analysis;

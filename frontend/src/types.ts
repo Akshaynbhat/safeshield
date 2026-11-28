@@ -42,11 +42,29 @@ export interface PageAnalysis extends ContentModelReading {
   title: string;
 }
 
+/** A language model's reading of an opened link (link_ai.py). Shown, never scored. */
+export interface LinkAIReading {
+  status: string;
+  verdict?: string | null;
+  confidence?: number | null;
+  impersonated_brand?: string | null;
+  brand_verified?: boolean | null;
+  reasons: string[];
+  injection_suspected?: boolean;
+  holds_low?: boolean;
+  note?: string | null;
+  reason?: string | null;
+  model?: string | null;
+  latency_ms?: number | null;
+  limitations: string[];
+}
+
 export interface AnalysisResponse {
   link_analysis?: LinkAnalysis | null;
   email_analysis?: EmailAnalysis | null;
   sender_check?: SenderCheck | null;
   page_analysis?: PageAnalysis | null;
+  link_ai?: LinkAIReading | null;
   claim_analysis?: { entity_model_status?: string; verification?: { status?: string; reason?: string | null; comparison_status?: string; comparison_reason?: string | null; providers?: { name: string; status: string; reason?: string | null; result_count: number }[] } } | null;
   scam_analysis?: ScamAnalysis | null;
   unified_risk?: UnifiedRisk | null;

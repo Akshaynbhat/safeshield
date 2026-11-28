@@ -350,6 +350,23 @@ def _trust_verified_sender(components: list[RiskComponent], scam: ScamAnalysis |
     return out
 
 
+_LINK_AI_NOTE = ("Shown, not scored: a language model's reading of the opened page, not yet measured on labelled pages "
+                 "(src/url_detection/training/measure_link_ai.py). A confident warning holds the result above Low for a person to review.")
+
+
+def _link_ai(reading: Any) -> RiskComponent:
+    """The AI's reading of an opened link (link_ai.py), beside the scored checks. Only a checked, confident warning is evidence."""
+    if reading.status != "complete":
+        return RiskComponent(name="link_ai", label="AI reading of the page", status=ModuleStatus.UNAVAILABLE, counted=False, weight=0.0,
+                             evidence=[], note=reading.reason or "Not run.")
+    evidence = []
+    if reading.holds_low:
+        brand = f" imitating {reading.impersonated_brand}" if reading.impersonated_brand else ""
+        evidence.append(f"The AI ({reading.model}) read the page as {reading.verdict}{brand}, {round(100 * (reading.confidence or 0))}% confident.")
+        evidence += list(reading.reasons[:2])
+    return _shown_only("link_ai", "AI reading of the page", evidence, note=reading.note or _LINK_AI_NOTE)
+
+
 def _link_trust(link: LinkAnalysis | None, url: ModuleResult | None) -> tuple[int, str] | None:
     """Positive evidence about a clean link, which is the one way to score above 50. Never proof."""
     if link is None or any(item.strength != "context" for item in link.signs) or link.live_failed or (url and url.score):
@@ -383,6 +400,7 @@ def build_unified_risk(
     email_analysis: Any = None,
     page_analysis: Any = None,
     sender_check: Any = None,
+    link_ai: Any = None,
 ) -> UnifiedRisk:
     weights = load_weights()
     # Real model scores set the final figure, so it isn't only a table of fixed points. The host model counts here only where
@@ -410,6 +428,8 @@ def build_unified_risk(
     for name, label, reading in (("email_model", "Email model", email_analysis), ("page_model", "Website HTML model", page_analysis)):
         if reading is not None:
             components.append(_content_model(name, label, reading))
+    if link_ai is not None:
+        components.append(_link_ai(link_ai))
     if sender_check is not None:
         components.append(_sender(sender_check))
     verified = sender_check is not None and sender_check.status == "verified"

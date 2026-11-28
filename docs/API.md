@@ -71,6 +71,34 @@ turn each off alone, and `EMAIL_CLASSIFIER_DIR` and `HTML_CLASSIFIER_DIR` point 
 The weights aren't in the repository. Without them `status` is `unavailable`. Measured results are in
 `reports/email_pipeline/` and `reports/html_pipeline/`.
 
+## AI reading of an opened link: `link_ai` (added 29 November 2026)
+
+When a link is opened (the dashboard does this when a link is given) and the server has an OpenAI-compatible model set up,
+the response includes `link_ai`. That needs `CONTEXTUAL_AI_PROVIDER=openai` and a `CONTEXTUAL_AI_API_KEY`; the default
+model is NVIDIA Nemotron. In every other case `link_ai` is `null`. A bare address is never sent.
+
+The model is given a trusted summary of what the checks found and, apart, the page's own words: the title and a masked
+excerpt of the text. It is told never to follow the page's words.
+
+| Field | Meaning |
+|---|---|
+| `status` | `complete`, or `unavailable` with a `reason` |
+| `verdict`, `confidence` | `phishing`, `suspicious`, `legitimate` or `unclear`, after the checks below |
+| `impersonated_brand`, `brand_verified` | The brand the page pretends to be. `true`: a listed brand whose official domains the link isn't on. `false`: the claim was set aside |
+| `reasons` | Each tied to a piece of the evidence the model was given |
+| `holds_low` | A confident warning that passed the checks |
+| `note` | Why a claim or verdict was set aside |
+
+**Checked, not trusted:**
+- A brand claim on that brand's own domain is dropped.
+- A warning with no evidence-backed reason is dropped.
+- A "legitimate" reading never outweighs a threat-list hit or a measured High.
+
+**How it counts:** it is the shown-only risk component `link_ai`. It can hold a result above Low, but it never sets the
+score or the level. It needs measuring on labelled pages first (`python -m src.url_detection.training.measure_link_ai`).
+
+**Switch:** `LINK_AI=off` turns it off.
+
 ## My Results and feedback (signed in)
 
 | Route | Does |

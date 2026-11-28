@@ -22,6 +22,7 @@ from backend.api.app import (
     contextual,
     decision,
     evaluation,
+    link_ai,
     results,
     security,
     user_feedback,
@@ -386,6 +387,8 @@ def _store_case(
     # is part of scam_analysis and is counted there, so it doesn't adjust trust a second time.
     if link_analysis:
         (score_address if os.getenv("TRUST_MODELS", "on").casefold() != "off" else mark_address)(link_analysis, link_url)
+    # A language model reads the opened page (link_ai.py): shown, not scored. Only with a page, a model, and consent.
+    link_ai_reading = link_ai.read(link_analysis, link_url, outside_allowed=search_web and not _replay_mode())
     unified = build_unified_risk(
         text=text_result,
         url=url_result,
@@ -396,6 +399,7 @@ def _store_case(
         email_analysis=email_analysis,
         page_analysis=page_analysis,
         sender_check=sender_check,
+        link_ai=link_ai_reading,
     )
     # Said from the components that set the level.
     disagreement = disagreement_note(component_levels(unified))
@@ -446,6 +450,7 @@ def _store_case(
         email_analysis=email_analysis,
         sender_check=sender_check,
         page_analysis=page_analysis,
+        link_ai=link_ai_reading,
         unified_risk=unified,
         uncertainties=uncertainties,
         recommended_actions=recommended_actions,

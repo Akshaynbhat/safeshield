@@ -83,3 +83,20 @@ markup-token TF-IDF model. Those two scores are out-of-fold in training.
 | Known faults | Misses pages that copy a genuine site's content (German classified-ad scams). 18% false positives on another collection's pages (`webs.json`), and 8% on genuine brand homepages. Spanish and French genuine pages are flagged more often |
 | In the app | `page_analysis`, for HTML sent in the new `html` field: shown with the result, holds it above Low when it flags, never scored |
 | Turning it off | `HTML_CLASSIFIER=off` |
+
+## AI reading of opened links (added 29 Nov 2026)
+
+`backend/api/app/link_ai.py` asks the contextual AI's model (NVIDIA Nemotron by default) to read an **opened** page.
+
+- **What it reads:** where the link ends up, domain age, threat lists, the URL models' scores, the page's brand claims,
+  form fields and targets, and a masked excerpt of its text. Never a bare address.
+- **What it answers:** a verdict, a confidence and reasons tied to that evidence.
+- **How its answer is checked:** a brand claim on the brand's own domain is dropped, unsupported warnings are dropped, and
+  a "legitimate" reading never overrides a threat list or a measured High.
+
+| | |
+|---|---|
+| Status | Built and tested with a stand-in model. **Not yet measured**, as no key was configured where it was built |
+| Measure | `python -m src.url_detection.training.measure_link_ai` (needs the key; PhreshPhish validation pages, 200 phishing and 200 genuine; `--dry-run` shows what is sent). Results go to `reports/url_pipeline/link_ai_measurement.json` |
+| In the app | `link_ai`: shown, can hold a result above Low, never scored |
+| Turning it off | `LINK_AI=off` |

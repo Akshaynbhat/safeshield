@@ -283,6 +283,31 @@ class LinkSign(BaseModel):
     why: str
 
 
+class LinkAIReading(BaseModel):
+    """A language model's reading of an opened link (link_ai.py, 29 November 2026). Shown with the result and able to hold it
+    above Low; never sets the score or the level, as it hasn't been measured on labelled pages yet."""
+
+    # complete, or unavailable with a reason (no key, model unreachable, answer off-schema).
+    status: str
+    # phishing, suspicious, legitimate or unclear, after the checks in link_ai.check.
+    verdict: str | None = None
+    confidence: float | None = Field(default=None, ge=0, le=1)
+    impersonated_brand: str | None = None
+    # True: a brand on this service's list, whose official domains the link isn't on. False: the claim was set aside. Null:
+    # not a listed brand, so not checked here.
+    brand_verified: bool | None = None
+    # Each tied to a piece of the evidence the model was given. Written by a model, so shown as plain text.
+    reasons: list[str] = Field(default_factory=list)
+    injection_suspected: bool = False
+    # Whether this reading holds the result above Low (a confident phishing or suspicious reading that passed the checks).
+    holds_low: bool = False
+    note: str | None = None
+    reason: str | None = None
+    model: str | None = None
+    latency_ms: int | None = None
+    limitations: list[str] = Field(default_factory=list)
+
+
 class ContentModelReading(BaseModel):
     """A dedicated content model's reading: the email model (src/email_detection) or the website HTML model
     (src/html_detection), added 29 November 2026. Shown with the result, never scored into it: neither model has been
@@ -621,6 +646,8 @@ class AnalysisResponse(BaseModel):
     sender_check: SenderCheck | None = None
     # The website HTML model's reading. Null unless a page's HTML was submitted.
     page_analysis: PageAnalysis | None = None
+    # A language model's reading of the opened link and its page. Null unless the link was opened and the model is set up.
+    link_ai: LinkAIReading | None = None
     # Null for cases saved before this field existed.
     unified_risk: UnifiedRisk | None = None
     uncertainties: list[str] = Field(default_factory=list)
