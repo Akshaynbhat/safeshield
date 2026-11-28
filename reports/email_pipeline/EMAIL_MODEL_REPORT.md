@@ -178,6 +178,19 @@ median body is 2,419 characters. They read like delivery notices and shared-docu
 - **The model reads text.** Header facts such as authentication failures and reply-to mismatches are shown, not scored.
 - **In the app it is shown, not scored,** until it is measured on the app's own submissions.
 
+## Weights are not released
+
+The weights aren't published, as the URL and website HTML weights are, for two reasons found on 29 November 2026:
+
+- **Privacy.** The model keeps its vocabulary: 169,429 word and word-pair entries and 164,872 character n-grams. 1,571
+  word entries contain the surname of one of the 133 Enron mailbox owners, and some are full-name fragments. The Enron
+  corpus is public, but its maintainer asks users to "be sensitive to the privacy of the people involved".
+- **Licence.** SpamAssassin's corpus is offered to spam-filter developers. Its readme states "Copyright for the text in
+  the messages remains with the original senders", and it grants no licence. Nazario's corpus is CC BY 4.0.
+
+A releasable version would mask people's names (senders, recipients, Enron mailbox owners) before training, and then be
+evaluated as a new version. Until then the email model runs only where it has been rebuilt.
+
 ## Reproduce
 
 ```

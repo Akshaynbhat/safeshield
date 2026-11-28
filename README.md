@@ -72,13 +72,30 @@ Read [docs/EVALUATION.md](docs/EVALUATION.md) and [docs/DATASETS.md](docs/DATASE
 | Trained message model (475 MB) | **No** | `local_data/models/` |
 | Downloaded datasets, folds, annotation sheets | **No** | `local_data/` |
 | Dedicated URL classifier weights, `model.npz` (5.4 MB) | **No**: [GitHub Release `url-charlr-2026.11.28`](https://github.com/bhuvanbapat/SafeShield/releases/tag/url-charlr-2026.11.28) | `models/url_detection/url-charlr-2026.11.28/` |
-| Email and website HTML model weights | **No**: rebuild with `reports/email_pipeline/EMAIL_MODEL_REPORT.md` and `reports/html_pipeline/HTML_MODEL_REPORT.md` | `models/email_detection/`, `models/html_detection/` |
+| Website HTML model weights, `model.npz` + `trees.json.gz` (8.2 MB) | **No**: [GitHub Release `html-hybrid-2026.11.29`](https://github.com/bhuvanbapat/SafeShield/releases/tag/html-hybrid-2026.11.29) | `models/html_detection/html-hybrid-2026.11.29/` |
+| Email model weights | **No, and not released**: its vocabulary holds name fragments of people in the Enron corpus. Rebuild with `reports/email_pipeline/EMAIL_MODEL_REPORT.md` | `models/email_detection/` |
 
-**URL classifier weights:** download `model.npz` from the release above and put it in `models/url_detection/url-charlr-2026.11.28/`, next to its `metadata.json`. Its SHA-256 must be `cc8923adfb8850fc374bce2bd30e194d1b9d91a5d20dffae551433a8343c71cd` (`weights_sha256` in that `metadata.json`). The app checks it on load; without it, the classifier reads `unavailable` and the older URL model is used. The release notes carry the training data licences and attributions (CC0, MIT, Apache-2.0, CC BY 4.0, PhishTank).
+**Released model weights:** after cloning, fetch them in one step. Each file is checked against the SHA-256 in its
+`metadata.json` (for the URL classifier, `weights_sha256` = `cc8923adfb8850fc374bce2bd30e194d1b9d91a5d20dffae551433a8343c71cd`),
+and a file that doesn't match is deleted, not kept:
 
 ```powershell
-gh release download url-charlr-2026.11.28 --repo bhuvanbapat/SafeShield --pattern model.npz --dir models/url_detection/url-charlr-2026.11.28
+.venv312\Scripts\python -m src.download_models
 ```
+
+Each model folder gets its files next to its `metadata.json`:
+
+- `models/url_detection/url-charlr-2026.11.28/model.npz`
+- `models/html_detection/html-hybrid-2026.11.29/model.npz`
+- `models/html_detection/html-hybrid-2026.11.29/trees.json.gz`
+
+`--list` shows what is present. The app checks the same checksums on load. Without the files, those models read
+`unavailable`: the older URL model is used, and the website HTML reading is skipped.
+
+The release notes carry the training data licences and attributions:
+
+- URL classifier: CC0, MIT, Apache-2.0, CC BY 4.0, PhishTank.
+- Website HTML model: PhreshPhish, CC BY 4.0.
 
 `local_data/` exists only on the machine this project was created on. **Back it up**: without the model the app falls back
 to a weaker public one. [docs/ORIGIN.md](docs/ORIGIN.md) lists the hashes.

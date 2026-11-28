@@ -39,7 +39,7 @@ it is pure Python and NumPy (`src/url_detection/inference.py`), with the weights
 
 | | |
 |---|---|
-| Weights | `models/url_detection/url-charlr-2026.11.28/model.npz` (5.35 MB). Not in the repository: rebuild it with the commands in `reports/url_pipeline/training_report.md` |
+| Weights | `models/url_detection/url-charlr-2026.11.28/model.npz` (5.35 MB). Not in git: on GitHub Release `url-charlr-2026.11.28`, fetched by `python -m src.download_models` |
 | How the app uses it | `src/url_detection/fusion.py`: the larger of the older and new risks. The older model decides on popular and vetted domains and shared platforms. Short links can't be judged. An address alone is at most 0.75 |
 | Test split, app link risk at High | Recall 38.5% → 56.4%, false positives 0.42% → 0.89% (`reports/url_pipeline/independent_evaluation.md`) |
 | Test split, Moderate or above | Recall 49.0% → 66.8%, false positives 1.21% → 2.14% |
@@ -59,7 +59,7 @@ links a person receives.
 
 | | |
 |---|---|
-| Weights | `models/email_detection/email-tfidf-svm-2026.11.29/model.npz` (2.9 MB). Not in the repository; rebuild it with the commands in `reports/email_pipeline/EMAIL_MODEL_REPORT.md` |
+| Weights | `models/email_detection/email-tfidf-svm-2026.11.29/model.npz` (2.9 MB). Not in git and **not released**: its word vocabulary holds name fragments of people in the Enron corpus (1,571 entries contain an Enron mailbox owner's surname). Rebuild it with the commands in `reports/email_pipeline/EMAIL_MODEL_REPORT.md` |
 | Test (2024–2025 phishing, held-out legitimate groups) | At High: recall 96.7%, precision 93.4%, false positives 1.34%, PR-AUC 0.989 |
 | Known faults | Legitimate mail is 1999–2003 office and list mail, so modern HTML newsletters (13% flagged on a set of only 23) and non-English mail may read high. 37% of spam reads High |
 | In the app | `email_analysis`: shown with the result, holds it above Low when it flags, never scored |
@@ -76,7 +76,7 @@ markup-token TF-IDF model. Those two scores are out-of-fold in training.
 
 | | |
 |---|---|
-| Weights | `models/html_detection/html-hybrid-2026.11.29/` (`model.npz` 7.0 MB and `trees.json.gz` 1.2 MB). Not in the repository; rebuild them with the commands in `reports/html_pipeline/HTML_MODEL_REPORT.md` |
+| Weights | `models/html_detection/html-hybrid-2026.11.29/` (`model.npz` 7.0 MB and `trees.json.gz` 1.2 MB). Not in git: on GitHub Release `html-hybrid-2026.11.29`, fetched by `python -m src.download_models` |
 | Test (Sep–Dec 2025, domains and kits never seen) | At High: recall 65.4%, precision 96.8%, false positives 1.22%, PR-AUC 0.942 |
 | Known faults | Misses pages that copy a genuine site's content (German classified-ad scams). 18% false positives on another collection's pages (`webs.json`), and 8% on genuine brand homepages. Spanish and French genuine pages are flagged more often |
 | In the app | `page_analysis`, for HTML sent in the new `html` field: shown with the result, holds it above Low when it flags, never scored |

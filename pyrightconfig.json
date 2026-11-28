@@ -16,6 +16,7 @@
     "src/html_detection/dom.py",
     "src/html_detection/features.py",
     "src/html_detection/trees.py",
-    "src/html_detection/inference.py"
+    "src/html_detection/inference.py",
+    "src/download_models.py"
   ]
 }

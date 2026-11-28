@@ -264,4 +264,5 @@ ranking and "never High" instead of "none". The behaviour is documented as a lim
 | Dashboard integration | COMPLETED | `ContentModelPanels.test.tsx`, screenshots |
 | Existing URL model intact | COMPLETED | URL end-to-end 8/8; 786 tests pass |
 | Scoring the new models into the unified risk | NOT STARTED, by design | Needs measurement on the app's own submissions first |
-| Commit and push | NOT STARTED | Not requested in this brief |
+| Commit and push | COMPLETED | Pushed to `main` on 29 Nov 2026 |
+| Weights on other devices | PARTIALLY COMPLETED | URL (`url-charlr-2026.11.28`) and website HTML (`html-hybrid-2026.11.29`) on GitHub Releases, checksums verified after upload, fetched by `python -m src.download_models`. Email weights held back: Enron names in the vocabulary (`EMAIL_MODEL_REPORT.md`, "Weights are not released") |
