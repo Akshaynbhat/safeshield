@@ -105,12 +105,18 @@ def repeated(rows: list[dict]) -> list[Row]:
     return [(row["text"], row["label"]) for row in rows for _ in range(REAL_REPEAT * (RARE_REPEAT if row["category"] in RARE else 1))]
 
 
+# For a GPU of about 4 GB. The word-embedding table (151M of MuRIL's 237M parameters) is frozen, the network recomputes its
+# activations instead of keeping them, and each batch is run in parts with the gradients added up, so the update is the
+# same batch of 24. Freezing the table is a change of recipe: compare models trained the same way.
+MICRO_BATCH = 8
+
+
 class Trainer:
-    def __init__(self, start: str, device: str, epochs: int):
+    def __init__(self, start: str, device: str, epochs: int, low_memory: bool = False):
         from transformers import AutoTokenizer
 
         self.name, self.revision, self.rate, self.batch = STARTS[start]
-        self.device, self.epochs = device, epochs
+        self.device, self.epochs, self.low_memory = device, epochs, low_memory
         self.tokenizer = AutoTokenizer.from_pretrained(self.name, revision=self.revision)
 
     def _inputs(self, texts: list[str]) -> dict:
@@ -128,30 +134,39 @@ class Trainer:
         rng = random.Random(SEED)
         # MuRIL is published as a pickle only, so it is loaded with weights_only, which runs no code.
         model = AutoModelForSequenceClassification.from_pretrained(self.name, revision=self.revision, num_labels=2, weights_only=True).to(self.device)
+        if self.low_memory:
+            model.get_input_embeddings().weight.requires_grad_(False)
+            model.gradient_checkpointing_enable()
+        trained = [parameter for parameter in model.parameters() if parameter.requires_grad]
         steps = math.ceil(len(rows) / self.batch) * self.epochs
-        optimizer = torch.optim.AdamW(model.parameters(), lr=self.rate, weight_decay=0.01)
+        optimizer = torch.optim.AdamW(trained, lr=self.rate, weight_decay=0.01)
         schedule = get_linear_schedule_with_warmup(optimizer, int(0.1 * steps), steps)
         from torch.amp.grad_scaler import GradScaler
 
         scaler = GradScaler(enabled=self.device == "cuda")
         model.train()
+        part = MICRO_BATCH if self.low_memory else self.batch
         started, rows = time.perf_counter(), list(rows)
         for epoch in range(self.epochs):
             rng.shuffle(rows)
             total = 0.0
             for start in range(0, len(rows), self.batch):
-                texts, labels = zip(*rows[start : start + self.batch], strict=True)
-                with torch.autocast(device_type="cuda", dtype=torch.float16, enabled=self.device == "cuda"):
-                    logits = model(**self._inputs(list(texts))).logits
-                    loss = torch.nn.functional.cross_entropy(logits, torch.tensor(labels, device=self.device), label_smoothing=0.03)
+                batch = rows[start : start + self.batch]
                 optimizer.zero_grad()
-                scaler.scale(loss).backward()
+                for first in range(0, len(batch), part):
+                    texts, labels = zip(*batch[first : first + part], strict=True)
+                    with torch.autocast(device_type="cuda", dtype=torch.float16, enabled=self.device == "cuda"):
+                        logits = model(**self._inputs(list(texts))).logits
+                        loss = torch.nn.functional.cross_entropy(logits, torch.tensor(labels, device=self.device), label_smoothing=0.03)
+                    # Weighted by its share of the batch, so the parts add up to the batch's mean loss.
+                    share = len(texts) / len(batch)
+                    scaler.scale(loss * share).backward()
+                    total += float(loss) * share
                 scaler.unscale_(optimizer)
-                torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+                torch.nn.utils.clip_grad_norm_(trained, 1.0)
                 scaler.step(optimizer)
                 scaler.update()
                 schedule.step()
-                total += float(loss)
             print(f"epoch {epoch + 1}: loss {total / math.ceil(len(rows) / self.batch):.4f}, {time.perf_counter() - started:.0f} s", flush=True)
         return model.eval()
 
@@ -196,17 +211,26 @@ def main() -> None:
     parser.add_argument("--full", action="store_true")
     parser.add_argument("--candidate", default="", help="train full weights into local_data/models/candidates/NAME; the live model is untouched")
     parser.add_argument("--extra", type=Path, help="extra rows to train on, such as training.jsonl from a feedback export")
+    parser.add_argument(
+        "--extra-repeat", type=int, default=REAL_REPEAT,
+        help=f"times each --extra row is repeated (default {REAL_REPEAT}, as for reviewed feedback). Use 1 for a large synthetic set, "
+        "such as prepare_scamshield_hf.py's, which would otherwise swamp the base data",
+    )
+    parser.add_argument("--low-memory", action="store_true", help="for a GPU of about 4 GB: frozen word embeddings, recomputed activations, batches in parts")
     parser.add_argument("--replace-live", action="store_true", help="with --full and no --candidate: overwrite the live weights (back them up first)")
     args = parser.parse_args()
+    if args.extra_repeat < 1:
+        parser.error("--extra-repeat is 1 or more.")
     if args.full and not args.candidate and not args.replace_live:
         parser.error("--full overwrites the live model. Use --candidate NAME instead, or add --replace-live after backing up local_data/models.")
     shield, (written, unseen) = shield_train(), indian_written()
     dev = real_messages("dev")
     common = shield + written * 2
     extra = extra_rows(args.extra) if args.extra else []
-    common += [row for row in extra for _ in range(REAL_REPEAT)]
-    trainer = Trainer(args.model, args.device, args.epochs)
-    print({"shield": len(shield), "shield_scams": sum(label for _, label in shield), "written": len(written), "real_dev": len(dev)}, flush=True)
+    common += [row for row in extra for _ in range(args.extra_repeat)]
+    trainer = Trainer(args.model, args.device, args.epochs, args.low_memory)
+    print({"shield": len(shield), "shield_scams": sum(label for _, label in shield), "written": len(written), "real_dev": len(dev),
+           "extra": len(extra), "extra_repeat": args.extra_repeat}, flush=True)
     if args.folds:
         import torch
 
@@ -225,7 +249,7 @@ def main() -> None:
         (OOF / f"{args.model}{args.tag}.json").write_text(json.dumps(saved), encoding="utf-8")
         print(json.dumps(category_rates(dev, np.array([scores[row["cid"]] for row in dev]))))
     if args.candidate:
-        train_candidate(args, trainer, common + repeated(dev), {"scam_shield_after_relabelling": len(shield), "gemini_written": len(written), "real_dev": len(dev), "extra": len(extra)})
+        train_candidate(args, trainer, common + repeated(dev), {"scam_shield_after_relabelling": len(shield), "gemini_written": len(written), "real_dev": len(dev), "extra": len(extra), "extra_repeat": args.extra_repeat})
     elif args.full:
         started = time.perf_counter()
         model = trainer.fit(common + repeated(dev))
@@ -239,7 +263,8 @@ def main() -> None:
         report = {
             "trained_on": datetime.now(UTC).date().isoformat(),
             "start": {"id": trainer.name, "revision": trainer.revision},
-            "method": f"{args.epochs} epochs, lr {trainer.rate}, batch {trainer.batch}, max {MAX_TOKENS} tokens, label smoothing 0.03, seed {SEED}.",
+            "method": f"{args.epochs} epochs, lr {trainer.rate}, batch {trainer.batch}, max {MAX_TOKENS} tokens, label smoothing 0.03, seed {SEED}."
+        + (f" Low memory: word embeddings frozen, gradient checkpointing, parts of {MICRO_BATCH}." if args.low_memory else ""),
             "training_minutes": round((time.perf_counter() - started) / 60, 1),
             "device": args.device,
             "sizes": {"scam_shield_after_relabelling": len(shield), "gemini_written": len(written), "real_dev": len(dev)},
@@ -292,7 +317,8 @@ def train_candidate(args, trainer: Trainer, rows: list[Row], sizes: dict) -> Non
     report = {
         "trained_on": datetime.now(UTC).date().isoformat(),
         "start": {"id": trainer.name if args.model != "live" else "live model", "revision": trainer.revision},
-        "method": f"{args.epochs} epochs, lr {trainer.rate}, batch {trainer.batch}, max {MAX_TOKENS} tokens, label smoothing 0.03, seed {SEED}.",
+        "method": f"{args.epochs} epochs, lr {trainer.rate}, batch {trainer.batch}, max {MAX_TOKENS} tokens, label smoothing 0.03, seed {SEED}."
+        + (f" Low memory: word embeddings frozen, gradient checkpointing, parts of {MICRO_BATCH}." if args.low_memory else ""),
         "training_minutes": round((time.perf_counter() - started) / 60, 1),
         "device": args.device,
         "sizes": sizes,

@@ -1,6 +1,7 @@
 """The overall level the app shows for real Indian messages, through the whole analysis. Prints totals only.
 
     python -m backend.text.evaluation.run_app_eval --split dev --label "before" [--write]
+    python -m backend.text.evaluation.run_app_eval --split dev --label cand --folds muril-hf1 --fits local_data/models/candidates/NAME/scam_fusion.json
 
 Every other message benchmark scores one component. This one submits each message as a person would and counts the
 level on the screen, so links, rules, the model and the way they are combined all take part. Live checks are off.
@@ -134,8 +135,17 @@ def main() -> None:
     parser.add_argument("--split", choices=("final", "dev"), required=True)
     parser.add_argument("--mask", action="store_true", help="mask links, phones and long numbers in every message")
     parser.add_argument("--folds", default="muril", help="the folds file, for dev")
+    parser.add_argument("--fits", type=Path, help="a candidate's scam_fusion.json, read in place of the app's (dev only)")
     parser.add_argument("--write", action="store_true")
     args = parser.parse_args()
+    if args.fits:
+        if args.split != "dev":
+            parser.error("--fits is for dev: on final the app's own model and fit run.")
+        from backend.text import scam_score
+
+        chosen = json.loads(args.fits.read_text(encoding="utf-8"))["fits"]
+        # Read the way the app reads one (scam_score.fits), as run_gate_metrics.py does for a candidate.
+        scam_score.fits = lambda: chosen
     from backend.text.scam_classifier import active_model_label, mask
     from backend.text.train_scam_classifier import OOF, real_messages
 
@@ -147,7 +157,8 @@ def main() -> None:
         scores = {text: unseen[row["cid"]] for row, text in zip(rows, texts, strict=True)}
     started = time.perf_counter()
     levels = app_levels(texts, scores)
-    entry = {"run_at": datetime.now(UTC).isoformat(timespec="seconds"), "split": args.split, "masked": args.mask, "model": active_model_label()}
+    entry = {"run_at": datetime.now(UTC).isoformat(timespec="seconds"), "split": args.split, "masked": args.mask, "model": active_model_label(),
+             "folds": args.folds if args.split == "dev" else None, "fits": str(args.fits) if args.fits else None}
     entry |= {"milliseconds_per_message": round(1000 * (time.perf_counter() - started) / len(rows), 1), **report(rows, levels)}
     if args.write:
         saved = json.loads(RESULTS.read_text(encoding="utf-8")) if RESULTS.exists() else {}

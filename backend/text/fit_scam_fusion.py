@@ -3,6 +3,7 @@
     python -m backend.text.train_scam_classifier --folds 3     (GPU, once: scores for messages the model never saw)
     python -m backend.text.train_scam_classifier --full
     python -m backend.text.fit_scam_fusion
+    python -m backend.text.fit_scam_fusion --candidate NAME --tag -hf1     (a candidate's own fit, beside its weights)
 
 Data, three groups with equal total weight, and inside each the two labels have equal weight:
   * real     - the dev half of the real Indian messages, scored by models that never saw them (folds)
@@ -37,6 +38,7 @@ from backend.text.scam_classifier import FINETUNED_DIR, HuggingFaceScamClassifie
 from backend.text.scam_score import RESULTS, logit, rule_points
 from backend.text.scams import find_signs
 from backend.text.train_scam_classifier import (
+    CANDIDATES,
     OOF,
     abroad_messages,
     indian_written,
@@ -89,7 +91,15 @@ def _cross(x: np.ndarray, y: np.ndarray, groups: np.ndarray, c: float) -> np.nda
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", default="muril", help="which folds file holds the fine-tuned model's scores")
+    parser.add_argument("--tag", default="", help="the folds file's tag (train_scam_classifier --tag): folds/<model><tag>.json")
+    parser.add_argument(
+        "--candidate", default="",
+        help="fit a candidate's score: its weights score the never-trained groups, and the fit is written to "
+        "local_data/models/candidates/NAME/scam_fusion.json. The app's own fit is untouched",
+    )
+    parser.add_argument("--only-finetuned", action="store_true", help="skip the fit for the public fallback model (no 268 MB download); a candidate uses only its own")
     args = parser.parse_args()
+    folder, out = fit_paths(args.candidate)
     real, (_, written) = real_messages("dev"), indian_written()
     abroad = abroad_messages()
     texts = [row["text"] for row in real] + [text for text, _ in written] + [text for text, _ in abroad]
@@ -101,10 +111,12 @@ def main() -> None:
     hand_y = np.array([int(row["label"] == "scam") for row in hand])
     hand_facts = np.array([vector(evidence(row["text"])) for row in hand])
     points = np.array([rule_points(find_signs(text).assessment) for text in texts])
-    folds = json.loads((OOF / f"{args.model}.json").read_text(encoding="utf-8"))
+    folds = json.loads((OOF / f"{args.model}{args.tag}.json").read_text(encoding="utf-8"))
     chosen = "strong_rule"
     report: dict = {
         "fitted_on": datetime.now(UTC).date().isoformat(),
+        "model_folder": str(folder),
+        "folds_file": f"{args.model}{args.tag}.json",
         "data": {"real": len(real), "written": len(written), "abroad": len(abroad), "scams": {name: int(y[groups == name].sum()) for name in np.unique(groups)}},
         "fits": {},
         "leave_one_group_out": {},
@@ -117,8 +129,8 @@ def main() -> None:
             "The hand-written set has the same author as the rules, so it favours the rules.",
         ],
     }
-    for kind in ("finetuned", "base"):
-        classifier = HuggingFaceScamClassifier(device="cpu", path=FINETUNED_DIR if kind == "finetuned" else None)
+    for kind in ("finetuned",) if args.only_finetuned else ("finetuned", "base"):
+        classifier = HuggingFaceScamClassifier(device="cpu", path=folder if kind == "finetuned" else None)
         if kind == "finetuned":
             unseen = [folds["dev"][row["cid"]] for row in real] + folds["unseen_generator"]
         else:
@@ -171,7 +183,21 @@ def main() -> None:
             print(kind, name, {key: part[key] for key in ("recall", "fpr", "pr_auc", "log_loss", "brier", "ece")}, "safe", part["levels"]["safe"])
         print("  real by category", json.dumps(report["real_by_category_at_0.5"][kind]))
         print("  weights", report["fits"][kind], tried)
-    RESULTS.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    print(f"Written to {out}")
+
+
+def fit_paths(candidate: str) -> tuple[Path, Path]:
+    """(the weights that score, where the fit goes). A candidate never writes the app's fit, and never overwrites its own."""
+    if not candidate:
+        return FINETUNED_DIR, RESULTS
+    folder = CANDIDATES / candidate
+    if not (folder / "model.safetensors").exists():
+        raise SystemExit(f"{folder} has no weights. Train it first: train_scam_classifier --candidate {candidate}.")
+    out = folder / "scam_fusion.json"
+    if out.exists():
+        raise SystemExit(f"{out} exists; a candidate's fit is never overwritten. Train a new candidate to refit.")
+    return folder, out
 
 
 if __name__ == "__main__":
