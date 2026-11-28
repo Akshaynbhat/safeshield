@@ -47,5 +47,8 @@ describe('looksLikeEmail', () => {
     expect(looksLikeEmail('Subject: hi\nDate: today\n\nbody')).toBe(true);
     expect(looksLikeEmail('From: me\nhello there')).toBe(false);
     expect(looksLikeEmail('Your OTP is 1234. Do not share it.')).toBe(false);
+    // Gmail's "Show original": dozens of delivery headers, with folded lines, before From.
+    const delivery = Array.from({ length: 60 }, (_, n) => `Received: by relay${n}.mail.example with SMTP id x${n};\n        Sat, 28 Nov 2026 06:13:06 -0800`).join('\n');
+    expect(looksLikeEmail(`Delivered-To: you@mail.example\n${delivery}\nFrom: Bank <alerts@bank.example>\nSubject: Statement\n\nYour statement is ready.`)).toBe(true);
   });
 });

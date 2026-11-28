@@ -29,12 +29,26 @@ function Working({ search, onCancel }: { search: boolean; onCancel: () => void }
 }
 
 const TEXT_LIMIT = 20000;
-const EMAIL_HEADER = /^(from|to|subject|date|reply-to|return-path|received|message-id|mime-version|content-type)\s*:/gim;
+const FIELD = /^[A-Za-z0-9][A-Za-z0-9-]*:/;
+const KEY_FIELD = /^(from|subject):/i;
 
-/** An email pasted with its headers: two or more header lines near the top, one of them From or Subject. */
+/**
+ * An email pasted with its headers: it opens with a block of "Name: value" lines (folded lines start with a space)
+ * up to the first blank line, with two or more fields, one of them From or Subject. Gmail's "Show original" puts
+ * dozens of Received, ARC and DKIM lines before From, so the whole block is read, not only its first lines.
+ */
 export function looksLikeEmail(text: string): boolean {
-  const head = text.trimStart().split(/\r?\n/).slice(0, 25).join('\n');
-  return (head.match(EMAIL_HEADER) || []).length >= 2 && /^(from|subject)\s*:/im.test(head);
+  const lines = text.trimStart().split(/\r?\n/);
+  let fields = 0;
+  let key = false;
+  for (const line of lines.slice(0, 2000)) {
+    if (!line.trim()) break;
+    if (/^[ \t]/.test(line) && fields) continue;
+    if (!FIELD.test(line)) return false;
+    fields += 1;
+    key ||= KEY_FIELD.test(line);
+  }
+  return fields >= 2 && key;
 }
 
 type IntakeKind = 'sms' | 'email' | 'link' | 'payment';

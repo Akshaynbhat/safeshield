@@ -120,3 +120,10 @@ def test_existing_requests_are_unchanged(monkeypatch):
     body = analyse({"text": "The library opens at nine on weekdays."})
     assert body["email_analysis"] is None and body["page_analysis"] is None and calls == {"email": [], "page": []}
     assert {item["name"] for item in body["unified_risk"]["components"]} == {"scam", "link", "language", "claims", "inconsistency"}
+
+
+def test_gmail_show_original_is_an_email_however_many_delivery_headers_come_first():
+    delivery = "".join(f"Received: by relay{n}.mail.example with SMTP id x{n};\n        Sat, 28 Nov 2026 06:13:06 -0800\n" for n in range(60))
+    raw = "Delivered-To: you@mail.example\n" + delivery + "ARC-Seal: i=1; a=rsa-sha256; t=1\nFrom: Bank <alerts@bank.example>\nSubject: Statement\n\nYour statement is ready."
+    assert looks_like_email(raw)
+    assert not looks_like_email("Note: call me\nhello there")

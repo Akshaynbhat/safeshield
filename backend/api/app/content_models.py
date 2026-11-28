@@ -13,9 +13,11 @@ from dataclasses import asdict
 
 from backend.api.app.models import EmailAnalysis, PageAnalysis
 
-# Two or more header lines in the first lines of a message, one of them From or Subject: an email pasted with its headers.
-_HEADER = re.compile(r"(?im)^(from|to|subject|date|reply-to|return-path|received|message-id|mime-version|content-type)\s*:")
-_KEY = re.compile(r"(?im)^(from|subject)\s*:")
+# An email pasted with its headers: a block of "Name: value" lines up to the first blank line, two or more of them, one
+# From or Subject. Gmail's "Show original" puts dozens of Received, ARC and DKIM lines before From, so the whole block
+# is read (29 November 2026). Until then only the first 25 lines were, and such an email was taken as plain text.
+_FIELD = re.compile(r"^[A-Za-z0-9][A-Za-z0-9-]*:")
+_KEY = re.compile(r"^(from|subject):", re.IGNORECASE)
 
 
 def _models_on() -> bool:
@@ -25,8 +27,17 @@ def _models_on() -> bool:
 def looks_like_email(text: str | None) -> bool:
     if not text:
         return False
-    head = "\n".join(text.lstrip().splitlines()[:25])
-    return len(_HEADER.findall(head)) >= 2 and bool(_KEY.search(head))
+    fields, key = 0, False
+    for line in text.lstrip().splitlines()[:2000]:
+        if not line.strip():
+            break
+        if line[:1] in " \t" and fields:
+            continue
+        if not _FIELD.match(line):
+            return False
+        fields += 1
+        key = key or bool(_KEY.match(line))
+    return fields >= 2 and key
 
 
 def email_body_text(raw: str) -> str:
