@@ -37,6 +37,16 @@ def full_report(p: np.ndarray, y: np.ndarray, line: float) -> dict[str, Any]:
 
 
 def main() -> None:
+    import argparse
+    import os
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--version", help="evaluate this saved version instead of the default (e.g. the name-free release)")
+    parser.add_argument("--tag", default="", help="suffix for the result files, so earlier results are kept")
+    parser.add_argument("--no-candidates", action="store_true", help="skip re-fitting the comparison candidates")
+    args = parser.parse_args()
+    if args.version:
+        os.environ["EMAIL_CLASSIFIER_VERSION"] = args.version
     started = time.perf_counter()
     tracemalloc.start()
     model, reason = classifier()
@@ -57,7 +67,7 @@ def main() -> None:
     y = test["y"]
     high, moderate = model.thresholds["high"], model.thresholds["moderate"]
     overall = {"at_high": full_report(p, y, high), "at_moderate": full_report(p, y, moderate), "calibration": metrics.calibration(p, y)}
-    confusion_png({k: overall["at_high"][k] for k in ("tp", "fp", "fn", "tn")}, REPORTS / "confusion_matrix.png",
+    confusion_png({k: overall["at_high"][k] for k in ("tp", "fp", "fn", "tn")}, REPORTS / f"confusion_matrix{args.tag}.png",
                   f"Email model {model.version}, test, High line")
     strict = np.array([not pulled for pulled in test["pulled_forward"]])
     years = np.array([year or 0 for year in test["year"]])
@@ -123,16 +133,16 @@ def main() -> None:
     results["memory"] = {"weights_file_bytes": weights.stat().st_size, "python_peak_bytes_loading": load_peak, "python_peak_bytes_scoring_200": score_peak}
 
     # Runner-up candidates, fitted on train with lines from validation, on the same test rows (comparison only).
-    results["candidates_on_test"] = candidates(valid, test)
+    results["candidates_on_test"] = None if args.no_candidates else candidates(valid, test)
     results["seconds"] = round(time.perf_counter() - started)
-    write_json(REPORTS / "evaluation_results.json", results)
+    write_json(REPORTS / f"evaluation_results{args.tag}.json", results)
     o = overall["at_high"]
     print(f"test High: recall {o['recall']} precision {o['precision']} FPR {o['false_positive_rate']} F1 {o['f1']} macroF1 {o['macro_f1']} PR-AUC {o['pr_auc']} ROC {o['roc_auc']}")
     print("moderate:", {k: overall['at_moderate'][k] for k in ('recall', 'false_positive_rate')}, "ECE", overall["calibration"]["ece"])
     print({k: results[k] for k in ("phishing_by_year", "legitimate_by_source", "hard_negatives", "spam_eval", "lingspam_legitimate")})
     print(results["errors"])
     print(results["speed"], results["memory"])
-    print({name: {k: row.get(k) for k in ("pr_auc", "recall", "false_positive_rate", "f1")} for name, row in results["candidates_on_test"].items()})
+    print({name: {k: row.get(k) for k in ("pr_auc", "recall", "false_positive_rate", "f1")} for name, row in (results["candidates_on_test"] or {}).items()})
 
 
 def candidates(valid: dict[str, Any], test: dict[str, Any]) -> dict[str, Any]:

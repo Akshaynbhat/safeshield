@@ -178,9 +178,58 @@ median body is 2,419 characters. They read like delivery notices and shared-docu
 - **The model reads text.** Header facts such as authentication failures and reply-to mismatches are shown, not scored.
 - **In the app it is shown, not scored,** until it is measured on the app's own submissions.
 
-## Weights are not released
+## Released version: names removed
 
-The weights aren't published, as the URL and website HTML weights are, for two reasons found on 29 November 2026:
+`email-tfidf-svm-private-2026.11.29` is the version the app uses by default, and it is on GitHub Release
+`email-tfidf-svm-private-2026.11.29`. It uses the same recipe, data, split and lines rule as the model described above,
+with one change: people's names are kept out of its vocabulary (`src/email_detection/training/privacy.py`).
+
+**How the names were found and removed** (`privacy_names.json`):
+
+1. **Collect names.** Name tokens come from the person-naming headers (From, To, Cc, X-From, X-To, X-cc and others) of
+   533,905 messages: every one of the 517,401 Enron messages, plus SpamAssassin and Nazario. Enron mailbox owners are
+   added. That gives 118,776 tokens.
+2. **Set aside ordinary words.** A token that appears in 20 or more documents of corpora without these people (Nazario
+   phishing, Ling-Spam) counts as an ordinary word: 1,963 tokens, such as "may" and "white".
+3. **Drop:**
+   - word entries containing a remaining name token;
+   - word pairs whose two words both appear in name headers (this catches "chris germany");
+   - character n-grams found only inside names.
+
+   That removed 61,609 of 169,429 word entries and 7,594 of 164,872 character n-grams.
+4. **Check.**
+   - No remaining entry contains a name token or a two-name pair.
+   - None contains a surname of an Enron mailbox owner, except surnames that are ordinary words (e.g. "smith", "white")
+     and appear only beside an ordinary word.
+   - None of the well-known Enron names remains.
+   - The app's pure-Python scorer still matches scikit-learn (largest margin difference 0.00025).
+
+The name list stays in `data/processed/email/`, which is git-ignored. It is never shipped.
+
+| | Original | Name-free |
+|---|---:|---:|
+| Validation PR-AUC | 0.9956 | 0.9951 |
+| Validation recall at 1% FPR | 98.3% | 97.8% |
+| Test at High: recall | 96.7% | 96.4% |
+| Test at High: precision | 93.4% | 93.6% |
+| Test at High: FPR | 1.34% | 1.29% |
+| Test: PR-AUC | 0.989 | 0.988 |
+| Test: F1 | 0.951 | 0.950 |
+| Test: macro-F1 | 0.970 | 0.970 |
+| Ling-Spam legitimate flagged at High | 2.4% | 2.2% |
+| SpamAssassin spam flagged at High | 37.0% | 34.2% |
+| Weights | 2.9 MB | 2.2 MB |
+
+**About the test read.** The name-free version was evaluated on the test split once, at 2026-11-28 21:04:19 UTC (the
+second entry in `test_access_log.jsonl`). It was a new model needing its own figures. Nothing was chosen from that read:
+the decision to release rested on privacy, made before it ran. The original model's results are unchanged.
+
+The results are in `evaluation_results_private.json`, `confusion_matrix_private.png`, `training_metrics_private.json`
+and `train_private_log.txt`.
+
+## Why the original weights weren't released
+
+The original `email-tfidf-svm-2026.11.29` weights weren't published, for two reasons found on 29 November 2026:
 
 - **Privacy.** The model keeps its vocabulary: 169,429 word and word-pair entries and 164,872 character n-grams. 1,571
   word entries contain the surname of one of the 133 Enron mailbox owners, and some are full-name fragments. The Enron
@@ -188,8 +237,8 @@ The weights aren't published, as the URL and website HTML weights are, for two r
 - **Licence.** SpamAssassin's corpus is offered to spam-filter developers. Its readme states "Copyright for the text in
   the messages remains with the original senders", and it grants no licence. Nazario's corpus is CC BY 4.0.
 
-A releasable version would mask people's names (senders, recipients, Enron mailbox owners) before training, and then be
-evaluated as a new version. Until then the email model runs only where it has been rebuilt.
+The name-free version above deals with the first reason. For the second, the release holds weights and n-grams only,
+never messages, and credits each source.
 
 ## Reproduce
 
@@ -199,4 +248,7 @@ evaluated as a new version. Until then the email model runs only where it has be
 .venv312\Scripts\python -m src.email_detection.training.transformer
 .venv312\Scripts\python -m src.email_detection.training.train
 .venv312\Scripts\python -m src.email_detection.training.evaluate
+.venv312\Scripts\python -m src.email_detection.training.privacy
+.venv312\Scripts\python -m src.email_detection.training.train --private
+.venv312\Scripts\python -m src.email_detection.training.evaluate --version email-tfidf-svm-private-2026.11.29 --tag _private --no-candidates
 ```

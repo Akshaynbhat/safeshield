@@ -20,7 +20,8 @@ from src.email_detection.parsing import ParsedEmail, parse_bytes
 from src.email_detection.text_vectors import char_wb_ngrams, tfidf, word_ngrams
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_VERSION = "email-tfidf-svm-2026.11.29"
+# The released, name-free version (people's names kept out of its vocabulary: training/privacy.py).
+DEFAULT_VERSION = "email-tfidf-svm-private-2026.11.29"
 MIN_WORDS = 5
 
 

@@ -1,0 +1,286 @@
+{
+  "version": "email-tfidf-svm-private-2026.11.29",
+  "calibration": {
+    "method": "Platt scaling on the SVM margin, fitted on one half of validation (split by group)",
+    "a": 7.339220418897869,
+    "b": 0.5741177246236565,
+    "held_out_half_before": {
+      "ece": 0.23454,
+      "brier": 0.07035,
+      "bins": [
+        {
+          "bin": "0.07-0.13",
+          "n": 12,
+          "mean_score": 0.1257,
+          "malicious_share": 0.0
+        },
+        {
+          "bin": "0.13-0.20",
+          "n": 137,
+          "mean_score": 0.1722,
+          "malicious_share": 0.0
+        },
+        {
+          "bin": "0.20-0.27",
+          "n": 207,
+          "mean_score": 0.2326,
+          "malicious_share": 0.0
+        },
+        {
+          "bin": "0.27-0.33",
+          "n": 120,
+          "mean_score": 0.2928,
+          "malicious_share": 0.0083
+        },
+        {
+          "bin": "0.33-0.40",
+          "n": 36,
+          "mean_score": 0.36,
+          "malicious_share": 0.0833
+        },
+        {
+          "bin": "0.40-0.47",
+          "n": 12,
+          "mean_score": 0.4246,
+          "malicious_share": 0.1667
+        },
+        {
+          "bin": "0.47-0.53",
+          "n": 12,
+          "mean_score": 0.4956,
+          "malicious_share": 0.75
+        },
+        {
+          "bin": "0.53-0.60",
+          "n": 16,
+          "mean_score": 0.5645,
+          "malicious_share": 0.875
+        },
+        {
+          "bin": "0.60-0.67",
+          "n": 15,
+          "mean_score": 0.6391,
+          "malicious_share": 1.0
+        },
+        {
+          "bin": "0.67-0.73",
+          "n": 53,
+          "mean_score": 0.7007,
+          "malicious_share": 1.0
+        },
+        {
+          "bin": "0.73-0.80",
+          "n": 74,
+          "mean_score": 0.7643,
+          "malicious_share": 1.0
+        },
+        {
+          "bin": "0.80-0.87",
+          "n": 45,
+          "mean_score": 0.8293,
+          "malicious_share": 1.0
+        },
+        {
+          "bin": "0.87-0.93",
+          "n": 13,
+          "mean_score": 0.8849,
+          "malicious_share": 1.0
+        }
+      ]
+    },
+    "held_out_half_after": {
+      "ece": 0.0129,
+      "brier": 0.01293,
+      "bins": [
+        {
+          "bin": "0.00-0.07",
+          "n": 511,
+          "mean_score": 0.0028,
+          "malicious_share": 0.0078
+        },
+        {
+          "bin": "0.07-0.13",
+          "n": 7,
+          "mean_score": 0.1065,
+          "malicious_share": 0.2857
+        },
+        {
+          "bin": "0.13-0.20",
+          "n": 2,
+          "mean_score": 0.1824,
+          "malicious_share": 0.0
+        },
+        {
+          "bin": "0.20-0.27",
+          "n": 3,
+          "mean_score": 0.2124,
+          "malicious_share": 0.0
+        },
+        {
+          "bin": "0.33-0.40",
+          "n": 1,
+          "mean_score": 0.397,
+          "malicious_share": 0.0
+        },
+        {
+          "bin": "0.40-0.47",
+          "n": 4,
+          "mean_score": 0.4341,
+          "malicious_share": 0.5
+        },
+        {
+          "bin": "0.47-0.53",
+          "n": 1,
+          "mean_score": 0.507,
+          "malicious_share": 1.0
+        },
+        {
+          "bin": "0.53-0.60",
+          "n": 1,
+          "mean_score": 0.5662,
+          "malicious_share": 0.0
+        },
+        {
+          "bin": "0.60-0.67",
+          "n": 2,
+          "mean_score": 0.6412,
+          "malicious_share": 1.0
+        },
+        {
+          "bin": "0.67-0.73",
+          "n": 1,
+          "mean_score": 0.6809,
+          "malicious_share": 1.0
+        },
+        {
+          "bin": "0.73-0.80",
+          "n": 1,
+          "mean_score": 0.7921,
+          "malicious_share": 1.0
+        },
+        {
+          "bin": "0.80-0.87",
+          "n": 6,
+          "mean_score": 0.8341,
+          "malicious_share": 1.0
+        },
+        {
+          "bin": "0.87-0.93",
+          "n": 6,
+          "mean_score": 0.899,
+          "malicious_share": 0.8333
+        },
+        {
+          "bin": "0.93-1.00",
+          "n": 206,
+          "mean_score": 0.9978,
+          "malicious_share": 0.9951
+        }
+      ]
+    },
+    "note": "Calibrated where about 21% of validation mail is phishing. Not the chance that a message in a real inbox is phishing."
+  },
+  "thresholds": {
+    "high": 0.191348,
+    "moderate": 0.046945,
+    "chosen_on": "validation",
+    "rule": "high: at most 1% of validation legitimate mail reaches it; moderate: at most 3%"
+  },
+  "validation": {
+    "overall": {
+      "n": 1920,
+      "malicious": 412,
+      "pr_auc": 0.99513,
+      "roc_auc": 0.99813,
+      "at_threshold": {
+        "threshold": 0.191348,
+        "tp": 403,
+        "fp": 15,
+        "fn": 9,
+        "tn": 1493,
+        "precision": 0.9641,
+        "recall": 0.9782,
+        "f1": 0.9711,
+        "false_positive_rate": 0.00995,
+        "false_negative_rate": 0.0218
+      }
+    },
+    "at_moderate": {
+      "threshold": 0.046945,
+      "tp": 407,
+      "fp": 45,
+      "fn": 5,
+      "tn": 1463,
+      "precision": 0.9004,
+      "recall": 0.9879,
+      "f1": 0.9421,
+      "false_positive_rate": 0.02984,
+      "false_negative_rate": 0.0121
+    },
+    "hard_negatives": {
+      "legitimate_with_links": {
+        "n": 626,
+        "high": 0.0096,
+        "moderate_or_above": 0.0351
+      },
+      "legitimate_with_urgent_or_account_words": {
+        "n": 289,
+        "high": 0.0104,
+        "moderate_or_above": 0.0554
+      },
+      "legitimate_with_payment_words": {
+        "n": 356,
+        "high": 0.0112,
+        "moderate_or_above": 0.0393
+      },
+      "legitimate_html": {
+        "n": 16,
+        "high": 0.0625,
+        "moderate_or_above": 0.125
+      },
+      "spamassassin_hard_ham": {
+        "n": 28,
+        "high": 0.0714,
+        "moderate_or_above": 0.2857
+      }
+    },
+    "by_source": {
+      "enron": {
+        "n": 979,
+        "malicious": 0,
+        "benign": 979,
+        "recall": null,
+        "false_positive_rate": 0.01124
+      },
+      "spamassassin": {
+        "n": 529,
+        "malicious": 0,
+        "benign": 529,
+        "recall": null,
+        "false_positive_rate": 0.00756
+      },
+      "nazario": {
+        "n": 412,
+        "malicious": 412,
+        "benign": 0,
+        "recall": 0.9782,
+        "false_positive_rate": null
+      }
+    },
+    "spam_eval": {
+      "n": 1788,
+      "high": 0.3417,
+      "moderate_or_above": 0.59
+    },
+    "lingspam_legitimate": {
+      "n": 2407,
+      "high": 0.0224,
+      "moderate_or_above": 0.0503
+    },
+    "lingspam_spam": {
+      "n": 468,
+      "high": 0.1047
+    }
+  },
+  "seconds": 61
+}

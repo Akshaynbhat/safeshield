@@ -1,0 +1,345 @@
+{
+  "model": "email-tfidf-svm-private-2026.11.29",
+  "test_rows": 4819,
+  "test_phishing": 795,
+  "thresholds": {
+    "high": 0.191348,
+    "moderate": 0.046945,
+    "chosen_on": "validation",
+    "rule": "high: at most 1% of validation legitimate mail reaches it; moderate: at most 3%"
+  },
+  "overall": {
+    "at_high": {
+      "pr_auc": 0.988,
+      "roc_auc": 0.99531,
+      "accuracy": 0.9832,
+      "threshold": 0.191348,
+      "tp": 766,
+      "fp": 52,
+      "fn": 29,
+      "tn": 3972,
+      "precision": 0.9364,
+      "recall": 0.9635,
+      "f1": 0.9498,
+      "false_positive_rate": 0.01292,
+      "false_negative_rate": 0.0365,
+      "macro_f1": 0.9699,
+      "per_class": {
+        "phishing": {
+          "precision": 0.9364,
+          "recall": 0.9635,
+          "f1": 0.9498,
+          "n": 795
+        },
+        "legitimate": {
+          "precision": 0.9928,
+          "recall": 0.9871,
+          "f1": 0.9899,
+          "n": 4024
+        }
+      }
+    },
+    "at_moderate": {
+      "pr_auc": 0.988,
+      "roc_auc": 0.99531,
+      "accuracy": 0.9633,
+      "threshold": 0.046945,
+      "tp": 783,
+      "fp": 165,
+      "fn": 12,
+      "tn": 3859,
+      "precision": 0.8259,
+      "recall": 0.9849,
+      "f1": 0.8985,
+      "false_positive_rate": 0.041,
+      "false_negative_rate": 0.0151,
+      "macro_f1": 0.938,
+      "per_class": {
+        "phishing": {
+          "precision": 0.8259,
+          "recall": 0.9849,
+          "f1": 0.8985,
+          "n": 795
+        },
+        "legitimate": {
+          "precision": 0.9969,
+          "recall": 0.959,
+          "f1": 0.9776,
+          "n": 4024
+        }
+      }
+    },
+    "calibration": {
+      "ece": 0.00521,
+      "brier": 0.01171,
+      "bins": [
+        {
+          "bin": "0.00-0.07",
+          "n": 3907,
+          "mean_score": 0.0034,
+          "malicious_share": 0.0044
+        },
+        {
+          "bin": "0.07-0.13",
+          "n": 66,
+          "mean_score": 0.0978,
+          "malicious_share": 0.1364
+        },
+        {
+          "bin": "0.13-0.20",
+          "n": 34,
+          "mean_score": 0.1647,
+          "malicious_share": 0.1176
+        },
+        {
+          "bin": "0.20-0.27",
+          "n": 13,
+          "mean_score": 0.2298,
+          "malicious_share": 0.2308
+        },
+        {
+          "bin": "0.27-0.33",
+          "n": 13,
+          "mean_score": 0.3013,
+          "malicious_share": 0.5385
+        },
+        {
+          "bin": "0.33-0.40",
+          "n": 12,
+          "mean_score": 0.3674,
+          "malicious_share": 0.3333
+        },
+        {
+          "bin": "0.40-0.47",
+          "n": 11,
+          "mean_score": 0.4384,
+          "malicious_share": 0.8182
+        },
+        {
+          "bin": "0.47-0.53",
+          "n": 10,
+          "mean_score": 0.5044,
+          "malicious_share": 0.7
+        },
+        {
+          "bin": "0.53-0.60",
+          "n": 8,
+          "mean_score": 0.5641,
+          "malicious_share": 0.625
+        },
+        {
+          "bin": "0.60-0.67",
+          "n": 3,
+          "mean_score": 0.6321,
+          "malicious_share": 0.6667
+        },
+        {
+          "bin": "0.67-0.73",
+          "n": 13,
+          "mean_score": 0.6941,
+          "malicious_share": 0.6154
+        },
+        {
+          "bin": "0.73-0.80",
+          "n": 7,
+          "mean_score": 0.7732,
+          "malicious_share": 0.7143
+        },
+        {
+          "bin": "0.80-0.87",
+          "n": 16,
+          "mean_score": 0.8437,
+          "malicious_share": 0.875
+        },
+        {
+          "bin": "0.87-0.93",
+          "n": 29,
+          "mean_score": 0.9053,
+          "malicious_share": 1.0
+        },
+        {
+          "bin": "0.93-1.00",
+          "n": 677,
+          "mean_score": 0.9963,
+          "malicious_share": 0.9926
+        }
+      ]
+    }
+  },
+  "phishing_2024_2025_only": {
+    "pr_auc": 0.98797,
+    "roc_auc": 0.9953,
+    "accuracy": 0.9832,
+    "threshold": 0.191348,
+    "tp": 765,
+    "fp": 52,
+    "fn": 29,
+    "tn": 3972,
+    "precision": 0.9364,
+    "recall": 0.9635,
+    "f1": 0.9497,
+    "false_positive_rate": 0.01292,
+    "false_negative_rate": 0.0365,
+    "macro_f1": 0.9698,
+    "per_class": {
+      "phishing": {
+        "precision": 0.9364,
+        "recall": 0.9635,
+        "f1": 0.9497,
+        "n": 794
+      },
+      "legitimate": {
+        "precision": 0.9928,
+        "recall": 0.9871,
+        "f1": 0.9899,
+        "n": 4024
+      }
+    }
+  },
+  "phishing_by_year": {
+    "2023": {
+      "n": 1,
+      "recall_high": 1.0,
+      "recall_moderate": 1.0
+    },
+    "2024": {
+      "n": 355,
+      "recall_high": 0.9521,
+      "recall_moderate": 0.9775
+    },
+    "2025": {
+      "n": 439,
+      "recall_high": 0.9727,
+      "recall_moderate": 0.9909
+    }
+  },
+  "legitimate_by_source": {
+    "enron": {
+      "n": 2056,
+      "high": 0.0175,
+      "moderate_or_above": 0.052
+    },
+    "spamassassin": {
+      "n": 1968,
+      "high": 0.0081,
+      "moderate_or_above": 0.0295
+    }
+  },
+  "hard_negatives": {
+    "legitimate_with_links": {
+      "n": 1789,
+      "high": 0.0162,
+      "moderate_or_above": 0.0481
+    },
+    "legitimate_with_urgent_or_account_words": {
+      "n": 896,
+      "high": 0.0112,
+      "moderate_or_above": 0.0469
+    },
+    "legitimate_with_payment_words": {
+      "n": 933,
+      "high": 0.0086,
+      "moderate_or_above": 0.0343
+    },
+    "legitimate_html": {
+      "n": 23,
+      "high": 0.1304,
+      "moderate_or_above": 0.1739
+    },
+    "spamassassin_hard_ham": {
+      "n": 28,
+      "high": 0.1071,
+      "moderate_or_above": 0.1786
+    }
+  },
+  "spam_eval": {
+    "n": 1788,
+    "high": 0.3417,
+    "moderate_or_above": 0.59
+  },
+  "lingspam_legitimate": {
+    "n": 2407,
+    "high": 0.0224,
+    "moderate_or_above": 0.0503
+  },
+  "lingspam_spam": {
+    "n": 468,
+    "high": 0.1047
+  },
+  "errors": {
+    "false_positives_at_high": {
+      "n": 52,
+      "by_source": {
+        "spamassassin": 16,
+        "enron": 36
+      },
+      "share_html_body": 0.058,
+      "share_with_links": 0.558,
+      "share_with_account_or_urgent_words": 0.192,
+      "median_body_chars": 291,
+      "share_under_200_chars": 0.327,
+      "share_display_name_brand_mismatch": 0.0,
+      "terms_pushing_towards_phishing": {
+        "your": 22,
+        "urltoken": 21,
+        "spam": 5,
+        "emailtoken": 4,
+        "you": 4,
+        "messages": 3,
+        "account": 3,
+        "bank": 3,
+        "de": 3,
+        "mail": 2,
+        "we": 2,
+        "ebay": 2,
+        "best": 2,
+        "urltoken emailtoken": 2,
+        "test": 2
+      }
+    },
+    "false_negatives_below_moderate": {
+      "n": 12,
+      "by_source": {
+        "nazario": 12
+      },
+      "share_html_body": 0.917,
+      "share_with_links": 0.917,
+      "share_with_account_or_urgent_words": 0.5,
+      "median_body_chars": 2146,
+      "share_under_200_chars": 0.083,
+      "share_display_name_brand_mismatch": 0.083,
+      "terms_pushing_towards_phishing": {
+        "your": 10,
+        "urltoken": 4,
+        "delivery": 2,
+        "federal": 2,
+        "capital": 2,
+        "account": 2,
+        "shared": 2,
+        "view": 2,
+        "best": 1,
+        "netflix": 1,
+        "email": 1,
+        "you": 1,
+        "feb": 1,
+        "need": 1,
+        "emailtoken": 1
+      }
+    },
+    "false_negative_years": {
+      "2024": 8,
+      "2025": 4
+    }
+  },
+  "speed": {
+    "score_only_ms_per_message": 2.775,
+    "parse_features_score_ms_per_message": 20.682
+  },
+  "memory": {
+    "weights_file_bytes": 2220194,
+    "python_peak_bytes_loading": 37919775,
+    "python_peak_bytes_scoring_200": 14244256
+  },
+  "candidates_on_test": null,
+  "seconds": 44
+}

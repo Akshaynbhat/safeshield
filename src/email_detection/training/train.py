@@ -31,20 +31,45 @@ from src.url_detection.data_processing.common import ROOT, sha256, write_json
 from src.url_detection.training import metrics
 
 VERSION = "email-tfidf-svm-2026.11.29"
+# The releasable version: the same recipe with people's names kept out of the vocabulary (training/privacy.py).
+PRIVATE_VERSION = "email-tfidf-svm-private-2026.11.29"
 MODELS = ROOT / "models" / "email_detection"
 C = 0.5
 HIGH_FPR, MODERATE_FPR = 0.01, 0.03
 
 
 def main() -> None:
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--private", action="store_true", help="drop people's names from the vocabulary (run training.privacy first)")
+    args = parser.parse_args()
+    version = PRIVATE_VERSION if args.private else VERSION
     started = time.perf_counter()
-    folder = MODELS / VERSION
+    folder = MODELS / version
     if (folder / "model.npz").exists():
         raise SystemExit(f"{folder} already has a model; a new version needs a new name.")
     train, valid = load("train"), load("validation")
     words, chars = text_vectorizers()
     t = time.perf_counter()
     X = sparse.hstack([words.fit_transform(train["text"]), chars.fit_transform(train["text"])]).tocsr()
+    privacy = None
+    if args.private:
+        from sklearn.feature_extraction.text import TfidfVectorizer
+
+        from src.email_detection.text_vectors import WORD_PATTERN
+        from src.email_detection.training.privacy import NAMES_FILE, filter_vocabularies, load_names
+
+        if not NAMES_FILE.exists():
+            raise SystemExit("Run `python -m src.email_detection.training.privacy` first.")
+        kept_words, kept_chars, privacy = filter_vocabularies(sorted(words.vocabulary_, key=words.vocabulary_.get),
+                                                               sorted(chars.vocabulary_, key=chars.vocabulary_.get), train["text"], *load_names())
+        # Same settings, fixed to the filtered vocabulary; IDF is fitted on train again.
+        words = TfidfVectorizer(analyzer="word", ngram_range=(1, 2), vocabulary=kept_words, sublinear_tf=True,
+                                token_pattern=WORD_PATTERN.pattern, dtype=np.float32)
+        chars = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), vocabulary=kept_chars, sublinear_tf=True, dtype=np.float32)
+        X = sparse.hstack([words.fit_transform(train["text"]), chars.fit_transform(train["text"])]).tocsr()
+        print("privacy filter:", privacy, flush=True)
     vectorise = time.perf_counter() - t
     t = time.perf_counter()
     svm = LinearSVC(C=C, class_weight="balanced", random_state=SEED).fit(X, train["y"])
@@ -94,7 +119,9 @@ def main() -> None:
 
     manifest = json.loads((OUT / "split_manifest.json").read_text(encoding="utf-8"))
     metadata = {
-        "version": VERSION, "created_at": datetime.now(UTC).isoformat(timespec="seconds"), "status": "candidate",
+        "version": version, "created_at": datetime.now(UTC).isoformat(timespec="seconds"), "status": "candidate",
+        "privacy": None if privacy is None else {**privacy, "rule": "word entries containing a person's name token, and character n-grams found only "
+                                                 "inside name tokens, are dropped (src/email_detection/training/privacy.py). The name list isn't shipped."},
         "model": "word 1-2-gram + character 3-5-gram TF-IDF, linear SVM (C 0.5, balanced classes), Platt-calibrated",
         "input": "src.email_detection.features.model_text: subject, sender name and body, addresses, links, numbers and corpus fingerprints masked",
         "vectorizers": {"word": {"ngram_range": [1, 2], "min_df": 2, "max_df": 0.9, "max_features": 200_000, "token_pattern": r"(?u)\b[a-z][a-z0-9'_-]{1,30}\b",
@@ -112,7 +139,7 @@ def main() -> None:
     }
     metadata["weights_sha256"] = sha256(folder / "model.npz")
     (folder / "metadata.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
-    write_json(REPORTS / "training_metrics.json", {"version": VERSION, "calibration": calibration, "thresholds": metadata["thresholds"],
+    write_json(REPORTS / ("training_metrics_private.json" if args.private else "training_metrics.json"), {"version": version, "calibration": calibration, "thresholds": metadata["thresholds"],
                                                    "validation": validation, "seconds": round(time.perf_counter() - started)})
     o = validation["overall"]["at_threshold"]
     print(f"saved {folder}  High {high:.4f} Moderate {moderate:.4f}  validation recall {o['recall']} FPR {o['false_positive_rate']} PR-AUC {validation['overall']['pr_auc']}")

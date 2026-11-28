@@ -1,0 +1,13 @@
+{
+  "enron_messages_read": 517401,
+  "messages_read": 533905,
+  "name_tokens_found": 118776,
+  "kept_as_ordinary_words": 1963,
+  "name_tokens": 116813,
+  "common_words_reference_docs": 5867,
+  "common_docs_threshold": 20,
+  "enron_mailbox_owner_tokens": 147,
+  "owner_tokens_kept_as_ordinary_words": 21,
+  "seconds": 174,
+  "note": "Counts only. The name list itself stays in data/processed/email/ (git-ignored) and is never shipped."
+}

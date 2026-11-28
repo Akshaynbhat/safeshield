@@ -24,11 +24,12 @@ REPOSITORY = "bhuvanbapat/SafeShield"
 RELEASED = {
     "url_detection/url-charlr-2026.11.28": ("url-charlr-2026.11.28", {"model.npz": "weights_sha256"}),
     "html_detection/html-hybrid-2026.11.29": ("html-hybrid-2026.11.29", {"model.npz": "weights_sha256", "trees.json.gz": "trees_sha256"}),
+    "email_detection/email-tfidf-svm-private-2026.11.29": ("email-tfidf-svm-private-2026.11.29", {"model.npz": "weights_sha256"}),
 }
 # Trained but not released, and why.
 NOT_RELEASED = {
-    "email_detection/email-tfidf-svm-2026.11.29": "its vocabulary holds name fragments of people in the Enron corpus; rebuild it with "
-                                                  "reports/email_pipeline/EMAIL_MODEL_REPORT.md",
+    "email_detection/email-tfidf-svm-2026.11.29": "superseded by the name-free email-tfidf-svm-private-2026.11.29, which is released; "
+                                                  "this one's vocabulary holds name fragments of people in the Enron corpus",
 }
 
 

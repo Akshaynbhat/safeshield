@@ -1,0 +1,4 @@
+privacy filter: {'word_entries_before': 169429, 'word_entries_dropped': 61609, 'char_entries_before': 164872, 'char_entries_dropped': 7594}
+saved models\email_detection\email-tfidf-svm-private-2026.11.29  High 0.1913 Moderate 0.0469  validation recall 0.9782 FPR 0.00995 PR-AUC 0.99513
+ECE before/after 0.23454 0.0129
+{'hard_negatives': {'legitimate_with_links': {'n': 626, 'high': 0.0096, 'moderate_or_above': 0.0351}, 'legitimate_with_urgent_or_account_words': {'n': 289, 'high': 0.0104, 'moderate_or_above': 0.0554}, 'legitimate_with_payment_words': {'n': 356, 'high': 0.0112, 'moderate_or_above': 0.0393}, 'legitimate_html': {'n': 16, 'high': 0.0625, 'moderate_or_above': 0.125}, 'spamassassin_hard_ham': {'n': 28, 'high': 0.0714, 'moderate_or_above': 0.2857}}, 'spam_eval': {'n': 1788, 'high': 0.3417, 'moderate_or_above': 0.59}, 'lingspam_legitimate': {'n': 2407, 'high': 0.0224, 'moderate_or_above': 0.0503}, 'lingspam_spam': {'n': 468, 'high': 0.1047}}

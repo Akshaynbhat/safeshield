@@ -51,7 +51,9 @@ links a person receives.
 
 ## Email phishing model (added 29 Nov 2026)
 
-`email-tfidf-svm-2026.11.29` is word 1–2-gram and character 3–5-gram TF-IDF with a linear SVM, Platt-calibrated.
+`email-tfidf-svm-private-2026.11.29` is word 1–2-gram and character 3–5-gram TF-IDF with a linear SVM, Platt-calibrated.
+It is the app's default and the released version. The same recipe as `email-tfidf-svm-2026.11.29`, with people's names
+kept out of the vocabulary.
 
 - **Training data:** 3,460 Nazario phishing emails (2004–2022) and 5,727 legitimate emails from Enron and SpamAssassin.
 - **Masking:** corpus fingerprints are masked before the model reads anything.
@@ -59,8 +61,8 @@ links a person receives.
 
 | | |
 |---|---|
-| Weights | `models/email_detection/email-tfidf-svm-2026.11.29/model.npz` (2.9 MB). Not in git and **not released**: its word vocabulary holds name fragments of people in the Enron corpus (1,571 entries contain an Enron mailbox owner's surname). Rebuild it with the commands in `reports/email_pipeline/EMAIL_MODEL_REPORT.md` |
-| Test (2024–2025 phishing, held-out legitimate groups) | At High: recall 96.7%, precision 93.4%, false positives 1.34%, PR-AUC 0.989 |
+| Weights | `models/email_detection/email-tfidf-svm-private-2026.11.29/model.npz` (2.2 MB). Not in git: on GitHub Release `email-tfidf-svm-private-2026.11.29`, fetched by `python -m src.download_models`. The earlier `email-tfidf-svm-2026.11.29` isn't released: its vocabulary held name fragments of people in the Enron corpus |
+| Test (2024–2025 phishing, held-out legitimate groups) | Name-free version at High: recall 96.4%, precision 93.6%, false positives 1.29%, PR-AUC 0.988. Original: 96.7%, 93.4%, 1.34%, 0.989 |
 | Known faults | Legitimate mail is 1999–2003 office and list mail, so modern HTML newsletters (13% flagged on a set of only 23) and non-English mail may read high. 37% of spam reads High |
 | In the app | `email_analysis`: shown with the result, holds it above Low when it flags, never scored |
 | Turning it off | `EMAIL_CLASSIFIER=off` |

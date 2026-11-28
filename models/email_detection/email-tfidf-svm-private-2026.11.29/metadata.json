@@ -1,0 +1,138 @@
+{
+  "version": "email-tfidf-svm-private-2026.11.29",
+  "created_at": "2026-11-28T21:03:23+00:00",
+  "status": "candidate",
+  "privacy": {
+    "word_entries_before": 169429,
+    "word_entries_dropped": 61609,
+    "char_entries_before": 164872,
+    "char_entries_dropped": 7594,
+    "rule": "Dropped: word entries containing a person's name token (from 534k message headers, minus ordinary words), word pairs whose two words both appear in name headers, and character n-grams found only inside name tokens (src/email_detection/training/privacy.py). The name list isn't shipped."
+  },
+  "model": "word 1-2-gram + character 3-5-gram TF-IDF, linear SVM (C 0.5, balanced classes), Platt-calibrated",
+  "input": "src.email_detection.features.model_text: subject, sender name and body, addresses, links, numbers and corpus fingerprints masked",
+  "vectorizers": {
+    "word": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2,
+      "max_df": 0.9,
+      "max_features": 200000,
+      "token_pattern": "(?u)\\b[a-z][a-z0-9'_-]{1,30}\\b",
+      "size": 107820
+    },
+    "char_wb": {
+      "ngram_range": [
+        3,
+        5
+      ],
+      "min_df": 3,
+      "max_features": 300000,
+      "size": 157278
+    },
+    "sublinear_tf": true,
+    "norm": "l2 per vectorizer",
+    "runtime": "src/email_detection/text_vectors.py"
+  },
+  "calibration": {
+    "platt": {
+      "a": 7.339220418897869,
+      "b": 0.5741177246236565
+    }
+  },
+  "thresholds": {
+    "high": 0.191348,
+    "moderate": 0.046945,
+    "chosen_on": "validation",
+    "rule": "high: at most 1% of validation legitimate mail reaches it; moderate: at most 3%"
+  },
+  "engineered_features_shown_as_evidence": [
+    "log_body_chars",
+    "log_subject_chars",
+    "n_links",
+    "n_link_domains",
+    "links_display_mismatch",
+    "links_to_ip",
+    "links_shortened",
+    "links_with_at",
+    "links_off_sender_domain",
+    "links_http_only",
+    "forms_in_body",
+    "n_attachments",
+    "risky_attachment",
+    "reply_to_mismatch",
+    "return_path_mismatch",
+    "display_name_brand_mismatch",
+    "display_name_has_address",
+    "free_mail_sender",
+    "urgency",
+    "credentials",
+    "payment",
+    "threat",
+    "generic_greeting",
+    "brand_mentions",
+    "exclamations",
+    "caps_ratio",
+    "subject_urgency",
+    "subject_caps_ratio",
+    "click_here"
+  ],
+  "dataset": {
+    "split_manifest": {
+      "seed": 20261129,
+      "file": "messages.parquet",
+      "sha256": "903b0646ddf5df5c30f4020288436b284faa96643fc04bd6257b2ab0d5aeb933",
+      "rows": 20589,
+      "feature_names": [
+        "log_body_chars",
+        "log_subject_chars",
+        "n_links",
+        "n_link_domains",
+        "links_display_mismatch",
+        "links_to_ip",
+        "links_shortened",
+        "links_with_at",
+        "links_off_sender_domain",
+        "links_http_only",
+        "html_body",
+        "forms_in_body",
+        "n_attachments",
+        "risky_attachment",
+        "reply_to_mismatch",
+        "return_path_mismatch",
+        "display_name_brand_mismatch",
+        "display_name_has_address",
+        "free_mail_sender",
+        "urgency",
+        "credentials",
+        "payment",
+        "threat",
+        "generic_greeting",
+        "brand_mentions",
+        "exclamations",
+        "caps_ratio",
+        "subject_urgency",
+        "subject_caps_ratio",
+        "click_here"
+      ],
+      "enron_rate": 0.045
+    },
+    "train_rows": 9187,
+    "train_phishing": 3460,
+    "validation_rows": 1920,
+    "label_policy": "reports/email_pipeline/label_taxonomy.md"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1",
+    "machine": "Windows-11-10.0.26300-SP0"
+  },
+  "training_seconds": {
+    "vectorising": 39.5,
+    "fitting": 0.8
+  },
+  "weights_sha256": "2408e081b9e73c0c4a8719b7f1e5f72632282ba17540c840e1e1a2dc3cf98aa7"
+}
