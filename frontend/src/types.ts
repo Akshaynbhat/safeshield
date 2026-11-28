@@ -45,6 +45,7 @@ export interface PageAnalysis extends ContentModelReading {
 export interface AnalysisResponse {
   link_analysis?: LinkAnalysis | null;
   email_analysis?: EmailAnalysis | null;
+  sender_check?: SenderCheck | null;
   page_analysis?: PageAnalysis | null;
   claim_analysis?: { entity_model_status?: string; verification?: { status?: string; reason?: string | null; comparison_status?: string; comparison_reason?: string | null; providers?: { name: string; status: string; reason?: string | null; result_count: number }[] } } | null;
   scam_analysis?: ScamAnalysis | null;
@@ -183,6 +184,20 @@ export interface Overview {
   claims_to_verify: { case_id: string; text: string; verdict: string }[];
   recent_high_risk: { case_id: string; level: string; created_at: string; summary: string }[];
   awaiting_review?: number;
+}
+
+/** Who sent an email, against the official senders it may claim to be (backend sender_check.py). */
+export interface SenderCheck {
+  status: 'verified' | 'spoofed' | 'impersonation' | 'unconfirmed' | 'ordinary';
+  official?: string | null;
+  method?: string | null;
+  strength?: string | null;
+  why: string;
+  address: string;
+  display_name: string;
+  domain: string;
+  authenticated: boolean;
+  auth_seen: boolean;
 }
 
 export interface ScamAnalysis {

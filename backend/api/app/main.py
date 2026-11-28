@@ -89,6 +89,7 @@ from backend.api.app.security import (
     limit_for,
     limits_enabled,
 )
+from backend.api.app.sender_check import check_sender
 from backend.api.app.store import RecentCases, default_store, recent_cases_limit
 from backend.text import scam_classifier
 from backend.text.analysis import analyze_text, analyze_url, expand_shortener
@@ -315,6 +316,7 @@ def _store_case(
     raw_url: str | None = None,
     email_analysis: Any = None,
     page_analysis: Any = None,
+    sender_check: Any = None,
 ) -> AnalysisResponse:
     """Build and save a case, and return it as the person asking may see it (review.for_viewer).
 
@@ -375,6 +377,7 @@ def _store_case(
         link_analysis=link_analysis,
         email_analysis=email_analysis,
         page_analysis=page_analysis,
+        sender_check=sender_check,
     )
     # Said from the components that set the level.
     disagreement = disagreement_note(component_levels(unified))
@@ -423,6 +426,7 @@ def _store_case(
         scam_analysis=scam_analysis,
         link_analysis=link_analysis,
         email_analysis=email_analysis,
+        sender_check=sender_check,
         page_analysis=page_analysis,
         unified_risk=unified,
         uncertainties=uncertainties,
@@ -508,6 +512,7 @@ def analyze_case(request: AnalyzeRequest) -> AnalysisResponse:
     # An email's subject and body also go through the scam-message checks, as typed text would.
     text = request.text or (email_body_text(email_raw) if email_raw else None)
     email_analysis = read_email(email_raw) if email_raw else None
+    sender = check_sender(email_raw) if email_raw else None
     page_analysis = read_page(html, str(request.url) if request.url else None) if html else None
     text_result, claims = analyze_text(text) if text else (None, [])
     segments = [Segment(USER_TEXT, text)] if text and text.strip() else []
@@ -524,7 +529,7 @@ def analyze_case(request: AnalyzeRequest) -> AnalysisResponse:
     return _store_case(
         text_result, url_result, claims=claims, link_analysis=link_analysis, submission=submission,
         segments=segments, extracted_urls=found, link_url=url, search_web=request.search_web,
-        raw_text=text, raw_url=given, email_analysis=email_analysis, page_analysis=page_analysis,
+        raw_text=text, raw_url=given, email_analysis=email_analysis, page_analysis=page_analysis, sender_check=sender,
     )
 
 

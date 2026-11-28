@@ -1,7 +1,7 @@
-import { ChevronDown, Link2, MessageSquareWarning, ShieldCheck } from 'lucide-react';
+import { BadgeCheck, ChevronDown, Link2, MailWarning, MessageSquareWarning, ShieldCheck } from 'lucide-react';
 import { useEffect, useId, useState, type ReactNode } from 'react';
 import { plainVerdict } from './VerdictCard';
-import type { AnalysisResponse, Classification, RiskLevel } from '../types';
+import type { AnalysisResponse, Classification, RiskLevel, SenderCheck } from '../types';
 
 /** What a person reads first: the class in plain words. Inconclusive gets the words a worried reader needs. */
 export const VERDICT_WORDS: Record<Classification, string> = {
@@ -105,6 +105,9 @@ export function keyReasons(report: AnalysisResponse): string[] {
   };
   const verified = report.final_assessment?.steps.find(step => step.stage === 'Verified memory' && step.changed_level);
   if (verified) add(verified.outcome);
+  // Who really sent an email is the first thing to know about it, forged or confirmed.
+  const sender = report.sender_check;
+  if (sender && ['spoofed', 'impersonation', 'verified'].includes(sender.status)) add(sender.why);
   (report.scam_analysis?.signs || []).filter(sign => sign.strength !== 'context').slice(0, 2).forEach(sign => add(sign.why));
   (report.link_analysis?.signs || []).filter(sign => sign.strength !== 'context').slice(0, 1).forEach(sign => add(sign.why));
   const context = report.contextual_analysis;
@@ -143,8 +146,10 @@ export function WarningSigns({ report }: { report: AnalysisResponse }) {
   const phrases = (report.scam_analysis?.signs || []).filter(sign => sign.quote);
   const link = report.link_analysis;
   const linkSigns = (link?.signs || []).filter(sign => sign.strength !== 'context');
+  const sender = report.sender_check;
   return (
-    <section className="signs" aria-label="Warning signs found">
+    <section className={`signs${sender ? ' signs-three' : ''}`} aria-label="Warning signs found">
+      {sender && <SenderPart sender={sender} />}
       <div className="signs-part">
         <h2><MessageSquareWarning size={19} aria-hidden="true" />Suspicious words</h2>
         {phrases.length ? (
@@ -165,6 +170,23 @@ export function WarningSigns({ report }: { report: AnalysisResponse }) {
         ) : <p className="signs-none">No link was found or submitted.</p>}
       </div>
     </section>
+  );
+}
+
+const SENDER_TITLES: Record<SenderCheck['status'], string> = {
+  verified: 'Sender confirmed', spoofed: 'Forged sender', impersonation: 'Fake sender', unconfirmed: 'Sender not confirmed', ordinary: 'Sender',
+};
+
+/** Who sent the email: the address, and whether it really is who it claims to be. */
+function SenderPart({ sender }: { sender: SenderCheck }) {
+  const good = sender.status === 'verified';
+  const Icon = good ? BadgeCheck : MailWarning;
+  return (
+    <div className={`signs-part signs-sender sender-${sender.status}`}>
+      <h2><Icon size={19} aria-hidden="true" />{SENDER_TITLES[sender.status]}</h2>
+      <p className="signs-host">{sender.display_name ? `${sender.display_name} <${sender.address}>` : sender.address}</p>
+      <p>{sender.why}</p>
+    </div>
   );
 }
 

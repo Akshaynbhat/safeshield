@@ -309,6 +309,24 @@ class EmailAnalysis(ContentModelReading):
     links: list[str] = Field(default_factory=list)
 
 
+class SenderCheck(BaseModel):
+    """Who sent an email, against the official senders it may claim to be (sender_check.py, 29 November 2026)."""
+
+    # verified: an official or vetted sender, confirmed by the receiving mail server. spoofed: an official address the
+    # server says that domain didn't send. impersonation: a name or lookalike address borrowing an official sender's.
+    # unconfirmed: an official address with no record either way. ordinary: claims to be no one in particular.
+    status: str
+    official: str | None = None
+    method: str | None = None
+    strength: str | None = None
+    why: str = ""
+    address: str = ""
+    display_name: str = ""
+    domain: str = ""
+    authenticated: bool = False
+    auth_seen: bool = False
+
+
 class PageAnalysis(ContentModelReading):
     url: str | None = None
     title: str = ""
@@ -588,6 +606,8 @@ class AnalysisResponse(BaseModel):
     link_analysis: LinkAnalysis | None = None
     # The email model's reading. Null unless an email (or text that starts with email headers) was submitted.
     email_analysis: EmailAnalysis | None = None
+    # Who sent the email, against the official senders it may claim to be. Null unless an email was submitted.
+    sender_check: SenderCheck | None = None
     # The website HTML model's reading. Null unless a page's HTML was submitted.
     page_analysis: PageAnalysis | None = None
     # Null for cases saved before this field existed.

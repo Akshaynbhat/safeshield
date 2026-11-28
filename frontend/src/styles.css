@@ -265,6 +265,11 @@ input[type='checkbox'] { width: 18px; height: 18px; accent-color: var(--red); fl
 .signs-part > :not(h2) { margin: 0 20px; }
 .signs-part h2 { padding: 10px 20px; background: var(--saffron); color: var(--ink); border-bottom: 3px solid var(--ink); font-weight: 900; font-stretch: 110%; text-transform: uppercase; letter-spacing: .02em; font-size: 1rem !important; }
 .signs-part:last-child h2 { background: var(--ink); color: var(--sheet); }
+.signs-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.signs-part.signs-sender { background: var(--sheet); }
+.signs-sender h2 { background: var(--unclear-bg) !important; color: var(--ink) !important; }
+.sender-verified h2 { background: var(--safe) !important; color: #fff !important; }
+.sender-spoofed h2, .sender-impersonation h2 { background: var(--red) !important; color: #fff !important; }
 .signs-part h2 svg { color: currentColor; }
 .signs-part h2 { display: flex; align-items: center; gap: 8px; font-size: 1.12rem; }
 .signs-none { color: var(--muted); }
@@ -536,7 +541,7 @@ input[type='checkbox'] { width: 18px; height: 18px; accent-color: var(--red); fl
   .tile svg { width: 30px; height: 30px; }
   .sheet { grid-template-columns: minmax(0, 1fr); }
   .postmark { width: 128px; justify-self: start; margin: -4px 0 -10px; }
-  .signs, .findings-grid, .review-layout, .two-lists { grid-template-columns: minmax(0, 1fr); }
+  .signs, .signs-three, .findings-grid, .review-layout, .two-lists { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 680px) {
   .topbar { flex-wrap: wrap; gap: 0 14px; padding-top: 12px; position: static; }

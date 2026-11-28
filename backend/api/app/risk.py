@@ -284,6 +284,42 @@ def _content_model(name: str, label: str, reading: Any) -> RiskComponent:
     return _shown_only(name, label, evidence, note=_CONTENT_MODEL_NOTE)
 
 
+_VERIFIED_WORDING = 0.05
+
+
+def _sender(check: Any) -> RiskComponent:
+    """Who sent an email (sender_check.py). A forged or imitated official sender is a strong sign by itself."""
+    base = {"name": "sender", "label": "Email sender", "weight": 1.0, "results_file": None}
+    if check.status in ("spoofed", "impersonation"):
+        return RiskComponent(status=ModuleStatus.COMPLETE, counted=True, score=_STRONG, evidence=[check.why], **base)
+    if check.status == "verified":
+        return RiskComponent(status=ModuleStatus.COMPLETE, counted=True, score=0.0, evidence=[check.why],
+                             note="Confirmed from the receiving mail server's records. A strong warning sign in the email still counts.", **base)
+    if check.status == "unconfirmed":
+        return _shown_only("sender", "Email sender", [check.why], note="An official address that couldn't be confirmed is held above Low.")
+    return _shown_only("sender", "Email sender", [], note=check.why)
+
+
+def _trust_verified_sender(components: list[RiskComponent], scam: ScamAnalysis | None) -> list[RiskComponent]:
+    """A confirmed official sender: its ordinary wording isn't held against it.
+
+    Genuine bank and government mail says "account", "KYC" and "update" as often as scams do, so with the sender
+    confirmed the wording model alone counts for almost nothing. A strong warning sign (an OTP, PIN or password asked
+    for) still counts in full: an official account can be broken into, and none of them ask for those.
+    """
+    strong = bool(scam and any(sign.strength == "strong" for sign in scam.signs))
+    out = []
+    for item in components:
+        if item.name == "scam" and item.counted and not strong and (item.score or 0.0) > _VERIFIED_WORDING:
+            note = (f"The wording scored {(item.score or 0.0) * 100:.0f} out of 100, but the sender is confirmed and no strong warning sign "
+                    f"was found, so it counts as {_VERIFIED_WORDING * 100:.0f}. {item.note or ''}").strip()
+            item = item.model_copy(update={"score": _VERIFIED_WORDING, "blocks_low": False, "note": note})
+        elif item.name == "email_model" and item.blocks_low and not strong:
+            item = item.model_copy(update={"blocks_low": False, "note": f"{item.note or ''} Not held, as the sender is confirmed.".strip()})
+        out.append(item)
+    return out
+
+
 def _link_trust(link: LinkAnalysis | None, url: ModuleResult | None) -> tuple[int, str] | None:
     """Positive evidence about a clean link, which is the one way to score above 50. Never proof."""
     if link is None or any(item.strength != "context" for item in link.signs) or link.live_failed or (url and url.score):
@@ -316,6 +352,7 @@ def build_unified_risk(
     link_analysis: LinkAnalysis | None,
     email_analysis: Any = None,
     page_analysis: Any = None,
+    sender_check: Any = None,
 ) -> UnifiedRisk:
     weights = load_weights()
     # Real model scores set the final figure, so it isn't only a table of fixed points. The host model counts here only where
@@ -343,6 +380,11 @@ def build_unified_risk(
     for name, label, reading in (("email_model", "Email model", email_analysis), ("page_model", "Website HTML model", page_analysis)):
         if reading is not None:
             components.append(_content_model(name, label, reading))
+    if sender_check is not None:
+        components.append(_sender(sender_check))
+    verified = sender_check is not None and sender_check.status == "verified"
+    if verified:
+        components = _trust_verified_sender(components, scam_analysis)
     counted = [item for item in components if item.counted]
     if not counted:
         return UnifiedRisk(
@@ -375,6 +417,8 @@ def build_unified_risk(
         exact *= 1 - item.weight * (item.score or 0.0)
     trust = round(min(_TRUST_CAPS.get(level, NEUTRAL_TRUST), 100 * exact), 2)
     positive = _link_trust(link_analysis, url) if level is RiskLevel.LOW else None
+    if verified and level is RiskLevel.LOW:
+        positive = (95, sender_check.why if sender_check is not None else "")
     if positive:
         return UnifiedRisk(
             level=level,
