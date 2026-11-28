@@ -174,8 +174,10 @@ def assess(
     outside_allowed: bool,
     model_version: str | None = None,
     examples: list | None = None,
+    link_alone: bool = False,
 ) -> tuple[FinalAssessment, ContextualAnalysis | None]:
-    """``examples`` are administrator-verified samples like the message (contextual.Example), for the language model."""
+    """``examples`` are administrator-verified samples like the message (contextual.Example), for the language model.
+    ``link_alone`` is True when a link was submitted with no message text."""
     fusion_level = unified.level
     steps = [DecisionStep(stage="Risk fusion", outcome=f"Measured checks give {fusion_level.value}" + (f", score {unified.score:.2f}" if unified.score is not None else ", no score") + ".")]
     if context is not None:
@@ -225,7 +227,7 @@ def assess(
         secondary=secondary,
         model_version=model_version,
     )
-    return apply_model_verdict(final, context, link), context
+    return apply_model_verdict(final, context, link, link_alone=link_alone), context
 
 
 def _evidence(scam: ScamAnalysis | None, link: LinkAnalysis | None, context: ContextualAnalysis | None) -> list[str]:
@@ -329,11 +331,25 @@ def apply_verified(final: FinalAssessment, found, link: LinkAnalysis | None) -> 
                     f"An administrator verified {how} on {date}, and that decides this result.")
 
 
-def apply_model_verdict(final: FinalAssessment, context: ContextualAnalysis | None, link: LinkAnalysis | None) -> FinalAssessment:
+def _link_warning(link: LinkAnalysis | None) -> bool:
+    """Whether a measured link check found something: a warning sign (not mere context), a threat-list hit, or a URL model
+    that counted."""
+    if link is None:
+        return False
+    classifier = link.url_classifier
+    return (any(sign.strength != "context" for sign in link.signs) or link.threat_lists.listed or bool(link.url_model_counts)
+            or (classifier is not None and classifier.counted))
+
+
+def apply_model_verdict(final: FinalAssessment, context: ContextualAnalysis | None, link: LinkAnalysis | None, *, link_alone: bool = False) -> FinalAssessment:
     """The language model's verdict, read with the verified examples it was given. It may add caution freely, at
     RAISE_CONFIDENCE, up to High (Critical is left to the measured checks and threat lists). It may lower a level by one
     step only at LOWER_CONFIDENCE, when verified examples at SUPPORT_SIMILARITY or more agree, never below a threat-list
-    hit and never from Critical."""
+    hit and never from Critical.
+
+    A link sent on its own, with no message, is never raised on the model's word alone when no link check found a warning
+    sign (29 November 2026): with nothing to read but the address, the model judged the missing context, not the link, and
+    read www.youtube.com as Suspicious. Its view is still recorded in the steps."""
     if context is None or not context.is_language_model or context.verdict not in VERDICT_LEVEL or context.verdict_confidence is None:
         return final
     wanted, now = VERDICT_LEVEL[context.verdict], final.risk_level
@@ -343,6 +359,9 @@ def apply_model_verdict(final: FinalAssessment, context: ContextualAnalysis | No
     seen += f"; {len(support)} close verified example(s) agree)" if context.examples else "; no verified examples were close)"
     # Inconclusive ranks as Low here: it is a Low with a reason for caution, which a lower verdict doesn't remove.
     if _rank(wanted) > _rank(now):
+        if link_alone and not _link_warning(link):
+            return final.model_copy(update={"steps": [*final.steps, DecisionStep(
+                stage="Contextual AI", outcome=f"{seen}. The level stays: a link sent on its own is raised only when a link check finds a warning sign, and none did.")]})
         if confidence < RAISE_CONFIDENCE:
             return final.model_copy(update={"steps": [*final.steps, DecisionStep(stage="Contextual AI", outcome=f"{seen}. Not confident enough to change the level.")]})
         step = DecisionStep(stage="Contextual AI", outcome=f"{seen}, so the level rises to {wanted.value}.", changed_level=True)
