@@ -2,13 +2,18 @@ import { useEffect, useState } from 'react';
 import { api } from '../api.js';
 import { RISK_LEVELS, utc } from '../lib/format';
 import { caseHref } from '../lib/route';
-import type { Overview as OverviewData } from '../types';
+import type { EvaluationSummary, Overview as OverviewData } from '../types';
 import { Figure, Loading, Problem, Section, Unknown } from '../ui/ui';
 
 /** Counts come from saved results on this server. Replays are counted apart from real checks. */
 export default function Overview() {
   const [data, setData] = useState<OverviewData | null>(null);
   const [error, setError] = useState('');
+  const [accuracy, setAccuracy] = useState<EvaluationSummary | null>(null);
+
+  useEffect(() => {
+    api.evaluationSummary().then(found => setAccuracy(found.summary)).catch(() => setAccuracy(null));
+  }, []);
 
   useEffect(() => {
     let live = true;
@@ -32,6 +37,8 @@ export default function Overview() {
         </p>
       </header>
       {data.read_limit_reached && <p className="fineprint">Only the newest {data.investigations + data.replays} of {data.total_saved} saved cases were read.</p>}
+
+      {accuracy && <AccuracyCard data={accuracy} />}
 
       <div className="overview-figures">
         <Figure value={data.investigations} label="Investigations" />
@@ -96,5 +103,22 @@ export default function Overview() {
 
       </div>
     </div>
+  );
+}
+
+const pct = (value: number | null) => (value == null ? '–' : `${Math.round(value * 100)}%`);
+
+/** How the app scored on the latest labelled evaluation (Admin > Evaluation). Headline figures only. */
+function AccuracyCard({ data }: { data: EvaluationSummary }) {
+  return (
+    <Section title="How accurate is it?" kind="estimate" lead={`Tested on ${data.n} labelled SMS, email and URL cases on ${utc(data.run_at)}${data.contextual_ai === 'on' ? ', with the contextual AI' : ''}. ${data.note}`}>
+      <div className="overview-figures">
+        <Figure value={pct(data.recall)} label="Scams caught (recall)" />
+        <Figure value={pct(data.precision)} label="Flags that were scams (precision)" />
+        <Figure value={data.f1 == null ? '–' : data.f1.toFixed(2)} label="F1-score" />
+        <Figure value={pct(data.false_positive_rate)} label="Genuine messages wrongly flagged" />
+      </div>
+      <p className="fineprint">{Object.entries(data.by_channel).map(([name, item]) => `${name.toUpperCase()}: ${pct(item.recall)} caught, ${pct(item.false_positive_rate)} false alarms`).join(' · ')}</p>
+    </Section>
   );
 }

@@ -348,4 +348,14 @@ export interface EvaluationPage {
   history: { run_at: string; n: number; contextual_ai?: string; model?: string; precision: number | null; recall: number | null; f1: number | null; accuracy: number | null; false_positive_rate: number | null }[];
   verified: { n: number; binary: BinaryScores | null; three_way: ThreeWayScores | null; note: string };
   cases: number;
+  job: { status: 'idle' | 'running' | 'done' | 'failed'; use_ai?: boolean; started_at?: string; done?: number; total?: number; error?: string | null };
+  contextual_ai_configured: boolean;
+}
+
+export interface EvaluationSummary {
+  run_at: string; n: number; contextual_ai?: string; model?: string;
+  precision: number | null; recall: number | null; f1: number | null; accuracy: number | null;
+  false_positive_rate: number | null; false_negative_rate: number | null;
+  by_channel: Record<string, { n: number; precision: number | null; recall: number | null; false_positive_rate: number | null }>;
+  note: string;
 }

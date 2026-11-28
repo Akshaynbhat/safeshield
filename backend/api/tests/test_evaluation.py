@@ -64,9 +64,10 @@ def test_only_administrators_run_it_and_nothing_is_saved(tmp_path, monkeypatch):
     with sqlite3.connect(CASE_STORE.path) as connection:
         before = connection.execute("SELECT COUNT(*) FROM cases").fetchone()[0]
     admin = account(admin=True)
-    ran = admin.post("/api/admin/evaluation/run")
-    assert ran.status_code == 200, ran.text
-    body = ran.json()
+    ran = admin.post("/api/admin/evaluation/run?wait=true")
+    assert ran.status_code == 202, ran.text
+    assert ran.json()["status"] == "done" and ran.json()["done"] == 2
+    body = admin.get("/api/admin/evaluation").json()["latest"]
     assert body["n"] == 2 and body["contextual_ai"] == "off" and "matrix" in body["binary"]
     with sqlite3.connect(CASE_STORE.path) as connection:
         assert connection.execute("SELECT COUNT(*) FROM cases").fetchone()[0] == before
@@ -82,3 +83,40 @@ def test_verified_matrix_compares_the_ai_with_administrators():
     with sqlite3.connect(CASE_STORE.path) as connection:
         found = evaluation.verified_matrix(connection)
     assert found["n"] == 1 and found["binary"]["matrix"]["tn"] + found["binary"]["matrix"]["fp"] == 1
+
+
+def test_everyone_sees_the_headline_figures_but_not_the_cases(tmp_path, monkeypatch):
+    from backend.api.app import main
+
+    monkeypatch.setattr(main, "evaluation_dir", lambda: tmp_path)
+    assert TestClient(app).get("/api/evaluation/summary").json() == {"summary": None}
+    monkeypatch.setattr(evaluation, "load_cases", lambda path=None: [
+        {"id": "a", "channel": "sms", "language": "en", "expected": "potentially_fraudulent", "text": "Share your OTP now or your SBI account is blocked today."},
+    ])
+    account(admin=True).post("/api/admin/evaluation/run?wait=true")
+    summary = account().get("/api/evaluation/summary").json()["summary"]
+    assert summary["n"] == 1 and "recall" in summary and "sms" in summary["by_channel"]
+    assert "errors" not in summary and "explanation" not in str(summary)
+
+
+def test_parallel_runs_keep_the_order_and_the_context():
+    import contextvars
+
+    flag = contextvars.ContextVar("flag", default="unset")
+    flag.set("set")
+    seen = []
+
+    class Result:
+        def __init__(self, case):
+            from backend.api.app.models import Classification, RiskLevel
+
+            seen.append(flag.get())
+            self.final_assessment = None
+            self.classification = Classification.LIKELY_SAFE if case["expected"] == "likely_safe" else Classification.POTENTIALLY_FRAUDULENT
+            self.overall_risk = RiskLevel.LOW
+            self.summary = ""
+
+    cases = [{"id": str(index), "channel": "sms", "language": "en", "expected": "likely_safe" if index % 2 else "potentially_fraudulent"} for index in range(9)]
+    ticks = []
+    result = evaluation.run(Result, cases, workers=3, progress=lambda done, total: ticks.append((done, total)))
+    assert result["binary"]["accuracy"] == 1.0 and set(seen) == {"set"} and ticks[-1] == (9, 9)

@@ -176,8 +176,10 @@ export const api = {
   auditLog() { return request('/api/admin/audit?limit=100'); },
   /** @returns {Promise<import('./types').EvaluationPage>} */
   evaluation() { return request('/api/admin/evaluation'); },
-  /** @param {boolean} useAi @returns {Promise<import('./types').EvaluationRun>} */
+  /** Starts a run in the background. @param {boolean} useAi @returns {Promise<import('./types').EvaluationPage['job']>} */
   runEvaluation(useAi) { return request(`/api/admin/evaluation/run?use_ai=${useAi ? 'true' : 'false'}`, { method: 'POST' }); },
+  /** Headline figures of the latest evaluation, for every user. @returns {Promise<{summary: import('./types').EvaluationSummary | null}>} */
+  evaluationSummary() { return request('/api/evaluation/summary'); },
 };
 
 /** @param {Record<string, string | number | undefined | null>} params */

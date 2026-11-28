@@ -518,11 +518,22 @@ def evaluation_dir() -> Path:
     return DATA_ROOT / "evaluation"
 
 
+# One run at a time, in the background: with the contextual AI, 62 cases take minutes. The page polls its progress.
+EVALUATION_JOB: dict[str, Any] = {"status": "idle"}
+_EVALUATION_LOCK = threading.Lock()
+
+
 def evaluate_cases(use_ai: bool = False) -> dict[str, Any]:
     """Run the labelled evaluation set through the live pipeline, save the result, and return it."""
     marks = (EVALUATING.set(True), contextual.AI_OFF.set(not use_ai))
+
+    def progress(done: int, total: int) -> None:
+        EVALUATION_JOB.update(done=done, total=total)
+
     try:
-        result = evaluation.run(lambda case: analyze_case(AnalyzeRequest(text=case.get("text"), url=case.get("url"), search_web=False)))
+        # Three at a time with the AI stays under the free tier's 40 requests a minute; the local checks run one by one.
+        result = evaluation.run(lambda case: analyze_case(AnalyzeRequest(text=case.get("text"), url=case.get("url"), search_web=False)),
+                                workers=3 if use_ai else 1, progress=progress)
     finally:
         EVALUATING.reset(marks[0])
         contextual.AI_OFF.reset(marks[1])
@@ -556,15 +567,46 @@ def evaluation_latest() -> dict[str, Any]:
                         **{key: data["binary"].get(key) for key in ("precision", "recall", "f1", "accuracy", "false_positive_rate")}})
     with sqlite3.connect(CASE_STORE.path) as connection:
         verified = evaluation.verified_matrix(connection)
-    return {"latest": latest, "history": history, "verified": verified, "cases": len(evaluation.load_cases())}
+    return {"latest": latest, "history": history, "verified": verified, "cases": len(evaluation.load_cases()), "job": dict(EVALUATION_JOB),
+            "contextual_ai_configured": os.getenv("CONTEXTUAL_AI_PROVIDER", "local").strip().casefold() in ("openai", "anthropic")}
 
 
-@evaluation_router.post("/run")
-def evaluation_run(use_ai: bool = Query(default=False)) -> dict[str, Any]:
-    return evaluate_cases(use_ai=use_ai)
+def _evaluation_job(use_ai: bool) -> None:
+    try:
+        result = evaluate_cases(use_ai=use_ai)
+        EVALUATION_JOB.update(status="done", finished_at=result["run_at"], error=None)
+    except Exception as exc:
+        logger.exception("Evaluation run failed")
+        EVALUATION_JOB.update(status="failed", error=f"{type(exc).__name__}: {exc}"[:300])
+
+
+@evaluation_router.post("/run", status_code=202)
+def evaluation_run(use_ai: bool = Query(default=False), wait: bool = Query(default=False)) -> dict[str, Any]:
+    """Starts a run in the background and returns at once; ``wait`` runs it in the request (tests, scripts)."""
+    with _EVALUATION_LOCK:
+        if EVALUATION_JOB.get("status") == "running":
+            return dict(EVALUATION_JOB)
+        EVALUATION_JOB.clear()
+        EVALUATION_JOB.update(status="running", use_ai=use_ai, started_at=datetime.now(UTC).isoformat(timespec="seconds"), done=0,
+                              total=len(evaluation.load_cases()), error=None)
+    if wait:
+        _evaluation_job(use_ai)
+    else:
+        threading.Thread(target=_evaluation_job, args=(use_ai,), daemon=True, name="evaluation").start()
+    return dict(EVALUATION_JOB)
 
 
 app.include_router(evaluation_router)
+
+
+@app.get("/api/evaluation/summary")
+def evaluation_summary() -> dict[str, Any]:
+    """How the app scored on the latest labelled evaluation: headline figures only, for every user."""
+    try:
+        latest = json.loads((evaluation_dir() / "latest.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        latest = None
+    return {"summary": evaluation.public_summary(latest)}
 
 
 @app.get("/api/cases", response_model=CaseHistoryResponse)

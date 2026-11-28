@@ -104,13 +104,37 @@ def summarise(rows: list[dict[str, Any]]) -> dict[str, Any]:
             "near_misses": [row["id"] for row in rows if row["expected"] != row["predicted"] and row not in wrong]}
 
 
-def run(analyse: Callable[[dict[str, Any]], Any], cases: list[dict[str, Any]] | None = None) -> dict[str, Any]:
-    """``analyse`` takes a case and returns its AnalysisResponse. Nothing here saves a case."""
+def run(
+    analyse: Callable[[dict[str, Any]], Any], cases: list[dict[str, Any]] | None = None, *, workers: int = 1,
+    progress: Callable[[int, int], None] | None = None,
+) -> dict[str, Any]:
+    """``analyse`` takes a case and returns its AnalysisResponse. Nothing here saves a case.
+
+    ``workers`` above 1 checks cases side by side (the contextual AI spends most of its time waiting for the API). Each
+    case runs in a copy of the caller's context, so per-run switches (main.EVALUATING, contextual.AI_OFF) hold in it.
+    """
+    import contextvars
+    from concurrent.futures import ThreadPoolExecutor
+
     cases = cases if cases is not None else load_cases()
     started = time.perf_counter()
+    done = 0
+
+    def one(item: tuple[contextvars.Context, dict[str, Any]]) -> Any:
+        nonlocal done
+        context, case = item
+        result = context.run(analyse, case)
+        done += 1
+        if progress:
+            progress(done, len(cases))
+        return result
+
+    # Copied here, in the caller's thread: a worker thread has a context of its own, without the caller's switches.
+    work = [(contextvars.copy_context(), case) for case in cases]
+    with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+        results = list(pool.map(one, work))
     rows = []
-    for case in cases:
-        result = analyse(case)
+    for case, result in zip(cases, results, strict=True):
         final = result.final_assessment
         predicted = (result.classification or final.classification).value
         rows.append({
@@ -131,6 +155,19 @@ def run(analyse: Callable[[dict[str, Any]], Any], cases: list[dict[str, Any]] | 
             "Inconclusive counts as caught: it tells the user not to trust the message.",
             "Outside requests are off: links are read, never opened.",
         ],
+    }
+
+
+def public_summary(latest: dict[str, Any] | None) -> dict[str, Any] | None:
+    """The headline figures of the latest run, for every user: no cases, no explanations."""
+    if not latest:
+        return None
+    keys = ("precision", "recall", "f1", "accuracy", "false_positive_rate", "false_negative_rate")
+    return {
+        "run_at": latest.get("run_at"), "n": latest.get("n"), "contextual_ai": latest.get("contextual_ai"), "model": latest.get("model"),
+        **{key: latest["binary"].get(key) for key in keys},
+        "by_channel": {name: {key: item.get(key) for key in ("n", "precision", "recall", "false_positive_rate")} for name, item in latest["breakdown"]["channel"].items()},
+        "note": "Measured on invented labelled cases that show how the app behaves, not its accuracy on real messages. Treat every result as a signal, not proof.",
     }
 
 

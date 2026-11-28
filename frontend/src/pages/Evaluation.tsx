@@ -79,22 +79,29 @@ function Breakdown({ run }: { run: EvaluationRun }) {
 export default function Evaluation() {
   const [data, setData] = useState<EvaluationPage | null>(null);
   const [error, setError] = useState('');
-  const [running, setRunning] = useState(false);
-  const [useAi, setUseAi] = useState(false);
+  const [useAi, setUseAi] = useState<boolean | null>(null);
+  const running = data?.job.status === 'running';
 
-  const load = () => api.evaluation().then(setData).catch(problem => setError(problem.message));
+  const load = () => api.evaluation().then(found => {
+    setData(found);
+    setUseAi(current => current ?? found.contextual_ai_configured);
+    if (found.job.status === 'failed' && found.job.error) setError(`The last run failed: ${found.job.error}`);
+  }).catch(problem => setError(problem.message));
   useEffect(() => { load(); }, []);
+  // A run goes on in the background on the server; the page checks on it every few seconds.
+  useEffect(() => {
+    if (!running) return undefined;
+    const timer = window.setInterval(load, 3000);
+    return () => window.clearInterval(timer);
+  }, [running]);
 
   async function run() {
-    setRunning(true);
     setError('');
     try {
-      await api.runEvaluation(useAi);
-      await load();
+      const job = await api.runEvaluation(Boolean(useAi));
+      setData(current => (current ? { ...current, job } : current));
     } catch (problem) {
       setError(problem instanceof Error ? problem.message : String(problem));
-    } finally {
-      setRunning(false);
     }
   }
 
@@ -104,10 +111,14 @@ export default function Evaluation() {
     <>
       <Section title="Evaluate the app on labelled cases" lead={`Runs ${data?.cases ?? 'the'} labelled SMS, email and URL cases (English, Hindi, Hinglish, Bangla) through the same checks a user's message goes through. Nothing is saved to anyone's history.`}>
         <div className="evaluation-run">
-          <label><input type="checkbox" checked={useAi} onChange={event => setUseAi(event.target.checked)} disabled={running} /> Include the contextual AI (one API call per case, slower)</label>
+          <label title="The contextual AI already reads every user's check. This box only decides whether this test run measures the app with it or without it.">
+            <input type="checkbox" checked={Boolean(useAi)} onChange={event => setUseAi(event.target.checked)} disabled={running || !data?.contextual_ai_configured} />
+            {' '}Measure with the contextual AI too{data?.contextual_ai_configured ? ' (one API call per case, about 2 minutes)' : ' (not configured on this server)'}
+          </label>
           <button type="button" className="button button-primary" onClick={run} disabled={running}>{running ? 'Running…' : 'Run evaluation'}</button>
         </div>
-        {running && <Loading>Checking every case…</Loading>}
+        <p className="fineprint">This only affects this test run. On user checks the contextual AI is {data?.contextual_ai_configured ? 'on for every message' : 'off on this server'}, whatever this box says. Measuring without it shows what the AI adds.</p>
+        {running && <Loading>Checking case {data?.job.done ?? 0} of {data?.job.total ?? data?.cases}{data?.job.use_ai ? ', with the contextual AI' : ''}…</Loading>}
         {error && <Problem>{error}</Problem>}
       </Section>
       {latest ? (
