@@ -62,3 +62,15 @@ def test_it_needs_ninety_percent_and_nothing_asked() -> None:
 def test_it_never_lowers_high() -> None:
     clean = decision.clean_sender(_sender(), None, None, _unified())
     assert decision.apply_model_verdict(_final(RiskLevel.HIGH), _reading(0.99), None, clean=clean).risk_level is RiskLevel.HIGH
+
+
+def test_mild_observations_the_model_weighed_do_not_stop_it() -> None:
+    clean = decision.clean_sender(_sender(), None, None, _unified())
+    eager = _reading(suspicious=("high_stipend_claims", "urgency_language"))
+    assert decision.apply_model_verdict(_final(), eager, None, clean=clean).risk_level is RiskLevel.LOW
+
+
+def test_the_steps_say_what_held_a_confirmed_sender_back() -> None:
+    clean = decision.clean_sender(_sender(), None, None, _unified())
+    kept = decision.apply_model_verdict(_final(), _reading(0.85), None, clean=clean)
+    assert "confirmed sender didn't count" in kept.steps[-1].outcome

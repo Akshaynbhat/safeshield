@@ -358,6 +358,18 @@ def clean_sender(sender: Any, scam: ScamAnalysis | None, link: LinkAnalysis | No
     return f"the mail server confirmed {sender.domain} sent it, and no warning sign, link or request was found"
 
 
+def _why_not_vouched(clean: str | None, now: RiskLevel, confidence: float, context: ContextualAnalysis) -> str:
+    """Why a confirmed sender didn't stand in for a verified example, so the steps say what held it."""
+    if not clean:
+        return ""
+    reason = (
+        "it was already above Suspicious" if now is not RiskLevel.MODERATE
+        else f"a confirmed sender lowers it only at {CLEAN_SENDER_CONFIDENCE:.0%} confidence" if confidence < CLEAN_SENDER_CONFIDENCE
+        else f"it asks for {', '.join(sorted(_requests(context))).replace('_', ' ')}"
+    )
+    return f", and the confirmed sender didn't count, as {reason}"
+
+
 def _link_warning(link: LinkAnalysis | None) -> bool:
     """Whether a measured link check found something: a warning sign (not mere context), a threat-list hit, or a URL model
     that counted."""
@@ -398,13 +410,14 @@ def apply_model_verdict(
     if _rank(wanted) == _rank(now) or now is RiskLevel.INCONCLUSIVE:
         return final.model_copy(update={"steps": [*final.steps, DecisionStep(stage="Contextual AI", outcome=f"{seen}, which agrees with the level.")]})
     # A confirmed sender with nothing found stands in for a verified example: Suspicious to Low only, at higher confidence.
-    vouched = (bool(clean) and now is RiskLevel.MODERATE and confidence >= CLEAN_SENDER_CONFIDENCE
-               and not context.suspicious_indicators and not _requests(context))
+    # Mild observations (eager wording, big numbers) don't stop it, as the model weighed them and still judged it safe.
+    # A risky request does: payment, sign-in details, personal data or remote access.
+    vouched = bool(clean) and now is RiskLevel.MODERATE and confidence >= CLEAN_SENDER_CONFIDENCE and not _requests(context)
     blocked = (
         "the link is on a public threat list" if link is not None and link.threat_lists.listed
         else "a Critical result is left to the measured checks" if now is RiskLevel.CRITICAL
         else f"it is {confidence:.0%} confident and lowering needs {LOWER_CONFIDENCE:.0%}" if confidence < LOWER_CONFIDENCE
-        else "no close administrator-verified example agrees" if not support and not vouched
+        else "no close administrator-verified example agrees" + _why_not_vouched(clean, now, confidence, context) if not support and not vouched
         else None
     )
     if blocked:
