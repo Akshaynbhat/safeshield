@@ -1,6 +1,6 @@
 import '@fontsource-variable/atkinson-hyperlegible-mono';
 import '@fontsource-variable/atkinson-hyperlegible-next';
-import '@fontsource-variable/big-shoulders-display';
+import '@fontsource-variable/archivo/wdth.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.tsx';

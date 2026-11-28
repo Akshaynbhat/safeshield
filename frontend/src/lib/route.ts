@@ -13,7 +13,7 @@ export type Route =
 export function parseRoute(hash: string): Route {
   const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean);
   if (parts[0] === 'case' && parts[1]) {
-    return { page: 'case', caseId: decodeURIComponent(parts[1]), tab: parts[2] || 'findings' };
+    return { page: 'case', caseId: decodeURIComponent(parts[1]), tab: parts[2] || '' };
   }
   if (parts[0] === 'results') return { page: 'results' };
   if (parts[0] === 'admin') {
