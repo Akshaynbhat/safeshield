@@ -27,7 +27,7 @@ the initial result.
    development split is measured before and after.
 3. **User feedback** (new `user_feedback` table): correct or incorrect, an optional suggested classification, explanation
    and evidence. Statuses `PENDING_REVIEW`, `UNDER_REVIEW`, `APPROVED`, `REJECTED`, `UNCERTAIN`, `TRAINING_APPROVED`,
-   `EVALUATION_LOCKED`. Feedback never changes the prediction, the model, the rules or how any sender is judged.
+   `EVALUATION_LOCKED`. Feedback never changes a saved prediction, and a user's feedback alone changes nothing. Since 29 November 2026 an administrator's approval counts for *new* checks: see "Learning from verified feedback" below.
 4. **Admin verification** of feedback: approve with a verified classification (creates a verified sample, still not
    trainable), reject, mark uncertain, request information. **Training eligibility** is a separate, later decision by a
    different administrator.
@@ -103,3 +103,22 @@ database), `feedback_messages`, `audit_log` (append-only, hash-chained), `datase
 | A live contextual language model | No credentials, and it is paid |
 | Training a candidate | No training-approved samples yet, and training needs the owner's approval |
 | Per-field privacy for administrators (for example, hiding text from some) | One administrator role only |
+
+
+## Learning from verified feedback (29 November 2026)
+
+An administrator's approval now takes effect on the next check, with no retraining, in two ways. Both are written in
+the result's steps, and the AI's own measured score is kept in `unified_risk`.
+
+| Step | Module | What it does | Limits |
+|---|---|---|---|
+| Verified memory | `verified_memory.py`, `decision.apply_verified` | The same message (spacing and capitals ignored), or a near-identical one (90% of character 4-grams the same once links, phones and numbers are masked), gets the verified level and the middle score of its band | Only `reviewed`, `training_approved` or `evaluation_isolated` samples. Matches that disagree are not applied. A verified Low never outranks a threat-listed link |
+| Contextual AI | `contextual.openai_analysis`, `decision.apply_model_verdict` | An OpenAI-compatible model (NVIDIA Nemotron by default, or Groq) reads the masked message with the six closest verified samples as labelled examples, and gives a verdict, confidence and reason | Raises a level at 60% confidence, up to High. Lowers one step only at 80%, when a verified example at 0.5 similarity or more agrees, never from Critical, never below a threat-listed link. Inconclusive stays |
+
+As administrators verify more messages, the examples the AI sees get closer to new ones, so its verdicts improve on the
+go. The slower route stays: training-approved samples are exported and a new candidate model is trained, measured and
+deployed through the registry.
+
+**Not yet measured.** Run the dev-split comparison (`backend/text/evaluation/run_app_eval.py --split dev`) with the
+provider on and off before relying on the AI's changes; never on the final split. The AI sees masked text only, and only
+with the submitter's consent or `CONTEXTUAL_AI_OUTSIDE=always`. The free NVIDIA tier is for development, not production.

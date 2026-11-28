@@ -462,8 +462,16 @@ class ContextualUsage(BaseModel):
     estimated_cost_usd: float = 0.0
 
 
+class ContextualExample(BaseModel):
+    """An administrator-verified sample shown to the language model as a worked example. Its text is never returned."""
+
+    label_level: str
+    similarity: float
+
+
 class ContextualAnalysis(BaseModel):
-    """A second, structured reading of the message for reviewers. It never sets or changes the risk level."""
+    """A second, structured reading of the message. A language model's verdict may change the level only as
+    decision.apply_model_verdict allows; the local rules' reading never does."""
 
     status: ModuleStatus
     # local_rules (this machine, no language model), anthropic, or none.
@@ -492,6 +500,12 @@ class ContextualAnalysis(BaseModel):
     latency_ms: int | None = None
     # Always False: these findings are never scored, as they haven't been measured. decision.py uses them only to add caution.
     scored: bool = False
+    # A language model's verdict (likely_safe, suspicious or potentially_fraudulent), with its confidence from 0 to 1 and
+    # its reason, read with the administrator-verified examples it was given (since 29 November 2026).
+    verdict: str | None = None
+    verdict_confidence: float | None = Field(default=None, ge=0, le=1)
+    verdict_reason: str | None = None
+    examples: list[ContextualExample] = Field(default_factory=list)
 
 
 class AnalyzeRequest(BaseModel):

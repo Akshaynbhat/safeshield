@@ -14,7 +14,14 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response
 
-from backend.api.app import decision, results, security, user_feedback
+from backend.api.app import (
+    contextual,
+    decision,
+    results,
+    security,
+    user_feedback,
+    verified_memory,
+)
 from backend.api.app.address import address_risk, mark_address, score_address
 from backend.api.app.admin import build_admin_router
 from backend.api.app.auth import (
@@ -51,7 +58,9 @@ from backend.api.app.report import build_overview, build_report, case_kinds, ren
 from backend.api.app.review import (
     ReviewStore,
     for_viewer,
+    input_hash,
     pipeline_versions,
+    redact,
 )
 from backend.api.app.risk import (
     build_unified_risk,
@@ -364,10 +373,18 @@ def _store_case(
     context_text = raw_text if raw_text is not None else "\n".join(item.text for item in segments)
     pipeline = pipeline_versions()
     contextual_analysis = contextual_analyse(context_text, Signals(scam_analysis, link_analysis, unified))
+    # What administrators have verified (verified_memory.py): the closest samples guide the language model, and an exact
+    # or near-identical one decides the level.
+    url_kept = raw_url if raw_url is not None else link_url
+    memory = verified_memory.memory(CASE_STORE.path)
+    masked = redact(context_text) if context_text else None
+    examples = [contextual.Example(sample.text, sample.risk.value, score) for sample, score in memory.similar(masked)] if masked else []
     final, contextual_analysis = decision.assess(
         context_text or None, scam_analysis, link_analysis, unified, contextual_analysis,
         outside_allowed=search_web and not _replay_mode(), model_version=pipeline.get("model_version") or pipeline.get("model_label"),
+        examples=examples,
     )
+    final = decision.apply_verified(final, memory.lookup(input_hash(context_text or None, url_kept), masked), link_analysis)
     risk = final.risk_level
     if risk is not unified.level:
         summary = f"{final.explanation} {summary}"
@@ -403,7 +420,6 @@ def _store_case(
     CASE_STORE.save(result, owner_id=current_owner())
     CASE_STORE.save_detail(case_id, "submission", {**(submission or {}), "completed_at": datetime.now(UTC).isoformat(timespec="seconds")})
     CASE_STORE.save_detail(case_id, "pipeline", pipeline)
-    url_kept = raw_url if raw_url is not None else link_url
     REVIEW_STORE.record_submission(case_id, context_text or None, url_kept)
     REVIEW_STORE.index(result, current_owner(), context_text or None, url_kept, final.model_version)
     return _present(result)
