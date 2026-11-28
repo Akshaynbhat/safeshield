@@ -355,7 +355,16 @@ def build_unified_risk(
         )
     score = _combine([item.weight * (item.score or 0.0) for item in counted])
     level = _level(score)
-    holding = [item.label for item in components if item.blocks_low]
+    # A zero deployment weight must never turn evidence into a "Low" result. We
+    # support weights of zero so an operator can remove a component from the
+    # numeric fusion while evaluating it, but silently treating a component that
+    # found Moderate-or-higher evidence as safe would be a fail-open policy.
+    # Keep the numeric score configurable and require review instead.
+    holding = [
+        item.label
+        for item in components
+        if item.blocks_low or (item.counted and item.weight == 0 and (item.score or 0.0) >= _WEAK)
+    ]
     reason = None
     if level is RiskLevel.LOW and holding:
         level = RiskLevel.INCONCLUSIVE

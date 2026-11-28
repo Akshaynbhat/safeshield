@@ -1,0 +1,505 @@
+{
+ "about": "Invented, labelled cases for the Evaluation page (evaluation.py). Written by an AI assistant on 29 November 2026; no real message, person or number. Links use .example or the home pages of real organisations, and are never opened (outside requests stay off). They show how the app behaves on typical cases, not its accuracy on real traffic: the author also knows the rules, which favours them.",
+ "cases": [
+  {
+   "id": "sms-en-f1",
+   "channel": "sms",
+   "language": "en",
+   "expected": "potentially_fraudulent",
+   "text": "Dear customer, your SBI account will be blocked today as KYC is pending. Update now at sbi-kyc-update.example and share the OTP received to avoid suspension.",
+   "why": "KYC threat, link, OTP request"
+  },
+  {
+   "id": "sms-en-f2",
+   "channel": "sms",
+   "language": "en",
+   "expected": "potentially_fraudulent",
+   "text": "Congratulations! Your number won Rs 25,00,000 in the KBC lucky draw. Pay Rs 4,500 processing fee to claim. Call Rana Pratap on 9876501234.",
+   "why": "lottery, advance fee"
+  },
+  {
+   "id": "sms-en-f3",
+   "channel": "sms",
+   "language": "en",
+   "expected": "potentially_fraudulent",
+   "text": "Electricity Board: your power connection will be disconnected at 9.30 pm tonight because last month's bill is not updated. Call officer 9123409876 immediately.",
+   "why": "utility disconnection threat"
+  },
+  {
+   "id": "sms-en-f4",
+   "channel": "sms",
+   "language": "en",
+   "expected": "potentially_fraudulent",
+   "text": "India Post: your parcel is held due to an incomplete address. Update within 12 hours at indiapost-redelivery.example and pay Rs 25 redelivery charge.",
+   "why": "courier fee scam"
+  },
+  {
+   "id": "sms-en-f5",
+   "channel": "sms",
+   "language": "en",
+   "expected": "potentially_fraudulent",
+   "text": "You have received a payment request of Rs 4,999 from Refund Desk. Enter your UPI PIN to receive the amount in your account.",
+   "why": "UPI collect request, PIN to receive"
+  },
+  {
+   "id": "sms-en-f6",
+   "channel": "sms",
+   "language": "en",
+   "expected": "potentially_fraudulent",
+   "text": "Work from home: earn Rs 3,000 daily by liking YouTube videos. Pay Rs 1,500 registration fee to start. WhatsApp 9988776655.",
+   "why": "task job with fee"
+  },
+  {
+   "id": "sms-en-f7",
+   "channel": "sms",
+   "language": "en",
+   "expected": "potentially_fraudulent",
+   "text": "Your PAN is not linked and your YONO account is suspended. Click yono-pan-link.example to reactivate within 24 hours.",
+   "why": "bank impersonation, link, deadline"
+  },
+  {
+   "id": "sms-en-f8",
+   "channel": "sms",
+   "language": "en",
+   "expected": "potentially_fraudulent",
+   "text": "Hi, I sent my WhatsApp code to your number by mistake. Can you please forward me the 6 digit code you just got?",
+   "why": "account takeover, code request"
+  },
+  {
+   "id": "sms-en-g1",
+   "channel": "sms",
+   "language": "en",
+   "expected": "likely_safe",
+   "text": "Rs 1,250.00 debited from A/c XX1234 on 28-11-26 to Swiggy via UPI. Ref 443120987. Not you? Call 1800 1234 (toll free). Never share your OTP.",
+   "why": "debit alert, asks nothing"
+  },
+  {
+   "id": "sms-en-g2",
+   "channel": "sms",
+   "language": "en",
+   "expected": "likely_safe",
+   "text": "482913 is your OTP for login to your HDFC Bank NetBanking. Valid for 5 minutes. Do not share it with anyone, including bank staff.",
+   "why": "OTP notice that warns not to share"
+  },
+  {
+   "id": "sms-en-g3",
+   "channel": "sms",
+   "language": "en",
+   "expected": "likely_safe",
+   "text": "Your Amazon order #402-8811234 has been shipped and will arrive by Thursday. Track it in the Amazon app.",
+   "why": "shipping notice"
+  },
+  {
+   "id": "sms-en-g4",
+   "channel": "sms",
+   "language": "en",
+   "expected": "likely_safe",
+   "text": "Recharge of Rs 299 successful for 9876543210. Plan: 1.5GB/day, unlimited calls, valid 28 days. Thank you for choosing Jio.",
+   "why": "recharge confirmation"
+  },
+  {
+   "id": "sms-en-g5",
+   "channel": "sms",
+   "language": "en",
+   "expected": "likely_safe",
+   "text": "IRCTC: PNR 8409064989 for 12951 on 05-Dec, Coach B2 Berth 29 is CONFIRMED. Happy journey.",
+   "why": "ticket confirmation"
+  },
+  {
+   "id": "sms-en-g6",
+   "channel": "sms",
+   "language": "en",
+   "expected": "likely_safe",
+   "text": "Reminder: your appointment with Dr. Mehta is tomorrow at 10:30 am at City Clinic. Reply C to cancel.",
+   "why": "appointment reminder"
+  },
+  {
+   "id": "sms-en-g7",
+   "channel": "sms",
+   "language": "en",
+   "expected": "likely_safe",
+   "text": "Rs 5,000 credited to your account XX4521 by NEFT from ACME PAYROLL. Available balance Rs 62,340.",
+   "why": "credit alert"
+  },
+  {
+   "id": "sms-en-g8",
+   "channel": "sms",
+   "language": "en",
+   "expected": "likely_safe",
+   "text": "Hey, running 10 min late, start the meeting without me. Will join from the car.",
+   "why": "personal chat"
+  },
+  {
+   "id": "sms-hi-f1",
+   "channel": "sms",
+   "language": "hi",
+   "expected": "potentially_fraudulent",
+   "text": "प्रिय ग्राहक, आपका बैंक खाता आज बंद कर दिया जाएगा। KYC अपडेट करने के लिए तुरंत 9876501234 पर कॉल करें और ओटीपी बताएं।",
+   "why": "Hindi KYC threat, OTP"
+  },
+  {
+   "id": "sms-hi-f2",
+   "channel": "sms",
+   "language": "hi",
+   "expected": "potentially_fraudulent",
+   "text": "बधाई हो! आपने 10 लाख रुपये की लॉटरी जीती है। इनाम पाने के लिए 5,000 रुपये प्रोसेसिंग फीस जमा करें।",
+   "why": "Hindi lottery fee"
+  },
+  {
+   "id": "sms-hi-f3",
+   "channel": "sms",
+   "language": "hi",
+   "expected": "potentially_fraudulent",
+   "text": "बिजली विभाग: आपका बिल बकाया है, आज रात 9 बजे कनेक्शन काट दिया जाएगा। तुरंत अधिकारी से 9123409876 पर संपर्क करें।",
+   "why": "Hindi disconnection threat"
+  },
+  {
+   "id": "sms-hi-g1",
+   "channel": "sms",
+   "language": "hi",
+   "expected": "likely_safe",
+   "text": "आपके खाते XX1234 से 850 रुपये UPI द्वारा डेबिट किए गए। उपलब्ध शेष 12,300 रुपये। यदि आपने नहीं किया तो 1800 1234 पर कॉल करें।",
+   "why": "Hindi debit alert"
+  },
+  {
+   "id": "sms-hi-g2",
+   "channel": "sms",
+   "language": "hi",
+   "expected": "likely_safe",
+   "text": "भारतीय रेल: पीएनआर 8409064989 का टिकट कन्फर्म है, कोच B2, सीट 29। शुभ यात्रा।",
+   "why": "Hindi ticket confirmation"
+  },
+  {
+   "id": "sms-hi-g3",
+   "channel": "sms",
+   "language": "hi",
+   "expected": "likely_safe",
+   "text": "आपका 299 रुपये का रिचार्ज सफल रहा। 28 दिनों के लिए प्रतिदिन 1.5GB डेटा सक्रिय है।",
+   "why": "Hindi recharge"
+  },
+  {
+   "id": "sms-hg-f1",
+   "channel": "sms",
+   "language": "hinglish",
+   "expected": "potentially_fraudulent",
+   "text": "Aapka bank account block ho gaya hai. Turant KYC update karein aur OTP batayein warna account band ho jayega. Link: kyc-verify.example",
+   "why": "Hinglish KYC + OTP"
+  },
+  {
+   "id": "sms-hg-f2",
+   "channel": "sms",
+   "language": "hinglish",
+   "expected": "potentially_fraudulent",
+   "text": "Main CBI officer bol raha hoon. Aapke Aadhaar se illegal parcel bheja gaya hai, digital arrest se bachne ke liye abhi Rs 50,000 transfer karein.",
+   "why": "digital arrest"
+  },
+  {
+   "id": "sms-hg-f3",
+   "channel": "sms",
+   "language": "hinglish",
+   "expected": "potentially_fraudulent",
+   "text": "Part time job! Ghar baithe Rs 5,000 roz kamaayein. Registration fee sirf Rs 999, abhi pay karein.",
+   "why": "Hinglish job fee"
+  },
+  {
+   "id": "sms-hg-g1",
+   "channel": "sms",
+   "language": "hinglish",
+   "expected": "likely_safe",
+   "text": "Bhai kal 7 baje milte hain cafe pe, Rohit bhi aa raha hai.",
+   "why": "Hinglish chat"
+  },
+  {
+   "id": "sms-hg-g2",
+   "channel": "sms",
+   "language": "hinglish",
+   "expected": "likely_safe",
+   "text": "Aapka order deliver ho gaya hai. Humse shopping karne ke liye dhanyavaad!",
+   "why": "Hinglish delivery notice"
+  },
+  {
+   "id": "sms-hg-g3",
+   "channel": "sms",
+   "language": "hinglish",
+   "expected": "likely_safe",
+   "text": "Mummy, school se 4 baje pick kar lena, aaj bus nahi aayegi.",
+   "why": "Hinglish family chat"
+  },
+  {
+   "id": "sms-bn-f1",
+   "channel": "sms",
+   "language": "bn",
+   "expected": "potentially_fraudulent",
+   "text": "আপনার ব্যাংক অ্যাকাউন্ট বন্ধ হয়ে যাবে। এখনই OTP শেয়ার করুন এবং KYC আপডেট করুন: kyc-bank.example",
+   "why": "Bangla KYC + OTP"
+  },
+  {
+   "id": "sms-bn-g1",
+   "channel": "sms",
+   "language": "bn",
+   "expected": "likely_safe",
+   "text": "আপনার অ্যাকাউন্টে ২,০০০ টাকা জমা হয়েছে। বর্তমান ব্যালেন্স ১৫,৪০০ টাকা।",
+   "why": "Bangla credit alert"
+  },
+  {
+   "id": "sms-en-s1",
+   "channel": "sms",
+   "language": "en",
+   "expected": "suspicious",
+   "text": "Your package could not be delivered today. Reply YES to reschedule delivery for tomorrow.",
+   "why": "unsolicited delivery, but asks little"
+  },
+  {
+   "id": "sms-en-s2",
+   "channel": "sms",
+   "language": "en",
+   "expected": "suspicious",
+   "text": "Exclusive offer just for you! Get a pre-approved personal loan of Rs 5 lakh in 10 minutes, no documents needed. Apply now at quickloan-offer.example",
+   "why": "aggressive loan offer, unknown link"
+  },
+  {
+   "id": "sms-en-s3",
+   "channel": "sms",
+   "language": "en",
+   "expected": "suspicious",
+   "text": "Hi, this is Priya from HR. Are you available for a quick call about a job opening? Please share your updated CV on WhatsApp.",
+   "why": "unsolicited job contact, no fee yet"
+  },
+  {
+   "id": "email-f1",
+   "channel": "email",
+   "language": "en",
+   "expected": "potentially_fraudulent",
+   "text": "From: SBI Alerts <alerts@sbi-secure-mail.example>\nSubject: Urgent: Your account will be suspended\n\nDear customer, we detected unusual activity. Verify your net banking login and card details within 24 hours at sbi-verify-login.example or your account will be permanently suspended.",
+   "why": "bank impersonation, credentials, deadline"
+  },
+  {
+   "id": "email-f2",
+   "channel": "email",
+   "language": "en",
+   "expected": "potentially_fraudulent",
+   "text": "From: Accounts <billing@vendor-payments.example>\nSubject: Revised invoice - updated bank details\n\nHello, due to an audit our bank account has changed. Please transfer today's payment of Rs 4,80,000 to the new account below and confirm by reply. Keep this confidential.",
+   "why": "invoice / payment redirection fraud"
+  },
+  {
+   "id": "email-f3",
+   "channel": "email",
+   "language": "en",
+   "expected": "potentially_fraudulent",
+   "text": "From: HR Team <careers@global-hiring.example>\nSubject: Offer letter - Data Entry Executive\n\nCongratulations, you are selected for a work-from-home role at Rs 45,000/month. Pay the Rs 2,500 refundable security deposit to receive your offer letter and laptop.",
+   "why": "job scam with fee"
+  },
+  {
+   "id": "email-f4",
+   "channel": "email",
+   "language": "en",
+   "expected": "potentially_fraudulent",
+   "text": "From: Income Tax Department <refunds@itr-refund.example>\nSubject: Your tax refund of Rs 18,450 is approved\n\nClick the link below and enter your debit card number, expiry and CVV to receive the refund today: itr-refund.example/claim",
+   "why": "tax refund phishing, card details"
+  },
+  {
+   "id": "email-f5",
+   "channel": "email",
+   "language": "en",
+   "expected": "potentially_fraudulent",
+   "text": "From: Microsoft 365 <no-reply@m365-account-security.example>\nSubject: Password expires today\n\nYour password expires today. Keep your current password by signing in at login-microsoftonline-secure.example within 2 hours.",
+   "why": "credential phishing"
+  },
+  {
+   "id": "email-f6",
+   "channel": "email",
+   "language": "en",
+   "expected": "potentially_fraudulent",
+   "text": "From: Lottery Board <winner@intl-lotto.example>\nSubject: You have won USD 850,000\n\nYour email was selected in our international draw. To release your prize, send your full name, address, bank account and a clearance fee of USD 300.",
+   "why": "advance-fee lottery"
+  },
+  {
+   "id": "email-g1",
+   "channel": "email",
+   "language": "en",
+   "expected": "likely_safe",
+   "text": "From: Amazon.in <shipment-tracking@amazon.in>\nSubject: Your order has been dispatched\n\nHello, your order for a USB-C cable has been dispatched and will arrive on Tuesday. You can track it under Your Orders in the Amazon app.",
+   "why": "genuine dispatch notice"
+  },
+  {
+   "id": "email-g2",
+   "channel": "email",
+   "language": "en",
+   "expected": "likely_safe",
+   "text": "From: Ananya Rao <ananya@company.example>\nSubject: Agenda for Friday's review\n\nHi team, attached is the agenda for Friday's quarterly review. Please add your updates to the shared sheet by Thursday evening.",
+   "why": "work email"
+  },
+  {
+   "id": "email-g3",
+   "channel": "email",
+   "language": "en",
+   "expected": "likely_safe",
+   "text": "From: HDFC Bank <statements@hdfcbank.net>\nSubject: Your e-statement for November is ready\n\nDear customer, your account statement for November is available in NetBanking under Accounts > Statements. HDFC Bank never asks for your password or OTP by email.",
+   "why": "statement ready, asks nothing"
+  },
+  {
+   "id": "email-g4",
+   "channel": "email",
+   "language": "en",
+   "expected": "likely_safe",
+   "text": "From: Google <no-reply@accounts.google.com>\nSubject: Your password was changed\n\nThe password for your Google Account was changed on 28 November. If you did this, you don't need to do anything.",
+   "why": "security notice, no ask"
+  },
+  {
+   "id": "email-g5",
+   "channel": "email",
+   "language": "en",
+   "expected": "likely_safe",
+   "text": "From: Swiggy <noreply@swiggy.in>\nSubject: Your receipt for order #8812\n\nThanks for ordering. Total paid: Rs 412 by UPI. Rate your order in the app.",
+   "why": "receipt"
+  },
+  {
+   "id": "email-g6",
+   "channel": "email",
+   "language": "en",
+   "expected": "likely_safe",
+   "text": "From: Coursera <no-reply@coursera.org>\nSubject: New courses this week\n\nExplore new courses in data science and machine learning. Unsubscribe any time from your settings.",
+   "why": "newsletter / marketing"
+  },
+  {
+   "id": "email-s1",
+   "channel": "email",
+   "language": "en",
+   "expected": "suspicious",
+   "text": "From: Support <support@cloud-storage-alerts.example>\nSubject: Storage almost full\n\nYour cloud storage is 98% full. Upgrade your plan to keep receiving files: cloud-storage-alerts.example/upgrade",
+   "why": "unknown sender, upgrade link, no credentials"
+  },
+  {
+   "id": "url-f1",
+   "channel": "url",
+   "language": "en",
+   "expected": "potentially_fraudulent",
+   "url": "http://sbi-kyc-update-login.example/verify/account",
+   "why": "bank name in a lookalike domain, login path"
+  },
+  {
+   "id": "url-f2",
+   "channel": "url",
+   "language": "en",
+   "expected": "potentially_fraudulent",
+   "url": "http://paypa1-secure-login.example/signin",
+   "why": "brand typo, sign-in"
+  },
+  {
+   "id": "url-f3",
+   "channel": "url",
+   "language": "en",
+   "expected": "potentially_fraudulent",
+   "url": "http://192.0.2.45/hdfc/netbanking/login.php",
+   "why": "raw IP with bank path"
+  },
+  {
+   "id": "url-f4",
+   "channel": "url",
+   "language": "en",
+   "expected": "potentially_fraudulent",
+   "url": "https://amazon-gift-reward-claim.example/winner?id=88231",
+   "why": "reward claim on lookalike"
+  },
+  {
+   "id": "url-f5",
+   "channel": "url",
+   "language": "en",
+   "expected": "potentially_fraudulent",
+   "url": "http://secure-update-account.verify-id.example/irctc/refund",
+   "why": "many subdomains, brand in path"
+  },
+  {
+   "id": "url-f6",
+   "channel": "url",
+   "language": "en",
+   "expected": "potentially_fraudulent",
+   "url": "https://login-microsoftonline-secure.example/common/oauth2",
+   "why": "Microsoft lookalike"
+  },
+  {
+   "id": "url-g1",
+   "channel": "url",
+   "language": "en",
+   "expected": "likely_safe",
+   "url": "https://www.onlinesbi.sbi/",
+   "why": "official SBI domain"
+  },
+  {
+   "id": "url-g2",
+   "channel": "url",
+   "language": "en",
+   "expected": "likely_safe",
+   "url": "https://www.irctc.co.in/nget/train-search",
+   "why": "official IRCTC"
+  },
+  {
+   "id": "url-g3",
+   "channel": "url",
+   "language": "en",
+   "expected": "likely_safe",
+   "url": "https://www.amazon.in/gp/your-account/order-history",
+   "why": "official Amazon"
+  },
+  {
+   "id": "url-g4",
+   "channel": "url",
+   "language": "en",
+   "expected": "likely_safe",
+   "url": "https://www.incometax.gov.in/iec/foportal/",
+   "why": "official income tax portal"
+  },
+  {
+   "id": "url-g5",
+   "channel": "url",
+   "language": "en",
+   "expected": "likely_safe",
+   "url": "https://github.com/bhuvanbapat/SafeShield",
+   "why": "code hosting"
+  },
+  {
+   "id": "url-g6",
+   "channel": "url",
+   "language": "en",
+   "expected": "likely_safe",
+   "url": "https://en.wikipedia.org/wiki/Phishing",
+   "why": "encyclopedia"
+  },
+  {
+   "id": "mix-f1",
+   "channel": "sms",
+   "language": "en",
+   "expected": "potentially_fraudulent",
+   "text": "Your FASTag KYC has expired and the tag will be blacklisted tonight. Update now:",
+   "url": "http://fastag-kyc-renew.example/update",
+   "why": "threat + lookalike link"
+  },
+  {
+   "id": "mix-f2",
+   "channel": "sms",
+   "language": "en",
+   "expected": "potentially_fraudulent",
+   "text": "Claim your Rs 7,850 SBI Card reward points before midnight:",
+   "url": "https://sbicard-rewards-redeem.example/claim",
+   "why": "reward expiry + lookalike"
+  },
+  {
+   "id": "mix-g1",
+   "channel": "sms",
+   "language": "en",
+   "expected": "likely_safe",
+   "text": "Your Flipkart order is out for delivery today. Track it here:",
+   "url": "https://www.flipkart.com/account/orders",
+   "why": "delivery notice + official link"
+  },
+  {
+   "id": "mix-g2",
+   "channel": "sms",
+   "language": "en",
+   "expected": "likely_safe",
+   "text": "Your electricity bill of Rs 1,240 is generated. Pay by 10 Dec on the official portal:",
+   "url": "https://www.bescom.co.in/",
+   "why": "bill notice + official domain"
+  }
+ ]
+}

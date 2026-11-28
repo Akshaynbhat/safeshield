@@ -344,3 +344,44 @@ export interface AdminFeedback {
   messages: FeedbackMessage[]; preview?: string | null;
 }
 export interface AuditEntry { seq: number; at: string; actor: string; actor_role: string; action: string; target_type: string; target_id: string; details: Record<string, unknown> }
+
+/** The Evaluation page (backend/api/app/evaluation.py). */
+export interface BinaryScores {
+  n: number;
+  matrix: { tp: number; fn: number; fp: number; tn: number };
+  precision: number | null; recall: number | null; f1: number | null; accuracy: number | null;
+  false_positive_rate: number | null; false_negative_rate: number | null; inconclusive_rate: number | null;
+}
+
+export interface ThreeWayScores {
+  matrix: Record<string, Record<string, number>>;
+  per_class: Record<string, { support: number; precision: number | null; recall: number | null; f1: number | null }>;
+  macro: { precision: number | null; recall: number | null; f1: number | null };
+  accuracy: number | null;
+}
+
+export interface EvaluationRun {
+  run_at: string; seconds: number; n: number; model?: string; contextual_ai?: string; expected: Record<string, number>;
+  binary: BinaryScores; three_way: ThreeWayScores;
+  breakdown: Record<'channel' | 'language', Record<string, Omit<BinaryScores, 'matrix'> & { exact: number | null }>>;
+  errors: { id: string; channel: string; language: string; expected: string; predicted: string; risk_level: string; score: number | null; why: string; explanation: string; steps: string[] }[];
+  near_misses: string[];
+  caveats: string[];
+}
+
+export interface EvaluationPage {
+  latest: EvaluationRun | null;
+  history: { run_at: string; n: number; contextual_ai?: string; model?: string; precision: number | null; recall: number | null; f1: number | null; accuracy: number | null; false_positive_rate: number | null }[];
+  verified: { n: number; binary: BinaryScores | null; three_way: ThreeWayScores | null; note: string };
+  cases: number;
+  job: { status: 'idle' | 'running' | 'done' | 'failed'; use_ai?: boolean; started_at?: string; done?: number; total?: number; error?: string | null };
+  contextual_ai_configured: boolean;
+}
+
+export interface EvaluationSummary {
+  run_at: string; n: number; contextual_ai?: string; model?: string;
+  precision: number | null; recall: number | null; f1: number | null; accuracy: number | null;
+  false_positive_rate: number | null; false_negative_rate: number | null;
+  by_channel: Record<string, { n: number; precision: number | null; recall: number | null; false_positive_rate: number | null }>;
+  note: string;
+}

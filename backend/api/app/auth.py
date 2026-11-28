@@ -357,16 +357,40 @@ def build_router(store: AuthStore) -> APIRouter:
     return router
 
 
+# A sample administrator for local demos. Never made automatically: only ``seed-demo-admin`` creates it, on the machine
+# where it is run, as anyone who reads this public repository knows the password. Don't run it on a shared deployment.
+DEMO_ADMIN_EMAIL = "admin@123.example"
+DEMO_ADMIN_PASSWORD = "adminadmin"
+
+
+def seed_demo_admin(store: AuthStore, email: str = DEMO_ADMIN_EMAIL, password: str = DEMO_ADMIN_PASSWORD) -> str:
+    """Create the sample administrator if it is missing and give it the admin role. Returns what was done."""
+    email = Credentials.clean_email(email)
+    if len(password) < MIN_PASSWORD:
+        raise ValueError(f"Use a password of at least {MIN_PASSWORD} characters.")
+    created = store.create_user(email, password) is not None
+    store.set_role(email, ROLE_ADMIN)
+    return "created" if created else "already existed (password unchanged)"
+
+
 def main() -> None:
-    """``python -m backend.api.app.auth grant-admin someone@example.com [--db cases.db]``, or ``revoke-admin``."""
+    """``python -m backend.api.app.auth grant-admin someone@example.com [--db cases.db]``, ``revoke-admin``, or
+    ``seed-demo-admin`` (local demos only: admin@123.example / adminadmin)."""
     import argparse
 
-    parser = argparse.ArgumentParser(description="Give an existing account the reviewer role, or take it away.")
-    parser.add_argument("command", choices=("grant-admin", "revoke-admin"))
-    parser.add_argument("email")
+    parser = argparse.ArgumentParser(description="Give an existing account the reviewer role, take it away, or make the demo admin.")
+    parser.add_argument("command", choices=("grant-admin", "revoke-admin", "seed-demo-admin"))
+    parser.add_argument("email", nargs="?")
     parser.add_argument("--db", default=os.getenv("CASE_STORE_PATH", "cases.db"))
     args = parser.parse_args()
     store = AuthStore(args.db)
+    if args.command == "seed-demo-admin":
+        print(f"Demo admin {DEMO_ADMIN_EMAIL} {seed_demo_admin(store, args.email or DEMO_ADMIN_EMAIL)}. "
+              "Local demos only: the password is public.")
+        event("role_changed", role=ROLE_ADMIN)
+        return
+    if not args.email:
+        parser.error("grant-admin and revoke-admin need an email address.")
     role = ROLE_ADMIN if args.command == "grant-admin" else ROLE_USER
     if not store.set_role(args.email, role):
         raise SystemExit("No account has that address. Sign up in the dashboard first.")

@@ -9,6 +9,10 @@ the rules, or how any sender, number or domain is judged: feedback is only ever 
 
 Approving creates a verified sample (feedback.py) that still can't reach training. Only TRAINING_APPROVED samples are
 exported for training, and EVALUATION_LOCKED ones never can be. Every step is in the audit log (audit.py).
+
+Since 29 November 2026 an administrator's approval also counts at once for new checks (verified_memory.py): the same or a
+near-identical message gets the verified level, and the contextual AI is shown the closest verified samples. What a user
+writes alone still changes nothing, and no earlier result is rewritten.
 """
 
 from __future__ import annotations

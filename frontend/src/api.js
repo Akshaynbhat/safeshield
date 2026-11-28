@@ -174,6 +174,12 @@ export const api = {
   decideTraining(feedbackId, decision, reason) { return request(`/api/admin/user-feedback/${id(feedbackId)}/training`, { method: 'POST', headers: json, body: JSON.stringify({ decision, reason }) }); },
   /** @returns {Promise<{entries: import('./types').AuditEntry[], chain: {intact: boolean, broken_at: number | null, entries: number}}>} */
   auditLog() { return request('/api/admin/audit?limit=100'); },
+  /** @returns {Promise<import('./types').EvaluationPage>} */
+  evaluation() { return request('/api/admin/evaluation'); },
+  /** Starts a run in the background. @param {boolean} useAi @returns {Promise<import('./types').EvaluationPage['job']>} */
+  runEvaluation(useAi) { return request(`/api/admin/evaluation/run?use_ai=${useAi ? 'true' : 'false'}`, { method: 'POST' }); },
+  /** Headline figures of the latest evaluation, for every user. @returns {Promise<{summary: import('./types').EvaluationSummary | null}>} */
+  evaluationSummary() { return request('/api/evaluation/summary'); },
 };
 
 /** @param {Record<string, string | number | undefined | null>} params */

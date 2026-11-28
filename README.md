@@ -42,6 +42,13 @@ needed to verify your own test submissions and to approve training data):
 .venv312\Scripts\python -m backend.api.app.auth grant-admin you@example.com
 ```
 
+For a local demo, a sample administrator can be made instead: `admin@123.example`, password `adminadmin`. Its password is
+public, so never run this on a shared deployment:
+
+```powershell
+.venv312\Scripts\python -m backend.api.app.auth seed-demo-admin
+```
+
 ## Accuracy, and what the figures describe
 
 | Measured | Result |

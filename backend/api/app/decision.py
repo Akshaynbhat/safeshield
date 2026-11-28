@@ -11,6 +11,10 @@ contradict each other. Nothing here lowers a level or raises one above Inconclus
 measured on labelled data; the measured fusion decides everything else. The effect on real development messages is in
 docs/SAFESHIELD_FEEDBACK_ARCHITECTURE.md.
 
+Since 29 November 2026 two more steps learn from administrators (apply_verified, apply_model_verdict): an
+administrator-verified exact or near-identical message decides the level, and a language model reading the closest
+verified examples may add caution, or lower a level one step when those examples agree. Both are written in the steps.
+
 No step may claim that a sender, organisation or domain is genuine. A language model's statement that something is
 verified or authentic is dropped unless a check here confirmed the domain's owner.
 """
@@ -104,6 +108,7 @@ def secondary_analysis(
     context: ContextualAnalysis | None,
     *,
     outside_allowed: bool,
+    examples: list | None = None,
 ) -> tuple[SecondaryAnalysis, ContextualAnalysis | None]:
     """Decide whether a closer look is needed, and take it. Returns the analysis and the (possibly richer) contextual reading."""
     triggers: list[str] = []
@@ -147,7 +152,7 @@ def secondary_analysis(
     if text and context is not None:
         from backend.api.app import contextual
 
-        richer = contextual.second_reading(text, contextual.Signals(scam, link, unified), context, outside_allowed=outside_allowed)
+        richer = contextual.second_reading(text, contextual.Signals(scam, link, unified), context, outside_allowed=outside_allowed, examples=examples)
         if richer is not context:
             result.checks.append(f"A second reading by {richer.model or richer.provider}" + (f" ({richer.reason})" if richer.reason else ""))
             context = richer
@@ -168,7 +173,9 @@ def assess(
     *,
     outside_allowed: bool,
     model_version: str | None = None,
+    examples: list | None = None,
 ) -> tuple[FinalAssessment, ContextualAnalysis | None]:
+    """``examples`` are administrator-verified samples like the message (contextual.Example), for the language model."""
     fusion_level = unified.level
     steps = [DecisionStep(stage="Risk fusion", outcome=f"Measured checks give {fusion_level.value}" + (f", score {unified.score:.2f}" if unified.score is not None else ", no score") + ".")]
     if context is not None:
@@ -177,7 +184,11 @@ def assess(
             stage="Contextual reading",
             outcome=f"Intent {context.intent.replace('_', ' ')}; {len(context.suspicious_indicators)} suspicious and {len(context.legitimate_indicators)} ordinary indicators; evidence {context.evidence_sufficiency}.",
         ))
-    secondary, context = secondary_analysis(text, scam, link, unified, context, outside_allowed=outside_allowed)
+    from backend.api.app import contextual
+
+    if text and context is not None and contextual.scope() == "all":
+        context = contextual.second_reading(text, contextual.Signals(scam, link, unified), context, outside_allowed=outside_allowed, examples=examples)
+    secondary, context = secondary_analysis(text, scam, link, unified, context, outside_allowed=outside_allowed, examples=examples)
     if context is not None:
         context = strip_authenticity(context, link)
     level = fusion_level
@@ -202,7 +213,7 @@ def assess(
     classification = classify(level)
     uncertainty = _uncertainty(scam, link, unified, context)
     evidence = _evidence(scam, link, context)
-    return FinalAssessment(
+    final = FinalAssessment(
         classification=classification,
         risk_level=level,
         risk_score=unified.score,
@@ -213,7 +224,8 @@ def assess(
         steps=steps,
         secondary=secondary,
         model_version=model_version,
-    ), context
+    )
+    return apply_model_verdict(final, context, link), context
 
 
 def _evidence(scam: ScamAnalysis | None, link: LinkAnalysis | None, context: ContextualAnalysis | None) -> list[str]:
@@ -259,3 +271,93 @@ def _explain(classification: Classification, level: RiskLevel, unified: UnifiedR
         lead = f"{name}: the checks can't tell either way."
     top = next((item for item in evidence if not item.startswith("Ordinary")), None)
     return lead + (f" Main finding: {top}" if top else "") + " This is an automated signal, not a verdict."
+
+
+# --- Verified memory and the language model's verdict (29 November 2026) --------------------------------------------
+# Where a level puts a score, as the app's own lines do (_LINES). A verified level shows the middle of its band; a change
+# by the language model moves the measured score only as far as the edge of the new band.
+BANDS = {RiskLevel.LOW: (0.0, 0.3), RiskLevel.MODERATE: (0.3, 0.6), RiskLevel.HIGH: (0.6, 0.8), RiskLevel.CRITICAL: (0.8, 1.0)}
+VERIFIED_SCORE = {RiskLevel.LOW: 0.1, RiskLevel.MODERATE: 0.45, RiskLevel.HIGH: 0.7, RiskLevel.CRITICAL: 0.9}
+_ORDER = (RiskLevel.LOW, RiskLevel.MODERATE, RiskLevel.HIGH, RiskLevel.CRITICAL)
+VERDICT_LEVEL = {"likely_safe": RiskLevel.LOW, "suspicious": RiskLevel.MODERATE, "potentially_fraudulent": RiskLevel.HIGH}
+# The language model may raise a level at this confidence, and lower one only with more, and only with support from
+# administrator-verified examples like the message (contextual.py gives it the closest ones).
+RAISE_CONFIDENCE = 0.6
+LOWER_CONFIDENCE = 0.8
+SUPPORT_SIMILARITY = 0.5
+
+
+def _band_score(score: float | None, level: RiskLevel) -> float | None:
+    if level not in BANDS:
+        return score
+    low, high = BANDS[level]
+    if score is None:
+        return round((low + high) / 2, 3)
+    return round(min(max(score, low), high - 0.001 if high < 1 else high), 3)
+
+
+def _rank(level: RiskLevel) -> int:
+    return _ORDER.index(level) if level in _ORDER else 0
+
+
+def _relabel(final: FinalAssessment, level: RiskLevel, score: float | None, step: DecisionStep, lead: str) -> FinalAssessment:
+    classification = classify(level)
+    return final.model_copy(update={
+        "classification": classification, "risk_level": level, "risk_score": score, "steps": [*final.steps, step],
+        "explanation": f"{classification_name(classification)}. {lead} The automated checks alone gave {final.risk_level.value}"
+        + (f", score {final.risk_score:.2f}" if final.risk_score is not None else "") + ".",
+    })
+
+
+def apply_verified(final: FinalAssessment, found, link: LinkAnalysis | None) -> FinalAssessment:
+    """An administrator-verified exact or near match decides the level (verified_memory.py). ``found`` is a Lookup."""
+    if found.conflict:
+        levels = ", ".join(sorted({sample.risk.value for sample in found.conflict}))
+        return final.model_copy(update={"steps": [*final.steps, DecisionStep(
+            stage="Verified memory", outcome=f"Administrators verified matching messages differently ({levels}), so none was applied.")]})
+    match = found.match
+    if match is None:
+        return final
+    verified = match.sample.risk
+    if link is not None and link.threat_lists.listed and _rank(verified) < _rank(final.risk_level):
+        return final.model_copy(update={"steps": [*final.steps, DecisionStep(
+            stage="Verified memory", outcome=f"A verified {verified.value} match was found, but the link is on a public threat list, which outweighs it.")]})
+    how = "this exact message" if match.kind == "exact" else f"a near-identical message ({match.similarity:.0%} the same once links and numbers are masked)"
+    date = match.sample.verified_at[:10]
+    step = DecisionStep(stage="Verified memory", outcome=f"An administrator verified {how} as {verified.value} on {date}.", changed_level=verified is not final.risk_level)
+    return _relabel(final, verified, VERIFIED_SCORE.get(verified, final.risk_score), step,
+                    f"An administrator verified {how} on {date}, and that decides this result.")
+
+
+def apply_model_verdict(final: FinalAssessment, context: ContextualAnalysis | None, link: LinkAnalysis | None) -> FinalAssessment:
+    """The language model's verdict, read with the verified examples it was given. It may add caution freely, at
+    RAISE_CONFIDENCE, up to High (Critical is left to the measured checks and threat lists). It may lower a level by one
+    step only at LOWER_CONFIDENCE, when verified examples at SUPPORT_SIMILARITY or more agree, never below a threat-list
+    hit and never from Critical."""
+    if context is None or not context.is_language_model or context.verdict not in VERDICT_LEVEL or context.verdict_confidence is None:
+        return final
+    wanted, now = VERDICT_LEVEL[context.verdict], final.risk_level
+    confidence = context.verdict_confidence
+    seen = f"{context.model or context.provider} read it as {context.verdict.replace('_', ' ')} ({confidence:.0%} confident"
+    support = [item for item in context.examples if item.label_level == wanted.value and item.similarity >= SUPPORT_SIMILARITY]
+    seen += f"; {len(support)} close verified example(s) agree)" if context.examples else "; no verified examples were close)"
+    # Inconclusive ranks as Low here: it is a Low with a reason for caution, which a lower verdict doesn't remove.
+    if _rank(wanted) > _rank(now):
+        if confidence < RAISE_CONFIDENCE:
+            return final.model_copy(update={"steps": [*final.steps, DecisionStep(stage="Contextual AI", outcome=f"{seen}. Not confident enough to change the level.")]})
+        step = DecisionStep(stage="Contextual AI", outcome=f"{seen}, so the level rises to {wanted.value}.", changed_level=True)
+        return _relabel(final, wanted, _band_score(final.risk_score, wanted), step, f"The contextual AI raised it: {context.verdict_reason or seen}.")
+    if _rank(wanted) == _rank(now) or now is RiskLevel.INCONCLUSIVE:
+        return final.model_copy(update={"steps": [*final.steps, DecisionStep(stage="Contextual AI", outcome=f"{seen}, which agrees with the level.")]})
+    blocked = (
+        "the link is on a public threat list" if link is not None and link.threat_lists.listed
+        else "a Critical result is left to the measured checks" if now is RiskLevel.CRITICAL
+        else f"it is {confidence:.0%} confident and lowering needs {LOWER_CONFIDENCE:.0%}" if confidence < LOWER_CONFIDENCE
+        else "no close administrator-verified example agrees" if not support
+        else None
+    )
+    if blocked:
+        return final.model_copy(update={"steps": [*final.steps, DecisionStep(stage="Contextual AI", outcome=f"{seen}. The level stays, as {blocked}.")]})
+    lower = _ORDER[_rank(now) - 1]
+    step = DecisionStep(stage="Contextual AI", outcome=f"{seen}, so the level goes down one step to {lower.value}.", changed_level=True)
+    return _relabel(final, lower, _band_score(final.risk_score, lower), step, f"The contextual AI, backed by verified examples, lowered it: {context.verdict_reason or seen}.")

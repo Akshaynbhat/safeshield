@@ -13,7 +13,7 @@ const REQUIREMENTS: Row[] = [
   ['Analysis history and dashboard', 'built', 'Every check is saved and listed, with counts on the Overview page.', 'The dashboard reads only the newest 500 cases.'],
   ['Combined text and URL assessment', 'built', 'One level from the message and link checks, with each part shown.', 'The combination is a stated rule, not a fitted probability.'],
   ['Admin feedback', 'missing', 'Nothing yet.', 'Predictions cannot be marked correct or incorrect.'],
-  ['False positive and false negative evaluation', 'built', 'Scripts and saved results give precision, recall, F1 and confusion counts.', 'The saved figures describe an earlier version of the code, and are not shown in the dashboard.'],
+  ['False positive and false negative evaluation', 'built', 'Admin > Evaluation runs labelled SMS, email and URL cases through the live checks and shows precision, recall, F1 and confusion matrices; scripts measure the real development split.', 'The labelled cases are invented, so they show behaviour, not accuracy on real traffic.'],
 ];
 
 function Table({ rows, first }: { rows: Row[]; first: string }) {
