@@ -1,5 +1,5 @@
 import { IndianRupee, Link2, Mail, MessageSquareText, ShieldCheck } from 'lucide-react';
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react';
 import { api } from '../api.js';
 import { utc } from '../lib/format';
 import { caseHref, go } from '../lib/route';
@@ -37,7 +37,39 @@ export function looksLikeEmail(text: string): boolean {
   return (head.match(EMAIL_HEADER) || []).length >= 2 && /^(from|subject)\s*:/im.test(head);
 }
 
-function Intake() {
+type IntakeKind = 'sms' | 'email' | 'link' | 'payment';
+
+const KINDS: { kind: IntakeKind; name: string; tone: string; Icon: typeof Mail }[] = [
+  { kind: 'sms', name: 'SMS & WhatsApp', tone: 'tile-black', Icon: MessageSquareText },
+  { kind: 'email', name: 'Emails', tone: 'tile-red', Icon: Mail },
+  { kind: 'link', name: 'Links', tone: 'tile-yellow', Icon: Link2 },
+  { kind: 'payment', name: 'Payment requests', tone: 'tile-black tile-beam', Icon: IndianRupee },
+];
+
+const TEXT_FIELD: Record<Exclude<IntakeKind, 'link'>, [string, string]> = {
+  sms: ['SMS or WhatsApp message', 'Paste the whole message, for example one saying your account will be blocked unless you share an OTP.'],
+  email: ['Email text', 'Paste the email with its headers (From, To, Subject) if you can, so the email model reads it too. Links inside it are checked as well.'],
+  payment: ['Payment request', 'Paste the UPI collect request, QR text or message asking you to pay, or to "receive" money.'],
+};
+
+/** The four tiles: each one picks what you're checking and takes you to the box to paste it in. */
+function KindTiles({ kind, onPick }: { kind: IntakeKind | null; onPick: (kind: IntakeKind) => void }) {
+  return (
+    <div className="hero-tiles" role="group" aria-label="What do you want to check?">
+      {KINDS.map(({ kind: value, name, tone, Icon }) => (
+        <button key={value} type="button" className={`tile ${tone}`} aria-pressed={kind === value}
+          aria-controls={value === 'link' ? 'intake-link' : 'intake-text'} onClick={() => onPick(value)}>
+          <Icon size={44} aria-hidden="true" />
+          <span>{name}</span>
+          <small className="tile-go" aria-hidden="true">{kind === value ? '← Paste it in the box' : 'Tap to check this'}</small>
+        </button>
+      ))}
+      {kind && <span className="tile-pointer" aria-hidden="true" style={{ '--at': KINDS.findIndex(item => item.kind === kind) } as CSSProperties} />}
+    </div>
+  );
+}
+
+function Intake({ kind, nonce }: { kind: IntakeKind | null; nonce: number }) {
   const [text, setText] = useState('');
   const [html, setHtml] = useState('');
   const [url, setUrl] = useState('');
@@ -45,6 +77,23 @@ function Intake() {
   const [working, setWorking] = useState(false);
   const [message, setMessage] = useState('');
   const abort = useRef<AbortController | null>(null);
+  const textRef = useRef<HTMLTextAreaElement>(null);
+  const linkRef = useRef<HTMLInputElement>(null);
+  const [pointed, setPointed] = useState<'text' | 'link' | null>(null);
+
+  // A tile was picked: bring its box into view, focus it and mark it for a moment.
+  useEffect(() => {
+    if (!kind) return undefined;
+    const target = kind === 'link' ? linkRef.current : textRef.current;
+    if (!target) return undefined;
+    const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView?.({ behavior: still ? 'auto' : 'smooth', block: 'center' });
+    target.focus({ preventScroll: true });
+    setPointed(kind === 'link' ? 'link' : 'text');
+    const timer = window.setTimeout(() => setPointed(null), 2400);
+    return () => window.clearTimeout(timer);
+  }, [kind, nonce]);
+  const [textLabel, textHint] = TEXT_FIELD[kind && kind !== 'link' ? kind : 'sms'];
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
@@ -78,11 +127,15 @@ function Intake() {
 
   return (
     <form className="intake" noValidate onSubmit={submit}>
-      <label className="field">Message or email text
-        <textarea className="textarea resize-none" value={text} onChange={event => setText(event.target.value)} maxLength={1000000} rows={4} placeholder="Paste a suspicious SMS, WhatsApp message or email. Links inside it are checked too. An email pasted with its headers is also read by the email model." />
+      <label className={`field${pointed === 'text' ? ' is-pointed' : ''}`}>
+        <span className="field-name">{kind && kind !== 'link' ? textLabel : 'Message or email text'}{pointed === 'text' && <em className="paste-here">Paste it here</em>}</span>
+        <textarea id="intake-text" ref={textRef} className="textarea resize-none" value={text} onChange={event => setText(event.target.value)} maxLength={1000000} rows={4}
+          placeholder={kind && kind !== 'link' ? textHint : 'Paste a suspicious SMS, WhatsApp message or email. Links inside it are checked too. An email pasted with its headers is also read by the email model.'} />
       </label>
-      <label className="field">Link
-        <input type="url" value={url} onChange={event => setUrl(event.target.value)} placeholder="https://example.org/login" />
+      <label className={`field${pointed === 'link' ? ' is-pointed' : ''}`}>
+        <span className="field-name">Link{pointed === 'link' && <em className="paste-here">Paste it here</em>}</span>
+        <input id="intake-link" ref={linkRef} type="url" value={url} onChange={event => setUrl(event.target.value)}
+          placeholder={kind === 'link' ? 'Paste the link exactly as you got it, such as a short link from an SMS' : 'https://example.org/login'} />
       </label>
       <details className="field-details">
         <summary>Check a web page's HTML source</summary>
@@ -144,6 +197,9 @@ export default function Home() {
   const [scenarios, setScenarios] = useState<Scenario[]>([]);
   const [cases, setCases] = useState<CaseSummary[]>([]);
   const [replayError, setReplayError] = useState('');
+  const [kind, setKind] = useState<IntakeKind | null>(null);
+  const [nonce, setNonce] = useState(0);
+  const pick = (value: IntakeKind) => { setKind(value); setNonce(count => count + 1); };
   useEffect(() => {
     let live = true;
     api.getReplayScenarios().then(data => { if (live) setScenarios(data.scenarios); }).catch(() => undefined);
@@ -169,14 +225,9 @@ export default function Home() {
           <p className="hero-strip">Paste a message, email or link</p>
           <p className="hero-lead">You get a risk level and score, the exact warning signs and where they were found, and what to do next. Results are signals for a person to review, not proof.</p>
         </div>
-        <ul className="hero-tiles" aria-label="What it checks">
-          <li className="tile tile-black"><MessageSquareText size={44} aria-hidden="true" /><span>SMS &amp; WhatsApp</span></li>
-          <li className="tile tile-red"><Mail size={44} aria-hidden="true" /><span>Emails</span></li>
-          <li className="tile tile-yellow"><Link2 size={44} aria-hidden="true" /><span>Links</span></li>
-          <li className="tile tile-black tile-beam"><IndianRupee size={44} aria-hidden="true" /><span>Payment requests</span></li>
-        </ul>
+        <KindTiles kind={kind} onPick={pick} />
         <div className="hero-form">
-          <Intake />
+          <Intake kind={kind} nonce={nonce} />
           <Demos scenarios={scenarios} onReplay={startReplay} replayError={replayError} />
         </div>
       </div>
