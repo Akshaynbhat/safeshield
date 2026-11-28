@@ -8,8 +8,8 @@
   },
   "response_status": 200,
   "response": {
-    "case_id": "5842c346-691f-4f9f-994d-c56295eb3169",
-    "created_at": "2026-11-28T20:29:50.355067Z",
+    "case_id": "6fe1b72c-1c27-4030-88a3-b8efbbdf8f4e",
+    "created_at": "2026-11-28T22:57:27.979369Z",
     "overall_risk": "low",
     "summary": "Measured signals suggest low risk. This is a triage signal, not a factual verdict.",
     "modules": {
@@ -240,22 +240,67 @@
     "extracted_urls": [],
     "is_replay": false,
     "replay_label": null,
-    "contextual_analysis": null,
+    "contextual_analysis": {
+      "status": "complete",
+      "provider": "local_rules",
+      "model": null,
+      "is_language_model": false,
+      "reason": null,
+      "intent": "conversation",
+      "suspicious_indicators": [],
+      "legitimate_indicators": [
+        {
+          "kind": "official_domain",
+          "detail": "The link's domain belongs to paypal.",
+          "quote": "www.paypal.com"
+        }
+      ],
+      "contradictions": [],
+      "unverified": [
+        "Who sent it: the text alone can't show the sender, and this project reads no headers or sender IDs.",
+        "Whether the message really came from the owner of that domain.",
+        "Where the link really leads: it wasn't opened."
+      ],
+      "evidence_sufficiency": "limited",
+      "uncertainty": "medium",
+      "admin_attention": [],
+      "injection_suspected": false,
+      "limitations": [
+        "Rules on this machine, not a language model. They read wording only and can't tell who sent the message.",
+        "Not measured on labelled data, so never scored."
+      ],
+      "usage": null,
+      "latency_ms": 0,
+      "scored": false,
+      "verdict": null,
+      "verdict_confidence": null,
+      "verdict_reason": null,
+      "examples": []
+    },
     "final_assessment": {
       "classification": "likely_safe",
       "risk_level": "low",
       "risk_score": 0.0,
       "fusion_level": "low",
       "explanation": "Likely safe: the checks found no warning sign. That isn't proof it is genuine. This is an automated signal, not a verdict.",
-      "evidence": [],
+      "evidence": [
+        "Ordinary: The link's domain belongs to paypal."
+      ],
       "uncertainty": [
-        "The link wasn't opened, so where it leads is unknown.",
+        "Who sent it: the text alone can't show the sender, and this project reads no headers or sender IDs.",
+        "Whether the message really came from the owner of that domain.",
+        "Where the link really leads: it wasn't opened.",
         "The score ranks risk; it isn't the chance that this is a scam."
       ],
       "steps": [
         {
           "stage": "Risk fusion",
           "outcome": "Measured checks give low, score 0.00.",
+          "changed_level": false
+        },
+        {
+          "stage": "Contextual reading",
+          "outcome": "Intent conversation; 0 suspicious and 1 ordinary indicators; evidence limited.",
           "changed_level": false
         },
         {

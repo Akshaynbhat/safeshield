@@ -348,7 +348,8 @@ class UrlClassification(BaseModel):
     model_version: str | None = None
     uncertainty: list[str] = Field(default_factory=list)
     reason: str | None = None
-    # What it adds to the link risk after the app's host rules: 0, Moderate (0.3-0.59) or High (0.6-0.75). Never Critical.
+    # What it adds to the link risk after the app's host rules: 0, Moderate (0.30-0.59) or High (0.60-0.79), placed by how far
+    # the score is past its line. Never Critical by itself (risk._link: only with a strong address rule agreeing).
     link_risk: float = 0.0
     counted: bool = False
     # Why it was or wasn't counted, in a sentence.
@@ -372,7 +373,7 @@ class LinkAnalysis(BaseModel):
     url_model_score: float | None = None
     # True when that score is at or above the line where it counts for this kind of host.
     url_model_counts: bool = False
-    # What that score adds to the link risk: 0, Moderate (0.3 to 0.59) or High (0.6 to 0.75).
+    # What that score adds to the link risk: 0, Moderate (0.30 to 0.59) or High (0.60 to 0.79), placed by how far it is past its line.
     url_model_risk: float = 0.0
     # shortener, user_content, popular, vetted or ordinary: who runs the domain, which says nothing about a page
     # someone else published there.

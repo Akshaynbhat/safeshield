@@ -8,10 +8,10 @@
   },
   "response_status": 200,
   "response": {
-    "case_id": "5b6cf15f-6c89-421c-ba6b-f4be9d6ea9f0",
-    "created_at": "2026-11-28T20:29:50.260989Z",
-    "overall_risk": "high",
-    "summary": "Measured signals suggest high risk. This is a triage signal, not a factual verdict.",
+    "case_id": "bbbde6ac-0fca-4709-afa8-add8ecc4e137",
+    "created_at": "2026-11-28T22:57:27.919007Z",
+    "overall_risk": "critical",
+    "summary": "Measured signals suggest critical risk. This is a triage signal, not a factual verdict.",
     "modules": {
       "text": {
         "status": "not_applicable",
@@ -154,7 +154,7 @@
           "The score reads the address only: it can't see the page, who sent the link, or whether it is still live."
         ],
         "reason": null,
-        "link_risk": 0.75,
+        "link_risk": 0.7878,
         "counted": true,
         "note": "Counted in the link risk."
       }
@@ -162,9 +162,9 @@
     "email_analysis": null,
     "page_analysis": null,
     "unified_risk": {
-      "level": "high",
-      "score": 0.75,
-      "trust_score": 25.0,
+      "level": "critical",
+      "score": 0.936,
+      "trust_score": 6.4,
       "trust_note": "At most 50, because no check here can show that content is genuine.",
       "reason": null,
       "components": [
@@ -186,11 +186,12 @@
           "status": "complete",
           "counted": true,
           "blocks_low": false,
-          "score": 0.75,
+          "score": 0.936,
           "weight": 1.0,
           "evidence": [
             "The link's domain xn--pypal-4ve.example uses letters from another alphabet that look like paypal. The official domains we know of are paypal.com.",
             "The dedicated URL model (url-charlr-2026.11.28) rated this address 99.9 out of 100 (malicious). The model weighs 'xn--pypal' as typical of malicious addresses. The model weighs '.ex' as typical of malicious addresses.",
+            "A strong address rule and a URL model agree (70 and 79 out of 100, two independent checks), so together they count 94. On validation data no genuine link met both.",
             "Domain contains an internationalized (punycode) label",
             "Domain contains several hyphens",
             "Link also asks for a login or account details"
@@ -271,24 +272,61 @@
     "extracted_urls": [],
     "is_replay": false,
     "replay_label": null,
-    "contextual_analysis": null,
+    "contextual_analysis": {
+      "status": "complete",
+      "provider": "local_rules",
+      "model": null,
+      "is_language_model": false,
+      "reason": null,
+      "intent": "conversation",
+      "suspicious_indicators": [],
+      "legitimate_indicators": [],
+      "contradictions": [],
+      "unverified": [
+        "Who sent it: the text alone can't show the sender, and this project reads no headers or sender IDs.",
+        "Who owns the link's domain: no ownership record was confirmed.",
+        "Where the link really leads: it wasn't opened."
+      ],
+      "evidence_sufficiency": "limited",
+      "uncertainty": "medium",
+      "admin_attention": [],
+      "injection_suspected": false,
+      "limitations": [
+        "Rules on this machine, not a language model. They read wording only and can't tell who sent the message.",
+        "Not measured on labelled data, so never scored."
+      ],
+      "usage": null,
+      "latency_ms": 0,
+      "scored": false,
+      "verdict": null,
+      "verdict_confidence": null,
+      "verdict_reason": null,
+      "examples": []
+    },
     "final_assessment": {
       "classification": "potentially_fraudulent",
-      "risk_level": "high",
-      "risk_score": 0.75,
-      "fusion_level": "high",
+      "risk_level": "critical",
+      "risk_score": 0.936,
+      "fusion_level": "critical",
       "explanation": "Potentially fraudulent: strong warning signs were found. Main finding: Link: The link's domain xn--pypal-4ve.example uses letters from another alphabet that look like paypal. The official domains we know of are paypal.com. This is an automated signal, not a verdict.",
       "evidence": [
         "Link: The link's domain xn--pypal-4ve.example uses letters from another alphabet that look like paypal. The official domains we know of are paypal.com."
       ],
       "uncertainty": [
-        "The link wasn't opened, so where it leads is unknown.",
+        "Who sent it: the text alone can't show the sender, and this project reads no headers or sender IDs.",
+        "Who owns the link's domain: no ownership record was confirmed.",
+        "Where the link really leads: it wasn't opened.",
         "The score ranks risk; it isn't the chance that this is a scam."
       ],
       "steps": [
         {
           "stage": "Risk fusion",
-          "outcome": "Measured checks give high, score 0.75.",
+          "outcome": "Measured checks give critical, score 0.94.",
+          "changed_level": false
+        },
+        {
+          "stage": "Contextual reading",
+          "outcome": "Intent conversation; 0 suspicious and 0 ordinary indicators; evidence limited.",
           "changed_level": false
         },
         {

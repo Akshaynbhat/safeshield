@@ -8,10 +8,10 @@
   },
   "response_status": 200,
   "response": {
-    "case_id": "158ceb4d-d238-4b47-8cc7-be99c4da3d5f",
-    "created_at": "2026-11-28T20:29:50.220059Z",
-    "overall_risk": "high",
-    "summary": "Measured signals suggest high risk. This is a triage signal, not a factual verdict.",
+    "case_id": "c37b1435-5afd-4420-a659-945667bf3e46",
+    "created_at": "2026-11-28T22:57:27.861366Z",
+    "overall_risk": "critical",
+    "summary": "Measured signals suggest critical risk. This is a triage signal, not a factual verdict.",
     "modules": {
       "text": {
         "status": "not_applicable",
@@ -109,7 +109,7 @@
       "model_score": 0.8666619554662065,
       "url_model_score": 0.9937606177619793,
       "url_model_counts": true,
-      "url_model_risk": 0.75,
+      "url_model_risk": 0.7663,
       "host_kind": "ordinary",
       "host_operator": null,
       "address_unjudgeable": false,
@@ -164,7 +164,7 @@
           "The score reads the address only: it can't see the page, who sent the link, or whether it is still live."
         ],
         "reason": null,
-        "link_risk": 0.75,
+        "link_risk": 0.7896,
         "counted": true,
         "note": "Counted in the link risk."
       }
@@ -172,9 +172,9 @@
     "email_analysis": null,
     "page_analysis": null,
     "unified_risk": {
-      "level": "high",
-      "score": 0.75,
-      "trust_score": 25.0,
+      "level": "critical",
+      "score": 0.937,
+      "trust_score": 6.3,
       "trust_note": "At most 50, because no check here can show that content is genuine.",
       "reason": null,
       "components": [
@@ -196,12 +196,13 @@
           "status": "complete",
           "counted": true,
           "blocks_low": false,
-          "score": 0.75,
+          "score": 0.937,
           "weight": 1.0,
           "evidence": [
             "The link's domain secure-kyc-update-sbi.example adds account or support words to sbi. The official domains we know of are sbi.co.in, onlinesbi.sbi, sbi.bank.in, bank.sbi, sbiyono.sbi, onlinesbi.com, sbicard.com, sbilife.co.in, sbigeneral.in, sbimf.com, sbisecurities.in, sbifoundation.in.",
             "The URL model scored this address 99.4 out of 100, set for ordinary domains. It was calibrated where half the links are phishing, so it isn't the chance that this one is.",
             "The dedicated URL model (url-charlr-2026.11.28) rated this address 100.0 out of 100 (malicious). The model weighs 'ar/verif' as typical of malicious addresses. The model weighs 'upda' as typical of malicious addresses.",
+            "A strong address rule and a URL model agree (70 and 79 out of 100, two independent checks), so together they count 94. On validation data no genuine link met both.",
             "Domain contains several hyphens",
             "Domain includes the name 'sbi' but does not belong to it",
             "Link also asks for a login or account details"
@@ -282,24 +283,68 @@
     "extracted_urls": [],
     "is_replay": false,
     "replay_label": null,
-    "contextual_analysis": null,
+    "contextual_analysis": {
+      "status": "complete",
+      "provider": "local_rules",
+      "model": null,
+      "is_language_model": false,
+      "reason": null,
+      "intent": "personal_data_request",
+      "suspicious_indicators": [
+        {
+          "kind": "personal_data_request",
+          "detail": "Asks for personal or identity details.",
+          "quote": "o message: https://secure-kyc-update-sbi.example/aadhaar/verify"
+        }
+      ],
+      "legitimate_indicators": [],
+      "contradictions": [],
+      "unverified": [
+        "Who sent it: the text alone can't show the sender, and this project reads no headers or sender IDs.",
+        "Who owns the link's domain: no ownership record was confirmed.",
+        "Where the link really leads: it wasn't opened."
+      ],
+      "evidence_sufficiency": "limited",
+      "uncertainty": "medium",
+      "admin_attention": [],
+      "injection_suspected": false,
+      "limitations": [
+        "Rules on this machine, not a language model. They read wording only and can't tell who sent the message.",
+        "Not measured on labelled data, so never scored."
+      ],
+      "usage": null,
+      "latency_ms": 0,
+      "scored": false,
+      "verdict": null,
+      "verdict_confidence": null,
+      "verdict_reason": null,
+      "examples": []
+    },
     "final_assessment": {
       "classification": "potentially_fraudulent",
-      "risk_level": "high",
-      "risk_score": 0.75,
-      "fusion_level": "high",
+      "risk_level": "critical",
+      "risk_score": 0.937,
+      "fusion_level": "critical",
       "explanation": "Potentially fraudulent: strong warning signs were found. Main finding: Link: The link's domain secure-kyc-update-sbi.example adds account or support words to sbi. The official domains we know of are sbi.co.in, onlinesbi.sbi, sbi.bank.in, bank.sbi, sbiyono.sbi, onlinesbi.com, sbicard.com, sbilife.co.in, sbigeneral.in, sbimf.com, sbisecurities.in, sbifoundation.in. This is an automated signal, not a verdict.",
       "evidence": [
-        "Link: The link's domain secure-kyc-update-sbi.example adds account or support words to sbi. The official domains we know of are sbi.co.in, onlinesbi.sbi, sbi.bank.in, bank.sbi, sbiyono.sbi, onlinesbi.com, sbicard.com, sbilife.co.in, sbigeneral.in, sbimf.com, sbisecurities.in, sbifoundation.in."
+        "Link: The link's domain secure-kyc-update-sbi.example adds account or support words to sbi. The official domains we know of are sbi.co.in, onlinesbi.sbi, sbi.bank.in, bank.sbi, sbiyono.sbi, onlinesbi.com, sbicard.com, sbilife.co.in, sbigeneral.in, sbimf.com, sbisecurities.in, sbifoundation.in.",
+        "Context: Asks for personal or identity details."
       ],
       "uncertainty": [
-        "The link wasn't opened, so where it leads is unknown.",
+        "Who sent it: the text alone can't show the sender, and this project reads no headers or sender IDs.",
+        "Who owns the link's domain: no ownership record was confirmed.",
+        "Where the link really leads: it wasn't opened.",
         "The score ranks risk; it isn't the chance that this is a scam."
       ],
       "steps": [
         {
           "stage": "Risk fusion",
-          "outcome": "Measured checks give high, score 0.75.",
+          "outcome": "Measured checks give critical, score 0.94.",
+          "changed_level": false
+        },
+        {
+          "stage": "Contextual reading",
+          "outcome": "Intent personal data request; 1 suspicious and 0 ordinary indicators; evidence limited.",
           "changed_level": false
         },
         {

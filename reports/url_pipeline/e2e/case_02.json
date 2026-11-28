@@ -8,8 +8,8 @@
   },
   "response_status": 200,
   "response": {
-    "case_id": "eda48cf2-15d2-482f-8ce9-10fc85dbee4f",
-    "created_at": "2026-11-28T20:29:50.154303Z",
+    "case_id": "f37fa7f3-dede-4a35-8c07-a45875d12f59",
+    "created_at": "2026-11-28T22:57:27.806547Z",
     "overall_risk": "high",
     "summary": "Measured signals suggest high risk. This is a triage signal, not a factual verdict.",
     "modules": {
@@ -96,7 +96,7 @@
       "model_score": null,
       "url_model_score": 0.9937606177619793,
       "url_model_counts": true,
-      "url_model_risk": 0.75,
+      "url_model_risk": 0.7663,
       "host_kind": "ordinary",
       "host_operator": null,
       "address_unjudgeable": false,
@@ -152,7 +152,7 @@
           "The score reads the address only: it can't see the page, who sent the link, or whether it is still live."
         ],
         "reason": null,
-        "link_risk": 0.75,
+        "link_risk": 0.7877,
         "counted": true,
         "note": "Counted in the link risk."
       }
@@ -161,8 +161,8 @@
     "page_analysis": null,
     "unified_risk": {
       "level": "high",
-      "score": 0.75,
-      "trust_score": 25.0,
+      "score": 0.788,
+      "trust_score": 21.23,
       "trust_note": "At most 50, because no check here can show that content is genuine.",
       "reason": null,
       "components": [
@@ -184,7 +184,7 @@
           "status": "complete",
           "counted": true,
           "blocks_low": false,
-          "score": 0.75,
+          "score": 0.7877,
           "weight": 1.0,
           "evidence": [
             "The link points to the bare address 192.0.2.15, not a named site.",
@@ -270,38 +270,80 @@
     "extracted_urls": [],
     "is_replay": false,
     "replay_label": null,
-    "contextual_analysis": null,
+    "contextual_analysis": {
+      "status": "complete",
+      "provider": "local_rules",
+      "model": null,
+      "is_language_model": false,
+      "reason": null,
+      "intent": "conversation",
+      "suspicious_indicators": [],
+      "legitimate_indicators": [],
+      "contradictions": [],
+      "unverified": [
+        "Who sent it: the text alone can't show the sender, and this project reads no headers or sender IDs.",
+        "Who owns the link's domain: no ownership record was confirmed.",
+        "Where the link really leads: it wasn't opened."
+      ],
+      "evidence_sufficiency": "limited",
+      "uncertainty": "medium",
+      "admin_attention": [],
+      "injection_suspected": false,
+      "limitations": [
+        "Rules on this machine, not a language model. They read wording only and can't tell who sent the message.",
+        "Not measured on labelled data, so never scored."
+      ],
+      "usage": null,
+      "latency_ms": 0,
+      "scored": false,
+      "verdict": null,
+      "verdict_confidence": null,
+      "verdict_reason": null,
+      "examples": []
+    },
     "final_assessment": {
       "classification": "potentially_fraudulent",
       "risk_level": "high",
-      "risk_score": 0.75,
+      "risk_score": 0.788,
       "fusion_level": "high",
       "explanation": "Potentially fraudulent: strong warning signs were found. Main finding: Link: The link points to the bare address 192.0.2.15, not a named site. This is an automated signal, not a verdict.",
       "evidence": [
         "Link: The link points to the bare address 192.0.2.15, not a named site."
       ],
       "uncertainty": [
-        "The link wasn't opened, so where it leads is unknown.",
+        "Borderline: the score is close to the line at 0.8.",
+        "Who sent it: the text alone can't show the sender, and this project reads no headers or sender IDs.",
+        "Who owns the link's domain: no ownership record was confirmed.",
+        "Where the link really leads: it wasn't opened.",
         "The score ranks risk; it isn't the chance that this is a scam."
       ],
       "steps": [
         {
           "stage": "Risk fusion",
-          "outcome": "Measured checks give high, score 0.75.",
+          "outcome": "Measured checks give high, score 0.79.",
+          "changed_level": false
+        },
+        {
+          "stage": "Contextual reading",
+          "outcome": "Intent conversation; 0 suspicious and 0 ordinary indicators; evidence limited.",
           "changed_level": false
         },
         {
           "stage": "Secondary analysis",
-          "outcome": "Not needed: the first pass was clear.",
+          "outcome": "Ran because: The score 0.79 is within 0.05 of the line at 0.8. The level stands (uncertain).",
           "changed_level": false
         }
       ],
       "secondary": {
-        "triggered": false,
-        "triggers": [],
-        "checks": [],
+        "triggered": true,
+        "triggers": [
+          "The score 0.79 is within 0.05 of the line at 0.8."
+        ],
+        "checks": [
+          "The first-pass evidence, re-read against the triggers"
+        ],
         "findings": [],
-        "resolution": null
+        "resolution": "uncertain"
       },
       "model_version": "347ce44b246cad39"
     },

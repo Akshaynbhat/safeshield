@@ -29,7 +29,7 @@ from backend.text.url_model import (
     score_url,
 )
 
-MODEL_CAP, HIGH_FLOOR, MODERATE_TOP, MODERATE_FLOOR = 0.75, 0.6, 0.59, 0.3
+MODEL_CAP, HIGH_FLOOR, MODERATE_TOP, MODERATE_FLOOR = 0.79, 0.6, 0.59, 0.3
 
 
 @dataclass(frozen=True)
@@ -47,11 +47,15 @@ class Address:
 
     @property
     def risk(self) -> float:
-        """What the model adds to the link risk: nothing, Moderate, or High. Never Critical from an address alone."""
-        if self.counts:
-            return min(MODEL_CAP, max(HIGH_FLOOR, self.score or 0.0))
+        """What the model adds to the link risk: nothing, Moderate (0.30-0.59) or High (0.60-0.79), placed in the band by how
+        far the score is past its line. Never Critical from the model alone (risk._link needs a strong rule to agree)."""
+        from src.url_detection.fusion import in_band
+
+        if self.counts and self.line is not None:
+            return in_band(self.score or 0.0, self.line, 1.0, HIGH_FLOOR, MODEL_CAP)
         if self.score is not None and self.lower_line is not None and self.score >= self.lower_line:
-            return min(MODERATE_TOP, max(MODERATE_FLOOR, self.score))
+            top = self.line if self.line is not None else 1.0
+            return in_band(min(self.score, top), self.lower_line, top, MODERATE_FLOOR, MODERATE_TOP)
         return 0.0
 
 

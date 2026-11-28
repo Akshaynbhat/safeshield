@@ -8,8 +8,8 @@
   },
   "response_status": 200,
   "response": {
-    "case_id": "40b1bbdf-c335-4c3d-babb-12482f1f43ed",
-    "created_at": "2026-11-28T20:29:48.070058Z",
+    "case_id": "b459e415-98cc-4ed9-b65a-edfede0ab592",
+    "created_at": "2026-11-28T22:57:16.936045Z",
     "overall_risk": "low",
     "summary": "Measured signals suggest low risk. This is a triage signal, not a factual verdict.",
     "modules": {
@@ -179,7 +179,7 @@
         "The model weighs 'for sending' as typical of phishing."
       ],
       "indicators": [],
-      "model_version": "email-tfidf-svm-2026.11.29",
+      "model_version": "email-tfidf-svm-private-2026.11.29",
       "uncertainty": [
         "The score reads the message text only. It can't see whether links are live, what the pages ask for, or who really sent it.",
         "Trained on public corpora: phishing from 2004-2025, legitimate mail mostly from 1999-2003 offices and mailing lists. Modern newsletters and non-English mail are under-represented, so they may score higher than they should.",
@@ -318,8 +318,12 @@
         "Not measured on labelled data, so never scored."
       ],
       "usage": null,
-      "latency_ms": 14,
-      "scored": false
+      "latency_ms": 0,
+      "scored": false,
+      "verdict": null,
+      "verdict_confidence": null,
+      "verdict_reason": null,
+      "examples": []
     },
     "final_assessment": {
       "classification": "likely_safe",

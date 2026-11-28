@@ -8,8 +8,8 @@
   },
   "response_status": 200,
   "response": {
-    "case_id": "1b6ab9f2-de87-477b-b7da-4dae0e825d59",
-    "created_at": "2026-11-28T20:29:48.589271Z",
+    "case_id": "791fab05-6473-429d-8aed-7f1c265d4a39",
+    "created_at": "2026-11-28T22:57:17.452030Z",
     "overall_risk": "critical",
     "summary": "Measured signals suggest critical risk. This is a triage signal, not a factual verdict.",
     "modules": {
@@ -314,7 +314,7 @@
       "model_score": 0.9875190756312329,
       "url_model_score": 0.9937606177619793,
       "url_model_counts": true,
-      "url_model_risk": 0.75,
+      "url_model_risk": 0.7663,
       "host_kind": "ordinary",
       "host_operator": null,
       "address_unjudgeable": false,
@@ -364,7 +364,7 @@
           "The score reads the address only: it can't see the page, who sent the link, or whether it is still live."
         ],
         "reason": null,
-        "link_risk": 0.75,
+        "link_risk": 0.79,
         "counted": true,
         "note": "Counted in the link risk."
       }
@@ -377,16 +377,16 @@
       "evidence": [
         "The model weighs 'account' as typical of phishing.",
         "The model weighs 'your' as typical of phishing.",
-        "The model weighs 'your account' as typical of phishing.",
         "The model weighs 'verify' as typical of phishing.",
-        "The model weighs 'security' as typical of phishing."
+        "The model weighs 'security' as typical of phishing.",
+        "The model weighs 'dear' as typical of phishing."
       ],
       "indicators": [
         "Replies go to a different domain from the sender's.",
         "It opens with a generic greeting instead of your name.",
         "It asks for account or sign-in details under time pressure."
       ],
-      "model_version": "email-tfidf-svm-2026.11.29",
+      "model_version": "email-tfidf-svm-private-2026.11.29",
       "uncertainty": [
         "The score reads the message text only. It can't see whether links are live, what the pages ask for, or who really sent it.",
         "Trained on public corpora: phishing from 2004-2025, legitimate mail mostly from 1999-2003 offices and mailing lists. Modern newsletters and non-English mail are under-represented, so they may score higher than they should.",
@@ -403,7 +403,7 @@
     "unified_risk": {
       "level": "critical",
       "score": 0.999,
-      "trust_score": 0.07,
+      "trust_score": 0.06,
       "trust_note": "At most 50, because no check here can show that content is genuine.",
       "reason": null,
       "components": [
@@ -431,7 +431,7 @@
           "status": "complete",
           "counted": true,
           "blocks_low": false,
-          "score": 0.75,
+          "score": 0.79,
           "weight": 1.0,
           "evidence": [
             "The URL model scored this address 99.4 out of 100, set for ordinary domains. It was calibrated where half the links are phishing, so it isn't the chance that this one is.",
@@ -485,7 +485,7 @@
           "score": null,
           "weight": 0.0,
           "evidence": [
-            "The email model (email-tfidf-svm-2026.11.29) read this as phishing: 100 out of 100.",
+            "The email model (email-tfidf-svm-private-2026.11.29) read this as phishing: 100 out of 100.",
             "Replies go to a different domain from the sender's.",
             "It opens with a generic greeting instead of your name.",
             "It asks for account or sign-in details under time pressure."
@@ -569,7 +569,11 @@
       ],
       "usage": null,
       "latency_ms": 0,
-      "scored": false
+      "scored": false,
+      "verdict": null,
+      "verdict_confidence": null,
+      "verdict_reason": null,
+      "examples": []
     },
     "final_assessment": {
       "classification": "potentially_fraudulent",

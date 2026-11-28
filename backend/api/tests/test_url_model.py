@@ -47,9 +47,16 @@ def test_lines_come_from_the_results_files():
     assert 0.05 <= url_model.popular_count_line() < 1
 
 
-@pytest.mark.parametrize(("score", "risk"), [(0.2, 0.0), (0.44, 0.0), (0.5, 0.5), (0.61, 0.61), (0.99, 0.75)])
+# Line 0.6 (High) and 0.45 (Moderate). Since 29 November 2026 the figure is placed in its band by how far the score is past
+# the line (fusion.in_band): High 0.60-0.79, Moderate 0.30-0.59. The level reached is as before; a model alone never Critical.
+@pytest.mark.parametrize(("score", "risk"), [(0.2, 0.0), (0.44, 0.0), (0.45, 0.30), (0.5, 0.3967), (0.6, 0.60), (0.61, 0.6048), (0.99, 0.7853), (1.0, 0.79)])
 def test_the_model_adds_moderate_then_high_and_never_critical(score, risk):
-    assert Address(HostKind(ORDINARY), score, 0.6, False, 0.45).risk == pytest.approx(risk)
+    assert Address(HostKind(ORDINARY), score, 0.6, False, 0.45).risk == pytest.approx(risk, abs=1e-4)
+
+
+def test_a_higher_model_score_never_reads_lower():
+    risks = [Address(HostKind(ORDINARY), score / 100, 0.6, False, 0.45).risk for score in range(101)]
+    assert risks == sorted(risks) and max(risks) <= 0.79
 
 
 def test_a_login_path_barely_moves_the_score():
@@ -91,7 +98,7 @@ def test_a_popular_domain_is_still_scored(monkeypatch):
     """Popularity lowers what a score means. It doesn't exempt the domain."""
     monkeypatch.setattr(address_module, "popular_score", lambda url: 0.995)
     component = _component("https://www.snapdeal.com/some/page")
-    assert component.score == pytest.approx(0.75)
+    assert 0.6 <= component.score <= 0.79  # High, placed by how far 0.995 is past the popular line
     assert any("popular domains" in line for line in component.evidence)
 
 

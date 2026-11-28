@@ -40,7 +40,7 @@ it is pure Python and NumPy (`src/url_detection/inference.py`), with the weights
 | | |
 |---|---|
 | Weights | `models/url_detection/url-charlr-2026.11.28/model.npz` (5.35 MB). Not in git: on GitHub Release `url-charlr-2026.11.28`, fetched by `python -m src.download_models` |
-| How the app uses it | `src/url_detection/fusion.py`: the larger of the older and new risks. The older model decides on popular and vetted domains and shared platforms. Short links can't be judged. An address alone is at most 0.75 |
+| How the app uses it | `src/url_detection/fusion.py`: the larger of the older and new risks. The older model decides on popular and vetted domains and shared platforms. Short links can't be judged. A model's figure is placed within its level by how far it is past its line (High 0.60–0.79, Moderate 0.30–0.59). An address reads Critical (0.88–0.94) only when a strong lookalike or bait-domain rule and a URL model at High agree: 0 of 75,741 genuine validation links met both (`reports/url_pipeline/strong_link_validation.json`) |
 | Test split, app link risk at High | Recall 38.5% → 56.4%, false positives 0.42% → 0.89% (`reports/url_pipeline/independent_evaluation.md`) |
 | Test split, Moderate or above | Recall 49.0% → 66.8%, false positives 1.21% → 2.14% |
 | Known faults | Short, bare, unfamiliar domains (most false alarms). Hosting services that give out random subdomains. On its own it flags real sign-in pages of popular sites, which is why the older model decides there (`reports/url_pipeline/error_analysis.md`) |

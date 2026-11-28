@@ -8,8 +8,8 @@
   },
   "response_status": 200,
   "response": {
-    "case_id": "a5df8f36-2ab5-4ec6-91f5-6052903e18e2",
-    "created_at": "2026-11-28T20:29:49.218642Z",
+    "case_id": "0eefee8d-bcee-43da-a7e3-fc8914025bbd",
+    "created_at": "2026-11-28T22:57:18.080520Z",
     "overall_risk": "inconclusive",
     "summary": "Inconclusive. No measured check reached a result. This is a triage signal, not a factual verdict.",
     "modules": {

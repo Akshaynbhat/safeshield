@@ -32,6 +32,9 @@ class UrlVerdict:
     model_version: str | None = None
     uncertainty: list[str] = field(default_factory=list)
     reason: str | None = None
+    # The lines this score was read against (popular-domain lines for popular hosts), so the app can place it in its band.
+    high_line: float | None = None
+    moderate_line: float | None = None
 
 
 class UrlClassifier:
@@ -71,6 +74,7 @@ class UrlClassifier:
         return UrlVerdict(
             "complete", prediction, round(probability, 4), round(margin, 4), confidence, level,
             self._evidence(key, vector, features), {name: features[name] for name in _SHOWN}, self.version, _uncertainty(features, len(vector), popular),
+            high_line=high, moderate_line=moderate,
         )
 
     def _evidence(self, key: str, vector: dict[int, float], features: dict[str, float]) -> list[str]:

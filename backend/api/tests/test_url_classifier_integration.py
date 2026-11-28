@@ -46,7 +46,7 @@ def test_a_high_verdict_on_an_ordinary_domain_raises_the_link_to_high_but_never_
     fake(monkeypatch)
     body = analyse(ORDINARY)
     verdict = body["link_analysis"]["url_classifier"]
-    assert verdict["counted"] and 0.6 <= verdict["link_risk"] <= 0.75 and verdict["model_version"] == "test-version"
+    assert verdict["counted"] and 0.6 <= verdict["link_risk"] <= 0.79 and verdict["model_version"] == "test-version"  # a model alone stays below Critical
     component = link_component(body)
     assert component["score"] >= 0.6 and any("dedicated URL model" in line for line in component["evidence"])
     assert body["overall_risk"] in ("high", "critical")
@@ -112,3 +112,29 @@ def test_the_real_model_when_it_is_on_this_machine():
     assert verdict["evidence"] and verdict["features"]["subdomain_count"] >= 2 and verdict["model_version"] == model.version
     genuine = analyse("https://pytorch.github.io/vision/stable/index.html")
     assert not genuine["link_analysis"]["url_classifier"]["counted"]
+
+
+# --- Two independent kinds of evidence (29 November 2026) ----------------------------------------------------------------
+
+
+def test_a_lookalike_that_a_model_also_flags_reads_critical_with_a_combined_score(monkeypatch):
+    fake(monkeypatch)
+    body = analyse(ORDINARY)
+    component = link_component(body)
+    assert any(sign["strength"] == "strong" and sign["sign"].startswith("lookalike_") for sign in body["link_analysis"]["signs"])
+    assert 0.88 <= component["score"] <= 0.94 and any("agree" in line for line in component["evidence"])
+    assert body["overall_risk"] == "critical"
+
+
+def test_a_link_only_a_model_flags_stays_high_with_a_real_figure(monkeypatch):
+    fake(monkeypatch)
+    body = analyse("http://kitchen-garden-supplies.example/shop/item")
+    component = link_component(body)
+    assert not any(sign["strength"] == "strong" for sign in body["link_analysis"]["signs"])
+    assert 0.6 <= component["score"] <= 0.79 and body["overall_risk"] == "high"
+
+
+def test_a_popular_domain_gets_no_agreement_bonus(monkeypatch):
+    fake(monkeypatch)
+    body = analyse("https://www.paypal.com/signin")
+    assert link_component(body)["score"] < 0.8 and body["overall_risk"] != "critical"

@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-28T20:29:50+00:00",
+  "at": "2026-11-28T22:57:28+00:00",
   "api": "http://127.0.0.1:8011",
   "model_version": "url-charlr-2026.11.28",
   "weights_sha256_checked_at_load": true,
@@ -13,10 +13,10 @@
       "api_score": 1.0,
       "api_level": "high",
       "counted": true,
-      "link_risk": 0.75,
+      "link_risk": 0.79,
       "note": "Counted in the link risk.",
-      "link_component_score": 0.75,
-      "overall_risk": "high",
+      "link_component_score": 0.937,
+      "overall_risk": "critical",
       "classification": "potentially_fraudulent",
       "checks": {
         "http_200": true,
@@ -27,7 +27,7 @@
         "has_evidence": true,
         "fusion_as_expected": true,
         "link_component_carries_it": true,
-        "never_critical_from_address_alone": true
+        "critical_only_when_a_rule_and_a_model_agree": true
       }
     },
     {
@@ -39,9 +39,9 @@
       "api_score": 0.9988,
       "api_level": "high",
       "counted": true,
-      "link_risk": 0.75,
+      "link_risk": 0.7877,
       "note": "Counted in the link risk.",
-      "link_component_score": 0.75,
+      "link_component_score": 0.7877,
       "overall_risk": "high",
       "classification": "potentially_fraudulent",
       "checks": {
@@ -53,7 +53,7 @@
         "has_evidence": true,
         "fusion_as_expected": true,
         "link_component_carries_it": true,
-        "never_critical_from_address_alone": true
+        "critical_only_when_a_rule_and_a_model_agree": true
       }
     },
     {
@@ -65,10 +65,10 @@
       "api_score": 0.9998,
       "api_level": "high",
       "counted": true,
-      "link_risk": 0.75,
+      "link_risk": 0.7896,
       "note": "Counted in the link risk.",
-      "link_component_score": 0.75,
-      "overall_risk": "high",
+      "link_component_score": 0.937,
+      "overall_risk": "critical",
       "classification": "potentially_fraudulent",
       "checks": {
         "http_200": true,
@@ -79,7 +79,7 @@
         "has_evidence": true,
         "fusion_as_expected": true,
         "link_component_carries_it": true,
-        "never_critical_from_address_alone": true
+        "critical_only_when_a_rule_and_a_model_agree": true
       }
     },
     {
@@ -91,10 +91,10 @@
       "api_score": 0.9989,
       "api_level": "high",
       "counted": true,
-      "link_risk": 0.75,
+      "link_risk": 0.7878,
       "note": "Counted in the link risk.",
-      "link_component_score": 0.75,
-      "overall_risk": "high",
+      "link_component_score": 0.936,
+      "overall_risk": "critical",
       "classification": "potentially_fraudulent",
       "checks": {
         "http_200": true,
@@ -105,7 +105,7 @@
         "has_evidence": true,
         "fusion_as_expected": true,
         "link_component_carries_it": true,
-        "never_critical_from_address_alone": true
+        "critical_only_when_a_rule_and_a_model_agree": true
       }
     },
     {
@@ -131,7 +131,7 @@
         "has_evidence": true,
         "fusion_as_expected": true,
         "link_component_carries_it": true,
-        "never_critical_from_address_alone": true
+        "critical_only_when_a_rule_and_a_model_agree": true
       }
     },
     {
@@ -157,7 +157,7 @@
         "has_evidence": true,
         "fusion_as_expected": true,
         "link_component_carries_it": true,
-        "never_critical_from_address_alone": true
+        "critical_only_when_a_rule_and_a_model_agree": true
       }
     },
     {
@@ -183,7 +183,7 @@
         "has_evidence": true,
         "fusion_as_expected": true,
         "link_component_carries_it": true,
-        "never_critical_from_address_alone": true
+        "critical_only_when_a_rule_and_a_model_agree": true
       }
     },
     {
@@ -209,12 +209,12 @@
         "has_evidence": true,
         "fusion_as_expected": true,
         "link_component_carries_it": true,
-        "never_critical_from_address_alone": true
+        "critical_only_when_a_rule_and_a_model_agree": true
       }
     }
   ],
   "plain_text_rejected": true,
   "failures": [],
   "passed": true,
-  "seconds": 0.9
+  "seconds": 0.8
 }

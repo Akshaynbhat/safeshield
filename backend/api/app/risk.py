@@ -225,6 +225,21 @@ def _link(analysis: LinkAnalysis | None, url: ModuleResult | None, weights: Mapp
             f"The dedicated URL model ({classifier.model_version}) rated this address {(classifier.risk_score or 0) * 100:.1f} out of 100"
             f" ({classifier.prediction}). " + " ".join(classifier.evidence[:2])
         )
+    # Two independent kinds of evidence agreeing (29 November 2026): a strong address rule (a lookalike of a listed brand, or
+    # a domain built from bait words) and a URL model at its High line. On the URL validation split 0 of 75,741 genuine
+    # links met both (reports/url_pipeline/strong_link_validation.json), so together they may read Critical. The figure
+    # combines the two: 1 - (1 - rule) * (1 - model), 0.88 to 0.94, below a threat-list hit.
+    strong_address = any(item.strength == "strong" and (item.sign.startswith("lookalike_") or item.sign == "bait_domain") for item in analysis.signs)
+    model_high = max(
+        analysis.url_model_risk if analysis.url_model_counts and not owned else 0.0,
+        classifier.link_risk if classifier is not None and classifier.counted and not owned else 0.0,
+    )
+    if strong_address and model_high >= _HIGH_FLOOR and not owned:
+        agreed = round(1 - (1 - _STRONG) * (1 - model_high), 3)
+        if agreed > score:
+            score = agreed
+            evidence.append(f"A strong address rule and a URL model agree ({_STRONG * 100:.0f} and {model_high * 100:.0f} out of 100, two independent checks), "
+                            f"so together they count {agreed * 100:.0f}. On validation data no genuine link met both.")
     if analysis.url_model_score is None and analysis.model_score is not None and analysis.model_score >= LINK_MODEL_LINE and not analysis.lookalike.owned_by:
         score = max(score, _WEAK)
         evidence.append(f"The link model scored this host {analysis.model_score * 100:.2f} out of 100, above its line of {LINK_MODEL_LINE * 100:.0f}.")

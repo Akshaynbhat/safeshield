@@ -29,7 +29,7 @@ classifier's reading. It is `null` when models are off.
 | `risk_score` | Calibrated 0–1 on data where half the URLs are malicious. It isn't the chance that this link is |
 | `confidence`, `level`, `evidence`, `features`, `uncertainty` | How sure, which line it crossed, the address parts that moved it, structural facts, what it can't see |
 | `model_version` | For example `url-charlr-2026.11.28` |
-| `counted`, `link_risk`, `note` | Whether the app counted it, the link risk it added (0.3–0.75, never Critical alone), and why not when it didn't. On popular and vetted domains and shared platforms the older model decides, and short links can't be judged |
+| `counted`, `link_risk`, `note` | Whether the app counted it, the link risk it added (Moderate 0.30–0.59 or High 0.60–0.79, placed by how far the score is past its line; never Critical alone), and why not when it didn't. On popular and vetted domains and shared platforms the older model decides, and short links can't be judged |
 
 The unified risk's `link` component takes the larger of the older risk and `link_risk`, and says so in its evidence. The
 weights aren't in the repository: without them `status` is `unavailable` and the app behaves as before. Measured results

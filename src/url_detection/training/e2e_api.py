@@ -71,14 +71,15 @@ def main() -> None:
             "same_score_as_fresh_process": local.risk_score is not None and verdict.get("risk_score") is not None and abs(verdict["risk_score"] - local.risk_score) < 1e-6,
             "same_level": verdict.get("level") == local.level,
             "has_evidence": bool(verdict.get("evidence")),
-            "fusion_as_expected": {"counted": verdict.get("counted") is True and 0.3 <= (verdict.get("link_risk") or 0) <= 0.75,
+            "fusion_as_expected": {"counted": verdict.get("counted") is True and 0.3 <= (verdict.get("link_risk") or 0) <= 0.79,
                                    "either": True,
                                    "not_counted_popular": verdict.get("counted") is False and "popular" in (verdict.get("note") or ""),
                                    "not_counted_platform": verdict.get("counted") is False,
                                    "not_counted_short_link": verdict.get("counted") is False and "short link" in (verdict.get("note") or "")}[expect],
             "link_component_carries_it": (not verdict.get("counted")) or ((link.get("score") or 0) >= (verdict.get("link_risk") or 0)
                                                                          and any("dedicated URL model" in line for line in link.get("evidence", []))),
-            "never_critical_from_address_alone": body.get("overall_risk") != "critical",
+            # Since 29 November 2026 an address may read Critical only when a strong address rule and a URL model agree.
+            "critical_only_when_a_rule_and_a_model_agree": body.get("overall_risk") != "critical" or any("agree" in line for line in link.get("evidence", [])),
         }
         row = {"case": index, "url": url, "expect": expect, "local_score": local.risk_score, "local_level": local.level,
                "api_score": verdict.get("risk_score"), "api_level": verdict.get("level"), "counted": verdict.get("counted"),

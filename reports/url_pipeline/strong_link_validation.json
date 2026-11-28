@@ -1,0 +1,51 @@
+{
+  "validation_urls": 158762,
+  "genuine": 75741,
+  "malicious": 83021,
+  "rules": {
+    "strong_rule_alone": {
+      "genuine_flagged": 16,
+      "genuine_rate": 0.000211,
+      "malicious_caught": 153,
+      "malicious_rate": 0.0018
+    },
+    "either_model_high_alone (today's High)": {
+      "genuine_flagged": 744,
+      "genuine_rate": 0.009823,
+      "malicious_caught": 48344,
+      "malicious_rate": 0.5823
+    },
+    "strong_rule_and_either_model_high": {
+      "genuine_flagged": 0,
+      "genuine_rate": 0.0,
+      "malicious_caught": 129,
+      "malicious_rate": 0.0016
+    },
+    "both_url_models_high": {
+      "genuine_flagged": 59,
+      "genuine_rate": 0.000779,
+      "malicious_caught": 26125,
+      "malicious_rate": 0.3147
+    },
+    "strong_rule_and_both_models_high": {
+      "genuine_flagged": 0,
+      "genuine_rate": 0.0,
+      "malicious_caught": 100,
+      "malicious_rate": 0.0012
+    }
+  },
+  "genuine_hits_by_host_kind": {
+    "strong_rule_alone": {
+      "popular": 5,
+      "ordinary": 11
+    },
+    "either_model_high_alone (today's High)": {
+      "ordinary": 734,
+      "popular": 10
+    },
+    "both_url_models_high": {
+      "ordinary": 59
+    }
+  },
+  "seconds": 584
+}
