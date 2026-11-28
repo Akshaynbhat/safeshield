@@ -13,7 +13,7 @@ This prototype was extracted from the text and URL parts of an earlier project, 
 | Asked | State |
 |---|---|
 | SMS and URL analysis | Built |
-| Email analysis | Partial: pasted text only |
+| Email analysis | Built: a pasted email or `.eml` text goes through the scam checks and the email model (shown with the result, not scored) |
 | Safe / Suspicious / Potentially Fraudulent | Built: Likely safe, Suspicious, Potentially fraudulent, plus Inconclusive, beside the level |
 | Suspicious phrases and URL indicators | Built |
 | Explainable risk score | Built |
@@ -71,6 +71,14 @@ Read [docs/EVALUATION.md](docs/EVALUATION.md) and [docs/DATASETS.md](docs/DATASE
 | URL model, host model, popular-domain list, score weights | Yes | `backend/text/` |
 | Trained message model (475 MB) | **No** | `local_data/models/` |
 | Downloaded datasets, folds, annotation sheets | **No** | `local_data/` |
+| Dedicated URL classifier weights, `model.npz` (5.4 MB) | **No**: [GitHub Release `url-charlr-2026.11.28`](https://github.com/bhuvanbapat/SafeShield/releases/tag/url-charlr-2026.11.28) | `models/url_detection/url-charlr-2026.11.28/` |
+| Email and website HTML model weights | **No**: rebuild with `reports/email_pipeline/EMAIL_MODEL_REPORT.md` and `reports/html_pipeline/HTML_MODEL_REPORT.md` | `models/email_detection/`, `models/html_detection/` |
+
+**URL classifier weights:** download `model.npz` from the release above and put it in `models/url_detection/url-charlr-2026.11.28/`, next to its `metadata.json`. Its SHA-256 must be `cc8923adfb8850fc374bce2bd30e194d1b9d91a5d20dffae551433a8343c71cd` (`weights_sha256` in that `metadata.json`). The app checks it on load; without it, the classifier reads `unavailable` and the older URL model is used. The release notes carry the training data licences and attributions (CC0, MIT, Apache-2.0, CC BY 4.0, PhishTank).
+
+```powershell
+gh release download url-charlr-2026.11.28 --repo bhuvanbapat/SafeShield --pattern model.npz --dir models/url_detection/url-charlr-2026.11.28
+```
 
 `local_data/` exists only on the machine this project was created on. **Back it up**: without the model the app falls back
 to a weaker public one. [docs/ORIGIN.md](docs/ORIGIN.md) lists the hashes.
