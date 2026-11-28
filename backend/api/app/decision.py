@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import logging
 import re
+from typing import Any
 
 from backend.api.app.models import (
     Classification,
@@ -175,6 +176,7 @@ def assess(
     model_version: str | None = None,
     examples: list | None = None,
     link_alone: bool = False,
+    sender: Any = None,
 ) -> tuple[FinalAssessment, ContextualAnalysis | None]:
     """``examples`` are administrator-verified samples like the message (contextual.Example), for the language model.
     ``link_alone`` is True when a link was submitted with no message text."""
@@ -227,7 +229,7 @@ def assess(
         secondary=secondary,
         model_version=model_version,
     )
-    return apply_model_verdict(final, context, link, link_alone=link_alone), context
+    return apply_model_verdict(final, context, link, link_alone=link_alone, clean=clean_sender(sender, scam, link, unified)), context
 
 
 def _evidence(scam: ScamAnalysis | None, link: LinkAnalysis | None, context: ContextualAnalysis | None) -> list[str]:
@@ -331,6 +333,31 @@ def apply_verified(final: FinalAssessment, found, link: LinkAnalysis | None) -> 
                     f"An administrator verified {how} on {date}, and that decides this result.")
 
 
+# With a confirmed sender and nothing found, the model may lower Suspicious to Low at this confidence (see clean_sender).
+CLEAN_SENDER_CONFIDENCE = 0.9
+
+
+def clean_sender(sender: Any, scam: ScamAnalysis | None, link: LinkAnalysis | None, unified: UnifiedRisk) -> str | None:
+    """Why an email may stand in for a verified example when the AI wants to lower it, or None.
+
+    Added 29 November 2026 for genuine marketing mail (an Internshala listing read Suspicious 55 on its wording alone,
+    with the AI 95% sure it was safe). It holds only when: the receiving mail server confirmed the sending domain (DMARC
+    or DKIM aligned), the domain doesn't imitate anyone, no scam or link warning sign was found, and the only measured
+    check that raised it is the wording model. A scammer with a domain of their own can pass all of this, so it lowers
+    Suspicious to Low only, never High, and only with nothing asked or linked to act on.
+    """
+    if sender is None or not getattr(sender, "authenticated", False) or getattr(sender, "status", "") not in ("ordinary", "verified"):
+        return None
+    if scam is not None and any(sign.strength != "context" for sign in scam.signs):
+        return None
+    if _link_warning(link):
+        return None
+    raised = [item for item in unified.components if (item.counted and (item.score or 0.0) >= 0.3) or (item.name != "language" and item.evidence and item.blocks_low)]
+    if any(item.name != "scam" for item in raised):
+        return None
+    return f"the mail server confirmed {sender.domain} sent it, and no warning sign, link or request was found"
+
+
 def _link_warning(link: LinkAnalysis | None) -> bool:
     """Whether a measured link check found something: a warning sign (not mere context), a threat-list hit, or a URL model
     that counted."""
@@ -341,7 +368,9 @@ def _link_warning(link: LinkAnalysis | None) -> bool:
             or (classifier is not None and classifier.counted))
 
 
-def apply_model_verdict(final: FinalAssessment, context: ContextualAnalysis | None, link: LinkAnalysis | None, *, link_alone: bool = False) -> FinalAssessment:
+def apply_model_verdict(
+    final: FinalAssessment, context: ContextualAnalysis | None, link: LinkAnalysis | None, *, link_alone: bool = False, clean: str | None = None
+) -> FinalAssessment:
     """The language model's verdict, read with the verified examples it was given. It may add caution freely, at
     RAISE_CONFIDENCE, up to High (Critical is left to the measured checks and threat lists). It may lower a level by one
     step only at LOWER_CONFIDENCE, when verified examples at SUPPORT_SIMILARITY or more agree, never below a threat-list
@@ -368,15 +397,21 @@ def apply_model_verdict(final: FinalAssessment, context: ContextualAnalysis | No
         return _relabel(final, wanted, _band_score(final.risk_score, wanted), step, f"The contextual AI raised it: {context.verdict_reason or seen}.")
     if _rank(wanted) == _rank(now) or now is RiskLevel.INCONCLUSIVE:
         return final.model_copy(update={"steps": [*final.steps, DecisionStep(stage="Contextual AI", outcome=f"{seen}, which agrees with the level.")]})
+    # A confirmed sender with nothing found stands in for a verified example: Suspicious to Low only, at higher confidence.
+    vouched = (bool(clean) and now is RiskLevel.MODERATE and confidence >= CLEAN_SENDER_CONFIDENCE
+               and not context.suspicious_indicators and not _requests(context))
     blocked = (
         "the link is on a public threat list" if link is not None and link.threat_lists.listed
         else "a Critical result is left to the measured checks" if now is RiskLevel.CRITICAL
         else f"it is {confidence:.0%} confident and lowering needs {LOWER_CONFIDENCE:.0%}" if confidence < LOWER_CONFIDENCE
-        else "no close administrator-verified example agrees" if not support
+        else "no close administrator-verified example agrees" if not support and not vouched
         else None
     )
     if blocked:
         return final.model_copy(update={"steps": [*final.steps, DecisionStep(stage="Contextual AI", outcome=f"{seen}. The level stays, as {blocked}.")]})
     lower = _ORDER[_rank(now) - 1]
     step = DecisionStep(stage="Contextual AI", outcome=f"{seen}, so the level goes down one step to {lower.value}.", changed_level=True)
+    if not support:
+        step = DecisionStep(stage="Contextual AI", outcome=f"{seen}, and {clean}, so the level goes down one step to {lower.value}.", changed_level=True)
+        return _relabel(final, lower, _band_score(final.risk_score, lower), step, f"The contextual AI lowered it, as {clean}: {context.verdict_reason or seen}.")
     return _relabel(final, lower, _band_score(final.risk_score, lower), step, f"The contextual AI, backed by verified examples, lowered it: {context.verdict_reason or seen}.")

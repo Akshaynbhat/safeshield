@@ -402,7 +402,7 @@ def _store_case(
     final, contextual_analysis = decision.assess(
         reading or None, scam_analysis, link_analysis, unified, contextual_analysis,
         outside_allowed=search_web and not _replay_mode(), model_version=pipeline.get("model_version") or pipeline.get("model_label"),
-        examples=examples, link_alone=bool(url_kept) and not context_text.strip(),
+        examples=examples, link_alone=bool(url_kept) and not context_text.strip(), sender=sender_check,
     )
     final = decision.apply_verified(final, memory.lookup(input_hash(context_text or None, url_kept), masked), link_analysis)
     risk = final.risk_level
