@@ -1,59 +1,62 @@
-# TrustFeed dashboard design
+# SafeShield design system: "Checked and stamped", poster edition
 
-## Character
+Every check comes back stamped, laid out like an Indian event poster: cream paper, black ink, a bold red, and mustard
+yellow. Type is heavy and wide, and cards have hard 4–8px black offset shadows. Everything you can click answers
+the pointer: buttons lift on hover and press in when clicked, cards rise, the stamp lands on arrival, the score counts
+up, and detail rows slide open.
 
-A forensic blacklight desk. Evidence fluoresces under the lamp, and anything not known stays dark and dashed. The honesty rules in `AGENT_COORDINATION.md` are the visual language, so a reader can tell what kind of information they're looking at before reading it.
-
-## The memorable thing
-
-The spread replay. Accounts light up as they join, against a time bar where sharp pink spikes show flagged groups and a flat trickle shows other posts. It opens the home page and fills the Spread tab, and it always runs on real API data. Keep everything around it quiet.
-
-## Tokens
-
-The custom properties at the top of `src/styles.css` are the source of truth. Don't add near-duplicate colours.
+## Colour (src/styles.css `:root`)
 
 | Token | Value | Use |
-| --- | --- | --- |
-| `--ink`, `--ink-2`, `--ink-3` | `#17123a`, `#1f1949`, `#2b2460` | Page, raised surface, hover and empty tracks |
-| `--paper`, `--soft` | `#f3f0ff`, `#c0b9e6` | Main and secondary text |
-| `--uv` | `#eef25a` | Primary action, selected tab, marked words, synthetic tape, focus ring |
-| `--flag` | `#ff4f8b` | Flagged group, concerns |
-| `--cyan` | `#6fe7ff` | Observed evidence, links, mentioned accounts |
-| `--low` to `--inconclusive` | see the file | The five risk levels |
+|---|---|---|
+| `--ground` / `--sheet` | #f6eddd / #fffaf0 | Cream page / card paper |
+| `--ink` | #1d1b1a | Text, borders, hard shadows, header |
+| `--red` | #c8302a | Primary action, danger, the brand shield |
+| `--saffron` | #f2b134 | Highlights, the current nav item, stripes |
+| `--safe` | #2b7448 | Likely safe, Low |
+| `--caution` / `--caution-fill` | #7d5200 / #f2b134 | Suspicious, Medium |
+| `--danger` / `--critical` | #c8302a / #8f1d17 | High / Critical |
+| `--unclear` | #5d5a55 | Can't tell yet (always dashed) |
 
-**Type:** Big Shoulders Display for headings and the verdict word, Atkinson Hyperlegible Next for reading, and Atkinson Hyperlegible Mono only for hashes, case ids and account handles. All three are bundled through `@fontsource-variable`, so the demo needs no internet.
+A level is always named in words next to its colour. Colour never carries it alone.
 
-## Visual rules
+## Type
 
-| Meaning | How it looks | Where |
-| --- | --- | --- |
-| Observed | Solid cyan square and bullets | Evidence, pages found, posts |
-| Estimate | Yellow hatching | Every score meter |
-| Not known | Dashed outline with nothing inside | `No score`, checks not run, undated events, platforms not connected |
-| Synthetic or replay | Yellow and indigo hazard tape | Top of the case, spread stage, source search, action packet, home graph |
-| Risk | Verdict word, huge | Inconclusive is outlined, never filled, because it isn't a finding |
-| Account role | Colour and shape | Earliest found has a ring and mentioned accounts are diamonds, so role doesn't rest on colour alone |
+- Display: **Archivo Variable** at weight 900. Poster headings run wide (110–118% width) and in uppercase. The postmark lettering is condensed to 62%.
+- Reading: **Atkinson Hyperlegible Next**. Body text is 17px with a line height of 1.6.
+- Mono: **Atkinson Hyperlegible Mono**, for hosts, IDs and submitted text.
 
-A real `0.00` draws an empty solid track and a null draws a dashed one. They must never look the same.
+## Shape
 
-## Layout
+- Corners are 4px, with 2–3px black borders and hard offset shadows.
+- Black-and-yellow hazard stripes close the hero and the result band.
+- There are no accent bars on rounded boxes.
+- All motion is off under prefers-reduced-motion.
 
-- A sticky top bar, then full-width bands. Reports aren't split into identical cards.
-- A case reads top to bottom: tape, verdict, one strip with a column per separate question, then tabs.
-- Spread is full width and sized so the graph, controls and time bar fit on one screen when presenting.
-- Below 1000 px, columns stack. Below 680 px, the top bar wraps and nothing scrolls sideways except wide tables.
+## The result page (src/case/CaseFile.tsx, ResultSheet.tsx)
 
-## Motion
+1. **The sheet.** It carries:
+   - the postmark stamp (SVG, decorative, `aria-hidden`)
+   - the verdict heading in the tone colour
+   - the score as `NN / 100` with a level pill
+   - a four-band scale on the app's own cut-offs (30 / 60 / 80)
+   - at most 3 reasons, and a tinted "What to do" box
+2. **Warning signs, always shown.** "Suspicious words" quotes the phrases from the message. "Link signs" shows the host and what is wrong with it.
+3. **The caveat line:** it's an automated signal, not proof.
+4. **More details.** These are labelled rows, closed by default, that show or hide (with `aria-expanded`):
+   - How we reached this score
+   - What the AI read in it
+   - What each check found
+   - Message and link in detail
+   - Technical summary
+   - Full report
 
-Only the home replay starts by itself, and it plays once. Everything else answers an action: a flash when an account joins, a scan line while an image is checked. Reduced motion jumps the replay to its end and removes the flashes and scan line.
+   A row named in the address (`#/case/<id>/<section>`) opens itself. Printing opens all of them.
+5. **Actions and feedback last.**
 
-## Interaction ownership
+## Components
 
-- Select/Listbox: native. `ActionTab` uses the browser-owned HTML select popup for the action-packet audience.
-
-## Do not drift
-
-- No gradients as decoration, shadows under cards, or new fonts.
-- Don't make a disabled integration look live.
-- Don't call the earliest account the source, or a review signal proof.
-- Don't load images from `image_url` in results. They're untrusted, and fetching them would tell the host who is looking.
+- `.button`: white with a blue rule. `.button-primary`: postal blue. `.button-quiet`: a text-weight action.
+- `.risk`, `.level`, `.class-tag`: pills in the tone colours.
+- `.chips`: rounded filters. The pressed one is filled postal blue.
+- Tables sit on white with hairline rows. Stat cards use a coloured dot, not a bar.

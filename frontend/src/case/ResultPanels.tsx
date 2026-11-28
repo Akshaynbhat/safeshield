@@ -15,10 +15,10 @@ export function AssessmentPanel({ report }: { report: AnalysisResponse }) {
   return (
     <section className="assessment" aria-label="AI assessment">
       <header className="assessment-head">
-        <p className="plain-kicker">AI-generated result · {utc(report.created_at)}</p>
         <h2><span className={`class-tag tone-${CLASS_TONE[final.classification]}`}>{CLASS_WORDS[final.classification]}</span>
           <span className={`risk risk-${final.risk_level}`}>{final.risk_level}</span>
           <span className="assessment-score">Score {final.risk_score == null ? '–' : Math.round(final.risk_score * 100)} / 100</span></h2>
+        <p className="fineprint">AI-generated result · {utc(report.created_at)}</p>
         <p>{final.explanation}</p>
       </header>
       <details className="assessment-steps" open>
@@ -56,6 +56,45 @@ export function AssessmentPanel({ report }: { report: AnalysisResponse }) {
       {final.uncertainty.length > 0 && <div className="uncertainty"><h3>What this can't tell you</h3><ul>{final.uncertainty.map(item => <li key={item}>{item}</li>)}</ul></div>}
       <p className="fineprint">Model {final.model_version || 'unknown'} · case <span className="mono">{report.case_id}</span></p>
     </section>
+  );
+}
+
+const VERDICT_NAMES: Record<string, string> = { likely_safe: 'likely safe', suspicious: 'suspicious', potentially_fraudulent: 'potentially fraudulent' };
+const LEVEL_NAMES: Record<string, string> = { low: 'Likely safe', moderate: 'Suspicious', high: 'Fraudulent', critical: 'Fraudulent' };
+
+/** The contextual AI's own reading: its verdict, confidence and reason, and the administrator-verified examples it saw. */
+export function ContextualReading({ report }: { report: AnalysisResponse }) {
+  const context = report.contextual_analysis;
+  if (!context) return <p>No contextual reading was made for this check.</p>;
+  if (!context.is_language_model) {
+    return (
+      <div className="steps-body">
+        <p>The contextual AI didn't read this one, so only the app's own rules gave a reading. {context.reason || ''}</p>
+        <p className="fineprint">Intent the rules saw: {context.intent.replaceAll('_', ' ')}.</p>
+      </div>
+    );
+  }
+  const examples = context.examples || [];
+  return (
+    <div className="steps-body">
+      <p className="ai-verdict">
+        <strong>{context.model}</strong> read it as <strong>{VERDICT_NAMES[context.verdict || ''] || 'unclear'}</strong>
+        {context.verdict_confidence != null && <> ({Math.round(context.verdict_confidence * 100)}% confident)</>}.
+      </p>
+      {context.verdict_reason && <p>{context.verdict_reason}</p>}
+      <dl className="facts">
+        <div><dt>What it asks of you</dt><dd>{context.intent.replaceAll('_', ' ')}</dd></div>
+        <div><dt>Evidence</dt><dd>{context.evidence_sufficiency}</dd></div>
+        <div><dt>Uncertainty</dt><dd>{context.uncertainty}</dd></div>
+        <div><dt>Verified examples used</dt><dd>{examples.length
+          ? examples.map(item => `${LEVEL_NAMES[item.label_level] || item.label_level} (${Math.round(item.similarity * 100)}% alike)`).join(', ')
+          : 'None close yet'}</dd></div>
+      </dl>
+      {context.suspicious_indicators.length > 0 && <><h3>Warning signs it noticed</h3><ul className="plain-list">{context.suspicious_indicators.map(item => <li key={`${item.kind}-${item.detail}`}>{item.detail}</li>)}</ul></>}
+      {context.legitimate_indicators.length > 0 && <><h3>Ordinary signs</h3><ul className="plain-list">{context.legitimate_indicators.map(item => <li key={`${item.kind}-${item.detail}`}>{item.detail}</li>)}</ul></>}
+      {context.injection_suspected && <p className="flag-text">The message seems written to steer an automated reader, which is itself a warning sign.</p>}
+      <p className="fineprint">{context.limitations.join(' ')}</p>
+    </div>
   );
 }
 

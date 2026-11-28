@@ -1,3 +1,4 @@
+import { IndianRupee, Link2, Mail, MessageSquareText, ShieldCheck } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { api } from '../api.js';
 import { utc } from '../lib/format';
@@ -139,10 +140,20 @@ export default function Home() {
 
   return (
     <>
-      <div className="hero hero-plain">
+      <div className="hero">
         <div className="hero-copy">
-          <h1>Check a message before you act on it</h1>
-          <p className="hero-lead">Paste a suspicious message, email or link. You get a risk level and score, the exact warning signs and where they were found, and what to do next. Results are signals for a person to review, not proof.</p>
+          <p className="hero-kicker"><ShieldCheck size={18} aria-hidden="true" />SafeShield · scam and fraud checks for India</p>
+          <h1><span>Check it</span> <span className="hero-red">before you</span> <span className="hero-block">trust it</span></h1>
+          <p className="hero-strip">Paste a message, email or link</p>
+          <p className="hero-lead">You get a risk level and score, the exact warning signs and where they were found, and what to do next. Results are signals for a person to review, not proof.</p>
+        </div>
+        <ul className="hero-tiles" aria-label="What it checks">
+          <li className="tile tile-black"><MessageSquareText size={44} aria-hidden="true" /><span>SMS &amp; WhatsApp</span></li>
+          <li className="tile tile-red"><Mail size={44} aria-hidden="true" /><span>Emails</span></li>
+          <li className="tile tile-yellow"><Link2 size={44} aria-hidden="true" /><span>Links</span></li>
+          <li className="tile tile-black tile-beam"><IndianRupee size={44} aria-hidden="true" /><span>Payment requests</span></li>
+        </ul>
+        <div className="hero-form">
           <Intake />
           <Demos scenarios={scenarios} onReplay={startReplay} replayError={replayError} />
         </div>

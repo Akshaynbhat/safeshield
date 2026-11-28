@@ -51,7 +51,7 @@ describe('untrusted content', () => {
 describe('routes', () => {
   it('opens a case tab and survives odd ids', () => {
     expect(parseRoute('#/case/abc-1/text')).toEqual({ page: 'case', caseId: 'abc-1', tab: 'text' });
-    expect(parseRoute(caseHref('a/b'))).toEqual({ page: 'case', caseId: 'a/b', tab: 'findings' });
+    expect(parseRoute(caseHref('a/b'))).toEqual({ page: 'case', caseId: 'a/b', tab: '' });
     expect(parseRoute('#/nothing')).toEqual({ page: 'home' });
   });
 });

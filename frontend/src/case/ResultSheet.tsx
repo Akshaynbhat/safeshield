@@ -1,0 +1,207 @@
+import { ChevronDown, Link2, MessageSquareWarning, ShieldCheck } from 'lucide-react';
+import { useEffect, useId, useState, type ReactNode } from 'react';
+import { plainVerdict } from './VerdictCard';
+import type { AnalysisResponse, Classification, RiskLevel } from '../types';
+
+/** What a person reads first: the class in plain words. Inconclusive gets the words a worried reader needs. */
+export const VERDICT_WORDS: Record<Classification, string> = {
+  likely_safe: 'Likely safe',
+  suspicious: 'Suspicious',
+  potentially_fraudulent: 'Potentially fraudulent',
+  inconclusive: "Can't tell yet",
+};
+
+const STAMP_WORDS: Record<Classification, [string, string?]> = {
+  likely_safe: ['LIKELY', 'SAFE'],
+  suspicious: ['SUSPICIOUS'],
+  potentially_fraudulent: ['LIKELY', 'FRAUD'],
+  inconclusive: ["CAN'T", 'TELL'],
+};
+
+const LEVEL_WORDS: Record<RiskLevel, string> = {
+  low: 'Low risk', moderate: 'Medium risk', high: 'High risk', critical: 'Critical risk', inconclusive: 'Risk unclear',
+};
+
+// The app's own level lines (risk.py): Low below 30, Medium to 60, High to 80, Critical above.
+const BANDS: [RiskLevel, number, number][] = [['low', 0, 30], ['moderate', 30, 60], ['high', 60, 80], ['critical', 80, 100]];
+
+export function classOf(report: AnalysisResponse): Classification {
+  return report.classification || report.final_assessment?.classification || 'inconclusive';
+}
+
+function stampDate(value: string | undefined): string {
+  const date = value ? new Date(value) : new Date();
+  return date.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
+}
+
+/** The signature: every check comes back stamped, like a letter through the post. Decorative; the heading says it in words. */
+export function Postmark({ kind, date }: { kind: Classification; date?: string }) {
+  const id = useId().replace(/:/g, '');
+  const [first, second] = STAMP_WORDS[kind];
+  return (
+    <svg className={`postmark postmark-${kind}`} viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+      <defs>
+        <path id={`${id}-top`} d="M 30 100 A 70 70 0 0 1 170 100" />
+        <path id={`${id}-bottom`} d="M 26 100 A 74 74 0 0 0 174 100" />
+      </defs>
+      <circle cx="100" cy="100" r="94" className="postmark-ring" />
+      <circle cx="100" cy="100" r="62" className="postmark-ring postmark-ring-inner" />
+      <text className="postmark-arc"><textPath href={`#${id}-top`} startOffset="50%" textAnchor="middle">SAFESHIELD · CHECKED</textPath></text>
+      <text className="postmark-arc"><textPath href={`#${id}-bottom`} startOffset="50%" textAnchor="middle">{stampDate(date)}</textPath></text>
+      <text x="100" y={second ? 96 : 108} className="postmark-word" textAnchor="middle">{first}</text>
+      {second && <text x="100" y="126" className="postmark-word" textAnchor="middle">{second}</text>}
+    </svg>
+  );
+}
+
+/** Score out of 100 on the app's own bands, with the level in words so colour never carries it alone. */
+/** Counts up to the score once, so the eye lands on it. Under reduced motion it shows the number at once. */
+function useCountUp(target: number | null): number | null {
+  const [shown, setShown] = useState<number | null>(() => (target == null || !canAnimate() ? target : 0));
+  useEffect(() => {
+    if (target == null || !canAnimate()) { setShown(target); return undefined; }
+    let frame = 0;
+    const start = performance.now();
+    const step = (now: number) => {
+      const t = Math.min(1, (now - start) / 900);
+      setShown(Math.round(target * (1 - (1 - t) ** 3)));
+      if (t < 1) frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frame);
+  }, [target]);
+  return shown;
+}
+
+function canAnimate(): boolean {
+  return typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function'
+    && !(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false);
+}
+
+export function ScoreScale({ score, level }: { score: number | null | undefined; level: RiskLevel }) {
+  const value = score == null ? null : Math.round(score * 100);
+  const shown = useCountUp(value);
+  return (
+    <div className="score">
+      <p className="score-figure">
+        {value == null ? <b>No score</b> : <><b aria-hidden="true">{shown}</b><span className="sr-only">{value}</span><span>/ 100</span></>}
+        <em className={`level level-${level}`}>{LEVEL_WORDS[level]}</em>
+      </p>
+      <div className="score-track" role="img" aria-label={value == null ? 'No risk score: the checks could not measure this.' : `Risk score ${value} out of 100, ${LEVEL_WORDS[level]}.`}>
+        {BANDS.map(([band, from, to]) => <span key={band} className={`score-band band-${band}`} style={{ flexGrow: to - from }} />)}
+        {value != null && <i className="score-marker" style={{ left: `${Math.min(99, Math.max(1, shown ?? value))}%` }} />}
+      </div>
+      <div className="score-legend" aria-hidden="true"><span>Low</span><span>Medium</span><span>High</span><span>Critical</span></div>
+    </div>
+  );
+}
+
+/** At most three reasons, the strongest first, in plain words. Every one comes from a check the user can open below. */
+export function keyReasons(report: AnalysisResponse): string[] {
+  const out: string[] = [];
+  const add = (text: string | null | undefined) => {
+    const clean = (text || '').trim();
+    if (clean && !out.some(item => item.toLowerCase() === clean.toLowerCase())) out.push(clean);
+  };
+  const verified = report.final_assessment?.steps.find(step => step.stage === 'Verified memory' && step.changed_level);
+  if (verified) add(verified.outcome);
+  (report.scam_analysis?.signs || []).filter(sign => sign.strength !== 'context').slice(0, 2).forEach(sign => add(sign.why));
+  (report.link_analysis?.signs || []).filter(sign => sign.strength !== 'context').slice(0, 1).forEach(sign => add(sign.why));
+  const context = report.contextual_analysis;
+  if (context?.is_language_model && context.verdict_reason && out.length < 3) add(context.verdict_reason);
+  if (out.length < 2) plainVerdict(report).why.filter(item => !item.text.startsWith('Lowers') && !item.text.startsWith('Raises')).forEach(item => add(item.text));
+  if (!out.length) add(report.final_assessment?.explanation);
+  return out.slice(0, 3);
+}
+
+export function nextStep(report: AnalysisResponse): string {
+  return report.safety_recommendations?.[0]?.action || plainVerdict(report).action;
+}
+
+/** The first thing on a result: stamp, verdict in words, score, two or three reasons, and what to do. */
+export function ResultSheet({ report }: { report: AnalysisResponse }) {
+  const kind = classOf(report);
+  const level = report.final_assessment?.risk_level || report.overall_risk;
+  const score = report.final_assessment ? report.final_assessment.risk_score : report.unified_risk?.score;
+  const reasons = keyReasons(report);
+  return (
+    <section className={`sheet sheet-${kind}`} aria-labelledby="verdict-heading">
+      <Postmark kind={kind} date={report.created_at} />
+      <div className="sheet-body">
+        <h1 id="verdict-heading" className="sheet-verdict">{VERDICT_WORDS[kind]}</h1>
+        <ScoreScale score={score} level={level} />
+        <h2 className="sheet-label">Why</h2>
+        <ul className="sheet-reasons">{reasons.map(item => <li key={item}>{item}</li>)}</ul>
+        <p className="sheet-todo"><ShieldCheck size={20} aria-hidden="true" /><span><strong>What to do: </strong>{nextStep(report)}</span></p>
+      </div>
+    </section>
+  );
+}
+
+/** The brief's own outputs, always shown: the suspicious words, quoted, and the link's warning signs. */
+export function WarningSigns({ report }: { report: AnalysisResponse }) {
+  const phrases = (report.scam_analysis?.signs || []).filter(sign => sign.quote);
+  const link = report.link_analysis;
+  const linkSigns = (link?.signs || []).filter(sign => sign.strength !== 'context');
+  return (
+    <section className="signs" aria-label="Warning signs found">
+      <div className="signs-part">
+        <h2><MessageSquareWarning size={19} aria-hidden="true" />Suspicious words</h2>
+        {phrases.length ? (
+          <ul className="phrase-list">{phrases.map(sign => (
+            <li key={`${sign.sign}-${sign.quote}`}><mark>“{sign.quote}”</mark><span>{sign.why}</span></li>
+          ))}</ul>
+        ) : <p className="signs-none">{report.scam_analysis ? 'None of the known scam phrases were found.' : 'No message text was checked.'}</p>}
+      </div>
+      <div className="signs-part">
+        <h2><Link2 size={19} aria-hidden="true" />Link signs</h2>
+        {link ? (
+          <>
+            <p className="signs-host">{link.requested_host}</p>
+            {linkSigns.length
+              ? <ul className="link-signs">{linkSigns.map(sign => <li key={sign.sign}>{sign.why}</li>)}</ul>
+              : <p className="signs-none">No warning sign in the address. That alone doesn't make it safe.</p>}
+          </>
+        ) : <p className="signs-none">No link was found or submitted.</p>}
+      </div>
+    </section>
+  );
+}
+
+/** A labelled row the user opens for more. Closed by default; printing or a linked section opens it. */
+export function Disclosure({ title, hint, open: forced = false, children }: { title: string; hint: string; open?: boolean; children: ReactNode }) {
+  const [open, setOpen] = useState(forced);
+  const id = useId();
+  const shown = open || forced;
+  return (
+    <section className={`more${shown ? ' is-open' : ''}`}>
+      <h2>
+        <button type="button" aria-expanded={shown} aria-controls={id} onClick={() => setOpen(!shown)}>
+          <span className="more-title">{title}<small>{hint}</small></span>
+          <span className="more-action">{shown ? 'Hide' : 'Show'}<ChevronDown size={18} aria-hidden="true" /></span>
+        </button>
+      </h2>
+      <div id={id} className="more-body" hidden={!shown}>{shown && children}</div>
+    </section>
+  );
+}
+
+/** How the result was reached, step by step, and what it can't tell. */
+export function DecisionSteps({ report }: { report: AnalysisResponse }) {
+  const final = report.final_assessment;
+  if (!final) return <p>This result was saved before the step-by-step record existed.</p>;
+  return (
+    <div className="steps-body">
+      <p>{final.explanation}</p>
+      <ol className="decision-steps">{final.steps.map((step, index) => (
+        <li key={`${step.stage}-${index}`} className={step.changed_level ? 'changed' : undefined}><strong>{step.stage}</strong><span>{step.outcome}</span></li>
+      ))}</ol>
+      {final.uncertainty.length > 0 && (
+        <>
+          <h3>What this can't tell you</h3>
+          <ul className="plain-list">{final.uncertainty.map(item => <li key={item}>{item}</li>)}</ul>
+        </>
+      )}
+    </div>
+  );
+}

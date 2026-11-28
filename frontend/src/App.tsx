@@ -16,7 +16,7 @@ const NAV: [string, string, string][] = [
   ['home', '#/', 'Check'],
   ['overview', '#/overview', 'Overview'],
   ['cases', '#/cases', 'Cases'],
-  ['limits', '#/limits', 'What it misses'],
+  ['limits', '#/limits', 'Limits'],
 ];
 
 function useApiHealth(): boolean | null {
@@ -49,14 +49,12 @@ export default function App() {
     <>
       <a className="skip" href="#main">Skip to the content</a>
       <header className="topbar no-print">
-        <a className="brand" href="#/" aria-label="TrustFeed, home">
-          <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
-            <path d="M6 25 15 15l11-8" stroke="#ff4f8b" strokeWidth="2.5" fill="none" />
-            <circle cx="6" cy="25" r="3.5" fill="#eef25a" />
-            <circle cx="15" cy="15" r="3" fill="#ff4f8b" />
-            <circle cx="26" cy="7" r="3" fill="#ff4f8b" />
+        <a className="brand" href="#/" aria-label="SafeShield, home">
+          <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+            <path d="M16 3 5 7v8c0 7 4.6 11.6 11 14 6.4-2.4 11-7 11-14V7L16 3Z" fill="currentColor" />
+            <path d="m10.5 16 4 4 7-8" stroke="#12355b" strokeWidth="2.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
-          TrustFeed
+          SafeShield
         </a>
         <nav aria-label="Main">
           {NAV.map(([page, href, name]) => (
@@ -66,9 +64,6 @@ export default function App() {
           {account?.is_admin && <a href="#/admin" aria-current={route.page === 'admin' ? 'page' : undefined}>Admin</a>}
           <a href="#/account" aria-current={route.page === 'account' ? 'page' : undefined}>{account?.email ? 'Account' : 'Sign in'}</a>
         </nav>
-        <span className={`health health-${online === null ? 'wait' : online ? 'on' : 'off'}`} role="status">
-          {online === null ? 'Looking for the API' : online ? 'API running' : 'API not running'}
-        </span>
       </header>
       {online === false && (
         <div className="offline no-print" role="alert">

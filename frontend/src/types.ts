@@ -213,6 +213,10 @@ export interface ContextualAnalysis {
   admin_attention: string[];
   injection_suspected: boolean;
   limitations: string[];
+  verdict?: 'likely_safe' | 'suspicious' | 'potentially_fraudulent' | null;
+  verdict_confidence?: number | null;
+  verdict_reason?: string | null;
+  examples?: { label_level: string; similarity: number }[];
   usage?: { input_tokens: number; output_tokens: number; estimated_cost_usd: number } | null;
 }
 export interface QueueItem {
