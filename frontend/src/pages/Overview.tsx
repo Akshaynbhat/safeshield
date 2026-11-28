@@ -109,7 +109,7 @@ export default function Overview() {
 const pct = (value: number | null) => (value == null ? '–' : `${Math.round(value * 100)}%`);
 
 /** How the app scored on the latest labelled evaluation (Admin > Evaluation). Headline figures only. */
-function AccuracyCard({ data }: { data: EvaluationSummary }) {
+export function AccuracyCard({ data }: { data: EvaluationSummary }) {
   return (
     <Section title="How accurate is it?" kind="estimate" lead={`Tested on ${data.n} labelled SMS, email and URL cases on ${utc(data.run_at)}${data.contextual_ai === 'on' ? ', with the contextual AI' : ''}. ${data.note}`}>
       <div className="overview-figures">

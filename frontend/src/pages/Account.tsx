@@ -13,7 +13,7 @@ export default function Account({ account }: { account: AccountState | null }) {
   const canSignUp = account?.signup_enabled !== false;
 
   const finish = () => {
-    window.location.hash = '#/cases';
+    window.location.hash = '#/results';
     window.location.reload();
   };
 

@@ -14,10 +14,15 @@ import ErrorBoundary from './ui/ErrorBoundary';
 
 const NAV: [string, string, string][] = [
   ['home', '#/', 'Check'],
+];
+// Pages for administrators and judges: every case, the overall figures and what the build covers. A normal user gets
+// what the problem statement asks for: check something, see their own results, and their account.
+const ADMIN_NAV: [string, string, string][] = [
   ['overview', '#/overview', 'Overview'],
   ['cases', '#/cases', 'Cases'],
   ['limits', '#/limits', 'Limits'],
 ];
+const ADMIN_PAGES = new Set(['overview', 'cases', 'limits', 'admin']);
 
 function useApiHealth(): boolean | null {
   const [online, setOnline] = useState<boolean | null>(null);
@@ -35,12 +40,24 @@ function useApiHealth(): boolean | null {
   return online;
 }
 
+function AdminOnly({ signedIn }: { signedIn: boolean }) {
+  return (
+    <div className="page page-narrow">
+      <header className="page-head"><h1>For administrators</h1></header>
+      <p>This page is only for administrators. {signedIn ? 'Your own checks are in My results.' : 'Sign in to see your own checks.'}</p>
+      <p><a className="button button-primary" href="#/">Check a message</a> <a className="button" href={signedIn ? '#/results' : '#/account'}>{signedIn ? 'My results' : 'Sign in'}</a></p>
+    </div>
+  );
+}
+
 export default function App() {
   const route = useRoute();
   const online = useApiHealth();
   const [account, setAccount] = useState<AccountState | null>(null);
   useEffect(() => { api.getAccount().then(setAccount).catch(() => setAccount(null)); }, []);
   const mustSignIn = Boolean(account?.auth_required && !account.email);
+  // Until the account has loaded nobody is an administrator, so admin pages wait rather than flash a refusal.
+  const adminOnly = ADMIN_PAGES.has(route.page) && !account?.is_admin;
   const caseKey = route.page === 'case' || route.page === 'admin' ? `${route.page}:${route.caseId}` : route.page;
 
   useEffect(() => { window.scrollTo(0, 0); }, [caseKey]);
@@ -57,7 +74,7 @@ export default function App() {
           SafeShield
         </a>
         <nav aria-label="Main">
-          {NAV.map(([page, href, name]) => (
+          {[...NAV, ...(account?.is_admin ? ADMIN_NAV : [])].map(([page, href, name]) => (
             <a key={page} href={href} aria-current={route.page === page ? 'page' : undefined}>{name}</a>
           ))}
           {account?.email && <a href="#/results" aria-current={route.page === 'results' ? 'page' : undefined}>My results</a>}
@@ -75,12 +92,13 @@ export default function App() {
           {mustSignIn && <Account account={account} />}
           {!mustSignIn && route.page === 'account' && <Account account={account} />}
           {!mustSignIn && route.page === 'home' && <Home />}
-          {!mustSignIn && route.page === 'overview' && <Overview />}
-          {!mustSignIn && route.page === 'cases' && <Cases />}
-          {!mustSignIn && route.page === 'limits' && <Limits />}
+          {!mustSignIn && adminOnly && (account ? <AdminOnly signedIn={Boolean(account.email)} /> : null)}
+          {!mustSignIn && !adminOnly && route.page === 'overview' && <Overview />}
+          {!mustSignIn && !adminOnly && route.page === 'cases' && <Cases />}
+          {!mustSignIn && !adminOnly && route.page === 'limits' && <Limits />}
           {!mustSignIn && route.page === 'case' && <CaseFile key={route.caseId} caseId={route.caseId} tab={route.tab} signedIn={Boolean(account?.email)} />}
           {!mustSignIn && route.page === 'results' && <MyResults signedIn={Boolean(account?.email)} />}
-          {!mustSignIn && route.page === 'admin' && <Admin section={route.section} caseId={route.caseId} isAdmin={Boolean(account?.is_admin)} />}
+          {!mustSignIn && !adminOnly && route.page === 'admin' && <Admin section={route.section} caseId={route.caseId} isAdmin={Boolean(account?.is_admin)} />}
         </ErrorBoundary>
       </main>
     </>

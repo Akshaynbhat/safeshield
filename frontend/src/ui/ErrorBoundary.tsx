@@ -23,7 +23,7 @@ export default class ErrorBoundary extends Component<{ children: ReactNode; rese
         <div className="unknown">
           <strong>This view couldn't be shown</strong>
           <div>
-            <p>The saved case isn't affected. Reload the page, or go to <a href="#/cases">saved cases</a>.</p>
+            <p>The saved case isn't affected. Reload the page, or go to <a href="#/results">your results</a>.</p>
             <p><button type="button" className="button" onClick={() => window.location.reload()}>Reload the page</button></p>
           </div>
         </div>

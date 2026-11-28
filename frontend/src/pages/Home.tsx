@@ -237,7 +237,7 @@ function Recent({ cases }: { cases: CaseSummary[] }) {
           ))}
         </ol>
       ) : <p>Nothing saved yet. Check something above, or open a demo.</p>}
-      <a className="text-link" href="#/cases">See all saved cases</a>
+      <a className="text-link" href="#/results">See all my results</a>
     </section>
   );
 }

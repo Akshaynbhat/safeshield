@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { api } from '../api.js';
 import { RISK_LEVELS, utc } from '../lib/format';
 import { caseHref } from '../lib/route';
-import type { Analytics, ResultsPage } from '../types';
+import type { Analytics, EvaluationSummary, ResultsPage } from '../types';
+import { AccuracyCard } from './Overview';
 import { BarList, Card, CLASS_TONE, CLASS_WORDS, DayColumns, Pager, SortHeader, TYPE_WORDS, USER_FEEDBACK_WORDS, words } from '../ui/charts';
 import { Loading, Problem, Unknown } from '../ui/ui';
 
@@ -53,6 +54,13 @@ export default function MyResults({ signedIn }: { signedIn: boolean }) {
   const [sort, setSort] = useState('created_at');
   const [order, setOrder] = useState('desc');
   const q = useDebounced(search.trim());
+  const [accuracy, setAccuracy] = useState<EvaluationSummary | null>(null);
+
+  useEffect(() => {
+    let live = true;
+    api.evaluationSummary().then(found => { if (live) setAccuracy(found.summary); }).catch(() => undefined);
+    return () => { live = false; };
+  }, []);
 
   useEffect(() => {
     if (!signedIn) return undefined;
@@ -86,6 +94,7 @@ export default function MyResults({ signedIn }: { signedIn: boolean }) {
       </header>
       {error && <Problem>{error}</Problem>}
       {analytics ? <Summary data={analytics} /> : !error && <Loading>Counting your results</Loading>}
+      {accuracy && <AccuracyCard data={accuracy} />}
 
       <section className="results-filters" aria-label="Filter results">
         <label className="select-field">Classification
