@@ -171,6 +171,10 @@ input[type='checkbox'] { width: 18px; height: 18px; accent-color: var(--red); fl
 .drop { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 0 10px; align-items: center; padding: 10px 14px; border: 1px dashed var(--rule-strong); border-radius: var(--radius); cursor: pointer; }
 .drop:hover, .drop:focus-within { border-color: var(--rail-2); background: var(--ground); }
 .drop small { grid-column: 2; color: var(--muted); }
+.drop svg { grid-row: span 2; color: var(--red); }
+.intake.is-dragging .drop { border-color: var(--red); background: #fff1d2; }
+.intake-go { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.intake-go .fineprint { flex: 1 1 260px; }
 .drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .file-chosen { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid var(--rule-strong); border-radius: var(--radius); overflow-wrap: anywhere; }
 .file-chosen span { flex: 1; }
