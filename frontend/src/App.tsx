@@ -8,6 +8,7 @@ import Cases from './pages/Cases';
 import Home from './pages/Home';
 import Limits from './pages/Limits';
 import Overview from './pages/Overview';
+import Review from './pages/Review';
 import ErrorBoundary from './ui/ErrorBoundary';
 
 const NAV: [string, string, string][] = [
@@ -39,7 +40,7 @@ export default function App() {
   const [account, setAccount] = useState<AccountState | null>(null);
   useEffect(() => { api.getAccount().then(setAccount).catch(() => setAccount(null)); }, []);
   const mustSignIn = Boolean(account?.auth_required && !account.email);
-  const caseKey = route.page === 'case' ? route.caseId : route.page;
+  const caseKey = route.page === 'case' || route.page === 'review' ? `${route.page}:${route.caseId}` : route.page;
 
   useEffect(() => { window.scrollTo(0, 0); }, [caseKey]);
 
@@ -60,6 +61,7 @@ export default function App() {
           {NAV.map(([page, href, name]) => (
             <a key={page} href={href} aria-current={route.page === page ? 'page' : undefined}>{name}</a>
           ))}
+          {account?.is_admin && <a href="#/review" aria-current={route.page === 'review' ? 'page' : undefined}>Review</a>}
           <a href="#/account" aria-current={route.page === 'account' ? 'page' : undefined}>{account?.email ? 'Account' : 'Sign in'}</a>
         </nav>
         <span className={`health health-${online === null ? 'wait' : online ? 'on' : 'off'}`} role="status">
@@ -79,7 +81,8 @@ export default function App() {
           {!mustSignIn && route.page === 'overview' && <Overview />}
           {!mustSignIn && route.page === 'cases' && <Cases />}
           {!mustSignIn && route.page === 'limits' && <Limits />}
-          {!mustSignIn && route.page === 'case' && <CaseFile key={route.caseId} caseId={route.caseId} tab={route.tab} />}
+          {!mustSignIn && route.page === 'case' && <CaseFile key={route.caseId} caseId={route.caseId} tab={route.tab} reviewer={Boolean(account?.is_admin)} />}
+          {!mustSignIn && route.page === 'review' && <Review caseId={route.caseId} isAdmin={Boolean(account?.is_admin)} />}
         </ErrorBoundary>
       </main>
     </>

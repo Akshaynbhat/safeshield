@@ -77,6 +77,7 @@ LIMITS = {
     "signup": Limit("signup", 5, 3600),
     "login": Limit("login", 30, 600),
     "account_delete": Limit("account_delete", 5, 3600),
+    "review": Limit("review", 120, 60),
 }
 
 
@@ -90,6 +91,8 @@ def limit_for(method: str, path: str, query: str) -> Limit | None:
             return LIMITS["signup"]
         if path == "/api/auth/login":
             return LIMITS["login"]
+        if path.startswith("/api/admin/"):
+            return LIMITS["review"]
     if method == "DELETE" and path == "/api/auth/account":
         return LIMITS["account_delete"]
     if method == "GET" and path == "/api/cases" and ("q=" in query or "kind=" in query):

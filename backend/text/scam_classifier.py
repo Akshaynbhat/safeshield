@@ -44,9 +44,30 @@ SCAM_LABEL = 1
 MAX_TOKENS = 128
 DEFAULT_TIMEOUT_SECONDS = 20.0
 CALIBRATION_FILE = Path(__file__).parent / "evaluation" / "results" / "scam_model_eval.json"
+def _deployed() -> dict | None:
+    """A candidate deployed through model_registry.py (since 28 November 2026), or None for the model from before it."""
+    if os.getenv("TEXT_SCAM_CLASSIFIER_DIR"):
+        return None
+    try:
+        from backend.text.model_registry import active_entry
+
+        return active_entry()
+    except Exception:  # noqa: BLE001 - An unreadable registry keeps the model in use before it.
+        logger.warning("The model registry couldn't be read, so the baseline model is used.")
+        return None
+
+
+DEPLOYED = _deployed()
 # Made by train_scam_classifier.py, and used only when its results file says it was retained.
-FINETUNED_DIR = Path(os.getenv("TEXT_SCAM_CLASSIFIER_DIR", "") or DATA_ROOT / "models" / "scam-classifier-in")
-FINETUNE_RESULTS = Path(__file__).parent / "evaluation" / "results" / "scam_model_finetune.json"
+FINETUNED_DIR = Path(
+    os.getenv("TEXT_SCAM_CLASSIFIER_DIR", "")
+    or (DEPLOYED["folder"] if DEPLOYED else DATA_ROOT / "models" / "scam-classifier-in")
+)
+FINETUNE_RESULTS = (
+    Path(DEPLOYED["folder"]) / "candidate_results.json"
+    if DEPLOYED
+    else Path(__file__).parent / "evaluation" / "results" / "scam_model_finetune.json"
+)
 
 # The same masking the model was trained with (from the model's text_utils.py, Apache-2.0).
 # Lengths are bounded, as "a.a.a..." for 20,000 characters took 25 seconds to search without. No real address is longer.
@@ -161,7 +182,8 @@ def fallback_reason() -> str | None:
     from backend.text.model_bundle import BundleError, problems
 
     results = _read_json(FINETUNE_RESULTS) or {}
-    if not results.get("retained"):
+    # A deployed candidate was approved through the registry instead of being marked retained.
+    if not results.get("retained") and DEPLOYED is None:
         return "No trained model is recorded as retained."
     if not (FINETUNED_DIR / "model.safetensors").exists():
         return "This project's trained model isn't on this machine."

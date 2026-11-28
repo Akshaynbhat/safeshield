@@ -36,10 +36,19 @@ _MAX_FAILURES_PER_ADDRESS = 20
 _LOCK_SECONDS = 15 * 60
 
 
+ROLE_USER, ROLE_ADMIN = "user", "admin"
+
+
 @dataclass(frozen=True)
 class User:
     id: str
     email: str
+    # "admin" may review every case (since 28 November 2026). Granted only from the command line, never over the API.
+    role: str = ROLE_USER
+
+    @property
+    def is_admin(self) -> bool:
+        return self.role == ROLE_ADMIN
 
 
 # Set per request by the middleware in main.py.
@@ -49,6 +58,11 @@ CURRENT_USER: ContextVar[User | None] = ContextVar("current_user", default=None)
 def current_owner() -> str | None:
     user = CURRENT_USER.get()
     return user.id if user else None
+
+
+def current_is_admin() -> bool:
+    user = CURRENT_USER.get()
+    return bool(user and user.is_admin)
 
 
 def auth_required() -> bool:
@@ -100,6 +114,10 @@ class AuthStore:
             connection.execute(
                 "CREATE TABLE IF NOT EXISTS login_failures (key TEXT PRIMARY KEY, count INTEGER NOT NULL, since REAL NOT NULL)"
             )
+        # Adds the role column and the review tables; it copies a database holding data before changing it.
+        from backend.api.app import migrations
+
+        migrations.apply(path)
 
     def _connect(self) -> sqlite3.Connection:
         connection = sqlite3.connect(self.path)
@@ -122,13 +140,13 @@ class AuthStore:
 
     def check_password(self, email: str, password: str) -> User | None:
         with self._connect() as connection:
-            row = connection.execute("SELECT id, email, salt, password_hash FROM users WHERE email = ?", (email,)).fetchone()
+            row = connection.execute("SELECT id, email, salt, password_hash, role FROM users WHERE email = ?", (email,)).fetchone()
         if row is None:
             hmac.compare_digest(_hash_password(password, _DUMMY_SALT), _DUMMY_HASH)
             return None
         if not hmac.compare_digest(_hash_password(password, row["salt"]), row["password_hash"]):
             return None
-        return User(id=row["id"], email=row["email"])
+        return User(id=row["id"], email=row["email"], role=row["role"] or ROLE_USER)
 
     def start_session(self, user: User) -> str:
         token = secrets.token_urlsafe(32)
@@ -149,19 +167,27 @@ class AuthStore:
         with self._connect() as connection:
             row = connection.execute(
                 """
-                SELECT users.id, users.email, sessions.expires_at FROM sessions
+                SELECT users.id, users.email, users.role, sessions.expires_at FROM sessions
                 JOIN users ON users.id = sessions.user_id WHERE sessions.token_hash = ?
                 """,
                 (_token_hash(token),),
             ).fetchone()
         if row is None or datetime.fromisoformat(row["expires_at"]) < datetime.now(UTC):
             return None
-        return User(id=row["id"], email=row["email"])
+        return User(id=row["id"], email=row["email"], role=row["role"] or ROLE_USER)
 
     def end_session(self, token: str | None) -> None:
         if token:
             with self._connect() as connection:
                 connection.execute("DELETE FROM sessions WHERE token_hash = ?", (_token_hash(token),))
+
+    def set_role(self, email: str, role: str) -> bool:
+        """Grant or remove the reviewer role. Returns False when no account has that address."""
+        if role not in (ROLE_USER, ROLE_ADMIN):
+            raise ValueError(f"Unknown role {role!r}")
+        with self._connect() as connection:
+            changed = connection.execute("UPDATE users SET role = ? WHERE email = ?", (role, email.strip().casefold())).rowcount
+        return changed > 0
 
     def delete_user(self, user_id: str) -> None:
         """Remove the account and every session it has (27 November 2026). Its cases are removed by the caller."""
@@ -265,6 +291,8 @@ class AccountState(BaseModel):
     email: str | None = None
     auth_required: bool
     signup_enabled: bool
+    # True for a reviewer. Added 28 November 2026.
+    is_admin: bool = False
 
 
 def build_router(store: AuthStore) -> APIRouter:
@@ -282,12 +310,17 @@ def build_router(store: AuthStore) -> APIRouter:
             secure=os.getenv("AUTH_COOKIE_SECURE", "").casefold() in {"1", "true", "yes"} or client_scheme(request) == "https",
             path="/",
         )
-        return AccountState(email=user.email, auth_required=auth_required(), signup_enabled=signup_enabled())
+        return AccountState(email=user.email, auth_required=auth_required(), signup_enabled=signup_enabled(), is_admin=user.is_admin)
 
     @router.get("/me")
     def me(request: Request) -> AccountState:
         user = store.user_for_token(request.cookies.get(COOKIE_NAME))
-        return AccountState(email=user.email if user else None, auth_required=auth_required(), signup_enabled=signup_enabled())
+        return AccountState(
+            email=user.email if user else None,
+            auth_required=auth_required(),
+            signup_enabled=signup_enabled(),
+            is_admin=bool(user and user.is_admin),
+        )
 
     @router.post("/signup", status_code=201)
     def signup(credentials: Credentials, request: Request, response: Response) -> AccountState:
@@ -322,3 +355,24 @@ def build_router(store: AuthStore) -> APIRouter:
         return AccountState(auth_required=auth_required(), signup_enabled=signup_enabled())
 
     return router
+
+
+def main() -> None:
+    """``python -m backend.api.app.auth grant-admin someone@example.com [--db cases.db]``, or ``revoke-admin``."""
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Give an existing account the reviewer role, or take it away.")
+    parser.add_argument("command", choices=("grant-admin", "revoke-admin"))
+    parser.add_argument("email")
+    parser.add_argument("--db", default=os.getenv("CASE_STORE_PATH", "cases.db"))
+    args = parser.parse_args()
+    store = AuthStore(args.db)
+    role = ROLE_ADMIN if args.command == "grant-admin" else ROLE_USER
+    if not store.set_role(args.email, role):
+        raise SystemExit("No account has that address. Sign up in the dashboard first.")
+    event("role_changed", role=role)
+    print(f"Role set to {role}.")
+
+
+if __name__ == "__main__":
+    main()

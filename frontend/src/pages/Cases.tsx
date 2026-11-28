@@ -4,6 +4,7 @@ import { RISK_LEVELS, utc } from '../lib/format';
 import { caseHref } from '../lib/route';
 import type { CaseHistory, RiskLevel } from '../types';
 import { Loading, Problem, Unknown } from '../ui/ui';
+import { reviewWords } from '../case/ReviewNotice';
 
 const KINDS: [string, string][] = [['', 'Any'], ['link', 'Links'], ['text', 'Text'], ['scam', 'Scam signs']];
 
@@ -50,7 +51,7 @@ export default function Cases() {
     <div className="page">
       <header className="page-head">
         <h1>Saved cases</h1>
-        <p>Results saved by this server, with the words they quote. Deleting a case removes it for good.</p>
+        <p>Results saved by this server, with the words they quote. A result shows its level once a reviewer has checked it. Deleting a case removes it for good.</p>
       </header>
       <div className="filters">
         <div className="chips" role="group" aria-label="Filter by risk">
@@ -77,7 +78,7 @@ export default function Cases() {
             <tbody>
               {shown.map(item => (
                 <tr key={item.case_id}>
-                  <td><span className={`risk risk-${item.overall_risk}`}>{item.overall_risk}</span></td>
+                  <td><span className={`risk risk-${item.overall_risk}`}>{item.overall_risk}</span>{item.review_status && <small className="review-tag">{reviewWords(item.review_status)}</small>}</td>
                   <td><a href={caseHref(item.case_id)}>{item.summary}</a><small className="mono">{item.case_id}</small></td>
                   <td>{utc(item.created_at)}</td>
                   <td>{item.is_replay ? <span className="tag-replay" title={item.replay_label || undefined}>Replay, invented</span> : 'Submitted'}</td>

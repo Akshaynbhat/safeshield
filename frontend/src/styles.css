@@ -547,3 +547,36 @@ input[type='checkbox'] { width: 18px; height: 18px; accent-color: var(--uv); fle
 .hero-plain { min-height: 0; }
 .signals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .state-missing { border: 1px dashed var(--lav); color: var(--soft); }
+
+/* Mandatory review (28 November 2026) */
+.pending { display: grid; gap: 14px; max-width: 72ch; padding: clamp(18px, 3vw, 32px) 0; }
+.pending h1 { font: 900 clamp(2.2rem, 6vw, 4rem)/.95 var(--display); text-transform: uppercase; color: transparent; -webkit-text-stroke: 1.5px var(--inconclusive); }
+.pending-lead { font-size: 1.18rem; }
+.pending-advice { display: grid; gap: 8px; padding-left: 1.2em; }
+.review-banner { padding: 10px var(--gutter); border-bottom: 1px solid var(--line); background: var(--ink-2); }
+.review-banner-open { border-left: 6px solid var(--uv); }
+.review-banner-corrected { border-left: 6px solid var(--moderate); }
+.review-banner-approved { border-left: 6px solid var(--low); }
+.review-banner-uncertain { border-left: 6px dashed var(--inconclusive); }
+.review-tag { display: block; margin-top: 4px; color: var(--soft); font-size: .8rem; }
+.review-layout { display: grid; grid-template-columns: minmax(260px, 1fr) minmax(0, 2fr); gap: 24px; margin: 20px 0 32px; }
+.review-queue { display: grid; gap: 10px; align-content: start; }
+.queue-list { display: grid; gap: 6px; list-style: none; padding: 0; margin: 0; }
+.queue-list a { display: grid; gap: 4px; padding: 10px; border: 1px solid var(--line); color: var(--paper); text-decoration: none; }
+.queue-list li[aria-current] a { border-color: var(--uv); background: var(--ink-2); }
+.queue-summary { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.queue-list small { color: var(--soft); }
+.review-case { display: grid; gap: 12px; }
+.review-case-head { display: flex; gap: 14px; align-items: start; }
+.submitted { white-space: pre-wrap; overflow-wrap: anywhere; padding: 12px; background: var(--ink-2); border: 1px solid var(--line); font-family: var(--mono); }
+.review-facts { display: grid; gap: 6px; padding-left: 1.2em; }
+.two-lists { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.attention { padding: 8px 10px; border-left: 4px solid var(--uv); background: var(--ink-2); }
+.flag-text { color: var(--flag); }
+.decision { display: grid; gap: 12px; padding: 16px; border: 1px solid var(--uv); }
+.decision fieldset { display: grid; gap: 6px; border: 0; padding: 0; }
+.decision textarea, .decision input, .decision select { width: 100%; }
+.review-tiles { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 860px) {
+  .review-layout, .two-lists { grid-template-columns: 1fr; }
+}

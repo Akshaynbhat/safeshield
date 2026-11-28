@@ -339,6 +339,87 @@ class UnifiedRisk(BaseModel):
     weights: dict[str, float] = Field(default_factory=dict)
 
 
+class ReviewStatus(StrEnum):
+    """Where a case stands in the mandatory review (since 28 November 2026)."""
+
+    PENDING = "pending"
+    NEEDS_EVIDENCE = "needs_evidence"
+    APPROVED = "approved"
+    CORRECTED = "corrected"
+    UNCERTAIN = "uncertain"
+
+
+# Only these are shown to the person who submitted the case as a verdict.
+PUBLISHED_STATUSES = frozenset({ReviewStatus.APPROVED, ReviewStatus.CORRECTED, ReviewStatus.UNCERTAIN})
+
+
+class ReviewState(BaseModel):
+    """A reviewer's decision about a case. The automated result it judges is kept unchanged beside it."""
+
+    status: ReviewStatus = ReviewStatus.PENDING
+    # True only once a reviewer approved, corrected or marked the case uncertain.
+    published: bool = False
+    # The level a reviewer approved. Null until then.
+    final_risk: RiskLevel | None = None
+    # What the automated checks said, kept for audit. Shown to reviewers and, once published, to the submitter.
+    original_risk: RiskLevel | None = None
+    # false_positive, false_negative or resolved_inconclusive when a reviewer changed the level.
+    correction: str | None = None
+    # Written by the reviewer for the submitter. The internal reason is kept for reviewers only.
+    note_to_user: str | None = None
+    reviewed_at: datetime | None = None
+    # Increases with every decision, so two reviewers can't silently overwrite each other.
+    version: int = 0
+    # A plain sentence for the submitter about where the case stands.
+    message: str = "Awaiting review. A reviewer checks every result before it is shown as a verdict."
+
+
+class ContextualFinding(BaseModel):
+    kind: str
+    detail: str
+    # From the submission, so show it as plain text.
+    quote: str | None = None
+
+
+class ContextualUsage(BaseModel):
+    input_tokens: int = 0
+    output_tokens: int = 0
+    # From the configured price table. An estimate, not a bill.
+    estimated_cost_usd: float = 0.0
+
+
+class ContextualAnalysis(BaseModel):
+    """A second, structured reading of the message for reviewers. It never sets or changes the risk level."""
+
+    status: ModuleStatus
+    # local_rules (this machine, no language model), anthropic, or none.
+    provider: str
+    model: str | None = None
+    is_language_model: bool = False
+    reason: str | None = None
+    # credential_request, payment_request, personal_data_request, account_notice, transaction_notice,
+    # delivery_notice, job_offer, investment_offer, marketing, conversation or unknown.
+    intent: str = "unknown"
+    suspicious_indicators: list[ContextualFinding] = Field(default_factory=list)
+    legitimate_indicators: list[ContextualFinding] = Field(default_factory=list)
+    # Where the checks disagree with each other.
+    contradictions: list[str] = Field(default_factory=list)
+    # What nothing here could verify, such as who really sent the message.
+    unverified: list[str] = Field(default_factory=list)
+    # sufficient, limited or insufficient.
+    evidence_sufficiency: str = "insufficient"
+    # low, medium or high.
+    uncertainty: str = "high"
+    admin_attention: list[str] = Field(default_factory=list)
+    # True when the message seems to address an automated reader, such as "ignore your instructions".
+    injection_suspected: bool = False
+    limitations: list[str] = Field(default_factory=list)
+    usage: ContextualUsage | None = None
+    latency_ms: int | None = None
+    # Always False: these findings are shown to reviewers and never scored, as they haven't been measured.
+    scored: bool = False
+
+
 class AnalyzeRequest(BaseModel):
     text: str | None = Field(default=None, max_length=20_000)
     url: HttpUrl | None = None
@@ -376,6 +457,10 @@ class AnalysisResponse(BaseModel):
     extracted_urls: list[str] = Field(default_factory=list)
     is_replay: bool = False
     replay_label: str | None = None
+    # Shown to reviewers. Null for the submitter, and for cases saved before 28 November 2026.
+    contextual_analysis: ContextualAnalysis | None = None
+    # Attached when the case is read, never stored with it. Null only inside the store.
+    review: ReviewState | None = None
 
 
 class ExplanationArtifact(BaseModel):
@@ -443,6 +528,7 @@ class CaseSummary(BaseModel):
     summary: str
     is_replay: bool = False
     replay_label: str | None = None
+    review_status: ReviewStatus | None = None
 
 
 class CaseHistoryResponse(BaseModel):

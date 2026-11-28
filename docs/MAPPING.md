@@ -19,7 +19,7 @@
 | Asked | State | Where | What is missing |
 |---|---|---|---|
 | Combined text and URL assessment | Built | `risk.build_unified_risk` | |
-| Admin feedback | **Not built** | | A route, a table, a button on the case page, and who counts as admin |
+| Admin feedback | Built (28 Nov) | `review.py`, `admin.py`, `feedback.py`; Review page | Reviews are one person's judgement, not ground truth |
 | False positive and false negative evaluation | Built | `backend/text/evaluation/`; `docs/EVALUATION.md` | Not shown in the dashboard; saved figures are from earlier code |
 
 ## Technical expectations
@@ -48,5 +48,5 @@ replay and the browser extension.
 ## Next work, in the order the brief ranks it
 
 1. The three category names (core feature).
-2. Admin feedback (stretch).
+2. ~~Admin feedback (stretch).~~ Built 28 November, with mandatory review.
 3. Sample emails, and an evaluation view for the demo.

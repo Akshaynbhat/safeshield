@@ -165,7 +165,7 @@ def test_required_sign_in_blocks_everything_but_sign_in(monkeypatch):
         assert getattr(anonymous, method)(path).status_code == 401, path
     assert anonymous.post("/api/cases/analyze", json={"text": "Hello there everyone."}).status_code == 401
     assert anonymous.get("/health").status_code == 200
-    assert anonymous.get("/api/auth/me").json() == {"email": None, "auth_required": True, "signup_enabled": True}
+    assert anonymous.get("/api/auth/me").json() == {"email": None, "auth_required": True, "signup_enabled": True, "is_admin": False}
     assert client.get("/api/cases").status_code == 200
     assert anonymous.get("/docs").status_code == 401 and anonymous.get("/openapi.json").status_code == 401
 

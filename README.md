@@ -2,7 +2,8 @@
 
 Analyses suspicious messages, emails (as pasted text) and URLs. It returns a risk level and score, the warning signs
 with the exact words that raised them, and what to do next. Every check is saved, with a dashboard of results.
-Results are signals for a person to review, not proof. The app is currently named TrustFeed on screen.
+Results are signals for a person to review, not proof. Since 28 November 2026 a reviewer checks every result before its
+submitter sees a verdict ([docs/REVIEW_AND_FEEDBACK.md](docs/REVIEW_AND_FEEDBACK.md)). The app is currently named TrustFeed on screen.
 
 This prototype was extracted from the text and URL parts of an earlier project, TrustFeed: see [docs/ORIGIN.md](docs/ORIGIN.md).
 
@@ -17,10 +18,11 @@ This prototype was extracted from the text and URL parts of an earlier project, 
 | Explainable risk score | Built |
 | Analysis history and dashboard | Built |
 | Combined text and URL assessment (stretch) | Built |
-| Admin feedback, correct or incorrect (stretch) | **Not built** |
+| Admin feedback, correct or incorrect (stretch) | Built: mandatory review, corrections, feedback records |
 | False positive and false negative evaluation (stretch) | Built, figures from earlier code |
 
-Details: [docs/MAPPING.md](docs/MAPPING.md). The brief: [docs/PROBLEM_STATEMENT.md](docs/PROBLEM_STATEMENT.md).
+Details: [docs/MAPPING.md](docs/MAPPING.md) and [docs/PROBLEM_STATEMENT_COMPLIANCE.md](docs/PROBLEM_STATEMENT_COMPLIANCE.md).
+Work in progress: [docs/SMARTSHIELD_DEVELOPMENT_TRACKER.md](docs/SMARTSHIELD_DEVELOPMENT_TRACKER.md). The brief: [docs/PROBLEM_STATEMENT.md](docs/PROBLEM_STATEMENT.md).
 
 ## Run it
 
@@ -31,6 +33,13 @@ Set up once with [SETUP.md](SETUP.md). Then, from this folder:
 ```
 
 Dashboard: http://localhost:5183. API: http://localhost:8010 (its map is at `/docs`).
+
+To review cases, sign up in the dashboard, then give that account the reviewer role (a second reviewer account is needed
+to review your own test submissions and to approve training data):
+
+```powershell
+.venv312\Scripts\python -m backend.api.app.auth grant-admin you@example.com
+```
 
 ## Accuracy, and what the figures describe
 

@@ -32,6 +32,24 @@
         "import os, tempfile, uvicorn; os.environ['CASE_STORE_PATH'] = os.path.join(tempfile.mkdtemp(prefix='ps01-test-'), 'cases.db'); uvicorn.run('backend.api.app.main:app', host='127.0.0.1', port=8010)"
       ],
       "port": 8010
+    },
+    {
+      "name": "api-review-8011",
+      "runtimeExecutable": ".venv312/Scripts/python.exe",
+      "runtimeArgs": [
+        "-c",
+        "import os, tempfile, uvicorn; folder = os.path.join(tempfile.gettempdir(), 'ps01-review-check'); os.makedirs(folder, exist_ok=True); os.environ.update(CASE_STORE_PATH=os.path.join(folder, 'cases.db'), CORS_ORIGINS='http://localhost:5184,http://127.0.0.1:5184', OFFLINE_MODE='1', LINK_THREAT_FEEDS='off'); uvicorn.run('backend.api.app.main:app', host='127.0.0.1', port=8011)"
+      ],
+      "port": 8011
+    },
+    {
+      "name": "dashboard-review-5184",
+      "runtimeExecutable": ".venv312/Scripts/python.exe",
+      "runtimeArgs": [
+        "-c",
+        "import os, subprocess; os.environ['TRUSTFEED_API_TARGET'] = 'http://127.0.0.1:8011'; subprocess.run('npm --prefix frontend run dev -- --port 5184', shell=True)"
+      ],
+      "port": 5184
     }
   ]
 }

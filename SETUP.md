@@ -33,14 +33,16 @@ of its training text (docs/DATASETS.md). `SCAM_DATA_DIR` moves `local_data` else
 
 ## Retrain the message model
 
-Needs a GPU with 6 GB, `requirements-eval.txt` and the MuRIL weights (about 950 MB, fetched on first use). **Back up
-`local_data/models` first**: `--full` replaces the weights.
+Needs a GPU with 6 GB, `requirements-eval.txt` and the MuRIL weights (about 950 MB, fetched on first use). Since 28 November
+2026, `--full` refuses to replace the live weights unless `--replace-live` is added; train a candidate with
+`--candidate NAME` instead and put it through `backend.text.model_registry` (docs/REVIEW_AND_FEEDBACK.md). **Back up
+`local_data/models` before `--replace-live`.**
 
 | Step | Command | Time on an RTX 4050 Laptop |
 |---|---|---|
 | Messages | `python -m backend.text.collect_indian_messages` | 2 minutes |
 | Scores for unseen messages | `python -m backend.text.train_scam_classifier --folds 3` | 30 minutes |
-| Weights | `python -m backend.text.train_scam_classifier --full` | 10 minutes |
+| Weights | `python -m backend.text.train_scam_classifier --full --replace-live`, or `--candidate NAME` | 10 minutes |
 | Score | `python -m backend.text.fit_scam_fusion` | 4 minutes |
 | Development check | `python -m backend.text.evaluation.run_app_eval --split dev --label check` | A few minutes |
 
@@ -52,3 +54,9 @@ Training isn't bit-for-bit repeatable, so it changes the weights' hash and the s
 `python -m backend.text.collect_url_data`, then `python -m backend.text.train_url_model`, then
 `python -m backend.text.evaluation.run_url_real_eval --label check`. The feeds change daily, so a fresh download gives a
 different model. The snapshot used so far is in `local_data/datasets/urls_real`.
+
+## Reviewers and the database
+
+The first start after 28 November 2026 adds the review tables and the account role to `cases.db`, after copying it to
+`cases.backup-pre-0001-<time>.db`. `python -m backend.api.app.migrations status` shows the steps; `down 0001` undoes them.
+Give an account the reviewer role with `python -m backend.api.app.auth grant-admin <email>`.

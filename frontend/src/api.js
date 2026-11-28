@@ -122,6 +122,25 @@ export const api = {
   getReplayScenarios() { return request('/api/replay/scenarios'); },
   /** @param {string} scenarioId @returns {Promise<AnalysisResponse>} */
   startReplay(scenarioId) { return request(`/api/replay/${id(scenarioId)}/start`, { method: 'POST' }); },
+
+  // Reviewer routes. The server refuses them to anyone without the admin role.
+  /** @param {string[]} statuses @param {string} [riskLevel] @returns {Promise<{cases: import('./types').QueueItem[], total: number}>} */
+  getReviewQueue(statuses, riskLevel = '') {
+    const params = new URLSearchParams({ limit: '100' });
+    statuses.forEach(status => params.append('status', status));
+    if (riskLevel) params.set('risk_level', riskLevel);
+    return request(`/api/admin/reviews?${params}`);
+  },
+  /** @param {string} caseId @returns {Promise<import('./types').ReviewCase>} */
+  getReviewCase(caseId) { return request(`/api/admin/cases/${id(caseId)}`); },
+  /** @param {string} caseId @param {Record<string, unknown>} decision */
+  decide(caseId, decision) { return request(`/api/admin/cases/${id(caseId)}/review`, { method: 'POST', headers: json, body: JSON.stringify(decision) }); },
+  /** @param {string} [state] @returns {Promise<{records: import('./types').FeedbackRecord[], total: number}>} */
+  getFeedback(state = '') { return request(`/api/admin/feedback?limit=100${state ? `&state=${state}` : ''}`); },
+  /** @param {string} recordId @param {string} state @param {string} reason */
+  setFeedbackState(recordId, state, reason) { return request(`/api/admin/feedback/${id(recordId)}/state`, { method: 'POST', headers: json, body: JSON.stringify({ state, reason }) }); },
+  /** @returns {Promise<Record<string, unknown>>} */
+  getMonitoring() { return request('/api/admin/monitoring'); },
 };
 
 /**

@@ -35,6 +35,8 @@ export interface AnalysisResponse {
   recommended_actions: string[];
   is_replay: boolean;
   replay_label: string | null;
+  contextual_analysis?: ContextualAnalysis | null;
+  review?: ReviewState | null;
 }
 
 export interface CaseSummary {
@@ -44,6 +46,7 @@ export interface CaseSummary {
   summary: string;
   is_replay: boolean;
   replay_label: string | null;
+  review_status?: ReviewStatus | null;
 }
 
 export interface CaseHistory {
@@ -145,6 +148,7 @@ export interface Overview {
   suspicious_urls: { case_id: string; host: string; signs: number }[];
   claims_to_verify: { case_id: string; text: string; verdict: string }[];
   recent_high_risk: { case_id: string; level: string; created_at: string; summary: string }[];
+  awaiting_review?: number;
 }
 
 export interface ScamAnalysis {
@@ -168,4 +172,64 @@ export interface ScamAnalysis {
   limitations: string[];
 }
 export interface SafetyRecommendation { id: string; action: string; because: string; priority: string }
-export interface AccountState { email: string | null; auth_required: boolean; signup_enabled: boolean }
+export interface AccountState { email: string | null; auth_required: boolean; signup_enabled: boolean; is_admin?: boolean }
+
+// The mandatory review (28 November 2026). The server withholds unreviewed results from everyone but reviewers.
+export type ReviewStatus = 'pending' | 'needs_evidence' | 'approved' | 'corrected' | 'uncertain';
+export interface ReviewState {
+  status: ReviewStatus;
+  published: boolean;
+  final_risk: RiskLevel | null;
+  original_risk: RiskLevel | null;
+  correction: string | null;
+  note_to_user: string | null;
+  reviewed_at: string | null;
+  version: number;
+  message: string;
+}
+export interface ContextualFinding { kind: string; detail: string; quote?: string | null }
+export interface ContextualAnalysis {
+  status: ModuleStatus;
+  provider: string;
+  model?: string | null;
+  is_language_model: boolean;
+  reason?: string | null;
+  intent: string;
+  suspicious_indicators: ContextualFinding[];
+  legitimate_indicators: ContextualFinding[];
+  contradictions: string[];
+  unverified: string[];
+  evidence_sufficiency: string;
+  uncertainty: string;
+  admin_attention: string[];
+  injection_suspected: boolean;
+  limitations: string[];
+  usage?: { input_tokens: number; output_tokens: number; estimated_cost_usd: number } | null;
+}
+export interface QueueItem {
+  case_id: string;
+  created_at: string;
+  overall_risk: RiskLevel;
+  summary: string;
+  is_replay: number | boolean;
+  status: ReviewStatus;
+  final_risk: RiskLevel | null;
+  version: number | null;
+  duplicates: number;
+}
+export interface ReviewEvent {
+  id: string; action: string; status: string; original_risk: string; final_risk: string | null; correction: string | null;
+  reason: string | null; category: string | null; note_to_user: string | null; reviewer_id: string; created_at: string; version: number;
+}
+export interface ReviewCase {
+  case: AnalysisResponse;
+  submission: { text: string | null; url: string | null; redacted_text: string | null; input_hash: string | null; raw_purged_at: string | null };
+  pipeline: Record<string, unknown> | null;
+  history: ReviewEvent[];
+  duplicates: string[];
+  submitted_by_you: boolean;
+}
+export interface FeedbackRecord {
+  id: string; case_id: string; final_label: string; final_risk: string; original_risk: string; correction: string | null;
+  category: string | null; data_state: string; quality_flags: string[]; reviewer_id: string; created_at: string; sample_text: string | null;
+}

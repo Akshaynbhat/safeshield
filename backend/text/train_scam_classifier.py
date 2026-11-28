@@ -55,7 +55,9 @@ from backend.text.scam_classifier import (
 
 SEED = 13
 MURIL = ("google/muril-base-cased", "afd9f36c7923d54e97903922ff1b260d091d202f")
-STARTS = {"english": (MODEL_ID, MODEL_REVISION, 2e-5, 32), "muril": (*MURIL, 3e-5, 24)}
+# "live" continues from the weights in use (since 28 November 2026), at a lower rate, for candidates trained on feedback.
+STARTS = {"english": (MODEL_ID, MODEL_REVISION, 2e-5, 32), "muril": (*MURIL, 3e-5, 24), "live": (str(FINETUNED_DIR), None, 1e-5, 24)}
+CANDIDATES = DATA_ROOT / "models" / "candidates"
 OOF = DATA_ROOT / "scam_folds"
 CHOICE = Path(__file__).parent / "evaluation" / "results" / "scam_model_choice.json"
 REAL_REPEAT = 4
@@ -192,10 +194,17 @@ def main() -> None:
     parser.add_argument("--folds", type=int, default=0)
     parser.add_argument("--tag", default="", help="added to the name of the folds file, so that an experiment doesn't replace the scores in use")
     parser.add_argument("--full", action="store_true")
+    parser.add_argument("--candidate", default="", help="train full weights into local_data/models/candidates/NAME; the live model is untouched")
+    parser.add_argument("--extra", type=Path, help="extra rows to train on, such as training.jsonl from a feedback export")
+    parser.add_argument("--replace-live", action="store_true", help="with --full and no --candidate: overwrite the live weights (back them up first)")
     args = parser.parse_args()
+    if args.full and not args.candidate and not args.replace_live:
+        parser.error("--full overwrites the live model. Use --candidate NAME instead, or add --replace-live after backing up local_data/models.")
     shield, (written, unseen) = shield_train(), indian_written()
     dev = real_messages("dev")
     common = shield + written * 2
+    extra = extra_rows(args.extra) if args.extra else []
+    common += [row for row in extra for _ in range(REAL_REPEAT)]
     trainer = Trainer(args.model, args.device, args.epochs)
     print({"shield": len(shield), "shield_scams": sum(label for _, label in shield), "written": len(written), "real_dev": len(dev)}, flush=True)
     if args.folds:
@@ -215,7 +224,9 @@ def main() -> None:
         saved = {"dev": scores, "unseen_generator": np.mean(other, axis=0).tolist(), "abroad": np.mean(far, axis=0).tolist()}
         (OOF / f"{args.model}{args.tag}.json").write_text(json.dumps(saved), encoding="utf-8")
         print(json.dumps(category_rates(dev, np.array([scores[row["cid"]] for row in dev]))))
-    if args.full:
+    if args.candidate:
+        train_candidate(args, trainer, common + repeated(dev), {"scam_shield_after_relabelling": len(shield), "gemini_written": len(written), "real_dev": len(dev), "extra": len(extra)})
+    elif args.full:
         started = time.perf_counter()
         model = trainer.fit(common + repeated(dev))
         FINETUNED_DIR.mkdir(parents=True, exist_ok=True)
@@ -247,6 +258,53 @@ def main() -> None:
         }
         FINETUNE_RESULTS.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
         print(json.dumps({key: report[key] for key in ("weights_sha256", "training_minutes")}))
+
+
+def extra_rows(path: Path) -> list[Row]:
+    """Rows from a feedback export. Rows from the isolated evaluation file are refused, so it can't leak into training."""
+    if path.name == "evaluation_isolated.jsonl":
+        raise SystemExit("That is the isolated evaluation file. It is never trained on.")
+    rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    # Feedback samples are masked, so the final messages are compared masked too. Only their texts are read, to leave
+    # them out: nothing is measured on them here.
+    clean = lambda text: " ".join(mask(text).casefold().split())
+    final = {clean(row["text"]) for row in real_messages("final")}
+    out = [(row["text"], int(row["label"])) for row in rows if row.get("text") and clean(row["text"]) not in final]
+    if len(out) < len(rows):
+        print(f"{len(rows) - len(out)} extra rows left out: empty, or the same as a final-test message.", flush=True)
+    return out
+
+
+def train_candidate(args, trainer: Trainer, rows: list[Row], sizes: dict) -> None:
+    """Full weights into a new folder, with their own results file. Nothing in use is changed (model_registry.py)."""
+    import re as _re
+
+    if not _re.fullmatch(r"[a-z0-9][a-z0-9-]{1,40}", args.candidate):
+        raise SystemExit("A candidate name is 2 to 41 lowercase letters, digits or dashes.")
+    folder = CANDIDATES / args.candidate
+    if folder.exists():
+        raise SystemExit(f"{folder} exists. Choose another name: a candidate is never overwritten.")
+    started = time.perf_counter()
+    model = trainer.fit(rows)
+    folder.mkdir(parents=True)
+    model.half().to("cpu").save_pretrained(folder, safe_serialization=True)
+    trainer.tokenizer.save_pretrained(folder)
+    report = {
+        "trained_on": datetime.now(UTC).date().isoformat(),
+        "start": {"id": trainer.name if args.model != "live" else "live model", "revision": trainer.revision},
+        "method": f"{args.epochs} epochs, lr {trainer.rate}, batch {trainer.batch}, max {MAX_TOKENS} tokens, label smoothing 0.03, seed {SEED}.",
+        "training_minutes": round((time.perf_counter() - started) / 60, 1),
+        "device": args.device,
+        "sizes": sizes,
+        "extra": str(args.extra) if args.extra else None,
+        # Not retained until the registry has evaluated, approved and deployed it.
+        "retained": False,
+        "weights_sha256": file_sha256(folder / "model.safetensors"),
+        "files": described(folder),
+    }
+    (folder / "candidate_results.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({"candidate": str(folder), "weights_sha256": report["weights_sha256"], "training_minutes": report["training_minutes"]}))
+    print(f"Next: python -m backend.text.model_registry register {args.candidate}")
 
 
 if __name__ == "__main__":

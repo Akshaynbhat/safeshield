@@ -1,0 +1,121 @@
+{
+  "version": "v1",
+  "prepared_at": "2026-11-28T10:48:48+00:00",
+  "source": {
+    "file": "local_data/datasets/indian_messages/labelled.jsonl",
+    "sha256": "d79cc5f2b4f0fbc99a349129b5aab550583a010e580ea86218d4fbd182462ab9",
+    "split_used": "dev"
+  },
+  "files": {
+    "train.jsonl": {
+      "rows": 1397,
+      "sha256": "dc81029f9bc59a2600502a8600248a1e789eac22d7b6cd1182b86d3895f2b2a3"
+    },
+    "validation.jsonl": {
+      "rows": 336,
+      "sha256": "66340cb27ba0a7dd817e37cb2fe4865c4c921f31e537a819ef9689edb0adffc4"
+    },
+    "hard_negatives.jsonl": {
+      "rows": 352,
+      "sha256": "7d94b6a48781741f251b7938dbc1f905576baa0c351d093aa22bd2152f08d1c2"
+    },
+    "hard_positives.jsonl": {
+      "rows": 43,
+      "sha256": "bf4ac136393aa00c9f21d7f61f73a753b08c1f9ca7227bb8877108a959997c2d"
+    },
+    "ambiguous.jsonl": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "development_rows": 1733,
+  "exact_duplicates_merged": 0,
+  "conflicting_label_groups": 0,
+  "dropped_same_as_final": 0,
+  "dropped_near_final": 0,
+  "near_duplicate_groups": 1733,
+  "rows_in_a_near_duplicate_group": 0,
+  "hard_negatives": {
+    "by_category": {
+      "legitimate": 146,
+      "spam_marketing": 206
+    },
+    "by_source": {
+      "imc25": 58,
+      "junioralive": 159,
+      "iiitd2011": 53,
+      "paulpriyam": 19,
+      "pennywise_test": 59,
+      "pennywise_issue": 1,
+      "scenario": 3
+    },
+    "synthetic": 3,
+    "devanagari": 1
+  },
+  "hard_positives": {
+    "by_category": {
+      "smishing": 43
+    },
+    "by_source": {
+      "imc25": 32,
+      "junioralive": 6,
+      "iiitd2011": 1,
+      "scenario": 4
+    },
+    "synthetic": 4,
+    "devanagari": 8
+  },
+  "ambiguous": {
+    "by_category": {},
+    "by_source": {},
+    "synthetic": 0,
+    "devanagari": 0,
+    "note": "Not built: ModuleNotFoundError. collect_indian_messages.py's cached files are needed."
+  },
+  "train_validation": {
+    "train": {
+      "by_category": {
+        "smishing": 39,
+        "legitimate": 844,
+        "spam_marketing": 514
+      },
+      "by_source": {
+        "imc25": 128,
+        "junioralive": 520,
+        "iiitd2011": 632,
+        "paulpriyam": 47,
+        "pennywise_test": 69,
+        "pennywise_issue": 1
+      },
+      "synthetic": 0,
+      "devanagari": 22
+    },
+    "validation": {
+      "by_category": {
+        "smishing": 15,
+        "legitimate": 204,
+        "spam_marketing": 117
+      },
+      "by_source": {
+        "imc25": 26,
+        "junioralive": 148,
+        "iiitd2011": 136,
+        "paulpriyam": 11,
+        "pennywise_test": 15
+      },
+      "synthetic": 0,
+      "devanagari": 5
+    }
+  },
+  "definitions": {
+    "hard_negative": "label 0 and (an alarming word, or any rule sign), plus invented legitimate scenarios",
+    "hard_positive": "label 1 and no strong rule sign, plus invented scam scenarios",
+    "near_duplicate": "character 4-gram Jaccard >= 0.8 on masked, normalised text"
+  },
+  "caveats": [
+    "Labels are the source's or one AI annotator's, not a human's (DATASETS.md).",
+    "Scam reports are masked by their source, so links and numbers can't be learned from them.",
+    "Hard positives are few: the development split holds 54 real scams.",
+    "Synthetic scenario rows are marked and are for evaluation only."
+  ]
+}

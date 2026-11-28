@@ -26,6 +26,13 @@ from backend.text.message_evidence import NAMES, evidence, vector
 from backend.text.scams import NONE_FOUND, WARNING_SIGNS
 
 RESULTS = Path(__file__).parent / "evaluation" / "results" / "scam_fusion.json"
+
+
+def _fits_file() -> Path:
+    """A deployed candidate brings its own fit (model_registry.py). Read only for scoring; fit_scam_fusion.py writes RESULTS."""
+    from backend.text.scam_classifier import DEPLOYED
+
+    return Path(DEPLOYED["folder"]) / "scam_fusion.json" if DEPLOYED else RESULTS
 RESULTS_FILE = "backend/text/evaluation/results/scam_fusion.json"
 FINETUNED, BASE, POINTS = "finetuned", "base", "rule_points"
 STRONG_POINTS = 0.7
@@ -62,7 +69,7 @@ def rule_points(assessment: str) -> float:
 @lru_cache(maxsize=1)
 def fits() -> dict:
     try:
-        return json.loads(RESULTS.read_text(encoding="utf-8"))["fits"]
+        return json.loads(_fits_file().read_text(encoding="utf-8"))["fits"]
     except (OSError, ValueError, KeyError):
         return {}
 

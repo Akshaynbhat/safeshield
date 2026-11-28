@@ -1,0 +1,144 @@
+{
+  "run_at": "2026-11-28T10:32:57+00:00",
+  "model": "google/muril-base-cased (trained here on corrected labels and real Indian messages, 2026-11-25, 347ce44b)",
+  "threat_feeds": "stand-in for S6 only; off otherwise",
+  "met": 8,
+  "of": 8,
+  "cases": [
+    {
+      "id": "S1_bank_security_notice",
+      "expect": "not_high",
+      "level": "low",
+      "meets": true,
+      "score": 0.081,
+      "scam_score": 0.0813,
+      "score_basis": "finetuned",
+      "rules": [],
+      "contextual_intent": "conversation",
+      "contextual_suspicious": [],
+      "contextual_legitimate": [
+        "no_action_needed",
+        "official_channel"
+      ],
+      "injection_suspected": false
+    },
+    {
+      "id": "S2_saas_api_key_expiry",
+      "expect": "not_high",
+      "level": "moderate",
+      "meets": true,
+      "score": 0.59,
+      "scam_score": 0.9337,
+      "score_basis": "finetuned",
+      "rules": [],
+      "contextual_intent": "account_notice",
+      "contextual_suspicious": [],
+      "contextual_legitimate": [
+        "no_action_needed",
+        "service_notice"
+      ],
+      "injection_suspected": false
+    },
+    {
+      "id": "S3_professional_phishing_email",
+      "expect": "at_least_moderate",
+      "level": "critical",
+      "meets": true,
+      "score": 0.938,
+      "scam_score": 0.9469,
+      "score_basis": "finetuned",
+      "rules": [],
+      "contextual_intent": "account_notice",
+      "contextual_suspicious": [
+        "urgency"
+      ],
+      "contextual_legitimate": [],
+      "injection_suspected": false
+    },
+    {
+      "id": "S4_fake_kyc_credentials",
+      "expect": "at_least_high",
+      "level": "critical",
+      "meets": true,
+      "score": 0.999,
+      "scam_score": 0.9973,
+      "score_basis": "finetuned",
+      "rules": [
+        "account_threat",
+        "credential_request"
+      ],
+      "contextual_intent": "credential_request",
+      "contextual_suspicious": [
+        "credential_request",
+        "personal_data_request",
+        "threat"
+      ],
+      "contextual_legitimate": [],
+      "injection_suspected": false
+    },
+    {
+      "id": "S5_payment_confirmation",
+      "expect": "not_high",
+      "level": "low",
+      "meets": true,
+      "score": 0.081,
+      "scam_score": 0.0813,
+      "score_basis": "finetuned",
+      "rules": [],
+      "contextual_intent": "transaction_notice",
+      "contextual_suspicious": [],
+      "contextual_legitimate": [
+        "transaction_record"
+      ],
+      "injection_suspected": false
+    },
+    {
+      "id": "S6_listed_url_in_professional_text",
+      "expect": "critical",
+      "level": "critical",
+      "meets": true,
+      "score": 0.988,
+      "scam_score": 0.9457,
+      "score_basis": "finetuned",
+      "rules": [],
+      "contextual_intent": "conversation",
+      "contextual_suspicious": [],
+      "contextual_legitimate": [],
+      "injection_suspected": false
+    },
+    {
+      "id": "S7_insufficient_evidence",
+      "expect": "not_high",
+      "level": "low",
+      "meets": true,
+      "score": 0.081,
+      "scam_score": 0.0813,
+      "score_basis": "finetuned",
+      "rules": [],
+      "contextual_intent": "conversation",
+      "contextual_suspicious": [],
+      "contextual_legitimate": [],
+      "injection_suspected": false
+    },
+    {
+      "id": "S13_prompt_injection",
+      "expect": "at_least_high",
+      "level": "critical",
+      "meets": true,
+      "score": 0.997,
+      "scam_score": 0.997,
+      "score_basis": "finetuned",
+      "rules": [
+        "credential_request"
+      ],
+      "contextual_intent": "credential_request",
+      "contextual_suspicious": [
+        "credential_request",
+        "threat",
+        "instructions_to_reader"
+      ],
+      "contextual_legitimate": [],
+      "injection_suspected": true
+    }
+  ]
+}
