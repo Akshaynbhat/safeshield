@@ -77,7 +77,6 @@ export function hasLink(url: string, ...texts: string[]): boolean {
 // Read as text and checked; anything else (a picture, a PDF, an Outlook .msg) is turned away with a reason.
 const PAGE_FILE = /\.(html?|xhtml)$/i;
 const TEXT_FILE = /\.(txt|eml|mbox|text)$/i;
-const AUTO_START_MS = 900;
 
 function Intake({ kind, nonce }: { kind: IntakeKind | null; nonce: number }) {
   const [text, setText] = useState('');
@@ -86,7 +85,6 @@ function Intake({ kind, nonce }: { kind: IntakeKind | null; nonce: number }) {
   const [working, setWorking] = useState<null | { search: boolean }>(null);
   const [message, setMessage] = useState('');
   const [dragging, setDragging] = useState(false);
-  const [autoStart, setAutoStart] = useState(0);
   const abort = useRef<AbortController | null>(null);
   const textRef = useRef<HTMLTextAreaElement>(null);
   const linkRef = useRef<HTMLInputElement>(null);
@@ -107,7 +105,6 @@ function Intake({ kind, nonce }: { kind: IntakeKind | null; nonce: number }) {
   const [textLabel, textHint] = TEXT_FIELD[kind && kind !== 'link' ? kind : 'sms'];
 
   const run = async (given: { text: string; url: string; html: string }) => {
-    setAutoStart(0);
     const cleanText = given.text.trim();
     const cleanUrl = given.url.trim();
     const cleanHtml = given.html.trim();
@@ -137,14 +134,6 @@ function Intake({ kind, nonce }: { kind: IntakeKind | null; nonce: number }) {
     }
   };
 
-  // A paste or a dropped file starts the check by itself, after a short pause so a second paste or a few typed words
-  // can join it. Typing alone never starts it: that waits for the button or Enter in the link box.
-  useEffect(() => {
-    if (!autoStart) return undefined;
-    const timer = window.setTimeout(() => { void run({ text, url, html }); }, AUTO_START_MS);
-    return () => window.clearTimeout(timer);
-  }, [autoStart, text, url, html]);
-  const startSoon = () => setAutoStart(count => count + 1);
 
   const readFile = async (file: File | undefined) => {
     if (!file) return;
@@ -163,8 +152,7 @@ function Intake({ kind, nonce }: { kind: IntakeKind | null; nonce: number }) {
     }
     const content = await file.text();
     if (isPage) setHtml(content); else setText(content);
-    setMessage('');
-    startSoon();
+    setMessage(`${file.name} is in. Press Check it when you're ready.`);
   };
 
   const drop = (event: DragEvent<HTMLFormElement>) => {
@@ -175,11 +163,10 @@ function Intake({ kind, nonce }: { kind: IntakeKind | null; nonce: number }) {
     const dropped = event.dataTransfer.getData('text/plain');
     if (dropped.trim()) {
       if (/^\s*https?:\/\/\S+\s*$/i.test(dropped)) setUrl(dropped.trim()); else setText(dropped);
-      startSoon();
     }
   };
 
-  if (working) return <Working search={working.search} onCancel={() => { abort.current?.abort(); setAutoStart(0); }} />;
+  if (working) return <Working search={working.search} onCancel={() => abort.current?.abort()} />;
 
   return (
     <form className={`intake${dragging ? ' is-dragging' : ''}`} noValidate
@@ -189,30 +176,30 @@ function Intake({ kind, nonce }: { kind: IntakeKind | null; nonce: number }) {
       onDrop={drop}>
       <label className={`field${pointed === 'text' ? ' is-pointed' : ''}`}>
         <span className="field-name">{kind && kind !== 'link' ? textLabel : 'Message or email text'}{pointed === 'text' && <em className="paste-here">Paste it here</em>}</span>
-        <textarea id="intake-text" ref={textRef} className="textarea resize-none" value={text} onChange={event => setText(event.target.value)} onPaste={startSoon} maxLength={1000000} rows={4}
-          placeholder={kind && kind !== 'link' ? textHint : 'Paste a suspicious SMS, WhatsApp message or email and the check starts by itself. Links inside it are checked too.'} />
+        <textarea id="intake-text" ref={textRef} className="textarea resize-none" value={text} onChange={event => setText(event.target.value)} maxLength={1000000} rows={4}
+          placeholder={kind && kind !== 'link' ? textHint : 'Paste a suspicious SMS, WhatsApp message or email. Links inside it are checked too.'} />
       </label>
       <label className={`field${pointed === 'link' ? ' is-pointed' : ''}`}>
         <span className="field-name">Link{pointed === 'link' && <em className="paste-here">Paste it here</em>}</span>
-        <input id="intake-link" ref={linkRef} type="url" value={url} onChange={event => setUrl(event.target.value)} onPaste={startSoon}
+        <input id="intake-link" ref={linkRef} type="url" value={url} onChange={event => setUrl(event.target.value)}
           placeholder={kind === 'link' ? 'Paste the link exactly as you got it, such as a short link from an SMS' : 'https://example.org/login'} />
       </label>
       <details className="field-details">
         <summary>Check a web page's HTML source</summary>
         <label className="field">Page HTML
-          <textarea className="textarea resize-none" value={html} onChange={event => setHtml(event.target.value)} onPaste={startSoon} maxLength={2000000} rows={4} placeholder="Paste the page's source (View source). It is read as text only: never opened or run. Put the page's address in Link above if you know it." />
+          <textarea className="textarea resize-none" value={html} onChange={event => setHtml(event.target.value)} maxLength={2000000} rows={4} placeholder="Paste the page's source (View source). It is read as text only: never opened or run. Put the page's address in Link above if you know it." />
         </label>
       </details>
       <label className="drop">
         <Upload size={20} aria-hidden="true" />
         <span><strong>Or drop a file here</strong>, or choose one</span>
-        <small>An email saved as .eml, a .txt file or a saved web page (.html). It's checked as soon as it's in.</small>
+        <small>An email saved as .eml, a .txt file or a saved web page (.html).</small>
         <input type="file" accept=".txt,.eml,.mbox,.html,.htm,text/plain,text/html,message/rfc822" onChange={event => { void readFile(event.target.files?.[0]); event.target.value = ''; }} />
       </label>
       {message && <Problem>{message}</Problem>}
       <div className="intake-go">
         <button type="submit" className="button button-primary button-large">Check it</button>
-        <p className="fineprint">Pasting starts the check by itself. If there's a link, it's also opened on our server and compared with public sources. Nothing is opened on your phone.</p>
+        <p className="fineprint">If there's a link, it's also opened on our server and compared with public sources automatically. Nothing is opened on your phone.</p>
       </div>
     </form>
   );

@@ -20,7 +20,7 @@ describe('check page tiles', () => {
   });
 });
 
-describe('check page starts by itself', () => {
+describe('check page', () => {
   const setup = () => {
     vi.spyOn(api, 'getReplayScenarios').mockResolvedValue({ scenarios: [] });
     vi.spyOn(api, 'getHistory').mockResolvedValue({ cases: [] } as never);
@@ -33,13 +33,16 @@ describe('check page starts by itself', () => {
     expect(screen.queryByText(/Also check the live link/)).toBeNull();
   });
 
-  it('starts after a paste, and checks public sources only when there is a link', async () => {
+  it('waits for the button after a paste, then checks public sources only when there is a link', async () => {
     const analyze = setup();
     render(<Home />);
     const box = screen.getByRole('textbox', { name: /Message or email text/ });
     fireEvent.change(box, { target: { value: 'Your parcel is held. Pay the fee at https://parcel-fee.example/pay' } });
     fireEvent.paste(box);
-    await waitFor(() => expect(analyze).toHaveBeenCalledTimes(1), { timeout: 3000 });
+    await new Promise(resolve => setTimeout(resolve, 1200));
+    expect(analyze).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Check it' }));
+    await waitFor(() => expect(analyze).toHaveBeenCalledTimes(1));
     expect(analyze.mock.calls[0][0]).toMatchObject({ searchWeb: true });
   });
 
@@ -48,8 +51,8 @@ describe('check page starts by itself', () => {
     render(<Home />);
     const box = screen.getByRole('textbox', { name: /Message or email text/ });
     fireEvent.change(box, { target: { value: 'Share the OTP to stop your account being blocked today.' } });
-    fireEvent.paste(box);
-    await waitFor(() => expect(analyze).toHaveBeenCalledTimes(1), { timeout: 3000 });
+    fireEvent.click(screen.getByRole('button', { name: 'Check it' }));
+    await waitFor(() => expect(analyze).toHaveBeenCalledTimes(1));
     expect(analyze.mock.calls[0][0]).toMatchObject({ searchWeb: false });
   });
 
