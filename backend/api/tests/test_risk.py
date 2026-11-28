@@ -79,7 +79,9 @@ def test_weights_are_configurable_and_bad_values_are_ignored(monkeypatch):
     assert load_weights("not json")["link"] == 1.0
     monkeypatch.setenv("RISK_WEIGHTS", '{"link": 0}')
     body = client.post("/api/cases/analyze", json={"url": "https://paypa1.com/a"}).json()
-    assert body["unified_risk"]["score"] == 0 and body["overall_risk"] == "low" and components(body)["link"]["weight"] == 0
+    assert body["unified_risk"]["score"] == 0 and components(body)["link"]["weight"] == 0
+    assert body["overall_risk"] == "inconclusive"
+    assert "Link checks" in body["summary"]
 
 
 def test_a_live_check_that_failed_cannot_read_as_low(monkeypatch):
