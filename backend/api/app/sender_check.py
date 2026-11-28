@@ -120,6 +120,30 @@ def _aligned(value: str, domain: str) -> bool:
     return bool(other) and (registered_domain(other) or other) == (registered_domain(domain) or domain)
 
 
+_LINK = re.compile(r"https?://([A-Za-z0-9.-]+)", re.IGNORECASE)
+
+
+def _link_domains(raw: str) -> list[str]:
+    """The registered domains the email's links point to, most frequent first. Tracking redirects count as theirs."""
+    body = raw.replace("\r\n", "\n").split("\n\n", 1)[-1].replace("=\n", "")
+    counts: dict[str, int] = {}
+    for host in _LINK.findall(body):
+        domain = registered_domain(host.casefold().rstrip(".")) or host.casefold()
+        counts[domain] = counts.get(domain, 0) + 1
+    return [domain for domain, _ in sorted(counts.items(), key=lambda item: -item[1])][:8]
+
+
+def _verdict_words(auth, dmarc, dkim, spf, domain: str) -> str:
+    """What the receiving mail server recorded about the From domain, in words."""
+    if not auth:
+        return "No record from a receiving mail server (the email may have been pasted without its headers)."
+    parts = []
+    for name, found in (("DMARC", dmarc), ("DKIM signed by the sender's domain", dkim), ("SPF for the sender's domain", spf)):
+        if found:
+            parts.append(f"{name} {found[0][0]}")
+    return f"For {domain}: " + (", ".join(parts) if parts else "no result covers this domain") + "."
+
+
 def check_sender(raw: str) -> SenderCheck | None:
     """None when there is no From address to judge."""
     head = raw.replace("\r\n", "\n").split("\n\n", 1)[0]
@@ -133,6 +157,9 @@ def check_sender(raw: str) -> SenderCheck | None:
     dmarc = [(result, props) for result, props in auth.get("dmarc", []) if not props.get("header.from") or _aligned(props["header.from"], domain)]
     dkim = [(result, props) for result, props in auth.get("dkim", []) if _aligned(props.get("header.d") or props.get("header.i", ""), domain)]
     spf = auth.get("spf", [])
+    # SPF covers the bounce address, which a mail service often owns (amazonses.com): it only vouches for the From
+    # domain when the two align.
+    spf_own = [(result, props) for result, props in spf if _aligned(props.get("smtp.mailfrom", ""), domain)]
     passed = any(result == "pass" for result, _ in dmarc) or any(result == "pass" for result, _ in dkim)
     failed = any(result in ("fail", "reject", "quarantine") for result, _ in dmarc) or (
         not passed and any(result in ("fail", "softfail") for result, _ in spf + dkim)
@@ -141,7 +168,9 @@ def check_sender(raw: str) -> SenderCheck | None:
     replies = [_domain(item) for _, item in getaddresses([str(value) for value in headers.get_all("Reply-To", [])])]
     replies_off = sorted({item for item in replies if item and not _aligned(item, domain)})
     claimed = _named(name) or _imitated(domain)
-    base = {"address": address, "display_name": name, "domain": domain, "authenticated": passed, "auth_seen": bool(auth)}
+    base = {"address": address, "display_name": name, "domain": domain, "authenticated": passed, "auth_seen": bool(auth),
+            "server_verdict": _verdict_words(auth, dmarc, dkim, spf_own, domain), "reply_to": sorted({item for item in replies if item}),
+            "link_domains": _link_domains(raw)}
 
     who = official.name if official else vetted
     if (official or vetted) and passed and not replies_off:

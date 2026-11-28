@@ -76,3 +76,15 @@ def test_subsidiaries_are_not_imitations() -> None:
 
 def test_no_from_address_is_no_check() -> None:
     assert check_sender("Subject: hi\n\nhello") is None
+
+
+def test_spf_for_a_mail_service_is_not_credited_to_the_sender() -> None:
+    check = check_sender(mail("News <news@shop.example>", "spf=pass smtp.mailfrom=bounce@mailer-service.example; dmarc=pass header.from=shop.example"))
+    assert check and "DMARC pass" in check.server_verdict and "SPF" not in check.server_verdict
+
+
+def test_the_ai_gets_where_replies_and_links_go() -> None:
+    raw = mail("News <news@shop.example>", "dmarc=pass header.from=shop.example", reply_to="help@shop.example")
+    raw += 'Visit <a href="https://www.shop.example/deals">deals</a> or https://track.shop.example/x and https://other.example/y\n'
+    check = check_sender(raw)
+    assert check and check.reply_to == ["shop.example"] and check.link_domains[:2] == ["shop.example", "other.example"]

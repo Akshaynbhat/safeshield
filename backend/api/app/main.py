@@ -411,7 +411,7 @@ def _store_case(
     url_kept = raw_url if raw_url is not None else link_url
     # A link sent on its own is read too (29 November 2026): until then the contextual AI saw nothing and stayed silent.
     reading = context_text if context_text.strip() else (f"A link was sent on its own, with no message: {url_kept}" if url_kept else "")
-    contextual_analysis = contextual_analyse(reading, Signals(scam_analysis, link_analysis, unified))
+    contextual_analysis = contextual_analyse(reading, Signals(scam_analysis, link_analysis, unified, sender_check))
     # What administrators have verified (verified_memory.py): the closest samples guide the language model, and an exact
     # or near-identical one decides the level.
     memory = verified_memory.memory(CASE_STORE.path)

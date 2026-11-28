@@ -58,7 +58,8 @@ def test_an_email_is_read_by_the_email_model_and_by_the_scam_checks(monkeypatch)
     assert body["email_analysis"]["prediction"] == "phishing" and body["email_analysis"]["model_version"] == "email-test"
     assert body["scam_analysis"] is not None  # the subject and body went through the scam-message checks too
     shown = component(body, "email_model")
-    assert not shown["counted"] and shown["weight"] == 0 and shown["blocks_low"] and any("email model" in line for line in shown["evidence"])
+    # Shown, not held, since 29 November 2026: on genuine Indian mail it reads phishing (risk._EMAIL_MODEL_NOTE).
+    assert not shown["counted"] and shown["weight"] == 0 and not shown["blocks_low"] and any("email model" in line for line in shown["evidence"])
     assert body["overall_risk"] != "low"
 
 
@@ -127,3 +128,10 @@ def test_gmail_show_original_is_an_email_however_many_delivery_headers_come_firs
     raw = "Delivered-To: you@mail.example\n" + delivery + "ARC-Seal: i=1; a=rsa-sha256; t=1\nFrom: Bank <alerts@bank.example>\nSubject: Statement\n\nYour statement is ready."
     assert looks_like_email(raw)
     assert not looks_like_email("Note: call me\nhello there")
+
+
+def test_invisible_preview_padding_is_removed_from_the_body():
+    from backend.api.app.content_models import clean_body
+
+    padded = "Hi there\n&nbsp;&zwnj;&nb\nsp;&zwnj;&nbsp;\n‌‌\nYour order shipped."
+    assert clean_body(padded) == "Hi there\n\nYour order shipped."

@@ -45,7 +45,24 @@ def email_body_text(raw: str) -> str:
     from src.email_detection.parsing import parse_bytes
 
     parsed = parse_bytes(raw)
-    return f"{parsed.subject}\n\n{parsed.body}".strip()[:20_000]
+    return clean_body(f"{parsed.subject}\n\n{parsed.body}")[:20_000]
+
+
+# Marketing mail pads its preview line with invisible characters, often left as entities (&nbsp;&zwnj; hundreds of
+# times). The wording models and the AI read that as text, so it is removed (29 November 2026).
+_INVISIBLE = re.compile(r"[\u200b\u200c\u200d\u2060\ufeff\u00ad\u034f]+")
+
+
+def clean_body(text: str) -> str:
+    import html
+
+    # Entities wrapped across lines by the mail's line length (&nb + newline + sp;) are joined first.
+    text = re.sub(r"&([A-Za-z]{0,8})\r?\n([A-Za-z]{0,8};)", r"&\1\2", text)
+    text = html.unescape(html.unescape(text))
+    text = _INVISIBLE.sub("", text).replace("\u00a0", " ")
+    text = re.sub(r"[ \t]{2,}", " ", text)
+    text = re.sub(r"(?m)^[ \t]+$", "", text)
+    return re.sub(r"\n\s*\n(\s*\n)+", "\n\n", text).strip()
 
 
 def read_email(raw: str) -> EmailAnalysis | None:

@@ -74,3 +74,26 @@ def test_the_steps_say_what_held_a_confirmed_sender_back() -> None:
     clean = decision.clean_sender(_sender(), None, None, _unified())
     kept = decision.apply_model_verdict(_final(), _reading(0.85), None, clean=clean)
     assert "confirmed sender didn't count" in kept.steps[-1].outcome
+
+
+def test_the_ai_is_told_who_sent_an_email() -> None:
+    from backend.api.app import contextual
+
+    sender = SenderCheck(status="impersonation", domain="rbi-kyc.example", address="a@rbi-kyc.example", why="Imitates RBI.",
+                         server_verdict="For rbi-kyc.example: DMARC pass.", link_domains=["rbi-kyc.example"])
+    summary = contextual._summary(contextual.Signals(None, None, None, sender))
+    told = summary["email_sender"]
+    assert told["sender_check"] == "impersonation" and told["mail_server_verdict"].startswith("For rbi-kyc.example")
+    assert "email_sender" in contextual.LEARNING_PROMPT
+
+
+def test_the_email_model_is_shown_but_never_holds_a_result() -> None:
+    from types import SimpleNamespace
+
+    from backend.api.app.risk import _content_model
+
+    reading = SimpleNamespace(status="complete", level="high", prediction="phishing", risk_score=1.0, model_version="m", indicators=["x"], reason=None)
+    shown = _content_model("email_model", "Email model", reading)
+    assert shown.evidence and not shown.blocks_low and not shown.counted
+    page = _content_model("page_model", "Website HTML model", reading)
+    assert page.blocks_low  # the website HTML model keeps its own rule

@@ -108,6 +108,7 @@ def secondary_analysis(
     unified: UnifiedRisk,
     context: ContextualAnalysis | None,
     *,
+    sender: Any = None,
     outside_allowed: bool,
     examples: list | None = None,
 ) -> tuple[SecondaryAnalysis, ContextualAnalysis | None]:
@@ -153,7 +154,7 @@ def secondary_analysis(
     if text and context is not None:
         from backend.api.app import contextual
 
-        richer = contextual.second_reading(text, contextual.Signals(scam, link, unified), context, outside_allowed=outside_allowed, examples=examples)
+        richer = contextual.second_reading(text, contextual.Signals(scam, link, unified, sender), context, outside_allowed=outside_allowed, examples=examples)
         if richer is not context:
             result.checks.append(f"A second reading by {richer.model or richer.provider}" + (f" ({richer.reason})" if richer.reason else ""))
             context = richer
@@ -191,8 +192,8 @@ def assess(
     from backend.api.app import contextual
 
     if text and context is not None and contextual.scope() == "all":
-        context = contextual.second_reading(text, contextual.Signals(scam, link, unified), context, outside_allowed=outside_allowed, examples=examples)
-    secondary, context = secondary_analysis(text, scam, link, unified, context, outside_allowed=outside_allowed, examples=examples)
+        context = contextual.second_reading(text, contextual.Signals(scam, link, unified, sender), context, outside_allowed=outside_allowed, examples=examples)
+    secondary, context = secondary_analysis(text, scam, link, unified, context, sender=sender, outside_allowed=outside_allowed, examples=examples)
     if context is not None:
         context = strip_authenticity(context, link)
     level = fusion_level

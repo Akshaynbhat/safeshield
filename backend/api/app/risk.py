@@ -292,6 +292,10 @@ _CONTENT_MODEL_NOTE = ("Shown, not scored: measured on public datasets (reports/
                        "own submissions. A flag holds the result above Low for a person to review; it doesn't raise the level.")
 
 
+_EMAIL_MODEL_NOTE = ("Shown as a note only. Trained on American and European email, it hasn't seen Indian bank, UPI, job or shopping "
+                     "mail and often reads it as phishing, so it doesn't hold the result.")
+
+
 def _content_model(name: str, label: str, reading: Any) -> RiskComponent:
     """The email or website HTML model, shown beside the scored checks. Only a Moderate or High reading is evidence."""
     if reading.status != "complete":
@@ -301,6 +305,12 @@ def _content_model(name: str, label: str, reading: Any) -> RiskComponent:
     if reading.level in ("high", "moderate"):
         evidence.append(f"The {label.lower()} ({reading.model_version}) read this as {reading.prediction}: {round(100 * (reading.risk_score or 0))} out of 100.")
         evidence += list(reading.indicators[:3])
+    if name == "email_model":
+        # Shown, never held (29 November 2026): it learned from American and European mail only (Enron, SpamAssassin,
+        # Nazario) and reads genuine Indian mail as phishing. An HDFC e-statement and an Internshala digest both read High.
+        # The sender check, the wording checks and the contextual AI judge emails; this reading is a note beside them.
+        return RiskComponent(name=name, label=label, status=ModuleStatus.COMPLETE, counted=False, blocks_low=False, weight=0.0,
+                             evidence=evidence, note=_EMAIL_MODEL_NOTE)
     return _shown_only(name, label, evidence, note=_CONTENT_MODEL_NOTE)
 
 

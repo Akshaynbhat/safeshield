@@ -327,6 +327,11 @@ class SenderCheck(BaseModel):
     domain: str = ""
     authenticated: bool = False
     auth_seen: bool = False
+    # What the receiving mail server recorded, in words ("DMARC pass for internshala.com"), and where replies and the
+    # email's links go. Given to the contextual AI as trusted facts (added 29 November 2026).
+    server_verdict: str = ""
+    reply_to: list[str] = Field(default_factory=list)
+    link_domains: list[str] = Field(default_factory=list)
 
 
 class PageAnalysis(ContentModelReading):
