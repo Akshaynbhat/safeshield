@@ -1,5 +1,5 @@
 import { confidenceText, markPhrases, quotedPhrases, STATUS_WORDS } from '../lib/format';
-import { LinkPanel, ScamPanel } from './AnalysisPanels';
+import { ContentModelPanels, LinkPanel, ScamPanel } from './AnalysisPanels';
 import type { AnalysisResponse, ModuleResult } from '../types';
 import { Limits, Lines, Meter, Section, Unknown } from '../ui/ui';
 
@@ -48,6 +48,7 @@ export default function TextLinkTab({ report }: { report: AnalysisResponse }) {
       </Section>
       <ScamPanel report={report} />
       <LinkPanel report={report} />
+      <ContentModelPanels report={report} />
       <div className="findings-grid">
         <RuleResult title="Language rules" module={report.modules?.text} none="No text was submitted." />
         <RuleResult title="Link rules" module={report.modules?.url} none="No link was submitted." />

@@ -1,0 +1,12 @@
+vectorised (9187, 334301) 13.6 s
+A_tfidf_word_char_logreg_C1        PR-AUC 0.9929 ROC 0.9972 recall@1% 0.976 F1 0.970 macroF1 0.981 hard [0.0112, 0.0173, 0.0112, 0.125, 0.1071] fit 2.2s
+A_tfidf_word_char_logreg_C4        PR-AUC 0.9941 ROC 0.9977 recall@1% 0.981 F1 0.972 macroF1 0.982 hard [0.0112, 0.0173, 0.0084, 0.125, 0.1429] fit 2.2s
+A_tfidf_word_char_logreg_C16       PR-AUC 0.9947 ROC 0.9980 recall@1% 0.983 F1 0.974 macroF1 0.983 hard [0.0112, 0.0173, 0.0084, 0.125, 0.1429] fit 2.5s
+B_tfidf_word_char_linear_svm_C0.1  PR-AUC 0.9943 ROC 0.9979 recall@1% 0.978 F1 0.971 macroF1 0.982 hard [0.0112, 0.0173, 0.0084, 0.125, 0.1429] fit 0.4s
+B_tfidf_word_char_linear_svm_C0.5  PR-AUC 0.9956 ROC 0.9984 recall@1% 0.983 F1 0.974 macroF1 0.983 hard [0.008, 0.0138, 0.014, 0.0625, 0.0714] fit 0.6s
+C_word_only_logreg_C4              PR-AUC 0.9915 ROC 0.9962 recall@1% 0.971 F1 0.967 macroF1 0.979 hard [0.0112, 0.0173, 0.0084, 0.125, 0.1071] fit 0.3s
+D_random_forest_engineered         PR-AUC 0.9779 ROC 0.9926 recall@1% 0.898 F1 0.928 macroF1 0.955 hard [0.0224, 0.0346, 0.0112, 0.0, 0.0] fit 1.1s
+E_hist_gradient_boosting_engineered PR-AUC 0.9792 ROC 0.9929 recall@1% 0.891 F1 0.924 macroF1 0.952 hard [0.0224, 0.0242, 0.014, 0.0, 0.0] fit 1.0s
+F_lightgbm_engineered              PR-AUC 0.9810 ROC 0.9937 recall@1% 0.903 F1 0.931 macroF1 0.957 hard [0.0224, 0.0242, 0.014, 0.0, 0.0] fit 0.4s
+G_hybrid_tfidf_plus_engineered_logreg_C4 PR-AUC 0.9899 ROC 0.9938 recall@1% 0.981 F1 0.972 macroF1 0.982 hard [0.0176, 0.0173, 0.014, 0.125, 0.0714] fit 10.6s
+G_hybrid_tfidf_plus_engineered_logreg_C16 PR-AUC 0.9909 ROC 0.9945 recall@1% 0.981 F1 0.972 macroF1 0.982 hard [0.0176, 0.0173, 0.0169, 0.0625, 0.0714] fit 13.7s

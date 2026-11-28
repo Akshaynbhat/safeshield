@@ -27,8 +27,18 @@ function Working({ search, onCancel }: { search: boolean; onCancel: () => void }
   );
 }
 
+const TEXT_LIMIT = 20000;
+const EMAIL_HEADER = /^(from|to|subject|date|reply-to|return-path|received|message-id|mime-version|content-type)\s*:/gim;
+
+/** An email pasted with its headers: two or more header lines near the top, one of them From or Subject. */
+export function looksLikeEmail(text: string): boolean {
+  const head = text.trimStart().split(/\r?\n/).slice(0, 25).join('\n');
+  return (head.match(EMAIL_HEADER) || []).length >= 2 && /^(from|subject)\s*:/im.test(head);
+}
+
 function Intake() {
   const [text, setText] = useState('');
+  const [html, setHtml] = useState('');
   const [url, setUrl] = useState('');
   const [search, setSearch] = useState(false);
   const [working, setWorking] = useState(false);
@@ -39,15 +49,21 @@ function Intake() {
     event.preventDefault();
     const cleanText = text.trim();
     const cleanUrl = url.trim();
-    if (!cleanText && !cleanUrl) {
-      setMessage('Add the message text or a link to check.');
+    const cleanHtml = html.trim();
+    const isEmail = looksLikeEmail(cleanText);
+    if (!cleanText && !cleanUrl && !cleanHtml) {
+      setMessage("Add the message text, a link or a page's HTML to check.");
+      return;
+    }
+    if (!isEmail && cleanText.length > TEXT_LIMIT) {
+      setMessage(`Message text is limited to ${TEXT_LIMIT.toLocaleString()} characters. A whole email with its headers can be longer.`);
       return;
     }
     setMessage('');
     setWorking(true);
     abort.current = new AbortController();
     try {
-      const result = await api.analyze({ text: cleanText, url: cleanUrl, searchWeb: search, signal: abort.current.signal });
+      const result = await api.analyze({ text: isEmail ? '' : cleanText, email: isEmail ? cleanText : '', url: cleanUrl, html: cleanHtml, searchWeb: search, signal: abort.current.signal });
       rememberResult(result);
       go(caseHref(result.case_id));
     } catch (error) {
@@ -62,11 +78,17 @@ function Intake() {
   return (
     <form className="intake" noValidate onSubmit={submit}>
       <label className="field">Message or email text
-        <textarea className="textarea resize-none" value={text} onChange={event => setText(event.target.value)} maxLength={20000} rows={4} placeholder="Paste a suspicious SMS, WhatsApp message or email. Links inside it are checked too." />
+        <textarea className="textarea resize-none" value={text} onChange={event => setText(event.target.value)} maxLength={1000000} rows={4} placeholder="Paste a suspicious SMS, WhatsApp message or email. Links inside it are checked too. An email pasted with its headers is also read by the email model." />
       </label>
       <label className="field">Link
         <input type="url" value={url} onChange={event => setUrl(event.target.value)} placeholder="https://example.org/login" />
       </label>
+      <details className="field-details">
+        <summary>Check a web page's HTML source</summary>
+        <label className="field">Page HTML
+          <textarea className="textarea resize-none" value={html} onChange={event => setHtml(event.target.value)} maxLength={2000000} rows={4} placeholder="Paste the page's source (View source). It is read as text only: never opened or run. Put the page's address in Link above if you know it." />
+        </label>
+      </details>
       <label className="consent">
         <input type="checkbox" checked={search} onChange={event => setSearch(event.target.checked)} />
         <span>

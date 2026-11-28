@@ -1,0 +1,304 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/cases/analyze",
+    "body": {
+      "html": "<!doctype html><html><head><title>Town library - opening hours</title><meta name=\"description\" content=\"Opening hours and events\"></head>\n<body><header><a href=\"/\">Home</a><a href=\"/events\">Events</a><a href=\"/catalogue\">Catalogue</a></header>\n<h1>Opening hours</h1><p>The library opens at nine on weekdays and ten on Saturdays. Children's story time is on Wednesday mornings.</p>\n<p>Membership is free for residents. Bring proof of address to the front desk.</p>\n<footer><a href=\"/privacy\">Privacy</a><a href=\"/terms\">Terms</a><p>\u00a9 Town Library</p></footer></body></html>",
+      "url": "https://library.example/hours"
+    }
+  },
+  "response_status": 200,
+  "response": {
+    "case_id": "8dde33f5-40f5-4563-81b2-2466c6bf0c68",
+    "created_at": "2026-11-28T20:29:49.263472Z",
+    "overall_risk": "low",
+    "summary": "Measured signals suggest low risk. This is a triage signal, not a factual verdict.",
+    "modules": {
+      "text": {
+        "status": "not_applicable",
+        "score": null,
+        "confidence": null,
+        "evidence": [],
+        "limitations": [
+          "No text was submitted."
+        ]
+      },
+      "url": {
+        "status": "complete",
+        "score": 0.0,
+        "confidence": null,
+        "evidence": [],
+        "limitations": [
+          "Static URL heuristics only; no domain reputation source was checked."
+        ]
+      }
+    },
+    "claims": [],
+    "claim_analysis": null,
+    "scam_analysis": null,
+    "link_analysis": {
+      "assessment": "none_found",
+      "requested_host": "library.example",
+      "lookalike": {
+        "status": "complete",
+        "host": "library.example",
+        "owned_by": null,
+        "brand": null,
+        "strength": null,
+        "how": null,
+        "official_domains": []
+      },
+      "redirects": {
+        "status": "unavailable",
+        "reason": "Offline mode, so this was not checked.",
+        "hops": [],
+        "final_url": null,
+        "final_host": null
+      },
+      "domain": {
+        "status": "unavailable",
+        "reason": "Offline mode, so this was not checked.",
+        "domain": null,
+        "registered_on": null,
+        "age_days": null,
+        "source": null
+      },
+      "page": {
+        "status": "unavailable",
+        "reason": "Offline mode, so this was not checked.",
+        "http_status": null,
+        "title": null,
+        "asks_for_login": false,
+        "asks_for_payment": false,
+        "asks_for_code": false,
+        "form_posts_to": []
+      },
+      "official": {
+        "status": "unavailable",
+        "reason": "Offline mode, so this was not checked.",
+        "brand": null,
+        "official_domain": null,
+        "official_title": null,
+        "title_similarity": null,
+        "text_similarity": null
+      },
+      "threat_lists": {
+        "status": "unavailable",
+        "reason": "No phishing list has been downloaded. Run: python -m backend.text download-threat-list",
+        "sources": [],
+        "entries": 0,
+        "listed": false
+      },
+      "model_score": 0.07663232682980384,
+      "url_model_score": 0.009795155288349976,
+      "url_model_counts": false,
+      "url_model_risk": 0.0,
+      "host_kind": "ordinary",
+      "host_operator": null,
+      "address_unjudgeable": false,
+      "live_failed": false,
+      "signs": [],
+      "results_file": "backend/text/evaluation/results/url_real_eval.json",
+      "limitations": [
+        "A warning sign is a reason to look closer, not proof of a scam. Finding none does not make a link safe.",
+        "Page scripts are not run, and a site can show this check something different from what people see.",
+        "The list of official domains covers only a few well-known names, so most imitations can't be recognised here.",
+        "A threat list only holds links someone has already reported, so a link missing from it may still be harmful.",
+        "The address alone says little: on 300 links reported as phishing on 2026-11-06, the address rules found strong signs on 1 and weak signs on 22, and nothing on 277."
+      ],
+      "url_classifier": {
+        "status": "complete",
+        "prediction": "benign",
+        "risk_score": 0.5901,
+        "confidence": "low",
+        "level": "none",
+        "evidence": [
+          "The model weighs 'ibrary.example/ho' as typical of malicious addresses."
+        ],
+        "features": {
+          "url_length": 29.0,
+          "host_length": 15.0,
+          "subdomain_count": 0.0,
+          "path_depth": 1.0,
+          "query_param_count": 0.0,
+          "host_is_ip": 0.0,
+          "punycode": 0.0,
+          "non_ascii_host": 0.0,
+          "has_at_sign": 0.0,
+          "redirect_parameter": 0.0,
+          "embedded_url": 0.0,
+          "risky_extension": 0.0,
+          "keyword_count": 0.0,
+          "is_shortener": 0.0,
+          "is_shared_platform": 0.0,
+          "percent_encoded_count": 0.0,
+          "url_entropy": 3.880179922675738
+        },
+        "model_version": "url-charlr-2026.11.28",
+        "uncertainty": [
+          "The score reads the address only: it can't see the page, who sent the link, or whether it is still live."
+        ],
+        "reason": null,
+        "link_risk": 0.0,
+        "counted": false,
+        "note": "Below its lines, so it adds nothing."
+      }
+    },
+    "email_analysis": null,
+    "page_analysis": {
+      "status": "complete",
+      "prediction": "not_phishing",
+      "risk_score": 0.4214,
+      "level": "none",
+      "evidence": [],
+      "indicators": [],
+      "model_version": "html-hybrid-2026.11.29",
+      "uncertainty": [
+        "Read from the page's HTML only: its images, its rendered look and anything loaded by scripts aren't seen.",
+        "Trained on PhreshPhish pages collected July 2024 - September 2025. New phishing kits and unusual genuine sites can be misread.",
+        "Calibrated on validation pages where about 28% are phishing, not on the pages a person usually visits."
+      ],
+      "reason": null,
+      "url": "https://library.example/hours",
+      "title": "Town library - opening hours"
+    },
+    "unified_risk": {
+      "level": "low",
+      "score": 0.0,
+      "trust_score": 50.0,
+      "trust_note": "At most 50, because no check here can show that content is genuine.",
+      "reason": null,
+      "components": [
+        {
+          "name": "scam",
+          "label": "Scam message checks",
+          "status": "not_applicable",
+          "counted": false,
+          "blocks_low": false,
+          "score": null,
+          "weight": 1.0,
+          "evidence": [],
+          "note": "No text was submitted.",
+          "results_file": "backend/text/evaluation/results/app_real_eval.json"
+        },
+        {
+          "name": "link",
+          "label": "Link checks",
+          "status": "complete",
+          "counted": true,
+          "blocks_low": false,
+          "score": 0.0,
+          "weight": 1.0,
+          "evidence": [],
+          "note": null,
+          "results_file": "backend/text/evaluation/results/url_real_eval.json"
+        },
+        {
+          "name": "language",
+          "label": "Language rules",
+          "status": "complete",
+          "counted": false,
+          "blocks_low": false,
+          "score": null,
+          "weight": 0.0,
+          "evidence": [],
+          "note": "Not scored, because this has not been measured on labelled data.",
+          "results_file": null
+        },
+        {
+          "name": "claims",
+          "label": "Claims contradicted by sources",
+          "status": "complete",
+          "counted": false,
+          "blocks_low": false,
+          "score": null,
+          "weight": 0.0,
+          "evidence": [],
+          "note": "Not scored, because this has not been measured on labelled data.",
+          "results_file": null
+        },
+        {
+          "name": "inconsistency",
+          "label": "Inconsistent statements",
+          "status": "complete",
+          "counted": false,
+          "blocks_low": false,
+          "score": null,
+          "weight": 0.0,
+          "evidence": [],
+          "note": "Not scored, because this has not been measured on labelled data.",
+          "results_file": null
+        },
+        {
+          "name": "page_model",
+          "label": "Website HTML model",
+          "status": "complete",
+          "counted": false,
+          "blocks_low": false,
+          "score": null,
+          "weight": 0.0,
+          "evidence": [],
+          "note": "Shown, not scored: measured on public datasets (reports/email_pipeline, reports/html_pipeline), not on this app's own submissions. A flag holds the result above Low for a person to review; it doesn't raise the level.",
+          "results_file": null
+        }
+      ],
+      "weights": {
+        "scam": 1.0,
+        "link": 1.0
+      }
+    },
+    "uncertainties": [
+      "The link score combines a URL model with fixed rules. These scores rank risk. They aren't the chance that something is a scam.",
+      "No external fact-checking or domain reputation source was queried."
+    ],
+    "recommended_actions": [
+      "Verify factual claims with trusted sources before sharing."
+    ],
+    "safety_recommendations": [
+      {
+        "id": "no-signs",
+        "action": "No specific warning sign was found, but if the message asks for money, codes or urgent action, verify it through an official channel first.",
+        "because": "Finding no warning sign does not show a message is safe.",
+        "priority": "advice"
+      }
+    ],
+    "extracted_urls": [],
+    "is_replay": false,
+    "replay_label": null,
+    "contextual_analysis": null,
+    "final_assessment": {
+      "classification": "likely_safe",
+      "risk_level": "low",
+      "risk_score": 0.0,
+      "fusion_level": "low",
+      "explanation": "Likely safe: the checks found no warning sign. That isn't proof it is genuine. This is an automated signal, not a verdict.",
+      "evidence": [],
+      "uncertainty": [
+        "The link wasn't opened, so where it leads is unknown.",
+        "The score ranks risk; it isn't the chance that this is a scam."
+      ],
+      "steps": [
+        {
+          "stage": "Risk fusion",
+          "outcome": "Measured checks give low, score 0.00.",
+          "changed_level": false
+        },
+        {
+          "stage": "Secondary analysis",
+          "outcome": "Not needed: the first pass was clear.",
+          "changed_level": false
+        }
+      ],
+      "secondary": {
+        "triggered": false,
+        "triggers": [],
+        "checks": [],
+        "findings": [],
+        "resolution": null
+      },
+      "model_version": "347ce44b246cad39"
+    },
+    "classification": "likely_safe",
+    "review": null
+  }
+}

@@ -72,14 +72,14 @@ export const api = {
   /** @returns {Promise<{status: string, version: string}>} */
   health() { return request('/health'); },
   /**
-   * @param {{text?: string, url?: string, searchWeb: boolean, signal?: AbortSignal}} input
+   * @param {{text?: string, url?: string, email?: string, html?: string, searchWeb: boolean, signal?: AbortSignal}} input
    * @returns {Promise<AnalysisResponse>}
    */
-  analyze({ text, url, searchWeb, signal }) {
+  analyze({ text, url, email, html, searchWeb, signal }) {
     return request('/api/cases/analyze', {
       method: 'POST',
       headers: json,
-      body: JSON.stringify({ text: text || null, url: url || null, search_web: searchWeb }),
+      body: JSON.stringify({ text: text || null, url: url || null, email: email || null, html: html || null, search_web: searchWeb }),
       signal,
     });
   },

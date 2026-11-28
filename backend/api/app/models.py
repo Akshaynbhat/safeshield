@@ -280,6 +280,39 @@ class LinkSign(BaseModel):
     why: str
 
 
+class ContentModelReading(BaseModel):
+    """A dedicated content model's reading: the email model (src/email_detection) or the website HTML model
+    (src/html_detection), added 29 November 2026. Shown with the result, never scored into it: neither model has been
+    measured on this app's own submissions, so a flag can hold a result above Low, but can't raise its level."""
+
+    # complete, unavailable (model missing, turned off or failed) or not_enough_text.
+    status: str
+    # email: phishing, suspicious or not_phishing; page: phishing, suspicious or not_phishing.
+    prediction: str | None = None
+    # Calibrated on the model's own validation data (about 21% phishing for email, 28% for pages): a ranking, not the
+    # chance that this item is phishing.
+    risk_score: float | None = Field(default=None, ge=0, le=1)
+    level: str | None = None
+    # What raised the model's score.
+    evidence: list[str] = Field(default_factory=list)
+    # Security facts read from the headers, links or page structure. Not part of the score.
+    indicators: list[str] = Field(default_factory=list)
+    model_version: str | None = None
+    uncertainty: list[str] = Field(default_factory=list)
+    reason: str | None = None
+
+
+class EmailAnalysis(ContentModelReading):
+    subject: str = ""
+    sender: str = ""
+    links: list[str] = Field(default_factory=list)
+
+
+class PageAnalysis(ContentModelReading):
+    url: str | None = None
+    title: str = ""
+
+
 class UrlClassification(BaseModel):
     """The dedicated URL classifier (src/url_detection, 28 November 2026): its own verdict, kept apart from the older URL model."""
 
@@ -497,13 +530,19 @@ class ContextualAnalysis(BaseModel):
 class AnalyzeRequest(BaseModel):
     text: str | None = Field(default=None, max_length=20_000)
     url: HttpUrl | None = None
+    # A whole email as received, with its headers (the text of an .eml file). Read by the email model and, for its subject
+    # and body, by the scam-message checks. Optional, added 29 November 2026.
+    email: str | None = Field(default=None, max_length=1_000_000)
+    # A web page's HTML source, read statically by the website HTML model: never rendered, run or fetched. ``url`` is the
+    # page's address when known. Optional, added 29 November 2026.
+    html: str | None = Field(default=None, max_length=2_000_000)
     # Sends the text and link to outside services and opens the link, so it is off by default.
     search_web: bool = False
 
     @model_validator(mode="after")
     def require_input(self) -> "AnalyzeRequest":
-        if not (self.text and self.text.strip()) and not self.url:
-            raise ValueError("Provide non-empty text, a URL, or both")
+        if not (self.text and self.text.strip()) and not self.url and not (self.email and self.email.strip()) and not (self.html and self.html.strip()):
+            raise ValueError("Provide non-empty text, a URL, an email or a page's HTML")
         return self
 
 
@@ -520,6 +559,10 @@ class AnalysisResponse(BaseModel):
     scam_analysis: ScamAnalysis | None = None
     # Null when no link was submitted, and for cases saved before this field existed.
     link_analysis: LinkAnalysis | None = None
+    # The email model's reading. Null unless an email (or text that starts with email headers) was submitted.
+    email_analysis: EmailAnalysis | None = None
+    # The website HTML model's reading. Null unless a page's HTML was submitted.
+    page_analysis: PageAnalysis | None = None
     # Null for cases saved before this field existed.
     unified_risk: UnifiedRisk | None = None
     uncertainties: list[str] = Field(default_factory=list)

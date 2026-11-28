@@ -8,6 +8,14 @@
     "backend/text",
     "src/url_detection/inference.py",
     "src/url_detection/fusion.py",
-    "src/url_detection/features"
+    "src/url_detection/features",
+    "src/email_detection/parsing.py",
+    "src/email_detection/features.py",
+    "src/email_detection/text_vectors.py",
+    "src/email_detection/inference.py",
+    "src/html_detection/dom.py",
+    "src/html_detection/features.py",
+    "src/html_detection/trees.py",
+    "src/html_detection/inference.py"
   ]
 }

@@ -1,0 +1,619 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/cases/analyze",
+    "body": {
+      "text": "From: \"Account Security\" <alerts@secure-verify-login.example>\nReply-To: support@collect-desk.example\nTo: you@mail.example\nSubject: Your account has been suspended - verify within 24 hours\n\nDear Customer,\n\nWe detected unusual activity on your account and it has been temporarily suspended. To restore access you must verify\nyour account details within 24 hours, or your account will be permanently closed.\n\nClick here to verify your identity: http://secure-verify-login.example/account/verify\n\nAccount Security Team"
+    }
+  },
+  "response_status": 200,
+  "response": {
+    "case_id": "1b6ab9f2-de87-477b-b7da-4dae0e825d59",
+    "created_at": "2026-11-28T20:29:48.589271Z",
+    "overall_risk": "critical",
+    "summary": "Measured signals suggest critical risk. This is a triage signal, not a factual verdict.",
+    "modules": {
+      "text": {
+        "status": "complete",
+        "score": 0.0,
+        "confidence": null,
+        "evidence": [
+          "Scam warning sign (impersonation, from the text you entered): Threatens to close an account or service and asks you to act now. Found: 'account has been suspended'"
+        ],
+        "limitations": [
+          "Rule-based language signals do not verify whether factual claims are true.",
+          "Fixed phrase lists miss rewording and most languages. Finding nothing does not make content safe."
+        ]
+      },
+      "url": {
+        "status": "complete",
+        "score": 0.15,
+        "confidence": null,
+        "evidence": [
+          "URL does not use HTTPS",
+          "Link also asks for a login or account details"
+        ],
+        "limitations": [
+          "This link was found written in the text you entered, not submitted separately.",
+          "Static URL heuristics only; no domain reputation source was checked."
+        ]
+      }
+    },
+    "claims": [
+      {
+        "id": "claim-1",
+        "text": "From: \"Account Security\" <alerts@secure-verify-login.example>",
+        "verdict": "unverified",
+        "rationale": "No external evidence source was queried for this claim.",
+        "kind": "factual",
+        "checkable": true,
+        "entities": [
+          {
+            "text": "Security",
+            "type": "other",
+            "value": null,
+            "unit": null,
+            "bound": null,
+            "source": "model",
+            "score": 0.821
+          }
+        ],
+        "sources": []
+      },
+      {
+        "id": "claim-2",
+        "text": "Reply-To: support@collect-desk.example",
+        "verdict": "unverified",
+        "rationale": "No external evidence source was queried for this claim.",
+        "kind": "factual",
+        "checkable": true,
+        "entities": [],
+        "sources": []
+      },
+      {
+        "id": "claim-3",
+        "text": "To: you@mail.example",
+        "verdict": "unverified",
+        "rationale": "No external evidence source was queried for this claim.",
+        "kind": "factual",
+        "checkable": true,
+        "entities": [],
+        "sources": []
+      },
+      {
+        "id": "claim-4",
+        "text": "Subject: Your account has been suspended - verify within 24 hours",
+        "verdict": "unverified",
+        "rationale": "No external evidence source was queried for this claim.",
+        "kind": "factual",
+        "checkable": true,
+        "entities": [
+          {
+            "text": "24",
+            "type": "number",
+            "value": "24",
+            "unit": "hours",
+            "bound": null,
+            "source": "rule",
+            "score": null
+          }
+        ],
+        "sources": []
+      },
+      {
+        "id": "claim-5",
+        "text": "Dear Customer,",
+        "verdict": "unverified",
+        "rationale": "No external evidence source was queried for this claim.",
+        "kind": "fragment",
+        "checkable": false,
+        "entities": [],
+        "sources": []
+      },
+      {
+        "id": "claim-6",
+        "text": "We detected unusual activity on your account",
+        "verdict": "unverified",
+        "rationale": "No external evidence source was queried for this claim.",
+        "kind": "factual",
+        "checkable": true,
+        "entities": [],
+        "sources": []
+      },
+      {
+        "id": "claim-7",
+        "text": "it has been temporarily suspended.",
+        "verdict": "unverified",
+        "rationale": "No external evidence source was queried for this claim.",
+        "kind": "factual",
+        "checkable": true,
+        "entities": [],
+        "sources": []
+      },
+      {
+        "id": "claim-8",
+        "text": "To restore access you must verify your account details within 24 hours, or your account will be permanently closed.",
+        "verdict": "unverified",
+        "rationale": "No external evidence source was queried for this claim.",
+        "kind": "factual",
+        "checkable": true,
+        "entities": [
+          {
+            "text": "24",
+            "type": "number",
+            "value": "24",
+            "unit": "hours",
+            "bound": null,
+            "source": "rule",
+            "score": null
+          }
+        ],
+        "sources": []
+      },
+      {
+        "id": "claim-9",
+        "text": "Click here to verify your identity: http://secure-verify-login.example/account/verify",
+        "verdict": "unverified",
+        "rationale": "No external evidence source was queried for this claim.",
+        "kind": "call_to_action",
+        "checkable": false,
+        "entities": [],
+        "sources": []
+      },
+      {
+        "id": "claim-10",
+        "text": "Account Security Team",
+        "verdict": "unverified",
+        "rationale": "No external evidence source was queried for this claim.",
+        "kind": "fragment",
+        "checkable": false,
+        "entities": [],
+        "sources": []
+      }
+    ],
+    "claim_analysis": {
+      "entity_model_status": "complete",
+      "entity_model_reason": null,
+      "inconsistencies": [],
+      "omitted_claims": 0,
+      "limitations": [
+        "These checks compare statements within this submission only. They do not show which statement is true.",
+        "Numbers written as words, such as \"fifty\", are not read."
+      ],
+      "verification": {
+        "status": "not_applicable",
+        "reason": "Outside search was not requested, so no claim was sent anywhere.",
+        "comparison_status": "not_applicable",
+        "comparison_reason": null,
+        "providers": [],
+        "skipped_claims": 0,
+        "limitations": []
+      }
+    },
+    "scam_analysis": {
+      "assessment": "warning_signs_found",
+      "categories": [
+        "impersonation"
+      ],
+      "signs": [
+        {
+          "sign": "account_threat",
+          "category": "impersonation",
+          "strength": "strong",
+          "why": "Threatens to close an account or service and asks you to act now.",
+          "quote": "account has been suspended",
+          "source": "user_text"
+        }
+      ],
+      "model_status": "complete",
+      "model_reason": null,
+      "model_score": 0.97108,
+      "model_id": "google/muril-base-cased (trained here on corrected labels and real Indian messages, 2026-11-25, 347ce44b)",
+      "model_calibrated": false,
+      "scam_score": 0.9973,
+      "score_basis": "finetuned",
+      "factors": [
+        {
+          "name": "strong_rule",
+          "label": "A strong scam warning sign, or two weaker ones, was found",
+          "effect": 3.0
+        },
+        {
+          "name": "model",
+          "label": "Wording, read by the scam-message model",
+          "effect": 2.56
+        }
+      ],
+      "influences": [
+        {
+          "quote": "Subject: Your account has been suspended - verify within 24 hours",
+          "alone": 0.971,
+          "source": "user_text"
+        },
+        {
+          "quote": "We detected unusual activity on your account and it has been temporarily suspended.",
+          "alone": 0.9709,
+          "source": "user_text"
+        }
+      ],
+      "nothing_asked": false,
+      "too_little_text": false,
+      "has_link": true,
+      "has_specifics": true,
+      "score_meaning": "Calibrated on test messages of which half were scams. It ranks risk from 0 to 100. It isn't the chance that a message you receive is a scam, which depends on how common scams are among the messages you check.",
+      "model_results_file": "backend/text/evaluation/results/app_real_eval.json",
+      "sources": [
+        {
+          "source": "user_text",
+          "characters": 514,
+          "confidence": null,
+          "uncertain": false
+        }
+      ],
+      "results_file": "backend/text/evaluation/results/app_real_eval.json",
+      "limitations": [
+        "Finding no warning sign does not mean something is safe. Scammers change their wording.",
+        "A warning sign is a reason to look closer, not proof of a scam.",
+        "The rules are mostly in English, with very little Hindi. The model also reads Hindi and other Indian languages, in their own scripts or in Latin letters, but it was measured mostly on English.",
+        "The model cannot see link addresses, because links are masked before it reads a message. The link checks cover them."
+      ]
+    },
+    "link_analysis": {
+      "assessment": "none_found",
+      "requested_host": "secure-verify-login.example",
+      "lookalike": {
+        "status": "complete",
+        "host": "secure-verify-login.example",
+        "owned_by": null,
+        "brand": null,
+        "strength": null,
+        "how": null,
+        "official_domains": []
+      },
+      "redirects": {
+        "status": "unavailable",
+        "reason": "Offline mode, so this was not checked.",
+        "hops": [],
+        "final_url": null,
+        "final_host": null
+      },
+      "domain": {
+        "status": "unavailable",
+        "reason": "Offline mode, so this was not checked.",
+        "domain": null,
+        "registered_on": null,
+        "age_days": null,
+        "source": null
+      },
+      "page": {
+        "status": "unavailable",
+        "reason": "Offline mode, so this was not checked.",
+        "http_status": null,
+        "title": null,
+        "asks_for_login": false,
+        "asks_for_payment": false,
+        "asks_for_code": false,
+        "form_posts_to": []
+      },
+      "official": {
+        "status": "unavailable",
+        "reason": "Offline mode, so this was not checked.",
+        "brand": null,
+        "official_domain": null,
+        "official_title": null,
+        "title_similarity": null,
+        "text_similarity": null
+      },
+      "threat_lists": {
+        "status": "unavailable",
+        "reason": "No phishing list has been downloaded. Run: python -m backend.text download-threat-list",
+        "sources": [],
+        "entries": 0,
+        "listed": false
+      },
+      "model_score": 0.9875190756312329,
+      "url_model_score": 0.9937606177619793,
+      "url_model_counts": true,
+      "url_model_risk": 0.75,
+      "host_kind": "ordinary",
+      "host_operator": null,
+      "address_unjudgeable": false,
+      "live_failed": false,
+      "signs": [],
+      "results_file": "backend/text/evaluation/results/url_real_eval.json",
+      "limitations": [
+        "This link was found written in the text you entered, not submitted separately.",
+        "A warning sign is a reason to look closer, not proof of a scam. Finding none does not make a link safe.",
+        "Page scripts are not run, and a site can show this check something different from what people see.",
+        "The list of official domains covers only a few well-known names, so most imitations can't be recognised here.",
+        "A threat list only holds links someone has already reported, so a link missing from it may still be harmful.",
+        "The address alone says little: on 300 links reported as phishing on 2026-11-06, the address rules found strong signs on 1 and weak signs on 22, and nothing on 277."
+      ],
+      "url_classifier": {
+        "status": "complete",
+        "prediction": "malicious",
+        "risk_score": 1.0,
+        "confidence": "high",
+        "level": "high",
+        "evidence": [
+          "The model weighs 'verify' as typical of malicious addresses.",
+          "The model weighs 'ogin.ex' as typical of malicious addresses.",
+          "The model weighs 'ecure' as typical of malicious addresses."
+        ],
+        "features": {
+          "url_length": 49.0,
+          "host_length": 27.0,
+          "subdomain_count": 0.0,
+          "path_depth": 2.0,
+          "query_param_count": 0.0,
+          "host_is_ip": 0.0,
+          "punycode": 0.0,
+          "non_ascii_host": 0.0,
+          "has_at_sign": 0.0,
+          "redirect_parameter": 0.0,
+          "embedded_url": 0.0,
+          "risky_extension": 0.0,
+          "keyword_count": 4.0,
+          "is_shortener": 0.0,
+          "is_shared_platform": 0.0,
+          "percent_encoded_count": 0.0,
+          "url_entropy": 4.2072117677593
+        },
+        "model_version": "url-charlr-2026.11.28",
+        "uncertainty": [
+          "The score reads the address only: it can't see the page, who sent the link, or whether it is still live."
+        ],
+        "reason": null,
+        "link_risk": 0.75,
+        "counted": true,
+        "note": "Counted in the link risk."
+      }
+    },
+    "email_analysis": {
+      "status": "complete",
+      "prediction": "phishing",
+      "risk_score": 1.0,
+      "level": "high",
+      "evidence": [
+        "The model weighs 'account' as typical of phishing.",
+        "The model weighs 'your' as typical of phishing.",
+        "The model weighs 'your account' as typical of phishing.",
+        "The model weighs 'verify' as typical of phishing.",
+        "The model weighs 'security' as typical of phishing."
+      ],
+      "indicators": [
+        "Replies go to a different domain from the sender's.",
+        "It opens with a generic greeting instead of your name.",
+        "It asks for account or sign-in details under time pressure."
+      ],
+      "model_version": "email-tfidf-svm-2026.11.29",
+      "uncertainty": [
+        "The score reads the message text only. It can't see whether links are live, what the pages ask for, or who really sent it.",
+        "Trained on public corpora: phishing from 2004-2025, legitimate mail mostly from 1999-2003 offices and mailing lists. Modern newsletters and non-English mail are under-represented, so they may score higher than they should.",
+        "Calibrated where about a fifth of messages are phishing, not on a real inbox."
+      ],
+      "reason": null,
+      "subject": "Your account has been suspended - verify within 24 hours",
+      "sender": "alerts@secure-verify-login.example",
+      "links": [
+        "http://secure-verify-login.example/account/verify"
+      ]
+    },
+    "page_analysis": null,
+    "unified_risk": {
+      "level": "critical",
+      "score": 0.999,
+      "trust_score": 0.07,
+      "trust_note": "At most 50, because no check here can show that content is genuine.",
+      "reason": null,
+      "components": [
+        {
+          "name": "scam",
+          "label": "Scam message checks",
+          "status": "complete",
+          "counted": true,
+          "blocks_low": false,
+          "score": 0.9973,
+          "weight": 1.0,
+          "evidence": [
+            "Threatens to close an account or service and asks you to act now. Found: 'account has been suspended'",
+            "Raises the score: A strong scam warning sign, or two weaker ones, was found.",
+            "Raises the score: Wording, read by the scam-message model.",
+            "Read alone, this part scores 97 out of 100 with the model: 'Subject: Your account has been suspended - verify within 24 hours'",
+            "Read alone, this part scores 97 out of 100 with the model: 'We detected unusual activity on your account and it has been temporarily suspended.'"
+          ],
+          "note": "Calibrated on test messages of which half were scams. It ranks risk from 0 to 100. It isn't the chance that a message you receive is a scam, which depends on how common scams are among the messages you check.",
+          "results_file": "backend/text/evaluation/results/app_real_eval.json"
+        },
+        {
+          "name": "link",
+          "label": "Link checks",
+          "status": "complete",
+          "counted": true,
+          "blocks_low": false,
+          "score": 0.75,
+          "weight": 1.0,
+          "evidence": [
+            "The URL model scored this address 99.4 out of 100, set for ordinary domains. It was calibrated where half the links are phishing, so it isn't the chance that this one is.",
+            "The dedicated URL model (url-charlr-2026.11.28) rated this address 100.0 out of 100 (malicious). The model weighs 'verify' as typical of malicious addresses. The model weighs 'ogin.ex' as typical of malicious addresses."
+          ],
+          "note": null,
+          "results_file": "backend/text/evaluation/results/url_real_eval.json"
+        },
+        {
+          "name": "language",
+          "label": "Language rules",
+          "status": "complete",
+          "counted": false,
+          "blocks_low": false,
+          "score": null,
+          "weight": 0.0,
+          "evidence": [],
+          "note": "Not scored, because this has not been measured on labelled data.",
+          "results_file": null
+        },
+        {
+          "name": "claims",
+          "label": "Claims contradicted by sources",
+          "status": "complete",
+          "counted": false,
+          "blocks_low": false,
+          "score": null,
+          "weight": 0.0,
+          "evidence": [],
+          "note": "Not scored, because this has not been measured on labelled data.",
+          "results_file": null
+        },
+        {
+          "name": "inconsistency",
+          "label": "Inconsistent statements",
+          "status": "complete",
+          "counted": false,
+          "blocks_low": false,
+          "score": null,
+          "weight": 0.0,
+          "evidence": [],
+          "note": "Not scored, because this has not been measured on labelled data.",
+          "results_file": null
+        },
+        {
+          "name": "email_model",
+          "label": "Email model",
+          "status": "complete",
+          "counted": false,
+          "blocks_low": true,
+          "score": null,
+          "weight": 0.0,
+          "evidence": [
+            "The email model (email-tfidf-svm-2026.11.29) read this as phishing: 100 out of 100.",
+            "Replies go to a different domain from the sender's.",
+            "It opens with a generic greeting instead of your name.",
+            "It asks for account or sign-in details under time pressure."
+          ],
+          "note": "Shown, not scored: measured on public datasets (reports/email_pipeline, reports/html_pipeline), not on this app's own submissions. A flag holds the result above Low for a person to review; it doesn't raise the level.",
+          "results_file": null
+        }
+      ],
+      "weights": {
+        "scam": 1.0,
+        "link": 1.0
+      }
+    },
+    "uncertainties": [
+      "The message score combines a trained model with fixed rules; the link score combines a URL model with fixed rules. These scores rank risk. They aren't the chance that something is a scam.",
+      "No external fact-checking or domain reputation source was queried."
+    ],
+    "recommended_actions": [
+      "Verify factual claims with trusted sources before sharing.",
+      "Do not pay, share a code or password, or click links in this message. Contact the organization through its official website or number."
+    ],
+    "safety_recommendations": [
+      {
+        "id": "scam-impersonation",
+        "action": "Do not call numbers or open links from the message. Contact the organisation using the number on your card, bill or its official website.",
+        "because": "The message claims to be from a bank, authority or someone you know.",
+        "priority": "urgent"
+      },
+      {
+        "id": "link-avoid",
+        "action": "Do not open the link or enter any details on it. Type the organisation's official address yourself instead.",
+        "because": "The link checks found warning signs.",
+        "priority": "urgent"
+      },
+      {
+        "id": "report-1930",
+        "action": "If you already paid or shared a code or password, call your bank at once to block the card or UPI, then call 1930 or report at cybercrime.gov.in.",
+        "because": "Money and details are easiest to recover in the first hours after a fraud.",
+        "priority": "urgent"
+      },
+      {
+        "id": "report-chakshu",
+        "action": "Report the sender on Sanchar Saathi (Chakshu), then block and delete the message. Do not forward it.",
+        "because": "Reports help stop the number or link reaching others.",
+        "priority": "advice"
+      }
+    ],
+    "extracted_urls": [
+      "http://secure-verify-login.example/account/verify"
+    ],
+    "is_replay": false,
+    "replay_label": null,
+    "contextual_analysis": {
+      "status": "complete",
+      "provider": "local_rules",
+      "model": null,
+      "is_language_model": false,
+      "reason": null,
+      "intent": "account_notice",
+      "suspicious_indicators": [
+        {
+          "kind": "urgency",
+          "detail": "Pushes the reader to act fast.",
+          "quote": "t has been suspended - verify within 24 hours\n\nDear Customer,\n\nWe detected"
+        }
+      ],
+      "legitimate_indicators": [],
+      "contradictions": [],
+      "unverified": [
+        "Who sent it: the text alone can't show the sender, and this project reads no headers or sender IDs.",
+        "Who owns the link's domain: no ownership record was confirmed.",
+        "Where the link really leads: it wasn't opened."
+      ],
+      "evidence_sufficiency": "sufficient",
+      "uncertainty": "low",
+      "admin_attention": [],
+      "injection_suspected": false,
+      "limitations": [
+        "Rules on this machine, not a language model. They read wording only and can't tell who sent the message.",
+        "Not measured on labelled data, so never scored."
+      ],
+      "usage": null,
+      "latency_ms": 0,
+      "scored": false
+    },
+    "final_assessment": {
+      "classification": "potentially_fraudulent",
+      "risk_level": "critical",
+      "risk_score": 0.999,
+      "fusion_level": "critical",
+      "explanation": "Potentially fraudulent: strong warning signs were found. Main finding: Rule (strong): Threatens to close an account or service and asks you to act now. Found: 'account has been suspended' This is an automated signal, not a verdict.",
+      "evidence": [
+        "Rule (strong): Threatens to close an account or service and asks you to act now. Found: 'account has been suspended'",
+        "Context: Pushes the reader to act fast."
+      ],
+      "uncertainty": [
+        "Who sent it: the text alone can't show the sender, and this project reads no headers or sender IDs.",
+        "Who owns the link's domain: no ownership record was confirmed.",
+        "Where the link really leads: it wasn't opened.",
+        "The score ranks risk; it isn't the chance that this is a scam."
+      ],
+      "steps": [
+        {
+          "stage": "Risk fusion",
+          "outcome": "Measured checks give critical, score 1.00.",
+          "changed_level": false
+        },
+        {
+          "stage": "Contextual reading",
+          "outcome": "Intent account notice; 1 suspicious and 0 ordinary indicators; evidence sufficient.",
+          "changed_level": false
+        },
+        {
+          "stage": "Secondary analysis",
+          "outcome": "Not needed: the first pass was clear.",
+          "changed_level": false
+        }
+      ],
+      "secondary": {
+        "triggered": false,
+        "triggers": [],
+        "checks": [],
+        "findings": [],
+        "resolution": null
+      },
+      "model_version": "347ce44b246cad39"
+    },
+    "classification": "potentially_fraudulent",
+    "review": null
+  }
+}

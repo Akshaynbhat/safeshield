@@ -650,3 +650,6 @@ input[type='checkbox'] { width: 18px; height: 18px; accent-color: var(--uv); fle
 }
 .table-results td:not(:first-child), .table-results th { white-space: nowrap; }
 .table-results .preview { white-space: normal; min-width: 24ch; }
+.field-details { margin: 4px 0 8px; }
+.field-details > summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
+.field-details[open] > summary { margin-bottom: 8px; }

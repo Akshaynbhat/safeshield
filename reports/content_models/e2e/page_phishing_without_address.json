@@ -1,0 +1,207 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/cases/analyze",
+    "body": {
+      "html": "<!doctype html><html><head><title>Sign in to your account</title></head><body>\n<div class=\"login-box\"><h2>Verify your identity</h2><p>Your account has been limited. Sign in to restore access.</p>\n<form action=\"https://collector.example/next.php\" method=\"post\"><input type=\"email\" name=\"login_email\" placeholder=\"Email\">\n<input type=\"password\" name=\"pass\" placeholder=\"Password\"><input type=\"hidden\" name=\"t\" value=\"1\"><button>Continue</button></form>\n<a href=\"#\">Forgot password?</a><a href=\"#\">Help</a></div></body></html>"
+    }
+  },
+  "response_status": 200,
+  "response": {
+    "case_id": "a5df8f36-2ab5-4ec6-91f5-6052903e18e2",
+    "created_at": "2026-11-28T20:29:49.218642Z",
+    "overall_risk": "inconclusive",
+    "summary": "Inconclusive. No measured check reached a result. This is a triage signal, not a factual verdict.",
+    "modules": {
+      "text": {
+        "status": "not_applicable",
+        "score": null,
+        "confidence": null,
+        "evidence": [],
+        "limitations": [
+          "No text was submitted."
+        ]
+      },
+      "url": {
+        "status": "not_applicable",
+        "score": null,
+        "confidence": null,
+        "evidence": [],
+        "limitations": [
+          "No URL was submitted."
+        ]
+      }
+    },
+    "claims": [],
+    "claim_analysis": null,
+    "scam_analysis": null,
+    "link_analysis": null,
+    "email_analysis": null,
+    "page_analysis": {
+      "status": "complete",
+      "prediction": "phishing",
+      "risk_score": 0.9965,
+      "level": "high",
+      "evidence": [
+        "The model weighs the words 'pass' as typical of phishing pages.",
+        "The model weighs the words 'email pass' as typical of phishing pages.",
+        "The model weighs the words 'verify your' as typical of phishing pages.",
+        "The model weighs the words 'account has' as typical of phishing pages.",
+        "It has no privacy or terms links."
+      ],
+      "indicators": [
+        "The page asks for a password.",
+        "Most of its links go nowhere."
+      ],
+      "model_version": "html-hybrid-2026.11.29",
+      "uncertainty": [
+        "Read from the page's HTML only: its images, its rendered look and anything loaded by scripts aren't seen.",
+        "Trained on PhreshPhish pages collected July 2024 - September 2025. New phishing kits and unusual genuine sites can be misread.",
+        "Calibrated on validation pages where about 28% are phishing, not on the pages a person usually visits."
+      ],
+      "reason": null,
+      "url": null,
+      "title": "Sign in to your account"
+    },
+    "unified_risk": {
+      "level": "inconclusive",
+      "score": null,
+      "trust_score": null,
+      "trust_note": "No trust score, because nothing measured reached a result.",
+      "reason": "No measured check reached a result.",
+      "components": [
+        {
+          "name": "scam",
+          "label": "Scam message checks",
+          "status": "not_applicable",
+          "counted": false,
+          "blocks_low": false,
+          "score": null,
+          "weight": 1.0,
+          "evidence": [],
+          "note": "No text was submitted.",
+          "results_file": "backend/text/evaluation/results/app_real_eval.json"
+        },
+        {
+          "name": "link",
+          "label": "Link checks",
+          "status": "not_applicable",
+          "counted": false,
+          "blocks_low": false,
+          "score": null,
+          "weight": 1.0,
+          "evidence": [],
+          "note": "No link was submitted.",
+          "results_file": "backend/text/evaluation/results/url_real_eval.json"
+        },
+        {
+          "name": "language",
+          "label": "Language rules",
+          "status": "complete",
+          "counted": false,
+          "blocks_low": false,
+          "score": null,
+          "weight": 0.0,
+          "evidence": [],
+          "note": "Not scored, because this has not been measured on labelled data.",
+          "results_file": null
+        },
+        {
+          "name": "claims",
+          "label": "Claims contradicted by sources",
+          "status": "complete",
+          "counted": false,
+          "blocks_low": false,
+          "score": null,
+          "weight": 0.0,
+          "evidence": [],
+          "note": "Not scored, because this has not been measured on labelled data.",
+          "results_file": null
+        },
+        {
+          "name": "inconsistency",
+          "label": "Inconsistent statements",
+          "status": "complete",
+          "counted": false,
+          "blocks_low": false,
+          "score": null,
+          "weight": 0.0,
+          "evidence": [],
+          "note": "Not scored, because this has not been measured on labelled data.",
+          "results_file": null
+        },
+        {
+          "name": "page_model",
+          "label": "Website HTML model",
+          "status": "complete",
+          "counted": false,
+          "blocks_low": true,
+          "score": null,
+          "weight": 0.0,
+          "evidence": [
+            "The website html model (html-hybrid-2026.11.29) read this as phishing: 100 out of 100.",
+            "The page asks for a password.",
+            "Most of its links go nowhere."
+          ],
+          "note": "Shown, not scored: measured on public datasets (reports/email_pipeline, reports/html_pipeline), not on this app's own submissions. A flag holds the result above Low for a person to review; it doesn't raise the level.",
+          "results_file": null
+        }
+      ],
+      "weights": {
+        "scam": 1.0,
+        "link": 1.0
+      }
+    },
+    "uncertainties": [
+      "No external fact-checking or domain reputation source was queried."
+    ],
+    "recommended_actions": [
+      "Verify factual claims with trusted sources before sharing."
+    ],
+    "safety_recommendations": [
+      {
+        "id": "no-signs",
+        "action": "No specific warning sign was found, but if the message asks for money, codes or urgent action, verify it through an official channel first.",
+        "because": "Finding no warning sign does not show a message is safe.",
+        "priority": "advice"
+      }
+    ],
+    "extracted_urls": [],
+    "is_replay": false,
+    "replay_label": null,
+    "contextual_analysis": null,
+    "final_assessment": {
+      "classification": "inconclusive",
+      "risk_level": "inconclusive",
+      "risk_score": null,
+      "fusion_level": "inconclusive",
+      "explanation": "Inconclusive: the checks can't tell either way. This is an automated signal, not a verdict.",
+      "evidence": [],
+      "uncertainty": [
+        "The score ranks risk; it isn't the chance that this is a scam."
+      ],
+      "steps": [
+        {
+          "stage": "Risk fusion",
+          "outcome": "Measured checks give inconclusive, no score.",
+          "changed_level": false
+        },
+        {
+          "stage": "Secondary analysis",
+          "outcome": "Not needed: the first pass was clear.",
+          "changed_level": false
+        }
+      ],
+      "secondary": {
+        "triggered": false,
+        "triggers": [],
+        "checks": [],
+        "findings": [],
+        "resolution": null
+      },
+      "model_version": "347ce44b246cad39"
+    },
+    "classification": "inconclusive",
+    "review": null
+  }
+}

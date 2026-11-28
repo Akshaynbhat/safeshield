@@ -1,0 +1,187 @@
+{
+  "read": {
+    "nazario": {
+      "read": 5759,
+      "seconds": 1.4,
+      "labels": {
+        "phishing": 5759
+      }
+    },
+    "spamassassin": {
+      "read": 10745,
+      "seconds": 1.9,
+      "labels": {
+        "legitimate": 6951,
+        "spam": 3794
+      }
+    },
+    "enron": {
+      "read": 7414,
+      "seconds": 14.4,
+      "labels": {
+        "legitimate": 7414
+      }
+    },
+    "lingspam": {
+      "read": 2893,
+      "seconds": 0.3,
+      "labels": {
+        "legitimate": 2412,
+        "spam": 481
+      }
+    }
+  },
+  "dropped": {
+    "mail-folder housekeeping message": 8,
+    "fewer than 3 words after parsing": 53
+  },
+  "after_exact_dedupe": 20589,
+  "exact_duplicates_merged": 6161,
+  "texts_with_conflicting_labels": 0,
+  "near_duplicate_pairs": 2820,
+  "near_duplicate_pairs_across_labels": 0,
+  "groups": 11687,
+  "largest_groups": [
+    2443,
+    538,
+    379,
+    292,
+    233,
+    121,
+    111,
+    87,
+    80,
+    80
+  ],
+  "groups_with_mixed_labels": 0,
+  "phishing_pulled_forward": {
+    "validation": 36,
+    "test": 1
+  },
+  "largest_group_makeup": [
+    {
+      "spamassassin/legitimate": 1804,
+      "enron/legitimate": 639
+    },
+    {
+      "spamassassin/legitimate": 538
+    },
+    {
+      "spamassassin/legitimate": 379
+    },
+    {
+      "enron/legitimate": 292
+    },
+    {
+      "nazario/phishing": 233
+    }
+  ],
+  "splits": {
+    "cross_corpus|legitimate": 2407,
+    "cross_corpus|spam": 468,
+    "spam_eval|spam": 1788,
+    "test|legitimate": 4024,
+    "test|phishing": 795,
+    "train|legitimate": 5727,
+    "train|phishing": 3460,
+    "validation|legitimate": 1508,
+    "validation|phishing": 412
+  },
+  "splits_by_source": {
+    "cross_corpus|lingspam|legitimate": 2407,
+    "cross_corpus|lingspam|spam": 468,
+    "spam_eval|spamassassin|spam": 1788,
+    "test|enron|legitimate": 2056,
+    "test|nazario|phishing": 795,
+    "test|spamassassin|legitimate": 1968,
+    "train|enron|legitimate": 4100,
+    "train|nazario|phishing": 3460,
+    "train|spamassassin|legitimate": 1627,
+    "validation|enron|legitimate": 979,
+    "validation|nazario|phishing": 412,
+    "validation|spamassassin|legitimate": 529
+  },
+  "phishing_years": {
+    "null": 14,
+    "1999": 1,
+    "2000": 2,
+    "2001": 3,
+    "2002": 4,
+    "2003": 12,
+    "2004": 50,
+    "2005": 694,
+    "2006": 813,
+    "2015": 272,
+    "2016": 438,
+    "2017": 282,
+    "2018": 251,
+    "2019": 210,
+    "2020": 147,
+    "2021": 90,
+    "2022": 213,
+    "2023": 377,
+    "2024": 355,
+    "2025": 439
+  },
+  "legitimate_years": {
+    "null": 2410,
+    "1997": 4,
+    "1998": 3,
+    "1999": 220,
+    "2000": 2434,
+    "2001": 3969,
+    "2002": 4623,
+    "2004": 3
+  },
+  "html_body_share": {
+    "phishing": 0.941,
+    "legitimate": 0.013,
+    "spam": 0.43
+  },
+  "auth_results_share": {
+    "nazario": 0.411,
+    "spamassassin": 0.0,
+    "enron": 0.0,
+    "lingspam": 0.0
+  },
+  "manifest": {
+    "seed": 20261129,
+    "file": "messages.parquet",
+    "sha256": "903b0646ddf5df5c30f4020288436b284faa96643fc04bd6257b2ab0d5aeb933",
+    "rows": 20589,
+    "feature_names": [
+      "log_body_chars",
+      "log_subject_chars",
+      "n_links",
+      "n_link_domains",
+      "links_display_mismatch",
+      "links_to_ip",
+      "links_shortened",
+      "links_with_at",
+      "links_off_sender_domain",
+      "links_http_only",
+      "html_body",
+      "forms_in_body",
+      "n_attachments",
+      "risky_attachment",
+      "reply_to_mismatch",
+      "return_path_mismatch",
+      "display_name_brand_mismatch",
+      "display_name_has_address",
+      "free_mail_sender",
+      "urgency",
+      "credentials",
+      "payment",
+      "threat",
+      "generic_greeting",
+      "brand_mentions",
+      "exclamations",
+      "caps_ratio",
+      "subject_urgency",
+      "subject_caps_ratio",
+      "click_here"
+    ],
+    "enron_rate": 0.045
+  },
+  "seconds": 217
+}

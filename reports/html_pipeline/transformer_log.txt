@@ -1,0 +1,3 @@
+epoch 1: PR-AUC 0.8271 ROC 0.9079 recall@1% 0.366 hard [0.0257, 0.0052, 0.0129, 0.0, 0.0112, 0.3662, 0.3622, 0.5122] (2.00 ms/message)
+epoch 2: PR-AUC 0.8332 ROC 0.9035 recall@1% 0.352 hard [0.0217, 0.003, 0.0103, 0.0, 0.0126, 0.3466, 0.359, 0.4244] (2.27 ms/message)
+{'best_epoch': 2, 'peak_gpu_memory_mb': 1800, 'seconds': 635}

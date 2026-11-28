@@ -1,0 +1,656 @@
+{
+  "train_rows": 36020,
+  "train_phishing": 15700,
+  "validation_rows": 6837,
+  "validation_phishing": 1950,
+  "fpr_line": 0.01,
+  "models": {
+    "A_text_tfidf_logreg_C2": {
+      "pr_auc": 0.8697,
+      "roc_auc": 0.93383,
+      "at_1pct_fpr": {
+        "threshold": 0.784517,
+        "tp": 937,
+        "fp": 48,
+        "fn": 1013,
+        "tn": 4839,
+        "precision": 0.9513,
+        "recall": 0.4805,
+        "f1": 0.6385,
+        "false_positive_rate": 0.00982,
+        "false_negative_rate": 0.5195
+      },
+      "macro_f1_at_line": 0.7699,
+      "hard": {
+        "legitimate_with_password_field": {
+          "n": 739,
+          "flagged": 0.023
+        },
+        "legitimate_login_words": {
+          "n": 2668,
+          "flagged": 0.0041
+        },
+        "legitimate_branded_title": {
+          "n": 389,
+          "flagged": 0.0129
+        },
+        "legitimate_on_free_hosts": {
+          "n": 1,
+          "flagged": 0.0
+        },
+        "legitimate_address_hidden": {
+          "n": 714,
+          "flagged": 0.0084
+        },
+        "phishing_without_password_field": {
+          "n": 1532,
+          "flagged": 0.4993
+        },
+        "phishing_address_hidden": {
+          "n": 312,
+          "flagged": 0.4904
+        },
+        "phishing_non_english": {
+          "n": 410,
+          "flagged": 0.5171
+        }
+      },
+      "fit_seconds": 38.3,
+      "score_ms_per_page_batch": 0.016,
+      "C": 2.0
+    },
+    "A_text_tfidf_logreg_C8": {
+      "pr_auc": 0.88629,
+      "roc_auc": 0.94037,
+      "at_1pct_fpr": {
+        "threshold": 0.821438,
+        "tp": 1042,
+        "fp": 48,
+        "fn": 908,
+        "tn": 4839,
+        "precision": 0.956,
+        "recall": 0.5344,
+        "f1": 0.6855,
+        "false_positive_rate": 0.00982,
+        "false_negative_rate": 0.4656
+      },
+      "macro_f1_at_line": 0.7978,
+      "hard": {
+        "legitimate_with_password_field": {
+          "n": 739,
+          "flagged": 0.0217
+        },
+        "legitimate_login_words": {
+          "n": 2668,
+          "flagged": 0.0041
+        },
+        "legitimate_branded_title": {
+          "n": 389,
+          "flagged": 0.0129
+        },
+        "legitimate_on_free_hosts": {
+          "n": 1,
+          "flagged": 0.0
+        },
+        "legitimate_address_hidden": {
+          "n": 714,
+          "flagged": 0.0084
+        },
+        "phishing_without_password_field": {
+          "n": 1532,
+          "flagged": 0.5359
+        },
+        "phishing_address_hidden": {
+          "n": 312,
+          "flagged": 0.5353
+        },
+        "phishing_non_english": {
+          "n": 410,
+          "flagged": 0.5902
+        }
+      },
+      "fit_seconds": 43.2,
+      "score_ms_per_page_batch": 0.016,
+      "C": 8.0
+    },
+    "B_text_tfidf_linear_svm_C0.5": {
+      "pr_auc": 0.89214,
+      "roc_auc": 0.94264,
+      "at_1pct_fpr": {
+        "threshold": 0.382594,
+        "tp": 1060,
+        "fp": 48,
+        "fn": 890,
+        "tn": 4839,
+        "precision": 0.9567,
+        "recall": 0.5436,
+        "f1": 0.6933,
+        "false_positive_rate": 0.00982,
+        "false_negative_rate": 0.4564
+      },
+      "macro_f1_at_line": 0.8025,
+      "hard": {
+        "legitimate_with_password_field": {
+          "n": 739,
+          "flagged": 0.023
+        },
+        "legitimate_login_words": {
+          "n": 2668,
+          "flagged": 0.0045
+        },
+        "legitimate_branded_title": {
+          "n": 389,
+          "flagged": 0.0103
+        },
+        "legitimate_on_free_hosts": {
+          "n": 1,
+          "flagged": 0.0
+        },
+        "legitimate_address_hidden": {
+          "n": 714,
+          "flagged": 0.0084
+        },
+        "phishing_without_password_field": {
+          "n": 1532,
+          "flagged": 0.5463
+        },
+        "phishing_address_hidden": {
+          "n": 312,
+          "flagged": 0.5513
+        },
+        "phishing_non_english": {
+          "n": 410,
+          "flagged": 0.5927
+        }
+      },
+      "fit_seconds": 6.7,
+      "score_ms_per_page_batch": 0.014
+    },
+    "C_lightgbm_structural": {
+      "pr_auc": 0.85844,
+      "roc_auc": 0.91783,
+      "at_1pct_fpr": {
+        "threshold": 0.760143,
+        "tp": 978,
+        "fp": 48,
+        "fn": 972,
+        "tn": 4839,
+        "precision": 0.9532,
+        "recall": 0.5015,
+        "f1": 0.6573,
+        "false_positive_rate": 0.00982,
+        "false_negative_rate": 0.4985
+      },
+      "macro_f1_at_line": 0.781,
+      "hard": {
+        "legitimate_with_password_field": {
+          "n": 739,
+          "flagged": 0.0135
+        },
+        "legitimate_login_words": {
+          "n": 2668,
+          "flagged": 0.0019
+        },
+        "legitimate_branded_title": {
+          "n": 389,
+          "flagged": 0.0077
+        },
+        "legitimate_on_free_hosts": {
+          "n": 1,
+          "flagged": 0.0
+        },
+        "legitimate_address_hidden": {
+          "n": 714,
+          "flagged": 0.0154
+        },
+        "phishing_without_password_field": {
+          "n": 1532,
+          "flagged": 0.5059
+        },
+        "phishing_address_hidden": {
+          "n": 312,
+          "flagged": 0.4744
+        },
+        "phishing_non_english": {
+          "n": 410,
+          "flagged": 0.5293
+        }
+      },
+      "fit_seconds": 2.3,
+      "score_ms_per_page_batch": 0.012,
+      "features": [
+        "url_known",
+        "log_html_chars",
+        "log_text_chars",
+        "n_tags_log",
+        "distinct_tags",
+        "max_depth",
+        "title_chars",
+        "n_links_log",
+        "links_external_ratio",
+        "links_null_ratio",
+        "links_display_mismatch",
+        "n_link_domains",
+        "mailto_links",
+        "n_forms",
+        "password_inputs",
+        "email_or_user_inputs",
+        "card_inputs",
+        "n_inputs",
+        "hidden_inputs",
+        "form_action_external",
+        "form_action_empty_or_self",
+        "form_action_php",
+        "form_action_mailto",
+        "form_posts",
+        "scriptless_inputs",
+        "n_iframes",
+        "iframes_external",
+        "script_srcs",
+        "scripts_external_ratio",
+        "inline_scripts",
+        "inline_script_chars_log",
+        "js_redirect",
+        "js_obfuscation",
+        "js_keylogging",
+        "meta_refresh",
+        "stylesheets",
+        "stylesheets_external_ratio",
+        "images",
+        "images_external_ratio",
+        "favicon_external",
+        "hidden_elements",
+        "title_brand_not_in_host",
+        "text_brand_mentions",
+        "brand_in_host",
+        "credential_words",
+        "urgency_words",
+        "copyright",
+        "privacy_or_terms_links",
+        "free_host",
+        "host_is_ip",
+        "host_depth",
+        "data_uri_images",
+        "base_tag",
+        "truncated"
+      ]
+    },
+    "D_random_forest_structural": {
+      "pr_auc": 0.82618,
+      "roc_auc": 0.89661,
+      "at_1pct_fpr": {
+        "threshold": 0.580305,
+        "tp": 935,
+        "fp": 48,
+        "fn": 1015,
+        "tn": 4839,
+        "precision": 0.9512,
+        "recall": 0.4795,
+        "f1": 0.6376,
+        "false_positive_rate": 0.00982,
+        "false_negative_rate": 0.5205
+      },
+      "macro_f1_at_line": 0.7693,
+      "hard": {
+        "legitimate_with_password_field": {
+          "n": 739,
+          "flagged": 0.0149
+        },
+        "legitimate_login_words": {
+          "n": 2668,
+          "flagged": 0.0026
+        },
+        "legitimate_branded_title": {
+          "n": 389,
+          "flagged": 0.0077
+        },
+        "legitimate_on_free_hosts": {
+          "n": 1,
+          "flagged": 0.0
+        },
+        "legitimate_address_hidden": {
+          "n": 714,
+          "flagged": 0.0182
+        },
+        "phishing_without_password_field": {
+          "n": 1532,
+          "flagged": 0.4837
+        },
+        "phishing_address_hidden": {
+          "n": 312,
+          "flagged": 0.4744
+        },
+        "phishing_non_english": {
+          "n": 410,
+          "flagged": 0.5073
+        }
+      },
+      "fit_seconds": 4.5,
+      "score_ms_per_page_batch": 0.019
+    },
+    "E_hist_gradient_boosting_structural": {
+      "pr_auc": 0.84574,
+      "roc_auc": 0.91118,
+      "at_1pct_fpr": {
+        "threshold": 0.742968,
+        "tp": 886,
+        "fp": 48,
+        "fn": 1064,
+        "tn": 4839,
+        "precision": 0.9486,
+        "recall": 0.4544,
+        "f1": 0.6144,
+        "false_positive_rate": 0.00982,
+        "false_negative_rate": 0.5456
+      },
+      "macro_f1_at_line": 0.7557,
+      "hard": {
+        "legitimate_with_password_field": {
+          "n": 739,
+          "flagged": 0.0149
+        },
+        "legitimate_login_words": {
+          "n": 2668,
+          "flagged": 0.0045
+        },
+        "legitimate_branded_title": {
+          "n": 389,
+          "flagged": 0.0077
+        },
+        "legitimate_on_free_hosts": {
+          "n": 1,
+          "flagged": 0.0
+        },
+        "legitimate_address_hidden": {
+          "n": 714,
+          "flagged": 0.0112
+        },
+        "phishing_without_password_field": {
+          "n": 1532,
+          "flagged": 0.4621
+        },
+        "phishing_address_hidden": {
+          "n": 312,
+          "flagged": 0.4872
+        },
+        "phishing_non_english": {
+          "n": 410,
+          "flagged": 0.4756
+        }
+      },
+      "fit_seconds": 2.0,
+      "score_ms_per_page_batch": 0.006
+    },
+    "F_hybrid_lightgbm_structural_plus_text_score": {
+      "pr_auc": 0.93174,
+      "roc_auc": 0.96209,
+      "at_1pct_fpr": {
+        "threshold": 0.765932,
+        "tp": 1271,
+        "fp": 48,
+        "fn": 679,
+        "tn": 4839,
+        "precision": 0.9636,
+        "recall": 0.6518,
+        "f1": 0.7776,
+        "false_positive_rate": 0.00982,
+        "false_negative_rate": 0.3482
+      },
+      "macro_f1_at_line": 0.8539,
+      "hard": {
+        "legitimate_with_password_field": {
+          "n": 739,
+          "flagged": 0.0176
+        },
+        "legitimate_login_words": {
+          "n": 2668,
+          "flagged": 0.0045
+        },
+        "legitimate_branded_title": {
+          "n": 389,
+          "flagged": 0.0051
+        },
+        "legitimate_on_free_hosts": {
+          "n": 1,
+          "flagged": 0.0
+        },
+        "legitimate_address_hidden": {
+          "n": 714,
+          "flagged": 0.0126
+        },
+        "phishing_without_password_field": {
+          "n": 1532,
+          "flagged": 0.6527
+        },
+        "phishing_address_hidden": {
+          "n": 312,
+          "flagged": 0.6346
+        },
+        "phishing_non_english": {
+          "n": 410,
+          "flagged": 0.6854
+        }
+      },
+      "fit_seconds": 1.9,
+      "score_ms_per_page_batch": 0.012
+    },
+    "F2_hybrid_lightgbm_shallower": {
+      "pr_auc": 0.93093,
+      "roc_auc": 0.96198,
+      "at_1pct_fpr": {
+        "threshold": 0.728922,
+        "tp": 1278,
+        "fp": 48,
+        "fn": 672,
+        "tn": 4839,
+        "precision": 0.9638,
+        "recall": 0.6554,
+        "f1": 0.7802,
+        "false_positive_rate": 0.00982,
+        "false_negative_rate": 0.3446
+      },
+      "macro_f1_at_line": 0.8555,
+      "hard": {
+        "legitimate_with_password_field": {
+          "n": 739,
+          "flagged": 0.0162
+        },
+        "legitimate_login_words": {
+          "n": 2668,
+          "flagged": 0.0041
+        },
+        "legitimate_branded_title": {
+          "n": 389,
+          "flagged": 0.0077
+        },
+        "legitimate_on_free_hosts": {
+          "n": 1,
+          "flagged": 0.0
+        },
+        "legitimate_address_hidden": {
+          "n": 714,
+          "flagged": 0.0098
+        },
+        "phishing_without_password_field": {
+          "n": 1532,
+          "flagged": 0.6527
+        },
+        "phishing_address_hidden": {
+          "n": 312,
+          "flagged": 0.6218
+        },
+        "phishing_non_english": {
+          "n": 410,
+          "flagged": 0.6878
+        }
+      },
+      "fit_seconds": 1.0,
+      "score_ms_per_page_batch": 0.007
+    },
+    "G_markup_tokens_logreg_C4": {
+      "pr_auc": 0.80138,
+      "roc_auc": 0.87071,
+      "at_1pct_fpr": {
+        "threshold": 0.731642,
+        "tp": 881,
+        "fp": 48,
+        "fn": 1069,
+        "tn": 4839,
+        "precision": 0.9483,
+        "recall": 0.4518,
+        "f1": 0.612,
+        "false_positive_rate": 0.00982,
+        "false_negative_rate": 0.5482
+      },
+      "macro_f1_at_line": 0.7543,
+      "hard": {
+        "legitimate_with_password_field": {
+          "n": 739,
+          "flagged": 0.0217
+        },
+        "legitimate_login_words": {
+          "n": 2668,
+          "flagged": 0.0082
+        },
+        "legitimate_branded_title": {
+          "n": 389,
+          "flagged": 0.0051
+        },
+        "legitimate_on_free_hosts": {
+          "n": 1,
+          "flagged": 0.0
+        },
+        "legitimate_address_hidden": {
+          "n": 714,
+          "flagged": 0.0126
+        },
+        "phishing_without_password_field": {
+          "n": 1532,
+          "flagged": 0.4341
+        },
+        "phishing_address_hidden": {
+          "n": 312,
+          "flagged": 0.4776
+        },
+        "phishing_non_english": {
+          "n": 410,
+          "flagged": 0.2951
+        }
+      },
+      "fit_seconds": 2.1,
+      "score_ms_per_page_batch": 0.0
+    },
+    "H_hybrid_lightgbm_structural_text_markup": {
+      "pr_auc": 0.93373,
+      "roc_auc": 0.96177,
+      "at_1pct_fpr": {
+        "threshold": 0.680865,
+        "tp": 1310,
+        "fp": 48,
+        "fn": 640,
+        "tn": 4839,
+        "precision": 0.9647,
+        "recall": 0.6718,
+        "f1": 0.792,
+        "false_positive_rate": 0.00982,
+        "false_negative_rate": 0.3282
+      },
+      "macro_f1_at_line": 0.8628,
+      "hard": {
+        "legitimate_with_password_field": {
+          "n": 739,
+          "flagged": 0.0176
+        },
+        "legitimate_login_words": {
+          "n": 2668,
+          "flagged": 0.006
+        },
+        "legitimate_branded_title": {
+          "n": 389,
+          "flagged": 0.0051
+        },
+        "legitimate_on_free_hosts": {
+          "n": 1,
+          "flagged": 0.0
+        },
+        "legitimate_address_hidden": {
+          "n": 714,
+          "flagged": 0.0126
+        },
+        "phishing_without_password_field": {
+          "n": 1532,
+          "flagged": 0.6749
+        },
+        "phishing_address_hidden": {
+          "n": 312,
+          "flagged": 0.6603
+        },
+        "phishing_non_english": {
+          "n": 410,
+          "flagged": 0.7268
+        }
+      },
+      "fit_seconds": 2.1,
+      "score_ms_per_page_batch": 0.012
+    },
+    "H2_hybrid_lightgbm_structural_text_markup_shallower": {
+      "pr_auc": 0.93628,
+      "roc_auc": 0.96407,
+      "at_1pct_fpr": {
+        "threshold": 0.656396,
+        "tp": 1338,
+        "fp": 48,
+        "fn": 612,
+        "tn": 4839,
+        "precision": 0.9654,
+        "recall": 0.6862,
+        "f1": 0.8022,
+        "false_positive_rate": 0.00982,
+        "false_negative_rate": 0.3138
+      },
+      "macro_f1_at_line": 0.8692,
+      "hard": {
+        "legitimate_with_password_field": {
+          "n": 739,
+          "flagged": 0.0149
+        },
+        "legitimate_login_words": {
+          "n": 2668,
+          "flagged": 0.0056
+        },
+        "legitimate_branded_title": {
+          "n": 389,
+          "flagged": 0.0129
+        },
+        "legitimate_on_free_hosts": {
+          "n": 1,
+          "flagged": 0.0
+        },
+        "legitimate_address_hidden": {
+          "n": 714,
+          "flagged": 0.0112
+        },
+        "phishing_without_password_field": {
+          "n": 1532,
+          "flagged": 0.6867
+        },
+        "phishing_address_hidden": {
+          "n": 312,
+          "flagged": 0.6635
+        },
+        "phishing_non_english": {
+          "n": 410,
+          "flagged": 0.7268
+        }
+      },
+      "fit_seconds": 1.0,
+      "score_ms_per_page_batch": 0.006
+    }
+  },
+  "vocabulary": {
+    "word": 200000,
+    "char": 300000,
+    "markup": 150000
+  },
+  "seconds": 501
+}

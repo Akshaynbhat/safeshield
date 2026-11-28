@@ -1,0 +1,127 @@
+{
+  "at": "2026-11-28T20:29:49+00:00",
+  "api": "http://127.0.0.1:8011",
+  "email_model": "email-tfidf-svm-2026.11.29",
+  "html_model": "html-hybrid-2026.11.29",
+  "cases": [
+    {
+      "case": "email_phishing_via_email_field",
+      "level": "high",
+      "api_score": 1.0,
+      "local_score": 1.0,
+      "overall_risk": "critical",
+      "indicators": [
+        "Replies go to a different domain from the sender's.",
+        "It opens with a generic greeting instead of your name.",
+        "It asks for account or sign-in details under time pressure."
+      ],
+      "checks": {
+        "http_200": true,
+        "model_ran": true,
+        "same_version_as_fresh_load": true,
+        "same_score_as_fresh_load": true,
+        "flag_as_expected": true,
+        "shown_not_counted": true,
+        "flag_holds_above_low": true
+      }
+    },
+    {
+      "case": "email_genuine_via_email_field",
+      "level": "none",
+      "api_score": 0.0002,
+      "local_score": 0.0002,
+      "overall_risk": "low",
+      "indicators": [],
+      "checks": {
+        "http_200": true,
+        "model_ran": true,
+        "same_version_as_fresh_load": true,
+        "same_score_as_fresh_load": true,
+        "flag_as_expected": true,
+        "shown_not_counted": true,
+        "flag_holds_above_low": true
+      }
+    },
+    {
+      "case": "email_phishing_pasted_as_text",
+      "level": "high",
+      "api_score": 1.0,
+      "local_score": 1.0,
+      "overall_risk": "critical",
+      "indicators": [
+        "Replies go to a different domain from the sender's.",
+        "It opens with a generic greeting instead of your name.",
+        "It asks for account or sign-in details under time pressure."
+      ],
+      "checks": {
+        "http_200": true,
+        "model_ran": true,
+        "same_version_as_fresh_load": true,
+        "same_score_as_fresh_load": true,
+        "flag_as_expected": true,
+        "shown_not_counted": true,
+        "flag_holds_above_low": true
+      }
+    },
+    {
+      "case": "page_phishing_with_address",
+      "level": "high",
+      "api_score": 0.9962,
+      "local_score": 0.9962,
+      "overall_risk": "high",
+      "indicators": [
+        "The page asks for a password.",
+        "A form sends what you type to a different domain.",
+        "Most of its links go nowhere."
+      ],
+      "checks": {
+        "http_200": true,
+        "model_ran": true,
+        "same_version_as_fresh_load": true,
+        "same_score_as_fresh_load": true,
+        "flag_as_expected": true,
+        "shown_not_counted": true,
+        "flag_holds_above_low": true
+      }
+    },
+    {
+      "case": "page_phishing_without_address",
+      "level": "high",
+      "api_score": 0.9965,
+      "local_score": 0.9965,
+      "overall_risk": "inconclusive",
+      "indicators": [
+        "The page asks for a password.",
+        "Most of its links go nowhere."
+      ],
+      "checks": {
+        "http_200": true,
+        "model_ran": true,
+        "same_version_as_fresh_load": true,
+        "same_score_as_fresh_load": true,
+        "flag_as_expected": true,
+        "shown_not_counted": true,
+        "flag_holds_above_low": true
+      }
+    },
+    {
+      "case": "page_genuine_with_address",
+      "level": "none",
+      "api_score": 0.4214,
+      "local_score": 0.4214,
+      "overall_risk": "low",
+      "indicators": [],
+      "checks": {
+        "http_200": true,
+        "model_ran": true,
+        "same_version_as_fresh_load": true,
+        "same_score_as_fresh_load": true,
+        "flag_as_expected": true,
+        "shown_not_counted": true,
+        "flag_holds_above_low": true
+      }
+    }
+  ],
+  "failures": [],
+  "passed": true
+}

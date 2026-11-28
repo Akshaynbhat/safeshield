@@ -1,0 +1,182 @@
+{
+  "model": "distilbert-base-uncased",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "args": {
+    "epochs": 2,
+    "max_length": 256,
+    "batch": 16,
+    "lr": 3e-05,
+    "save": true,
+    "model": "distilbert-base-uncased"
+  },
+  "epochs": [
+    {
+      "pr_auc": 0.82711,
+      "roc_auc": 0.9079,
+      "at_1pct_fpr": {
+        "threshold": 0.95807,
+        "tp": 713,
+        "fp": 48,
+        "fn": 1237,
+        "tn": 4839,
+        "precision": 0.9369,
+        "recall": 0.3656,
+        "f1": 0.526,
+        "false_positive_rate": 0.00982,
+        "false_negative_rate": 0.6344
+      },
+      "macro_f1_at_line": 0.7044,
+      "hard": {
+        "legitimate_with_password_field": {
+          "n": 739,
+          "flagged": 0.0257
+        },
+        "legitimate_login_words": {
+          "n": 2668,
+          "flagged": 0.0052
+        },
+        "legitimate_branded_title": {
+          "n": 389,
+          "flagged": 0.0129
+        },
+        "legitimate_on_free_hosts": {
+          "n": 1,
+          "flagged": 0.0
+        },
+        "legitimate_address_hidden": {
+          "n": 714,
+          "flagged": 0.0112
+        },
+        "phishing_without_password_field": {
+          "n": 1532,
+          "flagged": 0.3662
+        },
+        "phishing_address_hidden": {
+          "n": 312,
+          "flagged": 0.3622
+        },
+        "phishing_non_english": {
+          "n": 410,
+          "flagged": 0.5122
+        }
+      },
+      "epoch": 1,
+      "train_loss": 433.55,
+      "score_ms_per_message_batch": 2.0
+    },
+    {
+      "pr_auc": 0.83323,
+      "roc_auc": 0.90355,
+      "at_1pct_fpr": {
+        "threshold": 0.993996,
+        "tp": 686,
+        "fp": 48,
+        "fn": 1264,
+        "tn": 4839,
+        "precision": 0.9346,
+        "recall": 0.3518,
+        "f1": 0.5112,
+        "false_positive_rate": 0.00982,
+        "false_negative_rate": 0.6482
+      },
+      "macro_f1_at_line": 0.6959,
+      "hard": {
+        "legitimate_with_password_field": {
+          "n": 739,
+          "flagged": 0.0217
+        },
+        "legitimate_login_words": {
+          "n": 2668,
+          "flagged": 0.003
+        },
+        "legitimate_branded_title": {
+          "n": 389,
+          "flagged": 0.0103
+        },
+        "legitimate_on_free_hosts": {
+          "n": 1,
+          "flagged": 0.0
+        },
+        "legitimate_address_hidden": {
+          "n": 714,
+          "flagged": 0.0126
+        },
+        "phishing_without_password_field": {
+          "n": 1532,
+          "flagged": 0.3466
+        },
+        "phishing_address_hidden": {
+          "n": 312,
+          "flagged": 0.359
+        },
+        "phishing_non_english": {
+          "n": 410,
+          "flagged": 0.4244
+        }
+      },
+      "epoch": 2,
+      "train_loss": 172.21,
+      "score_ms_per_message_batch": 2.27
+    }
+  ],
+  "best_epoch": 2,
+  "last": {
+    "pr_auc": 0.83323,
+    "roc_auc": 0.90355,
+    "at_1pct_fpr": {
+      "threshold": 0.993996,
+      "tp": 686,
+      "fp": 48,
+      "fn": 1264,
+      "tn": 4839,
+      "precision": 0.9346,
+      "recall": 0.3518,
+      "f1": 0.5112,
+      "false_positive_rate": 0.00982,
+      "false_negative_rate": 0.6482
+    },
+    "macro_f1_at_line": 0.6959,
+    "hard": {
+      "legitimate_with_password_field": {
+        "n": 739,
+        "flagged": 0.0217
+      },
+      "legitimate_login_words": {
+        "n": 2668,
+        "flagged": 0.003
+      },
+      "legitimate_branded_title": {
+        "n": 389,
+        "flagged": 0.0103
+      },
+      "legitimate_on_free_hosts": {
+        "n": 1,
+        "flagged": 0.0
+      },
+      "legitimate_address_hidden": {
+        "n": 714,
+        "flagged": 0.0126
+      },
+      "phishing_without_password_field": {
+        "n": 1532,
+        "flagged": 0.3466
+      },
+      "phishing_address_hidden": {
+        "n": 312,
+        "flagged": 0.359
+      },
+      "phishing_non_english": {
+        "n": 410,
+        "flagged": 0.4244
+      }
+    },
+    "epoch": 2,
+    "train_loss": 172.21,
+    "score_ms_per_message_batch": 2.27
+  },
+  "peak_gpu_memory_mb": 1800,
+  "parameters": 66955010,
+  "seconds": 635,
+  "saved_to": "local_data\\models\\html_transformer"
+}

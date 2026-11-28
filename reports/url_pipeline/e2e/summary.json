@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-28T15:41:08+00:00",
+  "at": "2026-11-28T20:29:50+00:00",
   "api": "http://127.0.0.1:8011",
   "model_version": "url-charlr-2026.11.28",
   "weights_sha256_checked_at_load": true,
@@ -216,5 +216,5 @@
   "plain_text_rejected": true,
   "failures": [],
   "passed": true,
-  "seconds": 1.0
+  "seconds": 0.9
 }

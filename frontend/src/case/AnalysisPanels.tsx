@@ -1,6 +1,6 @@
 import { scoreText } from '../lib/format';
 import { SOURCE_WORDS } from '../lib/headline';
-import type { AnalysisResponse, ExplanationCheck, LinkPart, UnifiedRisk } from '../types';
+import type { AnalysisResponse, ContentModelReading, ExplanationCheck, LinkPart, UnifiedRisk } from '../types';
 import { Limits, Lines, Section } from '../ui/ui';
 
 const HOST_WORDS: Record<string, string> = {
@@ -84,6 +84,38 @@ export function LinkPanel({ report }: { report: AnalysisResponse }) {
       </div>
       <Limits items={link.limitations} />
     </Section>
+  );
+}
+
+const READING_WORDS: Record<string, string> = { phishing: 'Reads as phishing', suspicious: 'Reads as suspicious', not_phishing: 'Nothing that reads as phishing' };
+
+function ContentReading({ title, reading, read }: { title: string; reading: ContentModelReading; read: string[] }) {
+  return (
+    <Section title={title} kind="estimate" lead="Shown, not scored: measured on public datasets, not on this app's own checks. A warning holds the result for a person's review; it doesn't raise the risk level.">
+      {reading.status === 'complete' ? (
+        <p>
+          <strong>{READING_WORDS[reading.prediction || ''] || reading.prediction}: </strong>
+          {((reading.risk_score ?? 0) * 100).toFixed(1)} out of 100 ({reading.model_version}). It ranks how alike this is to the phishing it learnt from; it isn't the chance that this one is phishing.
+        </p>
+      ) : <p>Not checked. {reading.reason || ''}</p>}
+      {read.length > 0 && <p className="fineprint">Read: {read.join(' · ')}</p>}
+      {reading.indicators.length > 0 && <Lines items={reading.indicators} className="lines lines-concern" />}
+      {reading.evidence.length > 0 && <Lines items={reading.evidence} />}
+      <Limits items={reading.uncertainty} />
+    </Section>
+  );
+}
+
+/** The email model and the website HTML model. Subjects, senders, titles and addresses come from outside and are shown as text. */
+export function ContentModelPanels({ report }: { report: AnalysisResponse }) {
+  const email = report.email_analysis;
+  const page = report.page_analysis;
+  if (!email && !page) return null;
+  return (
+    <>
+      {email && <ContentReading title="Email model" reading={email} read={[email.subject && `Subject: ${email.subject}`, email.sender && `From: ${email.sender}`, email.links.length ? `${email.links.length} link(s)` : ''].filter(Boolean)} />}
+      {page && <ContentReading title="Website HTML model" reading={page} read={[page.title && `Title: ${page.title}`, page.url ? `Address: ${page.url}` : 'Address not given'].filter(Boolean)} />}
+    </>
   );
 }
 

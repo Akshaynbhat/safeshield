@@ -1,0 +1,642 @@
+{
+  "model": "html-hybrid-2026.11.29",
+  "thresholds": {
+    "high": 0.782793,
+    "moderate": 0.583448,
+    "chosen_on": "validation",
+    "rule": "high: at most 1% of validation genuine pages reach it; moderate: at most 3%"
+  },
+  "test_rows": 21699,
+  "unseen_rows": 11677,
+  "unseen": {
+    "at_high": {
+      "n": 11677,
+      "phishing": 4195,
+      "pr_auc": 0.94181,
+      "roc_auc": 0.96139,
+      "accuracy": 0.8678,
+      "threshold": 0.782793,
+      "tp": 2742,
+      "fp": 91,
+      "fn": 1453,
+      "tn": 7391,
+      "precision": 0.9679,
+      "recall": 0.6536,
+      "f1": 0.7803,
+      "false_positive_rate": 0.01216,
+      "false_negative_rate": 0.3464,
+      "macro_f1": 0.8429,
+      "per_class": {
+        "phishing": {
+          "precision": 0.9679,
+          "recall": 0.6536,
+          "f1": 0.7803
+        },
+        "legitimate": {
+          "precision": 0.8357,
+          "recall": 0.9878,
+          "f1": 0.9054
+        }
+      }
+    },
+    "at_moderate": {
+      "n": 11677,
+      "phishing": 4195,
+      "pr_auc": 0.94181,
+      "roc_auc": 0.96139,
+      "accuracy": 0.8862,
+      "threshold": 0.583448,
+      "tp": 3094,
+      "fp": 228,
+      "fn": 1101,
+      "tn": 7254,
+      "precision": 0.9314,
+      "recall": 0.7375,
+      "f1": 0.8232,
+      "false_positive_rate": 0.03047,
+      "false_negative_rate": 0.2625,
+      "macro_f1": 0.8696,
+      "per_class": {
+        "phishing": {
+          "precision": 0.9314,
+          "recall": 0.7375,
+          "f1": 0.8232
+        },
+        "legitimate": {
+          "precision": 0.8682,
+          "recall": 0.9695,
+          "f1": 0.9161
+        }
+      }
+    },
+    "calibration": {
+      "ece": 0.03697,
+      "brier": 0.07437,
+      "bins": [
+        {
+          "bin": "0.00-0.07",
+          "n": 4944,
+          "mean_score": 0.0293,
+          "malicious_share": 0.0192
+        },
+        {
+          "bin": "0.07-0.13",
+          "n": 1313,
+          "mean_score": 0.0946,
+          "malicious_share": 0.0792
+        },
+        {
+          "bin": "0.13-0.20",
+          "n": 609,
+          "mean_score": 0.1642,
+          "malicious_share": 0.202
+        },
+        {
+          "bin": "0.20-0.27",
+          "n": 366,
+          "mean_score": 0.2331,
+          "malicious_share": 0.3333
+        },
+        {
+          "bin": "0.27-0.33",
+          "n": 373,
+          "mean_score": 0.2975,
+          "malicious_share": 0.5523
+        },
+        {
+          "bin": "0.33-0.40",
+          "n": 254,
+          "mean_score": 0.3655,
+          "malicious_share": 0.5551
+        },
+        {
+          "bin": "0.40-0.47",
+          "n": 178,
+          "mean_score": 0.4329,
+          "malicious_share": 0.6011
+        },
+        {
+          "bin": "0.47-0.53",
+          "n": 194,
+          "mean_score": 0.4999,
+          "malicious_share": 0.6392
+        },
+        {
+          "bin": "0.53-0.60",
+          "n": 172,
+          "mean_score": 0.5664,
+          "malicious_share": 0.6105
+        },
+        {
+          "bin": "0.60-0.67",
+          "n": 128,
+          "mean_score": 0.6333,
+          "malicious_share": 0.6562
+        },
+        {
+          "bin": "0.67-0.73",
+          "n": 163,
+          "mean_score": 0.7023,
+          "malicious_share": 0.7239
+        },
+        {
+          "bin": "0.73-0.80",
+          "n": 188,
+          "mean_score": 0.763,
+          "malicious_share": 0.8191
+        },
+        {
+          "bin": "0.80-0.87",
+          "n": 295,
+          "mean_score": 0.8335,
+          "malicious_share": 0.8746
+        },
+        {
+          "bin": "0.87-0.93",
+          "n": 585,
+          "mean_score": 0.9058,
+          "malicious_share": 0.9607
+        },
+        {
+          "bin": "0.93-1.00",
+          "n": 1915,
+          "mean_score": 0.9708,
+          "malicious_share": 0.988
+        }
+      ]
+    }
+  },
+  "seen_group": {
+    "at_high": {
+      "n": 10022,
+      "phishing": 3755,
+      "pr_auc": 0.9929,
+      "roc_auc": 0.99436,
+      "accuracy": 0.9623,
+      "threshold": 0.782793,
+      "tp": 3403,
+      "fp": 26,
+      "fn": 352,
+      "tn": 6241,
+      "precision": 0.9924,
+      "recall": 0.9063,
+      "f1": 0.9474,
+      "false_positive_rate": 0.00415,
+      "false_negative_rate": 0.0937,
+      "macro_f1": 0.959,
+      "per_class": {
+        "phishing": {
+          "precision": 0.9924,
+          "recall": 0.9063,
+          "f1": 0.9474
+        },
+        "legitimate": {
+          "precision": 0.9466,
+          "recall": 0.9959,
+          "f1": 0.9706
+        }
+      }
+    }
+  },
+  "all_test": {
+    "at_high": {
+      "n": 21699,
+      "phishing": 7950,
+      "pr_auc": 0.97275,
+      "roc_auc": 0.98054,
+      "accuracy": 0.9114,
+      "threshold": 0.782793,
+      "tp": 6145,
+      "fp": 117,
+      "fn": 1805,
+      "tn": 13632,
+      "precision": 0.9813,
+      "recall": 0.773,
+      "f1": 0.8648,
+      "false_positive_rate": 0.00851,
+      "false_negative_rate": 0.227,
+      "macro_f1": 0.8995,
+      "per_class": {
+        "phishing": {
+          "precision": 0.9813,
+          "recall": 0.773,
+          "f1": 0.8648
+        },
+        "legitimate": {
+          "precision": 0.8831,
+          "recall": 0.9915,
+          "f1": 0.9341
+        }
+      }
+    }
+  },
+  "by_month_unseen": {
+    "2025-09": {
+      "n": 2596,
+      "recall_high": 0.5457,
+      "fpr_high": 0.0098
+    },
+    "2025-10": {
+      "n": 7580,
+      "recall_high": 0.6687,
+      "fpr_high": 0.0108
+    },
+    "2025-11": {
+      "n": 1399,
+      "recall_high": 0.6536,
+      "fpr_high": 0.0201
+    },
+    "2025-12": {
+      "n": 102,
+      "recall_high": null,
+      "fpr_high": 0.1176
+    }
+  },
+  "by_language_unseen": {
+    "en": {
+      "n": 9133,
+      "recall_high": 0.6812,
+      "fpr_high": 0.0089
+    },
+    "ja": {
+      "n": 631,
+      "recall_high": 0.5524,
+      "fpr_high": 0.0024
+    },
+    "fr": {
+      "n": 607,
+      "recall_high": 0.8649,
+      "fpr_high": 0.0674
+    },
+    "de": {
+      "n": 412,
+      "recall_high": 0.2139,
+      "fpr_high": 0.0263
+    },
+    "it": {
+      "n": 250,
+      "recall_high": 0.3898,
+      "fpr_high": 0.0105
+    },
+    "es": {
+      "n": 171,
+      "recall_high": 0.874,
+      "fpr_high": 0.2273
+    },
+    "nl": {
+      "n": 85,
+      "recall_high": 0.3947,
+      "fpr_high": 0.0213
+    },
+    "sv": {
+      "n": 42,
+      "recall_high": 0.1765,
+      "fpr_high": 0.0
+    }
+  },
+  "by_target_unseen": {
+    "betwinner": {
+      "n": 585,
+      "recall_high": 0.9094
+    },
+    "kleinanzeigen": {
+      "n": 261,
+      "recall_high": 0.0038
+    },
+    "robinhood": {
+      "n": 192,
+      "recall_high": 0.8333
+    },
+    "naver": {
+      "n": 148,
+      "recall_high": 0.8311
+    },
+    "other": {
+      "n": 129,
+      "recall_high": 0.4806
+    },
+    "punktum_dk": {
+      "n": 118,
+      "recall_high": 0.4068
+    },
+    "microsoft": {
+      "n": 114,
+      "recall_high": 0.7456
+    },
+    "genericwebmailphishing": {
+      "n": 76,
+      "recall_high": 0.5395
+    },
+    "google": {
+      "n": 74,
+      "recall_high": 0.5135
+    },
+    "rakuten": {
+      "n": 67,
+      "recall_high": 0.209
+    },
+    "amazon": {
+      "n": 41,
+      "recall_high": 0.3902
+    },
+    "hostinger": {
+      "n": 39,
+      "recall_high": 1.0
+    }
+  },
+  "address_known_vs_hidden_unseen": {
+    "known": {
+      "n": 9904,
+      "phishing": 3561,
+      "pr_auc": 0.94351,
+      "roc_auc": 0.96305,
+      "accuracy": 0.8673,
+      "threshold": 0.782793,
+      "tp": 2319,
+      "fp": 72,
+      "fn": 1242,
+      "tn": 6271,
+      "precision": 0.9699,
+      "recall": 0.6512,
+      "f1": 0.7792,
+      "false_positive_rate": 0.01135,
+      "false_negative_rate": 0.3488,
+      "macro_f1": 0.8422,
+      "per_class": {
+        "phishing": {
+          "precision": 0.9699,
+          "recall": 0.6512,
+          "f1": 0.7792
+        },
+        "legitimate": {
+          "precision": 0.8347,
+          "recall": 0.9886,
+          "f1": 0.9052
+        }
+      }
+    },
+    "hidden": {
+      "n": 1773,
+      "phishing": 634,
+      "pr_auc": 0.9333,
+      "roc_auc": 0.95204,
+      "accuracy": 0.8703,
+      "threshold": 0.782793,
+      "tp": 423,
+      "fp": 19,
+      "fn": 211,
+      "tn": 1120,
+      "precision": 0.957,
+      "recall": 0.6672,
+      "f1": 0.7862,
+      "false_positive_rate": 0.01668,
+      "false_negative_rate": 0.3328,
+      "macro_f1": 0.8465,
+      "per_class": {
+        "phishing": {
+          "precision": 0.957,
+          "recall": 0.6672,
+          "f1": 0.7862
+        },
+        "legitimate": {
+          "precision": 0.8415,
+          "recall": 0.9833,
+          "f1": 0.9069
+        }
+      }
+    }
+  },
+  "hard_unseen": {
+    "legitimate_with_password_field": {
+      "n": 1016,
+      "high": 0.0207,
+      "moderate_or_above": 0.0404
+    },
+    "legitimate_login_words": {
+      "n": 4035,
+      "high": 0.0064,
+      "moderate_or_above": 0.0176
+    },
+    "legitimate_branded_title": {
+      "n": 637,
+      "high": 0.011,
+      "moderate_or_above": 0.0361
+    },
+    "legitimate_on_free_hosts": {
+      "n": 0,
+      "high": null,
+      "moderate_or_above": null
+    },
+    "legitimate_address_hidden": {
+      "n": 1139,
+      "high": 0.0167,
+      "moderate_or_above": 0.0378
+    },
+    "phishing_without_password_field": {
+      "n": 3636,
+      "high": 0.662,
+      "moderate_or_above": 0.7497
+    },
+    "phishing_address_hidden": {
+      "n": 634,
+      "high": 0.6672,
+      "moderate_or_above": 0.7224
+    },
+    "phishing_non_english": {
+      "n": 1555,
+      "high": 0.6058,
+      "moderate_or_above": 0.6984
+    }
+  },
+  "extra_sources": {
+    "ealvaradob_webs": {
+      "n": 15756,
+      "phishing": 5492,
+      "pr_auc": 0.81777,
+      "roc_auc": 0.91117,
+      "accuracy": 0.8327,
+      "threshold": 0.782793,
+      "tp": 4718,
+      "fp": 1862,
+      "fn": 774,
+      "tn": 8402,
+      "precision": 0.717,
+      "recall": 0.8591,
+      "f1": 0.7816,
+      "false_positive_rate": 0.18141,
+      "false_negative_rate": 0.1409,
+      "macro_f1": 0.823,
+      "per_class": {
+        "phishing": {
+          "precision": 0.717,
+          "recall": 0.8591,
+          "f1": 0.7816
+        },
+        "legitimate": {
+          "precision": 0.9156,
+          "recall": 0.8186,
+          "f1": 0.8644
+        }
+      },
+      "flagged_high": 0.4176,
+      "flagged_moderate_or_above": 0.4827
+    },
+    "phish_discovery_phishing": {
+      "n": 20,
+      "phishing": 20,
+      "flagged_high": 0.45,
+      "flagged_moderate_or_above": 0.6
+    },
+    "phishpedia_brand_homepages": {
+      "n": 181,
+      "phishing": 0,
+      "flagged_high": 0.0829,
+      "flagged_moderate_or_above": 0.1768
+    }
+  },
+  "errors_unseen": {
+    "false_positives_at_high": {
+      "n": 91,
+      "share_password_field": 0.231,
+      "share_any_form": 0.527,
+      "share_free_host": 0.0,
+      "share_address_hidden": 0.209,
+      "median_text_chars": 724,
+      "share_under_200_text_chars": 0.209,
+      "languages": {
+        "en": 58,
+        "es": 10,
+        "fr": 6,
+        "pt": 3,
+        "tr": 2,
+        "pl": 2
+      },
+      "targets": {
+        "none": 91
+      },
+      "top_domains": {
+        "": 4,
+        "uniswap.org": 2,
+        "promerica.fi.cr": 2,
+        "timelaboris.es": 1,
+        "streamable.com": 1,
+        "capitecbank.co.za": 1,
+        "santander.com.ar": 1,
+        "fullhdfilmizlede.net": 1
+      }
+    },
+    "false_negatives_below_moderate": {
+      "n": 1101,
+      "share_password_field": 0.173,
+      "share_any_form": 0.704,
+      "share_free_host": 0.0,
+      "share_address_hidden": 0.16,
+      "median_text_chars": 2080,
+      "share_under_200_text_chars": 0.109,
+      "languages": {
+        "en": 632,
+        "de": 283,
+        "ja": 62,
+        "it": 27,
+        "nl": 19,
+        "fr": 14
+      },
+      "targets": {
+        "kleinanzeigen": 260,
+        "other": 52,
+        "punktum_dk": 46,
+        "rakuten": 40,
+        "genericwebmailphishing": 34,
+        "google": 33,
+        "bet365": 27,
+        "amazon": 23
+      },
+      "top_domains": {
+        "kleinanzegien.de": 50,
+        "itptrack8.com": 15,
+        "itptrack7.com": 12,
+        "vh.net.pl": 12,
+        "kostenloskleinanzeigen.de": 11,
+        "lovesmeets.com": 8,
+        "maxprepss.com": 8,
+        "gearspare.com": 7
+      }
+    }
+  },
+  "speed": {
+    "stored_features_ms_per_page": 6.37,
+    "parse_features_score_ms_per_page": 90.03,
+    "median_page_chars_timed": 129093
+  },
+  "memory": {
+    "model_npz_bytes": 7034407,
+    "trees_bytes": 1180404,
+    "python_peak_bytes_loading": 113631917,
+    "python_peak_bytes_scoring_200": 3759083
+  },
+  "candidates_on_test_unseen": {
+    "text_tfidf_logreg": {
+      "n": 11677,
+      "phishing": 4195,
+      "pr_auc": 0.88613,
+      "roc_auc": 0.9307,
+      "accuracy": 0.7663,
+      "threshold": 0.821438,
+      "tp": 1539,
+      "fp": 73,
+      "fn": 2656,
+      "tn": 7409,
+      "precision": 0.9547,
+      "recall": 0.3669,
+      "f1": 0.53,
+      "false_positive_rate": 0.00976,
+      "false_negative_rate": 0.6331,
+      "macro_f1": 0.6872,
+      "per_class": {
+        "phishing": {
+          "precision": 0.9547,
+          "recall": 0.3669,
+          "f1": 0.53
+        },
+        "legitimate": {
+          "precision": 0.7361,
+          "recall": 0.9902,
+          "f1": 0.8445
+        }
+      },
+      "line_from_validation_1pct_fpr": 0.821438
+    },
+    "lightgbm_structural": {
+      "n": 11677,
+      "phishing": 4195,
+      "pr_auc": 0.87795,
+      "roc_auc": 0.90913,
+      "accuracy": 0.7945,
+      "threshold": 0.760143,
+      "tp": 1858,
+      "fp": 63,
+      "fn": 2337,
+      "tn": 7419,
+      "precision": 0.9672,
+      "recall": 0.4429,
+      "f1": 0.6076,
+      "false_positive_rate": 0.00842,
+      "false_negative_rate": 0.5571,
+      "macro_f1": 0.7342,
+      "per_class": {
+        "phishing": {
+          "precision": 0.9672,
+          "recall": 0.4429,
+          "f1": 0.6076
+        },
+        "legitimate": {
+          "precision": 0.7605,
+          "recall": 0.9916,
+          "f1": 0.8608
+        }
+      },
+      "line_from_validation_1pct_fpr": 0.760143
+    }
+  },
+  "seconds": 520
+}

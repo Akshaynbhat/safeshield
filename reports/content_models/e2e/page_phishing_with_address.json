@@ -1,0 +1,336 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/cases/analyze",
+    "body": {
+      "html": "<!doctype html><html><head><title>Sign in to your account</title></head><body>\n<div class=\"login-box\"><h2>Verify your identity</h2><p>Your account has been limited. Sign in to restore access.</p>\n<form action=\"https://collector.example/next.php\" method=\"post\"><input type=\"email\" name=\"login_email\" placeholder=\"Email\">\n<input type=\"password\" name=\"pass\" placeholder=\"Password\"><input type=\"hidden\" name=\"t\" value=\"1\"><button>Continue</button></form>\n<a href=\"#\">Forgot password?</a><a href=\"#\">Help</a></div></body></html>",
+      "url": "https://secure-account-check.example/signin"
+    }
+  },
+  "response_status": 200,
+  "response": {
+    "case_id": "3fe5d718-8a00-4610-9fbf-b5eecf054a92",
+    "created_at": "2026-11-28T20:29:49.156128Z",
+    "overall_risk": "high",
+    "summary": "Measured signals suggest high risk. This is a triage signal, not a factual verdict.",
+    "modules": {
+      "text": {
+        "status": "not_applicable",
+        "score": null,
+        "confidence": null,
+        "evidence": [],
+        "limitations": [
+          "No text was submitted."
+        ]
+      },
+      "url": {
+        "status": "complete",
+        "score": 0.0,
+        "confidence": null,
+        "evidence": [],
+        "limitations": [
+          "Static URL heuristics only; no domain reputation source was checked."
+        ]
+      }
+    },
+    "claims": [],
+    "claim_analysis": null,
+    "scam_analysis": null,
+    "link_analysis": {
+      "assessment": "none_found",
+      "requested_host": "secure-account-check.example",
+      "lookalike": {
+        "status": "complete",
+        "host": "secure-account-check.example",
+        "owned_by": null,
+        "brand": null,
+        "strength": null,
+        "how": null,
+        "official_domains": []
+      },
+      "redirects": {
+        "status": "unavailable",
+        "reason": "Offline mode, so this was not checked.",
+        "hops": [],
+        "final_url": null,
+        "final_host": null
+      },
+      "domain": {
+        "status": "unavailable",
+        "reason": "Offline mode, so this was not checked.",
+        "domain": null,
+        "registered_on": null,
+        "age_days": null,
+        "source": null
+      },
+      "page": {
+        "status": "unavailable",
+        "reason": "Offline mode, so this was not checked.",
+        "http_status": null,
+        "title": null,
+        "asks_for_login": false,
+        "asks_for_payment": false,
+        "asks_for_code": false,
+        "form_posts_to": []
+      },
+      "official": {
+        "status": "unavailable",
+        "reason": "Offline mode, so this was not checked.",
+        "brand": null,
+        "official_domain": null,
+        "official_title": null,
+        "title_similarity": null,
+        "text_similarity": null
+      },
+      "threat_lists": {
+        "status": "unavailable",
+        "reason": "No phishing list has been downloaded. Run: python -m backend.text download-threat-list",
+        "sources": [],
+        "entries": 0,
+        "listed": false
+      },
+      "model_score": 0.973884123989674,
+      "url_model_score": 0.9937606177619793,
+      "url_model_counts": true,
+      "url_model_risk": 0.75,
+      "host_kind": "ordinary",
+      "host_operator": null,
+      "address_unjudgeable": false,
+      "live_failed": false,
+      "signs": [],
+      "results_file": "backend/text/evaluation/results/url_real_eval.json",
+      "limitations": [
+        "A warning sign is a reason to look closer, not proof of a scam. Finding none does not make a link safe.",
+        "Page scripts are not run, and a site can show this check something different from what people see.",
+        "The list of official domains covers only a few well-known names, so most imitations can't be recognised here.",
+        "A threat list only holds links someone has already reported, so a link missing from it may still be harmful.",
+        "The address alone says little: on 300 links reported as phishing on 2026-11-06, the address rules found strong signs on 1 and weak signs on 22, and nothing on 277."
+      ],
+      "url_classifier": {
+        "status": "complete",
+        "prediction": "malicious",
+        "risk_score": 0.9996,
+        "confidence": "high",
+        "level": "high",
+        "evidence": [
+          "The model weighs 'account-check.ex' as typical of malicious addresses.",
+          "The model weighs 'secure' as typical of malicious addresses.",
+          "The model weighs 'mple/' as typical of malicious addresses."
+        ],
+        "features": {
+          "url_length": 43.0,
+          "host_length": 28.0,
+          "subdomain_count": 0.0,
+          "path_depth": 1.0,
+          "query_param_count": 0.0,
+          "host_is_ip": 0.0,
+          "punycode": 0.0,
+          "non_ascii_host": 0.0,
+          "has_at_sign": 0.0,
+          "redirect_parameter": 0.0,
+          "embedded_url": 0.0,
+          "risky_extension": 0.0,
+          "keyword_count": 3.0,
+          "is_shortener": 0.0,
+          "is_shared_platform": 0.0,
+          "percent_encoded_count": 0.0,
+          "url_entropy": 4.044306775486763
+        },
+        "model_version": "url-charlr-2026.11.28",
+        "uncertainty": [
+          "The score reads the address only: it can't see the page, who sent the link, or whether it is still live."
+        ],
+        "reason": null,
+        "link_risk": 0.75,
+        "counted": true,
+        "note": "Counted in the link risk."
+      }
+    },
+    "email_analysis": null,
+    "page_analysis": {
+      "status": "complete",
+      "prediction": "phishing",
+      "risk_score": 0.9962,
+      "level": "high",
+      "evidence": [
+        "The model weighs the words 'pass' as typical of phishing pages.",
+        "The model weighs the words 'email pass' as typical of phishing pages.",
+        "The model weighs the words 'verify your' as typical of phishing pages.",
+        "The model weighs the words 'account has' as typical of phishing pages.",
+        "It has no privacy or terms links."
+      ],
+      "indicators": [
+        "The page asks for a password.",
+        "A form sends what you type to a different domain.",
+        "Most of its links go nowhere."
+      ],
+      "model_version": "html-hybrid-2026.11.29",
+      "uncertainty": [
+        "Read from the page's HTML only: its images, its rendered look and anything loaded by scripts aren't seen.",
+        "Trained on PhreshPhish pages collected July 2024 - September 2025. New phishing kits and unusual genuine sites can be misread.",
+        "Calibrated on validation pages where about 28% are phishing, not on the pages a person usually visits."
+      ],
+      "reason": null,
+      "url": "https://secure-account-check.example/signin",
+      "title": "Sign in to your account"
+    },
+    "unified_risk": {
+      "level": "high",
+      "score": 0.75,
+      "trust_score": 25.0,
+      "trust_note": "At most 50, because no check here can show that content is genuine.",
+      "reason": null,
+      "components": [
+        {
+          "name": "scam",
+          "label": "Scam message checks",
+          "status": "not_applicable",
+          "counted": false,
+          "blocks_low": false,
+          "score": null,
+          "weight": 1.0,
+          "evidence": [],
+          "note": "No text was submitted.",
+          "results_file": "backend/text/evaluation/results/app_real_eval.json"
+        },
+        {
+          "name": "link",
+          "label": "Link checks",
+          "status": "complete",
+          "counted": true,
+          "blocks_low": false,
+          "score": 0.75,
+          "weight": 1.0,
+          "evidence": [
+            "The URL model scored this address 99.4 out of 100, set for ordinary domains. It was calibrated where half the links are phishing, so it isn't the chance that this one is.",
+            "The dedicated URL model (url-charlr-2026.11.28) rated this address 100.0 out of 100 (malicious). The model weighs 'account-check.ex' as typical of malicious addresses. The model weighs 'secure' as typical of malicious addresses."
+          ],
+          "note": null,
+          "results_file": "backend/text/evaluation/results/url_real_eval.json"
+        },
+        {
+          "name": "language",
+          "label": "Language rules",
+          "status": "complete",
+          "counted": false,
+          "blocks_low": false,
+          "score": null,
+          "weight": 0.0,
+          "evidence": [],
+          "note": "Not scored, because this has not been measured on labelled data.",
+          "results_file": null
+        },
+        {
+          "name": "claims",
+          "label": "Claims contradicted by sources",
+          "status": "complete",
+          "counted": false,
+          "blocks_low": false,
+          "score": null,
+          "weight": 0.0,
+          "evidence": [],
+          "note": "Not scored, because this has not been measured on labelled data.",
+          "results_file": null
+        },
+        {
+          "name": "inconsistency",
+          "label": "Inconsistent statements",
+          "status": "complete",
+          "counted": false,
+          "blocks_low": false,
+          "score": null,
+          "weight": 0.0,
+          "evidence": [],
+          "note": "Not scored, because this has not been measured on labelled data.",
+          "results_file": null
+        },
+        {
+          "name": "page_model",
+          "label": "Website HTML model",
+          "status": "complete",
+          "counted": false,
+          "blocks_low": true,
+          "score": null,
+          "weight": 0.0,
+          "evidence": [
+            "The website html model (html-hybrid-2026.11.29) read this as phishing: 100 out of 100.",
+            "The page asks for a password.",
+            "A form sends what you type to a different domain.",
+            "Most of its links go nowhere."
+          ],
+          "note": "Shown, not scored: measured on public datasets (reports/email_pipeline, reports/html_pipeline), not on this app's own submissions. A flag holds the result above Low for a person to review; it doesn't raise the level.",
+          "results_file": null
+        }
+      ],
+      "weights": {
+        "scam": 1.0,
+        "link": 1.0
+      }
+    },
+    "uncertainties": [
+      "The link score combines a URL model with fixed rules. These scores rank risk. They aren't the chance that something is a scam.",
+      "No external fact-checking or domain reputation source was queried."
+    ],
+    "recommended_actions": [
+      "Verify factual claims with trusted sources before sharing."
+    ],
+    "safety_recommendations": [
+      {
+        "id": "link-avoid",
+        "action": "Do not open the link or enter any details on it. Type the organisation's official address yourself instead.",
+        "because": "The link checks found warning signs.",
+        "priority": "urgent"
+      },
+      {
+        "id": "report-1930",
+        "action": "If you already paid or shared a code or password, call your bank at once to block the card or UPI, then call 1930 or report at cybercrime.gov.in.",
+        "because": "Money and details are easiest to recover in the first hours after a fraud.",
+        "priority": "urgent"
+      },
+      {
+        "id": "report-chakshu",
+        "action": "Report the sender on Sanchar Saathi (Chakshu), then block and delete the message. Do not forward it.",
+        "because": "Reports help stop the number or link reaching others.",
+        "priority": "advice"
+      }
+    ],
+    "extracted_urls": [],
+    "is_replay": false,
+    "replay_label": null,
+    "contextual_analysis": null,
+    "final_assessment": {
+      "classification": "potentially_fraudulent",
+      "risk_level": "high",
+      "risk_score": 0.75,
+      "fusion_level": "high",
+      "explanation": "Potentially fraudulent: strong warning signs were found. This is an automated signal, not a verdict.",
+      "evidence": [],
+      "uncertainty": [
+        "The link wasn't opened, so where it leads is unknown.",
+        "The score ranks risk; it isn't the chance that this is a scam."
+      ],
+      "steps": [
+        {
+          "stage": "Risk fusion",
+          "outcome": "Measured checks give high, score 0.75.",
+          "changed_level": false
+        },
+        {
+          "stage": "Secondary analysis",
+          "outcome": "Not needed: the first pass was clear.",
+          "changed_level": false
+        }
+      ],
+      "secondary": {
+        "triggered": false,
+        "triggers": [],
+        "checks": [],
+        "findings": [],
+        "resolution": null
+      },
+      "model_version": "347ce44b246cad39"
+    },
+    "classification": "potentially_fraudulent",
+    "review": null
+  }
+}

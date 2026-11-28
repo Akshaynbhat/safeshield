@@ -1,0 +1,22 @@
+test-004.parquet 7098 48s
+test-011.parquet 16252 53s
+test-018.parquet 25880 45s
+train-005.parquet 33750 37s
+train-016.parquet 43092 44s
+train-027.parquet 52738 44s
+train-038.parquet 62343 47s
+train-049.parquet 71846 45s
+after exact dedupe 64556 {'exact duplicate merged': 5431, 'empty page (no text, no inputs)': 1857, 'same HTML with both labels': 2}
+  ealvaradob_webs|legitimate|unseen            10264
+  ealvaradob_webs|phishing|unseen              5492
+  phish_discovery_phishing|phishing|unseen     20
+  phishpedia_brand_homepages|legitimate|unseen 181
+  test|legitimate|unseen                       7482
+  test|legitimate|seen_group                   6267
+  test|phishing|unseen                         4195
+  test|phishing|seen_group                     3755
+  train|legitimate|unseen                      20320
+  train|phishing|unseen                        15700
+  validation|legitimate|unseen                 4887
+  validation|phishing|unseen                   1950
+seconds 399

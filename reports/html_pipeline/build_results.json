@@ -1,0 +1,265 @@
+{
+  "phreshphish_read": 71846,
+  "dropped_or_merged": {
+    "exact duplicate merged": 5431,
+    "empty page (no text, no inputs)": 1857,
+    "same HTML with both labels": 2
+  },
+  "after_dedupe": 64556,
+  "groups": 28302,
+  "largest_groups": [
+    8172,
+    3709,
+    1666,
+    807,
+    713,
+    426,
+    418,
+    407,
+    287,
+    248
+  ],
+  "near_duplicate_pairs": 194953,
+  "near_duplicate_pairs_across_labels": 196,
+  "splits": {
+    "ealvaradob_webs|legitimate|unseen": 10264,
+    "ealvaradob_webs|phishing|unseen": 5492,
+    "phish_discovery_phishing|phishing|unseen": 20,
+    "phishpedia_brand_homepages|legitimate|unseen": 181,
+    "test|legitimate|unseen": 7482,
+    "test|legitimate|seen_group": 6267,
+    "test|phishing|unseen": 4195,
+    "test|phishing|seen_group": 3755,
+    "train|legitimate|unseen": 20320,
+    "train|phishing|unseen": 15700,
+    "validation|legitimate|unseen": 4887,
+    "validation|phishing|unseen": 1950
+  },
+  "dates": {
+    "train": [
+      "2024-07-02",
+      "2025-09-08"
+    ],
+    "validation": [
+      "2025-06-06",
+      "2025-09-08"
+    ],
+    "test": [
+      "2025-09-08",
+      "2025-12-16"
+    ]
+  },
+  "languages": {
+    "train": {
+      "en": 30772,
+      "ja": 2624,
+      "fr": 503,
+      "it": 346,
+      "es": 330,
+      "de": 286
+    },
+    "validation": {
+      "en": 5724,
+      "ja": 464,
+      "it": 103,
+      "fr": 87,
+      "pt": 68,
+      "ru": 55
+    },
+    "test": {
+      "en": 18436,
+      "ja": 810,
+      "fr": 723,
+      "de": 444,
+      "it": 338,
+      "es": 278
+    }
+  },
+  "top_targets": {
+    "other": 11574,
+    "facebook": 1394,
+    "robinhood": 924,
+    "meta": 914,
+    "trezor": 626,
+    "betwinner": 586,
+    "google": 531,
+    "ledger": 439,
+    "naver": 425,
+    "roblox": 388,
+    "instagram": 335,
+    "microsoft": 325,
+    "at&t": 298,
+    "booking": 289,
+    "kleinanzeigen": 261
+  },
+  "password_pages": {
+    "phishing": 0.161,
+    "legitimate": 0.128
+  },
+  "extra_sources": {
+    "ealvaradob_webs|phishing": 5492,
+    "ealvaradob_webs|legitimate": 10264,
+    "phish_discovery_phishing|phishing": 20,
+    "phishpedia_brand_homepages|legitimate": 181
+  },
+  "largest_group_makeup": [
+    {
+      "size": 8172,
+      "labels": {
+        "phishing": 8019,
+        "legitimate": 153
+      },
+      "top_domains": {
+        "pages.dev": 1672,
+        "google.com": 1241,
+        "github.io": 577
+      },
+      "splits": {
+        "test": 3239,
+        "train": 4933
+      }
+    },
+    {
+      "size": 3709,
+      "labels": {
+        "phishing": 3708,
+        "legitimate": 1
+      },
+      "top_domains": {
+        "gitbook.io": 1863,
+        "webflow.io": 1846
+      },
+      "splits": {
+        "test": 26,
+        "train": 3683
+      }
+    },
+    {
+      "size": 1666,
+      "labels": {
+        "legitimate": 1666
+      },
+      "top_domains": {
+        "wikipedia.org": 1666
+      },
+      "splits": {
+        "test": 713,
+        "train": 953
+      }
+    },
+    {
+      "size": 807,
+      "labels": {
+        "phishing": 807
+      },
+      "top_domains": {
+        "weeblysite.com": 807
+      },
+      "splits": {
+        "train": 807
+      }
+    },
+    {
+      "size": 713,
+      "labels": {
+        "phishing": 713
+      },
+      "top_domains": {
+        "weebly.com": 713
+      },
+      "splits": {
+        "test": 36,
+        "train": 677
+      }
+    },
+    {
+      "size": 426,
+      "labels": {
+        "phishing": 426
+      },
+      "top_domains": {
+        "schluesseldienst-ad.info": 8,
+        "slot566.xyz": 3,
+        "minheaven.info": 3
+      },
+      "splits": {
+        "test": 426
+      }
+    }
+  ],
+  "manifest": {
+    "seed": 20261129,
+    "file": "pages.parquet",
+    "sha256": "cb8544b1907d95b81bc4f9ad373aa0cd7bea84dc1c6846cc7192b5f92f64055f",
+    "rows": 80513,
+    "feature_names": [
+      "url_known",
+      "log_html_chars",
+      "log_text_chars",
+      "n_tags_log",
+      "distinct_tags",
+      "max_depth",
+      "title_chars",
+      "n_links_log",
+      "links_external_ratio",
+      "links_null_ratio",
+      "links_display_mismatch",
+      "n_link_domains",
+      "mailto_links",
+      "n_forms",
+      "password_inputs",
+      "email_or_user_inputs",
+      "card_inputs",
+      "n_inputs",
+      "hidden_inputs",
+      "form_action_external",
+      "form_action_empty_or_self",
+      "form_action_php",
+      "form_action_mailto",
+      "form_posts",
+      "scriptless_inputs",
+      "n_iframes",
+      "iframes_external",
+      "script_srcs",
+      "scripts_external_ratio",
+      "inline_scripts",
+      "inline_script_chars_log",
+      "js_redirect",
+      "js_obfuscation",
+      "js_keylogging",
+      "meta_refresh",
+      "stylesheets",
+      "stylesheets_external_ratio",
+      "images",
+      "images_external_ratio",
+      "favicon_external",
+      "hidden_elements",
+      "title_brand_not_in_host",
+      "text_brand_mentions",
+      "brand_in_host",
+      "credential_words",
+      "urgency_words",
+      "copyright",
+      "privacy_or_terms_links",
+      "free_host",
+      "host_is_ip",
+      "host_depth",
+      "data_uri_images",
+      "base_tag",
+      "truncated"
+    ],
+    "phreshphish_files": [
+      "test-004.parquet",
+      "test-011.parquet",
+      "test-018.parquet",
+      "train-005.parquet",
+      "train-016.parquet",
+      "train-027.parquet",
+      "train-038.parquet",
+      "train-049.parquet"
+    ],
+    "validation_from": "2025-06-01",
+    "url_hidden_share": 0.15
+  },
+  "seconds": 399
+}

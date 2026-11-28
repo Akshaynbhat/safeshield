@@ -1,0 +1,191 @@
+{
+  "model": "distilbert-base-uncased",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "args": {
+    "epochs": 3,
+    "max_length": 256,
+    "batch": 16,
+    "lr": 3e-05,
+    "save": true,
+    "model": "distilbert-base-uncased"
+  },
+  "epochs": [
+    {
+      "pr_auc": 0.98673,
+      "roc_auc": 0.99557,
+      "at_1pct_fpr": {
+        "threshold": 0.837288,
+        "tp": 381,
+        "fp": 15,
+        "fn": 31,
+        "tn": 1493,
+        "precision": 0.9621,
+        "recall": 0.9248,
+        "f1": 0.9431,
+        "false_positive_rate": 0.00995,
+        "false_negative_rate": 0.0752
+      },
+      "macro_f1_at_line": 0.964,
+      "hard_negatives_flagged": {
+        "legitimate_with_links": {
+          "n": 626,
+          "flagged": 0.0064
+        },
+        "legitimate_with_urgent_or_account_words": {
+          "n": 289,
+          "flagged": 0.0138
+        },
+        "legitimate_with_payment_words": {
+          "n": 356,
+          "flagged": 0.0084
+        },
+        "legitimate_html": {
+          "n": 16,
+          "flagged": 0.0625
+        },
+        "spamassassin_hard_ham": {
+          "n": 28,
+          "flagged": 0.0714
+        }
+      },
+      "epoch": 1,
+      "train_loss": 91.34,
+      "score_ms_per_message_batch": 1.96
+    },
+    {
+      "pr_auc": 0.99313,
+      "roc_auc": 0.99776,
+      "at_1pct_fpr": {
+        "threshold": 0.308399,
+        "tp": 398,
+        "fp": 15,
+        "fn": 14,
+        "tn": 1493,
+        "precision": 0.9637,
+        "recall": 0.966,
+        "f1": 0.9648,
+        "false_positive_rate": 0.00995,
+        "false_negative_rate": 0.034
+      },
+      "macro_f1_at_line": 0.9776,
+      "hard_negatives_flagged": {
+        "legitimate_with_links": {
+          "n": 626,
+          "flagged": 0.008
+        },
+        "legitimate_with_urgent_or_account_words": {
+          "n": 289,
+          "flagged": 0.0208
+        },
+        "legitimate_with_payment_words": {
+          "n": 356,
+          "flagged": 0.0056
+        },
+        "legitimate_html": {
+          "n": 16,
+          "flagged": 0.0625
+        },
+        "spamassassin_hard_ham": {
+          "n": 28,
+          "flagged": 0.1071
+        }
+      },
+      "epoch": 2,
+      "train_loss": 21.68,
+      "score_ms_per_message_batch": 1.96
+    },
+    {
+      "pr_auc": 0.99404,
+      "roc_auc": 0.99804,
+      "at_1pct_fpr": {
+        "threshold": 0.072703,
+        "tp": 399,
+        "fp": 15,
+        "fn": 13,
+        "tn": 1493,
+        "precision": 0.9638,
+        "recall": 0.9684,
+        "f1": 0.9661,
+        "false_positive_rate": 0.00995,
+        "false_negative_rate": 0.0316
+      },
+      "macro_f1_at_line": 0.9784,
+      "hard_negatives_flagged": {
+        "legitimate_with_links": {
+          "n": 626,
+          "flagged": 0.008
+        },
+        "legitimate_with_urgent_or_account_words": {
+          "n": 289,
+          "flagged": 0.0173
+        },
+        "legitimate_with_payment_words": {
+          "n": 356,
+          "flagged": 0.0056
+        },
+        "legitimate_html": {
+          "n": 16,
+          "flagged": 0.0625
+        },
+        "spamassassin_hard_ham": {
+          "n": 28,
+          "flagged": 0.1071
+        }
+      },
+      "epoch": 3,
+      "train_loss": 4.27,
+      "score_ms_per_message_batch": 2.03
+    }
+  ],
+  "best_epoch": 3,
+  "last": {
+    "pr_auc": 0.99404,
+    "roc_auc": 0.99804,
+    "at_1pct_fpr": {
+      "threshold": 0.072703,
+      "tp": 399,
+      "fp": 15,
+      "fn": 13,
+      "tn": 1493,
+      "precision": 0.9638,
+      "recall": 0.9684,
+      "f1": 0.9661,
+      "false_positive_rate": 0.00995,
+      "false_negative_rate": 0.0316
+    },
+    "macro_f1_at_line": 0.9784,
+    "hard_negatives_flagged": {
+      "legitimate_with_links": {
+        "n": 626,
+        "flagged": 0.008
+      },
+      "legitimate_with_urgent_or_account_words": {
+        "n": 289,
+        "flagged": 0.0173
+      },
+      "legitimate_with_payment_words": {
+        "n": 356,
+        "flagged": 0.0056
+      },
+      "legitimate_html": {
+        "n": 16,
+        "flagged": 0.0625
+      },
+      "spamassassin_hard_ham": {
+        "n": 28,
+        "flagged": 0.1071
+      }
+    },
+    "epoch": 3,
+    "train_loss": 4.27,
+    "score_ms_per_message_batch": 2.03
+  },
+  "spam_eval_flagged": 0.3087,
+  "lingspam_legitimate_flagged": 0.0083,
+  "lingspam_spam_flagged": 0.0684,
+  "peak_gpu_memory_mb": 1800,
+  "parameters": 66955010,
+  "seconds": 258,
+  "saved_to": "local_data\\models\\email_transformer"
+}

@@ -48,3 +48,36 @@ it is pure Python and NumPy (`src/url_detection/inference.py`), with the weights
 
 These are measured on public datasets with about 59% malicious URLs. They are signals, not proof of how it does on the
 links a person receives.
+
+## Email phishing model (added 29 Nov 2026)
+
+`email-tfidf-svm-2026.11.29` is word 1–2-gram and character 3–5-gram TF-IDF with a linear SVM, Platt-calibrated.
+
+- **Training data:** 3,460 Nazario phishing emails (2004–2022) and 5,727 legitimate emails from Enron and SpamAssassin.
+- **Masking:** corpus fingerprints are masked before the model reads anything.
+- **Run time:** pure Python, from `src/email_detection/inference.py`.
+
+| | |
+|---|---|
+| Weights | `models/email_detection/email-tfidf-svm-2026.11.29/model.npz` (2.9 MB). Not in the repository; rebuild it with the commands in `reports/email_pipeline/EMAIL_MODEL_REPORT.md` |
+| Test (2024–2025 phishing, held-out legitimate groups) | At High: recall 96.7%, precision 93.4%, false positives 1.34%, PR-AUC 0.989 |
+| Known faults | Legitimate mail is 1999–2003 office and list mail, so modern HTML newsletters (13% flagged on a set of only 23) and non-English mail may read high. 37% of spam reads High |
+| In the app | `email_analysis`: shown with the result, holds it above Low when it flags, never scored |
+| Turning it off | `EMAIL_CLASSIFIER=off` |
+
+## Website HTML phishing model (added 29 Nov 2026)
+
+`html-hybrid-2026.11.29` is LightGBM on 54 structural page features, plus the scores of a page-text TF-IDF model and a
+markup-token TF-IDF model. Those two scores are out-of-fold in training.
+
+- **Training data:** 36,020 PhreshPhish pages from July 2024 to September 2025.
+- **Reading:** pages are read statically by `src/html_detection/dom.py` and never fetched, rendered or run.
+- **Run time:** pure Python, from `src/html_detection/inference.py`, with the trees exported to JSON.
+
+| | |
+|---|---|
+| Weights | `models/html_detection/html-hybrid-2026.11.29/` (`model.npz` 7.0 MB and `trees.json.gz` 1.2 MB). Not in the repository; rebuild them with the commands in `reports/html_pipeline/HTML_MODEL_REPORT.md` |
+| Test (Sep–Dec 2025, domains and kits never seen) | At High: recall 65.4%, precision 96.8%, false positives 1.22%, PR-AUC 0.942 |
+| Known faults | Misses pages that copy a genuine site's content (German classified-ad scams). 18% false positives on another collection's pages (`webs.json`), and 8% on genuine brand homepages. Spanish and French genuine pages are flagged more often |
+| In the app | `page_analysis`, for HTML sent in the new `html` field: shown with the result, holds it above Low when it flags, never scored |
+| Turning it off | `HTML_CLASSIFIER=off` |

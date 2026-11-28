@@ -14,6 +14,7 @@ from __future__ import annotations
 import json
 import os
 from collections.abc import Mapping
+from typing import Any
 
 from backend.api.app.models import (
     ClaimAnalysis,
@@ -267,6 +268,22 @@ def _shown_only(
     return RiskComponent(name=name, label=label, status=status, counted=False, blocks_low=bool(evidence), weight=0.0, evidence=evidence, note=note)
 
 
+_CONTENT_MODEL_NOTE = ("Shown, not scored: measured on public datasets (reports/email_pipeline, reports/html_pipeline), not on this app's "
+                       "own submissions. A flag holds the result above Low for a person to review; it doesn't raise the level.")
+
+
+def _content_model(name: str, label: str, reading: Any) -> RiskComponent:
+    """The email or website HTML model, shown beside the scored checks. Only a Moderate or High reading is evidence."""
+    if reading.status != "complete":
+        return RiskComponent(name=name, label=label, status=ModuleStatus.UNAVAILABLE if reading.status == "unavailable" else ModuleStatus.NOT_APPLICABLE,
+                             counted=False, weight=0.0, evidence=[], note=reading.reason or "Not run.")
+    evidence = []
+    if reading.level in ("high", "moderate"):
+        evidence.append(f"The {label.lower()} ({reading.model_version}) read this as {reading.prediction}: {round(100 * (reading.risk_score or 0))} out of 100.")
+        evidence += list(reading.indicators[:3])
+    return _shown_only(name, label, evidence, note=_CONTENT_MODEL_NOTE)
+
+
 def _link_trust(link: LinkAnalysis | None, url: ModuleResult | None) -> tuple[int, str] | None:
     """Positive evidence about a clean link, which is the one way to score above 50. Never proof."""
     if link is None or any(item.strength != "context" for item in link.signs) or link.live_failed or (url and url.score):
@@ -297,6 +314,8 @@ def build_unified_risk(
     claim_analysis: ClaimAnalysis | None,
     scam_analysis: ScamAnalysis | None,
     link_analysis: LinkAnalysis | None,
+    email_analysis: Any = None,
+    page_analysis: Any = None,
 ) -> UnifiedRisk:
     weights = load_weights()
     # Real model scores set the final figure, so it isn't only a table of fixed points. The host model counts here only where
@@ -321,6 +340,9 @@ def build_unified_risk(
         _shown_only("claims", "Claims contradicted by sources", refuted),
         _shown_only("inconsistency", "Inconsistent statements", conflicts),
     ]
+    for name, label, reading in (("email_model", "Email model", email_analysis), ("page_model", "Website HTML model", page_analysis)):
+        if reading is not None:
+            components.append(_content_model(name, label, reading))
     counted = [item for item in components if item.counted]
     if not counted:
         return UnifiedRisk(

@@ -75,3 +75,12 @@ data/raw_extracted/
 models/url_detection/**/*.joblib
 models/url_detection/**/*.npz
 models/url_detection/**/*.txt
+
+# Email and website HTML datasets (raw, untrusted, private email content). Never committed.
+SafeShield_Email_HTML_Datasets/
+data/processed/email/
+data/processed/html/
+# Email and website HTML model weights (metadata.json is kept)
+models/email_detection/**/*.npz
+models/html_detection/**/*.npz
+models/html_detection/**/*.json.gz

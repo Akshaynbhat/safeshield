@@ -1,0 +1,371 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/cases/analyze",
+    "body": {
+      "email": "From: Priya <priya@team.example>\nTo: arjun@team.example\nSubject: Re: notes from Tuesday's meeting\nDate: Tue, 25 Nov 2026 10:12:00 +0530\n\nHi Arjun, thanks for sending the notes. I've added two points about the budget and the venue for next month's workshop.\nCan we go over them on Thursday afternoon? Regards, Priya"
+    }
+  },
+  "response_status": 200,
+  "response": {
+    "case_id": "40b1bbdf-c335-4c3d-babb-12482f1f43ed",
+    "created_at": "2026-11-28T20:29:48.070058Z",
+    "overall_risk": "low",
+    "summary": "Measured signals suggest low risk. This is a triage signal, not a factual verdict.",
+    "modules": {
+      "text": {
+        "status": "complete",
+        "score": 0.0,
+        "confidence": null,
+        "evidence": [],
+        "limitations": [
+          "Rule-based language signals do not verify whether factual claims are true.",
+          "Fixed phrase lists miss rewording and most languages. Finding nothing does not make content safe."
+        ]
+      },
+      "url": {
+        "status": "not_applicable",
+        "score": null,
+        "confidence": null,
+        "evidence": [],
+        "limitations": [
+          "No URL was submitted."
+        ]
+      }
+    },
+    "claims": [
+      {
+        "id": "claim-1",
+        "text": "Re: notes from Tuesday's meeting",
+        "verdict": "unverified",
+        "rationale": "No external evidence source was queried for this claim.",
+        "kind": "factual",
+        "checkable": true,
+        "entities": [],
+        "sources": []
+      },
+      {
+        "id": "claim-2",
+        "text": "Hi Arjun, thanks for sending the notes.",
+        "verdict": "unverified",
+        "rationale": "No external evidence source was queried for this claim.",
+        "kind": "factual",
+        "checkable": true,
+        "entities": [
+          {
+            "text": "Hi Arjun",
+            "type": "person",
+            "value": null,
+            "unit": null,
+            "bound": null,
+            "source": "model",
+            "score": 0.974
+          }
+        ],
+        "sources": []
+      },
+      {
+        "id": "claim-3",
+        "text": "I've added two points about the budget and the venue for next month's workshop.",
+        "verdict": "unverified",
+        "rationale": "No external evidence source was queried for this claim.",
+        "kind": "factual",
+        "checkable": true,
+        "entities": [
+          {
+            "text": "next month",
+            "type": "date",
+            "value": null,
+            "unit": null,
+            "bound": null,
+            "source": "rule",
+            "score": null
+          }
+        ],
+        "sources": []
+      },
+      {
+        "id": "claim-4",
+        "text": "Can we go over them on Thursday afternoon?",
+        "verdict": "unverified",
+        "rationale": "No external evidence source was queried for this claim.",
+        "kind": "question",
+        "checkable": false,
+        "entities": [],
+        "sources": []
+      },
+      {
+        "id": "claim-5",
+        "text": "Regards, Priya",
+        "verdict": "unverified",
+        "rationale": "No external evidence source was queried for this claim.",
+        "kind": "fragment",
+        "checkable": false,
+        "entities": [],
+        "sources": []
+      }
+    ],
+    "claim_analysis": {
+      "entity_model_status": "complete",
+      "entity_model_reason": null,
+      "inconsistencies": [],
+      "omitted_claims": 0,
+      "limitations": [
+        "These checks compare statements within this submission only. They do not show which statement is true.",
+        "Numbers written as words, such as \"fifty\", are not read."
+      ],
+      "verification": {
+        "status": "not_applicable",
+        "reason": "Outside search was not requested, so no claim was sent anywhere.",
+        "comparison_status": "not_applicable",
+        "comparison_reason": null,
+        "providers": [],
+        "skipped_claims": 0,
+        "limitations": []
+      }
+    },
+    "scam_analysis": {
+      "assessment": "none_found",
+      "categories": [],
+      "signs": [],
+      "model_status": "complete",
+      "model_reason": null,
+      "model_score": 0.021769,
+      "model_id": "google/muril-base-cased (trained here on corrected labels and real Indian messages, 2026-11-25, 347ce44b)",
+      "model_calibrated": false,
+      "scam_score": 0.0813,
+      "score_basis": "finetuned",
+      "factors": [
+        {
+          "name": "model",
+          "label": "Wording, read by the scam-message model",
+          "effect": -2.77
+        }
+      ],
+      "influences": [],
+      "nothing_asked": true,
+      "too_little_text": false,
+      "has_link": false,
+      "has_specifics": false,
+      "score_meaning": "Calibrated on test messages of which half were scams. It ranks risk from 0 to 100. It isn't the chance that a message you receive is a scam, which depends on how common scams are among the messages you check.",
+      "model_results_file": "backend/text/evaluation/results/app_real_eval.json",
+      "sources": [
+        {
+          "source": "user_text",
+          "characters": 211,
+          "confidence": null,
+          "uncertain": false
+        }
+      ],
+      "results_file": "backend/text/evaluation/results/app_real_eval.json",
+      "limitations": [
+        "Finding no warning sign does not mean something is safe. Scammers change their wording.",
+        "A warning sign is a reason to look closer, not proof of a scam.",
+        "The rules are mostly in English, with very little Hindi. The model also reads Hindi and other Indian languages, in their own scripts or in Latin letters, but it was measured mostly on English.",
+        "The model cannot see link addresses, because links are masked before it reads a message. The link checks cover them."
+      ]
+    },
+    "link_analysis": null,
+    "email_analysis": {
+      "status": "complete",
+      "prediction": "not_phishing",
+      "risk_score": 0.0002,
+      "level": "none",
+      "evidence": [
+        "The model weighs 'hi' as typical of phishing.",
+        "The model weighs 'regards' as typical of phishing.",
+        "The model weighs 'we' as typical of phishing.",
+        "The model weighs 'from' as typical of phishing.",
+        "The model weighs 'for sending' as typical of phishing."
+      ],
+      "indicators": [],
+      "model_version": "email-tfidf-svm-2026.11.29",
+      "uncertainty": [
+        "The score reads the message text only. It can't see whether links are live, what the pages ask for, or who really sent it.",
+        "Trained on public corpora: phishing from 2004-2025, legitimate mail mostly from 1999-2003 offices and mailing lists. Modern newsletters and non-English mail are under-represented, so they may score higher than they should.",
+        "Calibrated where about a fifth of messages are phishing, not on a real inbox."
+      ],
+      "reason": null,
+      "subject": "Re: notes from Tuesday's meeting",
+      "sender": "priya@team.example",
+      "links": []
+    },
+    "page_analysis": null,
+    "unified_risk": {
+      "level": "low",
+      "score": 0.081,
+      "trust_score": 50.0,
+      "trust_note": "At most 50, because no check here can show that content is genuine.",
+      "reason": null,
+      "components": [
+        {
+          "name": "scam",
+          "label": "Scam message checks",
+          "status": "complete",
+          "counted": true,
+          "blocks_low": false,
+          "score": 0.0813,
+          "weight": 1.0,
+          "evidence": [
+            "Lowers the score: Wording, read by the scam-message model."
+          ],
+          "note": "Calibrated on test messages of which half were scams. It ranks risk from 0 to 100. It isn't the chance that a message you receive is a scam, which depends on how common scams are among the messages you check.",
+          "results_file": "backend/text/evaluation/results/app_real_eval.json"
+        },
+        {
+          "name": "link",
+          "label": "Link checks",
+          "status": "not_applicable",
+          "counted": false,
+          "blocks_low": false,
+          "score": null,
+          "weight": 1.0,
+          "evidence": [],
+          "note": "No link was submitted.",
+          "results_file": "backend/text/evaluation/results/url_real_eval.json"
+        },
+        {
+          "name": "language",
+          "label": "Language rules",
+          "status": "complete",
+          "counted": false,
+          "blocks_low": false,
+          "score": null,
+          "weight": 0.0,
+          "evidence": [],
+          "note": "Not scored, because this has not been measured on labelled data.",
+          "results_file": null
+        },
+        {
+          "name": "claims",
+          "label": "Claims contradicted by sources",
+          "status": "complete",
+          "counted": false,
+          "blocks_low": false,
+          "score": null,
+          "weight": 0.0,
+          "evidence": [],
+          "note": "Not scored, because this has not been measured on labelled data.",
+          "results_file": null
+        },
+        {
+          "name": "inconsistency",
+          "label": "Inconsistent statements",
+          "status": "complete",
+          "counted": false,
+          "blocks_low": false,
+          "score": null,
+          "weight": 0.0,
+          "evidence": [],
+          "note": "Not scored, because this has not been measured on labelled data.",
+          "results_file": null
+        },
+        {
+          "name": "email_model",
+          "label": "Email model",
+          "status": "complete",
+          "counted": false,
+          "blocks_low": false,
+          "score": null,
+          "weight": 0.0,
+          "evidence": [],
+          "note": "Shown, not scored: measured on public datasets (reports/email_pipeline, reports/html_pipeline), not on this app's own submissions. A flag holds the result above Low for a person to review; it doesn't raise the level.",
+          "results_file": null
+        }
+      ],
+      "weights": {
+        "scam": 1.0,
+        "link": 1.0
+      }
+    },
+    "uncertainties": [
+      "The message score combines a trained model with fixed rules. These scores rank risk. They aren't the chance that something is a scam.",
+      "No external fact-checking or domain reputation source was queried."
+    ],
+    "recommended_actions": [
+      "Verify factual claims with trusted sources before sharing."
+    ],
+    "safety_recommendations": [
+      {
+        "id": "no-signs",
+        "action": "No specific warning sign was found, but if the message asks for money, codes or urgent action, verify it through an official channel first.",
+        "because": "Finding no warning sign does not show a message is safe.",
+        "priority": "advice"
+      }
+    ],
+    "extracted_urls": [],
+    "is_replay": false,
+    "replay_label": null,
+    "contextual_analysis": {
+      "status": "complete",
+      "provider": "local_rules",
+      "model": null,
+      "is_language_model": false,
+      "reason": null,
+      "intent": "conversation",
+      "suspicious_indicators": [],
+      "legitimate_indicators": [],
+      "contradictions": [],
+      "unverified": [
+        "Who sent it: the text alone can't show the sender, and this project reads no headers or sender IDs."
+      ],
+      "evidence_sufficiency": "insufficient",
+      "uncertainty": "high",
+      "admin_attention": [],
+      "injection_suspected": false,
+      "limitations": [
+        "Rules on this machine, not a language model. They read wording only and can't tell who sent the message.",
+        "Not measured on labelled data, so never scored."
+      ],
+      "usage": null,
+      "latency_ms": 14,
+      "scored": false
+    },
+    "final_assessment": {
+      "classification": "likely_safe",
+      "risk_level": "low",
+      "risk_score": 0.081,
+      "fusion_level": "low",
+      "explanation": "Likely safe: the checks found no warning sign. That isn't proof it is genuine. This is an automated signal, not a verdict.",
+      "evidence": [],
+      "uncertainty": [
+        "Who sent it: the text alone can't show the sender, and this project reads no headers or sender IDs.",
+        "The score ranks risk; it isn't the chance that this is a scam."
+      ],
+      "steps": [
+        {
+          "stage": "Risk fusion",
+          "outcome": "Measured checks give low, score 0.08.",
+          "changed_level": false
+        },
+        {
+          "stage": "Contextual reading",
+          "outcome": "Intent conversation; 0 suspicious and 0 ordinary indicators; evidence insufficient.",
+          "changed_level": false
+        },
+        {
+          "stage": "Secondary analysis",
+          "outcome": "Ran because: There is little to go on. The level stands (confirmed).",
+          "changed_level": false
+        }
+      ],
+      "secondary": {
+        "triggered": true,
+        "triggers": [
+          "There is little to go on."
+        ],
+        "checks": [
+          "The model's reading of each sentence alone"
+        ],
+        "findings": [
+          "Read alone, \"Re: notes from Tuesday's meeting\" scores 2 out of 100.",
+          "Read alone, \"I've added two points about the budget and the venue for next month's workshop.\" scores 2 out of 100."
+        ],
+        "resolution": "confirmed"
+      },
+      "model_version": "347ce44b246cad39"
+    },
+    "classification": "likely_safe",
+    "review": null
+  }
+}

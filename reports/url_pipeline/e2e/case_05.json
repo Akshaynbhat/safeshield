@@ -8,8 +8,8 @@
   },
   "response_status": 200,
   "response": {
-    "case_id": "1c4d41a0-e656-4dcb-8bcc-82c7cdaf5976",
-    "created_at": "2026-11-28T15:41:07.902638Z",
+    "case_id": "b69f7b59-0bb6-466e-ac44-0c4901fd13a4",
+    "created_at": "2026-11-28T20:29:50.316918Z",
     "overall_risk": "low",
     "summary": "Measured signals suggest low risk. This is a triage signal, not a factual verdict.",
     "modules": {
@@ -145,6 +145,8 @@
         "note": "Below its lines, so it adds nothing."
       }
     },
+    "email_analysis": null,
+    "page_analysis": null,
     "unified_risk": {
       "level": "low",
       "score": 0.0,

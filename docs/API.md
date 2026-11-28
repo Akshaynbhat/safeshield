@@ -35,6 +35,42 @@ The unified risk's `link` component takes the larger of the older risk and `link
 weights aren't in the repository: without them `status` is `unavailable` and the app behaves as before. Measured results
 and how to rebuild them: `reports/url_pipeline/`.
 
+## Email and website HTML models (added 29 November 2026)
+
+`POST /api/cases/analyze` takes two more optional fields. Requests without them behave as before.
+
+| Field | What it is |
+|---|---|
+| `email` | A whole email as received, headers included (the text of an `.eml` file), up to 1,000,000 characters. Its subject and body also go through the scam-message checks, and its links through the link check |
+| `html` | A web page's HTML source, up to 2,000,000 characters. Read statically: never rendered, run or fetched. `url` is the page's address when known |
+
+Text whose first lines are email headers (`From:` or `Subject:` and one more) is also read by the email model.
+
+The response gains `email_analysis` and `page_analysis`. Each is `null` unless its input was given:
+
+| Field | Meaning |
+|---|---|
+| `status` | `complete`, `unavailable` (model missing, failed, or turned off) or `not_enough_text` |
+| `prediction`, `level` | `phishing`/High, `suspicious`/Moderate, `not_phishing`/none |
+| `risk_score` | Calibrated on the model's own validation data. A ranking, not the chance this item is phishing |
+| `evidence` | Words or page parts that raised the score |
+| `indicators` | Security facts from headers, links or page structure, such as a reply-to mismatch, a form posting to another domain, or a password field. Not scored |
+| `subject`, `sender`, `links` / `url`, `title` | What was read |
+
+### How they affect the risk level
+
+Neither model is scored into the unified risk, because neither has been measured on this app's own submissions. Each is
+a shown component, `email_model` or `page_model`, with `counted: false` and weight 0. When it reads Moderate or High, it
+holds the result above Low, at least Inconclusive, for a person to review. It never raises the level by itself.
+
+### Switches
+
+`TRUST_MODELS=off` turns both off, along with the other local models. `EMAIL_CLASSIFIER=off` and `HTML_CLASSIFIER=off`
+turn each off alone, and `EMAIL_CLASSIFIER_DIR` and `HTML_CLASSIFIER_DIR` point at other model folders.
+
+The weights aren't in the repository. Without them `status` is `unavailable`. Measured results are in
+`reports/email_pipeline/` and `reports/html_pipeline/`.
+
 ## My Results and feedback (signed in)
 
 | Route | Does |

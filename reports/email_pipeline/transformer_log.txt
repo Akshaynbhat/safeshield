@@ -1,0 +1,4 @@
+epoch 1: PR-AUC 0.9867 ROC 0.9956 recall@1% 0.925 hard [0.0064, 0.0138, 0.0084, 0.0625, 0.0714] (1.96 ms/message)
+epoch 2: PR-AUC 0.9931 ROC 0.9978 recall@1% 0.966 hard [0.008, 0.0208, 0.0056, 0.0625, 0.1071] (1.96 ms/message)
+epoch 3: PR-AUC 0.9940 ROC 0.9980 recall@1% 0.968 hard [0.008, 0.0173, 0.0056, 0.0625, 0.1071] (2.03 ms/message)
+{'spam_eval_flagged': 0.3087, 'lingspam_legitimate_flagged': 0.0083, 'lingspam_spam_flagged': 0.0684, 'peak_gpu_memory_mb': 1800, 'seconds': 258}

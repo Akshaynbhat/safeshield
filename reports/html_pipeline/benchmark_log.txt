@@ -1,0 +1,13 @@
+vectorised (36020, 500000) 182s
+A_text_tfidf_logreg_C2                   PR-AUC 0.8697 ROC 0.9338 recall@1% 0.480 F1 0.638 macroF1 0.770 hard [0.023, 0.0041, 0.0129, 0.0, 0.0084, 0.4993, 0.4904, 0.5171] fit 38s
+A_text_tfidf_logreg_C8                   PR-AUC 0.8863 ROC 0.9404 recall@1% 0.534 F1 0.685 macroF1 0.798 hard [0.0217, 0.0041, 0.0129, 0.0, 0.0084, 0.5359, 0.5353, 0.5902] fit 43s
+B_text_tfidf_linear_svm_C0.5             PR-AUC 0.8921 ROC 0.9426 recall@1% 0.544 F1 0.693 macroF1 0.802 hard [0.023, 0.0045, 0.0103, 0.0, 0.0084, 0.5463, 0.5513, 0.5927] fit 7s
+C_lightgbm_structural                    PR-AUC 0.8584 ROC 0.9178 recall@1% 0.501 F1 0.657 macroF1 0.781 hard [0.0135, 0.0019, 0.0077, 0.0, 0.0154, 0.5059, 0.4744, 0.5293] fit 2s
+D_random_forest_structural               PR-AUC 0.8262 ROC 0.8966 recall@1% 0.479 F1 0.638 macroF1 0.769 hard [0.0149, 0.0026, 0.0077, 0.0, 0.0182, 0.4837, 0.4744, 0.5073] fit 5s
+E_hist_gradient_boosting_structural      PR-AUC 0.8457 ROC 0.9112 recall@1% 0.454 F1 0.614 macroF1 0.756 hard [0.0149, 0.0045, 0.0077, 0.0, 0.0112, 0.4621, 0.4872, 0.4756] fit 2s
+out-of-fold text scores 179s
+F_hybrid_lightgbm_structural_plus_text_score PR-AUC 0.9317 ROC 0.9621 recall@1% 0.652 F1 0.778 macroF1 0.854 hard [0.0176, 0.0045, 0.0051, 0.0, 0.0126, 0.6527, 0.6346, 0.6854] fit 2s
+F2_hybrid_lightgbm_shallower             PR-AUC 0.9309 ROC 0.9620 recall@1% 0.655 F1 0.780 macroF1 0.856 hard [0.0162, 0.0041, 0.0077, 0.0, 0.0098, 0.6527, 0.6218, 0.6878] fit 1s
+G_markup_tokens_logreg_C4                PR-AUC 0.8014 ROC 0.8707 recall@1% 0.452 F1 0.612 macroF1 0.754 hard [0.0217, 0.0082, 0.0051, 0.0, 0.0126, 0.4341, 0.4776, 0.2951] fit 2s
+H_hybrid_lightgbm_structural_text_markup PR-AUC 0.9337 ROC 0.9618 recall@1% 0.672 F1 0.792 macroF1 0.863 hard [0.0176, 0.006, 0.0051, 0.0, 0.0126, 0.6749, 0.6603, 0.7268] fit 2s
+H2_hybrid_lightgbm_structural_text_markup_shallower PR-AUC 0.9363 ROC 0.9641 recall@1% 0.686 F1 0.802 macroF1 0.869 hard [0.0149, 0.0056, 0.0129, 0.0, 0.0112, 0.6867, 0.6635, 0.7268] fit 1s

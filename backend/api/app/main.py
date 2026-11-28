@@ -28,6 +28,12 @@ from backend.api.app.auth import (
     current_owner,
 )
 from backend.api.app.claim_records import build_claims
+from backend.api.app.content_models import (
+    email_body_text,
+    looks_like_email,
+    read_email,
+    read_page,
+)
 from backend.api.app.contextual import Signals
 from backend.api.app.contextual import analyse as contextual_analyse
 from backend.api.app.explanation import build_explanation
@@ -293,6 +299,8 @@ def _store_case(
     search_web: bool = False,
     raw_text: str | None = None,
     raw_url: str | None = None,
+    email_analysis: Any = None,
+    page_analysis: Any = None,
 ) -> AnalysisResponse:
     """Build and save a case, and return it as the person asking may see it (review.for_viewer).
 
@@ -351,6 +359,8 @@ def _store_case(
         claim_analysis=claim_analysis,
         scam_analysis=scam_analysis,
         link_analysis=link_analysis,
+        email_analysis=email_analysis,
+        page_analysis=page_analysis,
     )
     # Said from the components that set the level.
     disagreement = disagreement_note(component_levels(unified))
@@ -388,6 +398,8 @@ def _store_case(
         claim_analysis=claim_analysis,
         scam_analysis=scam_analysis,
         link_analysis=link_analysis,
+        email_analysis=email_analysis,
+        page_analysis=page_analysis,
         unified_risk=unified,
         uncertainties=uncertainties,
         recommended_actions=recommended_actions,
@@ -464,9 +476,15 @@ def _note_found_link(
 
 @app.post("/api/cases/analyze", response_model=AnalysisResponse)
 def analyze_case(request: AnalyzeRequest) -> AnalysisResponse:
-    submission = _submission(["text"] * bool(request.text) + ["link"] * bool(request.url), request.search_web)
-    text_result, claims = analyze_text(request.text) if request.text else (None, [])
-    segments = [Segment(USER_TEXT, request.text)] if request.text and request.text.strip() else []
+    email_raw = request.email if request.email and request.email.strip() else (request.text if looks_like_email(request.text) else None)
+    html = request.html if request.html and request.html.strip() else None
+    submission = _submission(["text"] * bool(request.text) + ["link"] * bool(request.url) + ["email"] * bool(email_raw) + ["page"] * bool(html), request.search_web)
+    # An email's subject and body also go through the scam-message checks, as typed text would.
+    text = request.text or (email_body_text(email_raw) if email_raw else None)
+    email_analysis = read_email(email_raw) if email_raw else None
+    page_analysis = read_page(html, str(request.url) if request.url else None) if html else None
+    text_result, claims = analyze_text(text) if text else (None, [])
+    segments = [Segment(USER_TEXT, text)] if text and text.strip() else []
     given = str(request.url) if request.url else None
     url, found = _message_link(given, segments)
     if not request.search_web:
@@ -480,7 +498,7 @@ def analyze_case(request: AnalyzeRequest) -> AnalysisResponse:
     return _store_case(
         text_result, url_result, claims=claims, link_analysis=link_analysis, submission=submission,
         segments=segments, extracted_urls=found, link_url=url, search_web=request.search_web,
-        raw_text=request.text, raw_url=given,
+        raw_text=text, raw_url=given, email_analysis=email_analysis, page_analysis=page_analysis,
     )
 
 

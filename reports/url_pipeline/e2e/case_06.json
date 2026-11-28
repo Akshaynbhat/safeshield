@@ -8,8 +8,8 @@
   },
   "response_status": 200,
   "response": {
-    "case_id": "656db852-15bc-4ba7-9ee6-a2778fd4f4b8",
-    "created_at": "2026-11-28T15:41:07.936822Z",
+    "case_id": "5842c346-691f-4f9f-994d-c56295eb3169",
+    "created_at": "2026-11-28T20:29:50.355067Z",
     "overall_risk": "low",
     "summary": "Measured signals suggest low risk. This is a triage signal, not a factual verdict.",
     "modules": {
@@ -147,6 +147,8 @@
         "note": "Not counted: on popular and vetted domains the older URL model decides, as genuine login and payment pages live there."
       }
     },
+    "email_analysis": null,
+    "page_analysis": null,
     "unified_risk": {
       "level": "low",
       "score": 0.0,

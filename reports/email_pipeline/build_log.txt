@@ -1,0 +1,17 @@
+nazario {'read': 5759, 'seconds': 1.4, 'labels': {'phishing': 5759}}
+spamassassin {'read': 10745, 'seconds': 1.9, 'labels': {'legitimate': 6951, 'spam': 3794}}
+enron {'read': 7414, 'seconds': 14.4, 'labels': {'legitimate': 7414}}
+lingspam {'read': 2893, 'seconds': 0.3, 'labels': {'legitimate': 2412, 'spam': 481}}
+parsed 26750 {'mail-folder housekeeping message': 8, 'fewer than 3 words after parsing': 53}
+after exact dedupe 20589 merged 6161 conflicting texts 0
+groups 11687 largest [2443, 538, 379, 292, 233, 121, 111, 87, 80, 80] near-dup pairs 2820
+  cross_corpus|legitimate      2407
+  cross_corpus|spam            468
+  spam_eval|spam               1788
+  test|legitimate              4024
+  test|phishing                795
+  train|legitimate             5727
+  train|phishing               3460
+  validation|legitimate        1508
+  validation|phishing          412
+seconds 217

@@ -8,8 +8,8 @@
   },
   "response_status": 200,
   "response": {
-    "case_id": "75d10391-39d8-42e1-a0e2-570ae22f2dcb",
-    "created_at": "2026-11-28T15:41:07.848081Z",
+    "case_id": "5b6cf15f-6c89-421c-ba6b-f4be9d6ea9f0",
+    "created_at": "2026-11-28T20:29:50.260989Z",
     "overall_risk": "high",
     "summary": "Measured signals suggest high risk. This is a triage signal, not a factual verdict.",
     "modules": {
@@ -159,6 +159,8 @@
         "note": "Counted in the link risk."
       }
     },
+    "email_analysis": null,
+    "page_analysis": null,
     "unified_risk": {
       "level": "high",
       "score": 0.75,

@@ -18,8 +18,34 @@ export interface Claim {
   rationale: string;
 }
 
+/** The email model or the website HTML model: shown with a result, never scored into it. */
+export interface ContentModelReading {
+  status: string;
+  prediction?: string | null;
+  risk_score?: number | null;
+  level?: string | null;
+  evidence: string[];
+  indicators: string[];
+  model_version?: string | null;
+  uncertainty: string[];
+  reason?: string | null;
+}
+
+export interface EmailAnalysis extends ContentModelReading {
+  subject: string;
+  sender: string;
+  links: string[];
+}
+
+export interface PageAnalysis extends ContentModelReading {
+  url?: string | null;
+  title: string;
+}
+
 export interface AnalysisResponse {
   link_analysis?: LinkAnalysis | null;
+  email_analysis?: EmailAnalysis | null;
+  page_analysis?: PageAnalysis | null;
   claim_analysis?: { entity_model_status?: string; verification?: { status?: string; reason?: string | null; comparison_status?: string; comparison_reason?: string | null; providers?: { name: string; status: string; reason?: string | null; result_count: number }[] } } | null;
   scam_analysis?: ScamAnalysis | null;
   unified_risk?: UnifiedRisk | null;
