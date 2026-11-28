@@ -1,8 +1,9 @@
+import re
 from datetime import UTC, datetime
 from enum import StrEnum
 from typing import Any
 
-from pydantic import BaseModel, Field, HttpUrl, model_validator
+from pydantic import BaseModel, Field, HttpUrl, field_validator, model_validator
 
 
 class RiskLevel(StrEnum):
@@ -552,6 +553,18 @@ class AnalyzeRequest(BaseModel):
     html: str | None = Field(default=None, max_length=2_000_000)
     # Sends the text and link to outside services and opens the link, so it is off by default.
     search_web: bool = False
+
+    @field_validator("url", mode="before")
+    @classmethod
+    def add_scheme(cls, value: object) -> object:
+        """People type ``www.example.com`` or ``example.com``, as shown in a message. Read those as https addresses."""
+        if isinstance(value, str):
+            value = value.strip()
+            if not value:
+                return None
+            if "://" not in value and not value.startswith("//") and re.match(r"^[\w.-]+\.[a-z]{2,}([/:?#].*)?$", value, re.IGNORECASE):
+                return f"https://{value}"
+        return value
 
     @model_validator(mode="after")
     def require_input(self) -> "AnalyzeRequest":

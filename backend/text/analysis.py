@@ -67,6 +67,11 @@ SHORTENER_HOSTS = {
     "bit.ly", "tinyurl.com", "t.co", "goo.gl", "is.gd", "ow.ly", "rb.gy", "cutt.ly", "shorturl.at", "rebrand.ly", "bit.do",
     "ht.ly", "lnkd.in", "tiny.cc", "t.ly", "s.id", "v.gd", "buff.ly", "qrco.de", "vk.cc", "href.li", "urlz.fr", "shorte.st",
     "adf.ly", "clck.ru", "u.to", "tny.im", "soo.gd", "short.gy", "bl.ink", "trib.al", "dlvr.it", "surl.li", "x.gd",
+    # Companies' own short links (29 November 2026). Their random codes look like phishing paths to the URL model, so a
+    # genuine canva.link share read High. As short links they are judged by where they lead once followed.
+    "canva.link", "youtu.be", "amzn.to", "amzn.in", "amzn.eu", "a.co", "fb.me", "m.me", "instagr.am", "spoti.fi",
+    "apple.co", "aka.ms", "msft.it", "wp.me", "flip.it", "pin.it", "g.co", "maps.app.goo.gl",
+    "fkrt.it", "myntr.it", "swig.gy", "zoma.to",
 }
 SUSPICIOUS_TLDS = {
     ".zip", ".mov", ".click", ".top", ".work", ".xyz", ".icu", ".cfd", ".sbs", ".rest", ".monster", ".buzz",

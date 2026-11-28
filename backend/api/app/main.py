@@ -387,15 +387,17 @@ def _store_case(
     # They can only add caution to the fused level; they never lower it.
     context_text = raw_text if raw_text is not None else "\n".join(item.text for item in segments)
     pipeline = pipeline_versions()
-    contextual_analysis = contextual_analyse(context_text, Signals(scam_analysis, link_analysis, unified))
+    url_kept = raw_url if raw_url is not None else link_url
+    # A link sent on its own is read too (29 November 2026): until then the contextual AI saw nothing and stayed silent.
+    reading = context_text if context_text.strip() else (f"A link was sent on its own, with no message: {url_kept}" if url_kept else "")
+    contextual_analysis = contextual_analyse(reading, Signals(scam_analysis, link_analysis, unified))
     # What administrators have verified (verified_memory.py): the closest samples guide the language model, and an exact
     # or near-identical one decides the level.
-    url_kept = raw_url if raw_url is not None else link_url
     memory = verified_memory.memory(CASE_STORE.path)
     masked = redact(context_text) if context_text else None
     examples = [contextual.Example(sample.text, sample.risk.value, score) for sample, score in memory.similar(masked)] if masked else []
     final, contextual_analysis = decision.assess(
-        context_text or None, scam_analysis, link_analysis, unified, contextual_analysis,
+        reading or None, scam_analysis, link_analysis, unified, contextual_analysis,
         outside_allowed=search_web and not _replay_mode(), model_version=pipeline.get("model_version") or pipeline.get("model_label"),
         examples=examples,
     )
