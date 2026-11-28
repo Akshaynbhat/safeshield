@@ -15,6 +15,7 @@ No message text or link is committed. Scripts, pinned revisions, hashes and labe
 | PennyWise issues and parser tests | Bank alerts users and developers gave an expense tracker, up to 2026. Values masked, wording real | AGPL-3.0 | 432 rows, Indian banks | All genuine | Bank alerts. Local only |
 | scam-shield (IMC 2025 plus Mishra and Soni) | 2017 to 2023 | CC BY 4.0 | World, mostly English | Source's. 835 Indian rows re-read: 547 not scams, 231 scams, 57 unclear | Training. Its validation half, without Indian rows, is the "abroad" development set (822 scams, 463 chats) |
 | Ridham115 indian-scam-sms | **LLM-written**, 2026 | CC BY 4.0 | English, Hindi, mixed. 1,580 rows | Generator's, audited by its author | 880 by Gemini models in training. 700 by another generator are a development set. Never counted as real |
+| `sidzzz07/scamshield-dataset`, two of its sources only (prepare_scamshield_hf.py) | Synthetic_Tier_C: Indian templates. Indian_Cyber_Scam_Hinglish (ysangam). Collected 2026 | MIT | English, Hindi, Hinglish | Source's, after the policy in the script: adverts labelled scam dropped, stripped and templated rows capped or dropped | **Training only, marked synthetic.** Never measured on. Rows near any evaluation text are left out
 
 **After near-duplicates are merged** (character 3- and 4-grams, 0.62): 4,437 groups, 8,325 rows merged. 893 groups close to the base training data are set aside.
 
@@ -36,7 +37,7 @@ Split by a hash of the group, so no wording is in both halves. Both halves come 
 
 ### Searched for and not found (26 November 2026)
 
-Real Indian messages from 2024 to 2026 that may be downloaded. Looked for in papers (IMC 2025, NLPAICS 2026, SmishTank, the 2026 systematic review), Hugging Face, GitHub, IEEE DataPort, government portals (Chakshu, 1930, PIB Fact Check, DLT templates). The NLPAICS 2026 set is proprietary, SmishTank isn't Indian, RevisedIndian (2018) has no download we found, IEEE DataPort needs a subscription, and Chakshu and 1930 publish no messages. Of 25 public warnings tried, 23 could be read and **5 quoted an actual message**: too few for a rate, so they are spot checks only. Rejected as synthetic or of unclear origin: `anmolshrivastav`, `karanverma19`, `carnageiron`, `sidzzz07`, `haxrits`, `Yash1072006`, `kakarot700`, the Tanglish set, `CloveAI`.
+Real Indian messages from 2024 to 2026 that may be downloaded. Looked for in papers (IMC 2025, NLPAICS 2026, SmishTank, the 2026 systematic review), Hugging Face, GitHub, IEEE DataPort, government portals (Chakshu, 1930, PIB Fact Check, DLT templates). The NLPAICS 2026 set is proprietary, SmishTank isn't Indian, RevisedIndian (2018) has no download we found, IEEE DataPort needs a subscription, and Chakshu and 1930 publish no messages. Of 25 public warnings tried, 23 could be read and **5 quoted an actual message**: too few for a rate, so they are spot checks only. Rejected as synthetic or of unclear origin: `anmolshrivastav`, `karanverma19`, `carnageiron`, `sidzzz07` (as real data; two of its synthetic sources are used for training only, above), `haxrits`, `Yash1072006`, `kakarot700`, the Tanglish set, `CloveAI`.
 
 ## Links
 
