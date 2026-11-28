@@ -476,7 +476,8 @@ def second_reading(
 
 # --- Any OpenAI-compatible API, with administrator-verified examples (29 November 2026) ----------------------------
 DEFAULT_BASE_URL = "https://integrate.api.nvidia.com/v1"
-DEFAULT_OPENAI_MODEL = "nvidia/nemotron-3-super-120b-a12b"
+# Live on the free tier for a new key on 29 November 2026 (nemotron-3-super-120b-a12b answered 410 Gone).
+DEFAULT_OPENAI_MODEL = "nvidia/nemotron-3-ultra-550b-a55b"
 MAX_EXAMPLE_CHARS = 500
 
 
@@ -580,7 +581,7 @@ def openai_analysis(text: str, signals: Signals, local: ContextualAnalysis, exam
                 body.pop("response_format", None)
                 body.pop("chat_template_kwargs", None)
                 continue
-            if exc.code in (401, 403, 404):
+            if exc.code in (401, 403, 404, 410):
                 break
             time.sleep(min(2.0 * (attempt + 1), 4.0))
         except Exception as exc:  # noqa: BLE001 - Any failure leaves the local reading in place; the case is never lost.
