@@ -58,7 +58,11 @@ def main() -> None:
         from sklearn.feature_extraction.text import TfidfVectorizer
 
         from src.email_detection.text_vectors import WORD_PATTERN
-        from src.email_detection.training.privacy import NAMES_FILE, filter_vocabularies, load_names
+        from src.email_detection.training.privacy import (
+            NAMES_FILE,
+            filter_vocabularies,
+            load_names,
+        )
 
         if not NAMES_FILE.exists():
             raise SystemExit("Run `python -m src.email_detection.training.privacy` first.")

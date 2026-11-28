@@ -29,8 +29,13 @@ from collections import Counter
 from email.utils import getaddresses
 from typing import Any
 
-from src.email_detection.data.build import ARCHIVE_ROOT, OUT, REPORTS, nazario, spamassassin
-from src.email_detection.parsing import parse_bytes
+from src.email_detection.data.build import (
+    ARCHIVE_ROOT,
+    OUT,
+    REPORTS,
+    nazario,
+    spamassassin,
+)
 from src.email_detection.text_vectors import char_wb_ngrams
 from src.url_detection.data_processing.common import write_json
 
