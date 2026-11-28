@@ -35,6 +35,7 @@ import re
 import time
 import urllib.error
 import urllib.request
+from contextvars import ContextVar
 from dataclasses import dataclass
 from typing import Any, Literal
 
@@ -431,7 +432,13 @@ def _int_env(name: str, default: int) -> int:
         return default
 
 
+# Set by an evaluation run that leaves the language model out (evaluation.py): local rules only, for this run alone.
+AI_OFF: ContextVar[bool] = ContextVar("contextual_ai_off", default=False)
+
+
 def provider() -> str:
+    if AI_OFF.get():
+        return "local"
     return os.getenv("CONTEXTUAL_AI_PROVIDER", "local").strip().casefold() or "local"
 
 

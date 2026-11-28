@@ -650,3 +650,13 @@ input[type='checkbox'] { width: 18px; height: 18px; accent-color: var(--uv); fle
 }
 .table-results td:not(:first-child), .table-results th { white-space: nowrap; }
 .table-results .preview { white-space: normal; min-width: 24ch; }
+
+/* Evaluation page (Admin > Evaluation) */
+.evaluation-run { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+.evaluation-run label { display: flex; gap: 8px; align-items: center; }
+.table.confusion td { text-align: center; font-variant-numeric: tabular-nums; font-weight: 700; }
+.table.confusion td small { display: block; font-weight: 400; opacity: .7; }
+.table.confusion td.hit { background: rgba(80, 200, 120, .14); }
+.table.confusion td.miss { background: rgba(240, 90, 90, .16); }
+.evaluation-errors { display: grid; gap: 10px; padding-left: 18px; }
+.evaluation-errors small { display: block; opacity: .75; }

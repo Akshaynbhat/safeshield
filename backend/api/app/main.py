@@ -1,15 +1,19 @@
+import json
 import logging
 import os
 import re
+import sqlite3
 import threading
 from collections import Counter
 from contextlib import asynccontextmanager
+from contextvars import ContextVar
 from datetime import UTC, datetime
+from pathlib import Path
 from typing import Annotated, Any, Literal
 from urllib.parse import unquote, urlsplit
 from uuid import uuid4
 
-from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi import APIRouter, Depends, FastAPI, HTTPException, Query, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response
@@ -17,13 +21,14 @@ from fastapi.responses import JSONResponse, Response
 from backend.api.app import (
     contextual,
     decision,
+    evaluation,
     results,
     security,
     user_feedback,
     verified_memory,
 )
 from backend.api.app.address import address_risk, mark_address, score_address
-from backend.api.app.admin import build_admin_router
+from backend.api.app.admin import build_admin_router, require_admin
 from backend.api.app.auth import (
     COOKIE_NAME,
     CURRENT_USER,
@@ -416,6 +421,9 @@ def _store_case(
         final_assessment=final,
         classification=final.classification,
     )
+    if EVALUATING.get():
+        # An evaluation run (evaluation.py): the same pipeline, nothing saved to anyone's history or the dashboards.
+        return result
     CASES[case_id] = result
     CASE_STORE.save(result, owner_id=current_owner())
     CASE_STORE.save_detail(case_id, "submission", {**(submission or {}), "completed_at": datetime.now(UTC).isoformat(timespec="seconds")})
@@ -498,6 +506,65 @@ def analyze_case(request: AnalyzeRequest) -> AnalysisResponse:
         segments=segments, extracted_urls=found, link_url=url, search_web=request.search_web,
         raw_text=request.text, raw_url=given,
     )
+
+
+# --- The Evaluation page (evaluation.py) ------------------------------------------------------------------------
+EVALUATING: ContextVar[bool] = ContextVar("evaluating", default=False)
+
+
+def evaluation_dir() -> Path:
+    from backend.text.paths import DATA_ROOT
+
+    return DATA_ROOT / "evaluation"
+
+
+def evaluate_cases(use_ai: bool = False) -> dict[str, Any]:
+    """Run the labelled evaluation set through the live pipeline, save the result, and return it."""
+    marks = (EVALUATING.set(True), contextual.AI_OFF.set(not use_ai))
+    try:
+        result = evaluation.run(lambda case: analyze_case(AnalyzeRequest(text=case.get("text"), url=case.get("url"), search_web=False)))
+    finally:
+        EVALUATING.reset(marks[0])
+        contextual.AI_OFF.reset(marks[1])
+    result["contextual_ai"] = "on" if use_ai and contextual.provider() != "local" else "off"
+    result["model"] = pipeline_versions().get("model_label")
+    folder = evaluation_dir()
+    folder.mkdir(parents=True, exist_ok=True)
+    body = json.dumps(result, indent=1, ensure_ascii=False)
+    (folder / f"run-{datetime.now(UTC).strftime('%Y%m%dT%H%M%SZ')}.json").write_text(body, encoding="utf-8")
+    (folder / "latest.json").write_text(body, encoding="utf-8")
+    return result
+
+
+evaluation_router = APIRouter(prefix="/api/admin/evaluation", dependencies=[Depends(require_admin)])
+
+
+@evaluation_router.get("")
+def evaluation_latest() -> dict[str, Any]:
+    folder = evaluation_dir()
+    try:
+        latest = json.loads((folder / "latest.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        latest = None
+    history = []
+    for path in sorted(folder.glob("run-*.json"))[-10:] if folder.exists() else []:
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        history.append({"run_at": data.get("run_at"), "n": data.get("n"), "contextual_ai": data.get("contextual_ai"), "model": data.get("model"),
+                        **{key: data["binary"].get(key) for key in ("precision", "recall", "f1", "accuracy", "false_positive_rate")}})
+    with sqlite3.connect(CASE_STORE.path) as connection:
+        verified = evaluation.verified_matrix(connection)
+    return {"latest": latest, "history": history, "verified": verified, "cases": len(evaluation.load_cases())}
+
+
+@evaluation_router.post("/run")
+def evaluation_run(use_ai: bool = Query(default=False)) -> dict[str, Any]:
+    return evaluate_cases(use_ai=use_ai)
+
+
+app.include_router(evaluation_router)
 
 
 @app.get("/api/cases", response_model=CaseHistoryResponse)

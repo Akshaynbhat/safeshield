@@ -5,9 +5,10 @@ import { RISK_LEVELS, utc } from '../lib/format';
 import type { AdminAnalytics, AdminFeedback, AuditEntry, Classification, ResultsPage, ReviewCase, RiskLevel } from '../types';
 import { BarList, Card, CLASS_TONE, CLASS_WORDS, DayColumns, FEEDBACK_STATUSES, FEEDBACK_WORDS, Pager, SortHeader, TYPE_WORDS, words } from '../ui/charts';
 import { Loading, Problem, Section, Unknown } from '../ui/ui';
+import Evaluation from './Evaluation';
 import { useDebounced } from './MyResults';
 
-const SECTIONS: [string, string][] = [['', 'Overview'], ['results', 'All results'], ['feedback', 'Feedback queue'], ['audit', 'Audit log']];
+const SECTIONS: [string, string][] = [['', 'Overview'], ['results', 'All results'], ['feedback', 'Feedback queue'], ['evaluation', 'Evaluation'], ['audit', 'Audit log']];
 const percent = (value: number | null | undefined) => (value == null ? '–' : `${(value * 100).toFixed(1)}%`);
 
 function Overview() {
@@ -365,6 +366,7 @@ export default function Admin({ section, caseId, isAdmin }: { section: string; c
       {caseId ? <AdminCase caseId={caseId} />
         : section === 'results' ? <Results />
         : section === 'feedback' ? <FeedbackQueue />
+        : section === 'evaluation' ? <Evaluation />
         : section === 'audit' ? <Audit />
         : <Overview />}
     </div>
