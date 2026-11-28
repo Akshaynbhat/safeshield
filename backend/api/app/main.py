@@ -14,7 +14,7 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response
 
-from backend.api.app import review, security
+from backend.api.app import decision, results, security, user_feedback
 from backend.api.app.address import address_risk, mark_address, score_address
 from backend.api.app.admin import build_admin_router
 from backend.api.app.auth import (
@@ -24,6 +24,7 @@ from backend.api.app.auth import (
     PasswordCheck,
     auth_required,
     build_router,
+    current_is_admin,
     current_owner,
 )
 from backend.api.app.claim_records import build_claims
@@ -51,7 +52,6 @@ from backend.api.app.review import (
     ReviewStore,
     for_viewer,
     pipeline_versions,
-    summary_for_viewer,
 )
 from backend.api.app.risk import (
     build_unified_risk,
@@ -207,7 +207,7 @@ CASES = RecentCases(recent_cases_limit())
 CASE_STORE = default_store()
 AUTH_STORE = AuthStore(CASE_STORE.path)
 RATE_LIMITER = RateLimiter(CASE_STORE.path)
-# Every result waits here for a reviewer before its submitter sees a verdict (review.py).
+# Submitted content, administrator verification and the results index (review.py, results.py).
 REVIEW_STORE = ReviewStore(CASE_STORE.path)
 app.router.routes.extend(build_router(AUTH_STORE).routes)
 
@@ -358,13 +358,19 @@ def _store_case(
     note = scoring_note(scam_analysis, link_analysis)
     if note:
         uncertainties.insert(0, note)
-    risk = unified.level
     summary = summary_for(unified)
-    # For reviewers. It reads what the checks found but never changes the level (contextual.py).
+    # The decision engine (decision.py): contextual reading, a secondary analysis when needed, and the final assessment.
+    # They can only add caution to the fused level; they never lower it.
     context_text = raw_text if raw_text is not None else "\n".join(item.text for item in segments)
-    contextual_analysis = contextual_analyse(
-        context_text, Signals(scam_analysis, link_analysis, unified), outside_allowed=search_web and not _replay_mode()
+    pipeline = pipeline_versions()
+    contextual_analysis = contextual_analyse(context_text, Signals(scam_analysis, link_analysis, unified))
+    final, contextual_analysis = decision.assess(
+        context_text or None, scam_analysis, link_analysis, unified, contextual_analysis,
+        outside_allowed=search_web and not _replay_mode(), model_version=pipeline.get("model_version") or pipeline.get("model_label"),
     )
+    risk = final.risk_level
+    if risk is not unified.level:
+        summary = f"{final.explanation} {summary}"
     if claim_analysis and claim_analysis.verification.status is ModuleStatus.COMPLETE:
         # What the sources said matters most to a reader, so it comes first.
         counts = Counter(record.verdict.value.replace("_", " ") for record in claim_records if record.verdict)
@@ -390,26 +396,22 @@ def _store_case(
         is_replay=replay_label is not None,
         replay_label=replay_label,
         contextual_analysis=contextual_analysis,
+        final_assessment=final,
+        classification=final.classification,
     )
     CASES[case_id] = result
     CASE_STORE.save(result, owner_id=current_owner())
     CASE_STORE.save_detail(case_id, "submission", {**(submission or {}), "completed_at": datetime.now(UTC).isoformat(timespec="seconds")})
-    CASE_STORE.save_detail(case_id, "pipeline", pipeline_versions())
-    REVIEW_STORE.record_submission(case_id, context_text or None, raw_url if raw_url is not None else link_url)
+    CASE_STORE.save_detail(case_id, "pipeline", pipeline)
+    url_kept = raw_url if raw_url is not None else link_url
+    REVIEW_STORE.record_submission(case_id, context_text or None, url_kept)
+    REVIEW_STORE.index(result, current_owner(), context_text or None, url_kept, final.model_version)
     return _present(result)
 
 
 def _present(case: AnalysisResponse) -> AnalysisResponse:
-    """The case as the person asking may see it. Unreviewed results are withheld from everyone but reviewers."""
-    return for_viewer(case, REVIEW_STORE.state(case))
-
-
-def _require_published(case: AnalysisResponse) -> None:
-    if not review.sees_unreviewed() and not REVIEW_STORE.state(case).published:
-        raise HTTPException(
-            status_code=409,
-            detail={"code": "awaiting_review", "message": "This case is waiting for a reviewer. Its report opens once it has been reviewed."},
-        )
+    """The AI result as saved, shown at once, with an administrator's published verification beside it."""
+    return for_viewer(case, REVIEW_STORE.state(case), admin=current_is_admin())
 
 
 def _find_case(case_id: str) -> AnalysisResponse:
@@ -489,26 +491,24 @@ def list_cases(
     q: Annotated[str | None, Query(max_length=200, description="Words to find in a saved report.")] = None,
     kind: Annotated[Literal["link", "text", "scam"] | None, Query()] = None,
 ) -> CaseHistoryResponse:
-    reviewer = review.sees_unreviewed()
-    if not q and not kind and (reviewer or risk_level is None):
+    if not q and not kind:
         cases, total = CASE_STORE.list(limit=limit, risk_level=risk_level, owner_id=current_owner())
         states = REVIEW_STORE.states(cases)
-        return CaseHistoryResponse(cases=[summary_for_viewer(item, states[item.case_id], reviewer=reviewer) for item in cases], total=total)
-    # Only the newest reports are searched, which keeps this quick on a local database. The search reads each case as the
-    # person asking may see it, so a withheld level or finding can't be found by searching for it.
+        return CaseHistoryResponse(cases=[_summary(item, states[item.case_id].status) for item in cases], total=total)
+    # Only the newest reports are searched, which keeps this quick on a local database. The results dashboard
+    # (/api/me/results) filters on the server instead.
     found = []
     needle = (q or "").casefold()
     stored = CASE_STORE.recent(MAX_SEARCHED_CASES, current_owner())
     states = REVIEW_STORE.states(stored)
-    for original in stored:
-        case = for_viewer(original, states[original.case_id], reviewer=reviewer)
+    for case in stored:
         if risk_level and case.overall_risk is not risk_level:
             continue
         if kind and kind not in case_kinds(case):
             continue
         if needle and needle not in case.model_dump_json().casefold():
             continue
-        found.append(CaseSummary(**case.model_dump(include=set(CaseSummary.model_fields) - {"review_status"}), review_status=states[case.case_id].status))
+        found.append(_summary(CaseSummary(**case.model_dump(include=set(CaseSummary.model_fields) - {"review_status", "classification"})), states[case.case_id].status))
     return CaseHistoryResponse(cases=found[:limit], total=len(found))
 
 
@@ -517,11 +517,11 @@ def overview() -> dict[str, Any]:
     """Counts across saved reports, from their stored results."""
     owner = current_owner()
     stored = CASE_STORE.recent(MAX_SEARCHED_CASES, owner)
-    states = REVIEW_STORE.states(stored)
-    shown = [for_viewer(case, states[case.case_id]) for case in stored]
-    overview = build_overview(shown, CASE_STORE.list(limit=1, owner_id=owner)[1])
-    overview["awaiting_review"] = sum(1 for state in states.values() if not state.published)
-    return overview
+    return build_overview(stored, CASE_STORE.list(limit=1, owner_id=owner)[1])
+
+
+def _summary(item: CaseSummary, status: Any) -> CaseSummary:
+    return item.model_copy(update={"review_status": status, "classification": decision.classify(item.overall_risk)})
 
 
 @app.get("/api/replay/scenarios", response_model=ReplayScenariosResponse)
@@ -591,9 +591,7 @@ def get_case(case_id: str) -> AnalysisResponse:
 
 def _report(case_id: str) -> dict[str, Any]:
     """The summary fields stay for readers of the JSON, and the sections are what both views draw. Reviewed cases only."""
-    stored = _find_case(case_id)
-    _require_published(stored)
-    case = _present(stored)
+    case = _present(_find_case(case_id))
     return {**build_report(case), **build_sections(case, CASE_STORE.get_detail(case_id, "submission"))}
 
 
@@ -616,9 +614,86 @@ def get_report_pdf(case_id: str) -> Response:
 @app.get("/api/cases/{case_id}/explanation", response_model=ExplanationResponse)
 def get_explanation(case_id: str) -> ExplanationResponse:
     """Explain every check from what was really run. Anything not run is listed as missing. Reviewed cases only."""
-    case = _find_case(case_id)
-    _require_published(case)
-    return build_explanation(_present(case))
+    return build_explanation(_present(_find_case(case_id)))
 
 
 app.router.routes.extend(build_admin_router(CASE_STORE, REVIEW_STORE, _find_case).routes)
+
+
+# --- My Results and feedback (28 November 2026). The accounts middleware already limits /api/cases/{id} to its owner. ---
+
+
+def _signed_in() -> Any:
+    from backend.api.app.auth import CURRENT_USER
+
+    user = CURRENT_USER.get()
+    if user is None:
+        raise HTTPException(status_code=401, detail="Sign in to see your results and give feedback.")
+    return user
+
+
+@app.get("/api/me/results")
+def my_results(
+    page: int = Query(default=1, ge=1),
+    page_size: int = Query(default=20, ge=1, le=100),
+    sort: Literal["created_at", "risk_score", "risk_level", "classification"] = "created_at",
+    order: Literal["asc", "desc"] = "desc",
+    classification: Annotated[str | None, Query(max_length=40)] = None,
+    risk_level: RiskLevel | None = None,
+    submission_type: Annotated[str | None, Query(max_length=20)] = None,
+    feedback_status: Annotated[str | None, Query(max_length=30)] = None,
+    date_from: Annotated[str | None, Query(max_length=10)] = None,
+    date_to: Annotated[str | None, Query(max_length=10)] = None,
+    q: Annotated[str | None, Query(max_length=200)] = None,
+) -> dict[str, Any]:
+    """The signed-in user's own results, filtered, sorted and paged on the server."""
+    user = _signed_in()
+    filters = {"classification": classification, "risk_level": risk_level.value if risk_level else None, "submission_type": submission_type,
+               "feedback_status": feedback_status, "date_from": date_from, "date_to": date_to, "q": q}
+    with REVIEW_STORE._connect() as connection:
+        return results.query(connection, filters, owner=user.id, scoped=True, page=page, page_size=page_size, sort=sort, order=order)
+
+
+@app.get("/api/me/analytics")
+def my_analytics(days: int = Query(default=30, ge=7, le=365)) -> dict[str, Any]:
+    user = _signed_in()
+    with REVIEW_STORE._connect() as connection:
+        return results.analytics(connection, owner=user.id, scoped=True, days=days)
+
+
+@app.get("/api/cases/{case_id}/feedback")
+def get_my_feedback(case_id: str) -> dict[str, Any]:
+    user = _signed_in()
+    _find_case(case_id)
+    return {"feedback": user_feedback.for_case(CASE_STORE.path, case_id, user.id)}
+
+
+@app.post("/api/cases/{case_id}/feedback", status_code=201)
+def give_feedback(case_id: str, body: user_feedback.FeedbackIn, request: Request) -> dict[str, Any]:
+    """Store the user's view of the AI result for an administrator to verify. It changes nothing else."""
+    user = _signed_in()
+    case = _find_case(case_id)
+    if CASE_STORE.owner_of(case_id)[1] != user.id:
+        raise HTTPException(status_code=403, detail="Feedback can be given only on your own results, checked while signed in.")
+    submitted = REVIEW_STORE.submission(case_id) or {}
+    pipeline = CASE_STORE.get_detail(case_id, "pipeline") or {}
+    try:
+        record = user_feedback.submit(CASE_STORE.path, case, user.id, body, input_hash=submitted.get("input_hash"),
+                                      model_version=pipeline.get("model_version") or pipeline.get("model_label"))
+    except user_feedback.FeedbackError as exc:
+        raise HTTPException(status_code=exc.status, detail=exc.message) from exc
+    security.event("feedback_submitted", request, user=user.id, verdict=body.verdict)
+    return {"feedback": user_feedback.for_user(record)}
+
+
+@app.post("/api/cases/{case_id}/feedback/messages", status_code=201)
+def add_feedback_information(case_id: str, body: user_feedback.MessageIn) -> dict[str, Any]:
+    user = _signed_in()
+    mine = user_feedback.for_case(CASE_STORE.path, case_id, user.id)
+    if mine is None:
+        raise HTTPException(status_code=404, detail="You haven't given feedback on this result.")
+    try:
+        record = user_feedback.add_message(CASE_STORE.path, mine["id"], user.id, "user", body.body)
+    except user_feedback.FeedbackError as exc:
+        raise HTTPException(status_code=exc.status, detail=exc.message) from exc
+    return {"feedback": user_feedback.for_user(record)}

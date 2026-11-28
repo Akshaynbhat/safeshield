@@ -1,0 +1,662 @@
+{
+  "kaggle_malicious_phish": {
+    "records": 651191,
+    "missing_url": 0,
+    "missing_label": 0,
+    "malformed_host": 78,
+    "with_scheme_share": 0.2887,
+    "contains_angle_brackets": 47,
+    "exact_duplicates": 10072,
+    "normalized_duplicates": 19498,
+    "unique_normalized": 631693,
+    "original_labels": {
+      "benign": 428103,
+      "defacement": 96457,
+      "phishing": 94111,
+      "malware": 32520
+    },
+    "length_median": 49,
+    "length_p99": 199,
+    "samples_defanged": {
+      "phishing": [
+        "br-icloud[.]com[.]br",
+        "signin[.]eby[.]de[.]zukruygxctzmmqi[.]civpro[.]co[.]za",
+        "hxxp://www[.]marketingbyinternet[.]com/mo/e56508df639f6ce7d55c81ee3fcd5ba8/",
+        "hxxps://docs[.]google[.]com/spreadsheet/viewform?formkey=dGg2Z1lCUHlSdjllTVNRUW50TFIzSkE6MQ"
+      ],
+      "benign": [
+        "mp3raid[.]com/music/krizz_kaliko[.]html",
+        "bopsecrets[.]org/rexroth/cr/1[.]htm",
+        "hxxp://buzzfil[.]net/m/show-art/ils-etaient-loin-de-s-imaginer-que-le-hibou-allait-faire-ceci-quand-ils-filmaient-2[.]html",
+        "espn[.]go[.]com/nba/player/_/id/3457/brandon-rush"
+      ],
+      "defacement": [
+        "hxxp://www[.]garage-pirenne[.]be/index[.]php?option=com_content&view=article&id=70&vsig70_0=15",
+        "hxxp://adventure-nicaragua[.]net/index[.]php?option=com_mailto&tmpl=component&link=aHR0cDovL2FkdmVudHVyZS1uaWNhcmFndWEubmV0L2luZGV4LnBocD9vc",
+        "hxxp://www[.]pashminaonline[.]com/pure-pashminas",
+        "hxxp://www[.]ikenmijnkunst[.]nl/index[.]php/exposities/exposities-2006"
+      ],
+      "malware": [
+        "hxxp://www[.]824555[.]com/app/member/SportOption[.]php?uid=guest&langx=gb",
+        "hxxp://9779[.]info/%E5%84%BF%E7%AB%A5%E7%AB%8B%E4%BD%93%E7%BA%B8%E8%B4%B4%E7%94%BB/",
+        "hxxp://9779[.]info/%E6%A0%91%E5%8F%B6%E7%B2%98%E8%B4%B4%E7%94%BB/",
+        "hxxp://9779[.]info/%E5%8F%A4%E4%BB%A3%E4%BA%8C%E5%8D%81%E5%9B%9B%E5%AD%9D%E5%B8%83%E8%B4%B4%E7%94%BB/"
+      ]
+    },
+    "seconds": 10.9
+  },
+  "phishing_legit_urls": {
+    "records": 822010,
+    "missing_url": 0,
+    "missing_label": 0,
+    "malformed_host": 557,
+    "with_scheme_share": 0.2604,
+    "contains_angle_brackets": 183,
+    "exact_duplicates": 13971,
+    "normalized_duplicates": 38462,
+    "unique_normalized": 783548,
+    "original_labels": {
+      "1": 427028,
+      "0": 394982
+    },
+    "length_median": 32,
+    "length_p99": 191,
+    "samples_defanged": {
+      "0": [
+        "0000111servicehelpdesk[.]godaddysites[.]com",
+        "000011accesswebform[.]godaddysites[.]com",
+        "00003[.]online",
+        "0009servicedeskowa[.]godaddysites[.]com"
+      ],
+      "1": [
+        "hxxp://www[.]crestonwood[.]com/router[.]php",
+        "hxxp://rgipt[.]ac[.]in",
+        "hxxp://www[.]iracing[.]com/tracks/gateway-motorsports-park/",
+        "hxxp://www[.]mutuo[.]it"
+      ]
+    },
+    "seconds": 10.7
+  },
+  "malicious_600k": {
+    "records": 640993,
+    "missing_url": 0,
+    "missing_label": 0,
+    "malformed_host": 77,
+    "with_scheme_share": 0.2775,
+    "contains_angle_brackets": 46,
+    "exact_duplicates": 6,
+    "normalized_duplicates": 9428,
+    "unique_normalized": 631565,
+    "original_labels": {
+      "0": 427982,
+      "1": 95308,
+      "3": 94058,
+      "2": 23645
+    },
+    "length_median": 47,
+    "length_p99": 232,
+    "samples_defanged": {
+      "0": [
+        "msn[.]foxsports[.]com/mlb/story/National-League-capsules-62051420",
+        "whosdatedwho[.]com/tpx_58350/benjamin-kowalewicz/photo",
+        "interweavestore[.]com/Knitting/Patterns/Notre-Dame-De-Grace[.]html",
+        "boardreader[.]com/thread/Lynda_Bellingham_Sweeney_Topless_Pokie_M_99c1Xbhqq[.]html"
+      ],
+      "1": [
+        "hxxp://www[.]westlondongmpresources[.]org[.]uk/Cruising/View-all-products[.]html",
+        "hxxp://hayalmutfak[.]com/projelerimiz/projelermz/burkucu[.]html",
+        "hxxp://puracolombia[.]com/en/location",
+        "hxxp://www[.]proagroin[.]org/es/servicios/servicios[.]html?tmpl=component&print=1&page="
+      ],
+      "3": [
+        "www[.]topix[.]com/rss/business/glass[.]xml",
+        "chesterfieldhypnosis[.]com",
+        "www[.]spacious[.]com/dtr/open/menu/main[.]html",
+        "www[.]visi[.]com/~snowfall/InteractionPatterns[.]html"
+      ],
+      "2": [
+        "hxxp://37[.]49[.]226[.]232/SBIDIOT/arm7",
+        "hxxp://www[.]govfvglobal[.]com/server/homedomain/securefiles/1",
+        "hxxps://mitsui-jyuku[.]mixh[.]jp/uploads/731q2w3ez1x2c3[.]exe",
+        "hxxp://ggbc[.]com[.]br/sgd/includes/xml/index1[.]php"
+      ]
+    },
+    "seconds": 4.6
+  },
+  "phiusiil": {
+    "records": 235795,
+    "missing_url": 0,
+    "missing_label": 0,
+    "malformed_host": 0,
+    "with_scheme_share": 1.0,
+    "contains_angle_brackets": 0,
+    "exact_duplicates": 425,
+    "normalized_duplicates": 4256,
+    "unique_normalized": 231539,
+    "original_labels": {
+      "1": 134850,
+      "0": 100945
+    },
+    "length_median": 28,
+    "length_p99": 144,
+    "samples_defanged": {
+      "1": [
+        "hxxps://www[.]southbankmosaics[.]com",
+        "hxxps://www[.]uni-mainz[.]de",
+        "hxxps://www[.]voicefmradio[.]co[.]uk",
+        "hxxps://www[.]sfnmjournal[.]com"
+      ],
+      "0": [
+        "hxxp://www[.]teramill[.]com",
+        "hxxp://www[.]f0519141[.]xsph[.]ru",
+        "hxxp://www[.]shprakserf[.]gq",
+        "hxxps://service-mitld[.]firebaseapp[.]com/"
+      ]
+    },
+    "seconds": 2.6
+  },
+  "ealvaradob_urls": {
+    "records": 835697,
+    "missing_url": 0,
+    "missing_label": 0,
+    "malformed_host": 557,
+    "with_scheme_share": 0.2725,
+    "contains_angle_brackets": 182,
+    "exact_duplicates": 14298,
+    "normalized_duplicates": 40441,
+    "unique_normalized": 795256,
+    "original_labels": {
+      "0": 444933,
+      "1": 390764
+    },
+    "length_median": 37,
+    "length_p99": 222,
+    "samples_defanged": {
+      "1": [
+        "hxxp://webmail-brinkster[.]com/ex/?email=%20%0%",
+        "www[.]sanelyurdu[.]com/language/homebank[.]tsbbank[.]co[.]nz/SignOn[.]htm",
+        "ee-billing[.]limited323[.]com",
+        "hxxp://paypal-support-help-inc[.]blogspot[.]com/"
+      ],
+      "0": [
+        "billsportsmaps[.]com/?p=1206",
+        "indiadaily[.]com/bolly_archive[.]htm",
+        "homepage[.]esoterica[.]pt/~jrfsousa/fortran[.]html",
+        "nj[.]com/hssports/blog/boysicehockey/index[.]ssf/2011/04/all-group_all-prep_and_all-area_boys_ice_hockey_selections_for_2010-11[.]html"
+      ]
+    },
+    "seconds": 5.6
+  },
+  "ealvaradob_other": {
+    "files": {
+      "texts.json": {
+        "records": 20137,
+        "labels": {
+          "0": 12465,
+          "1": 7672
+        },
+        "url_like_records": 4,
+        "status": "read completely"
+      },
+      "webs.json": {
+        "records": 15756,
+        "labels": {
+          "1": 5492,
+          "0": 10264
+        },
+        "url_like_records": 0,
+        "status": "read completely"
+      },
+      "combined_full.json": {
+        "records": 871590,
+        "labels": {
+          "0": 467662,
+          "1": 403928
+        },
+        "url_like_records": 834603,
+        "status": "read completely"
+      },
+      "combined_reduced.json": {
+        "records": 77677,
+        "labels": {
+          "0": 44975,
+          "1": 32702
+        },
+        "url_like_records": 41741,
+        "status": "read completely"
+      }
+    }
+  },
+  "phishtank": {
+    "records": 42416,
+    "missing_url": 0,
+    "missing_label": 0,
+    "malformed_host": 2,
+    "with_scheme_share": 1.0,
+    "contains_angle_brackets": 0,
+    "exact_duplicates": 2,
+    "normalized_duplicates": 650,
+    "unique_normalized": 41766,
+    "original_labels": {
+      "verified=yes": 42416
+    },
+    "length_median": 35,
+    "length_p99": 311,
+    "samples_defanged": {
+      "verified=yes": [
+        "hxxps://df5e3ed6[.]shubao5[.]net/d2ae39e5",
+        "hxxp://allegro[.]poland321[.]sbs",
+        "hxxp://allegrolokalnie[.]poland321[.]sbs",
+        "hxxps://allegro[.]pl-oferta90230982390[.]cfd/playstation-5-slim-digital-z-2-p/ciwuyhw"
+      ]
+    },
+    "seconds": 0.3
+  },
+  "openphish": {
+    "records": 300,
+    "missing_url": 0,
+    "missing_label": 0,
+    "malformed_host": 0,
+    "with_scheme_share": 1.0,
+    "contains_angle_brackets": 0,
+    "exact_duplicates": 0,
+    "normalized_duplicates": 5,
+    "unique_normalized": 295,
+    "original_labels": {
+      "listed": 300
+    },
+    "length_median": 46,
+    "length_p99": 92,
+    "samples_defanged": {
+      "listed": [
+        "hxxp://qavzuni-mpt-felmero-r4k7xa852[.]pages[.]dev/",
+        "hxxps://robinhoodlogixrobin[.]gitbook[.]io/",
+        "hxxps://site-4hlbnzwqd[.]godaddysites[.]com/",
+        "hxxp://web[.]btzyw[.]com/"
+      ]
+    },
+    "seconds": 0.0
+  },
+  "urlhaus": {
+    "records": 36664,
+    "missing_url": 0,
+    "missing_label": 0,
+    "malformed_host": 0,
+    "with_scheme_share": 1.0,
+    "contains_angle_brackets": 0,
+    "exact_duplicates": 0,
+    "normalized_duplicates": 2418,
+    "unique_normalized": 34246,
+    "original_labels": {
+      "malware_download": 36662,
+      "c2": 2
+    },
+    "length_median": 80,
+    "length_p99": 175,
+    "samples_defanged": {
+      "malware_download": [
+        "hxxps://raw[.]githubusercontent[.]com/abc509791-svg/Zelda-on-PC/refs/heads/develop/src/create-next-skeleton-v2[.]1[.]zip",
+        "hxxp://27[.]19[.]59[.]78:50165/i",
+        "hxxp://115[.]55[.]229[.]123:40917/bin[.]sh",
+        "hxxps://download-featherwallet[.]org/downloads/feather-2[.]8[.]1-win[.]zip"
+      ],
+      "c2": [
+        "hxxp://103[.]216[.]153[.]140:10086/",
+        "hxxp://209[.]99[.]190[.]93:443/task"
+      ]
+    },
+    "seconds": 0.3
+  },
+  "tranco": {
+    "records": 1000000,
+    "malformed": 0,
+    "first": [
+      "1: google.com",
+      "2: cloudflare.com",
+      "3: amazonaws.com"
+    ]
+  },
+  "phishing_link_pattern": {
+    "records": 1000,
+    "missing_url": 0,
+    "missing_label": 0,
+    "malformed_host": 1,
+    "with_scheme_share": 1.0,
+    "contains_angle_brackets": 0,
+    "exact_duplicates": 206,
+    "normalized_duplicates": 208,
+    "unique_normalized": 792,
+    "original_labels": {
+      "phishing": 500,
+      "legitimate": 499,
+      "ph phishing": 1
+    },
+    "length_median": 30,
+    "length_p99": 44,
+    "samples_defanged": {
+      "phishing": [
+        "hxxp://login-paypal-secure[.]com/update",
+        "hxxp://192[.]168[.]1[.]1-secure-bank[.]net/verify",
+        "hxxps://example[.]org/login?session=abc123",
+        "hxxp://amaz0n-secure-login[.]com/account/update"
+      ],
+      "legitimate": [
+        "hxxps://www[.]google[.]com",
+        "hxxps://trusted-bank[.]com",
+        "hxxps://facebook[.]com/login",
+        "hxxps://www[.]microsoft[.]com"
+      ],
+      "ph phishing": [
+        "hxxp://n3tflix-login[.]com/signin"
+      ]
+    },
+    "seconds": 0.0
+  },
+  "iscx_url_2016_features": {
+    "files": [
+      {
+        "file": "All.csv",
+        "rows": 36707,
+        "columns": 80,
+        "has_url_column": false,
+        "class_counts": {
+          "Defacement": 7930,
+          "benign": 7781,
+          "phishing": 7586,
+          "malware": 6712,
+          "spam": 6698
+        },
+        "duplicate_rows": 9754
+      },
+      {
+        "file": "All_BestFirst.csv",
+        "rows": 36694,
+        "columns": 9,
+        "has_url_column": false,
+        "class_counts": {
+          "Defacement": 7930,
+          "benign": 7780,
+          "phishing": 7575,
+          "malware": 6711,
+          "spam": 6698
+        },
+        "duplicate_rows": 25626
+      },
+      {
+        "file": "All_BestFirst_test (1).csv",
+        "rows": 36694,
+        "columns": 9,
+        "has_url_column": false,
+        "class_counts": {
+          "1": 7930,
+          "0": 7780,
+          "2": 7575,
+          "3": 6711,
+          "4": 6698
+        },
+        "duplicate_rows": 25626
+      },
+      {
+        "file": "All_BestFirst_test (2).csv",
+        "rows": 36694,
+        "columns": 9,
+        "has_url_column": false,
+        "class_counts": {
+          "1": 7930,
+          "0": 7780,
+          "2": 7575,
+          "3": 6711,
+          "4": 6698
+        },
+        "duplicate_rows": 25626
+      },
+      {
+        "file": "All_BestFirst_test.csv",
+        "rows": 36694,
+        "columns": 9,
+        "has_url_column": false,
+        "class_counts": {
+          "1": 7930,
+          "0": 7780,
+          "2": 7575,
+          "3": 6711,
+          "4": 6698
+        },
+        "duplicate_rows": 25626
+      },
+      {
+        "file": "All_Infogain.csv",
+        "rows": 36417,
+        "columns": 13,
+        "has_url_column": false,
+        "class_counts": {
+          "Defacement": 7930,
+          "benign": 7776,
+          "phishing": 7311,
+          "malware": 6707,
+          "spam": 6693
+        },
+        "duplicate_rows": 17124
+      },
+      {
+        "file": "All_Infogain_test.csv",
+        "rows": 36414,
+        "columns": 13,
+        "has_url_column": false,
+        "class_counts": {
+          "1": 7930,
+          "0": 7773,
+          "2": 7311,
+          "3": 6707,
+          "4": 6693
+        },
+        "duplicate_rows": 17124
+      },
+      {
+        "file": "Defacement.csv",
+        "rows": 15711,
+        "columns": 80,
+        "has_url_column": false,
+        "class_counts": {
+          "Defacement": 7930,
+          "benign": 7781
+        },
+        "duplicate_rows": 3179
+      },
+      {
+        "file": "Defacement_BestFirst.csv",
+        "rows": 15711,
+        "columns": 13,
+        "has_url_column": false,
+        "class_counts": {
+          "Defacement": 7930,
+          "benign": 7781
+        },
+        "duplicate_rows": 6275
+      },
+      {
+        "file": "Defacement_Infogain (1).csv",
+        "rows": 15711,
+        "columns": 16,
+        "has_url_column": false,
+        "class_counts": {
+          "Defacement": 7930,
+          "benign": 7781
+        },
+        "duplicate_rows": 4842
+      },
+      {
+        "file": "Defacement_Infogain.csv",
+        "rows": 15711,
+        "columns": 16,
+        "has_url_column": false,
+        "class_counts": {
+          "Defacement": 7930,
+          "benign": 7781
+        },
+        "duplicate_rows": 4842
+      },
+      {
+        "file": "Defacement_Infogain_test.csv",
+        "rows": 15711,
+        "columns": 16,
+        "has_url_column": false,
+        "class_counts": {
+          "1.00": 7930,
+          "0": 7781
+        },
+        "duplicate_rows": 4842
+      },
+      {
+        "file": "Malware.csv",
+        "rows": 14493,
+        "columns": 80,
+        "has_url_column": false,
+        "class_counts": {
+          "benign": 7781,
+          "malware": 6712
+        },
+        "duplicate_rows": 5298
+      },
+      {
+        "file": "Malware_BestFirst.csv",
+        "rows": 14487,
+        "columns": 10,
+        "has_url_column": false,
+        "class_counts": {
+          "benign": 7780,
+          "malware": 6707
+        },
+        "duplicate_rows": 8772
+      },
+      {
+        "file": "Malware_Infogain.csv",
+        "rows": 14493,
+        "columns": 8,
+        "has_url_column": false,
+        "class_counts": {
+          "benign": 7781,
+          "malware": 6712
+        },
+        "duplicate_rows": 9609
+      },
+      {
+        "file": "Malware_Infogain_test.csv",
+        "rows": 14493,
+        "columns": 8,
+        "has_url_column": false,
+        "class_counts": {
+          "0": 7781,
+          "1": 6712
+        },
+        "duplicate_rows": 9609
+      },
+      {
+        "file": "Phishing_BestFirst.csv",
+        "rows": 15367,
+        "columns": 14,
+        "has_url_column": false,
+        "class_counts": {
+          "benign": 7781,
+          "phishing": 7586
+        },
+        "duplicate_rows": 4206
+      },
+      {
+        "file": "Phishing_Infogain_test (1).csv",
+        "rows": 15367,
+        "columns": 15,
+        "has_url_column": false,
+        "class_counts": {
+          "0.00": 7781,
+          "1.00": 7586
+        },
+        "duplicate_rows": 5076
+      },
+      {
+        "file": "Phishing_Infogain_test.csv",
+        "rows": 15367,
+        "columns": 15,
+        "has_url_column": false,
+        "class_counts": {
+          "0.00": 7781,
+          "1.00": 7586
+        },
+        "duplicate_rows": 5076
+      },
+      {
+        "file": "Spam.csv",
+        "rows": 14479,
+        "columns": 80,
+        "has_url_column": false,
+        "class_counts": {
+          "benign": 7781,
+          "spam": 6698
+        },
+        "duplicate_rows": 1684
+      },
+      {
+        "file": "Spam_BestFirst.csv",
+        "rows": 14479,
+        "columns": 7,
+        "has_url_column": false,
+        "class_counts": {
+          "benign": 7781,
+          "spam": 6698
+        },
+        "duplicate_rows": 13926
+      },
+      {
+        "file": "Spam_BestFirst_test.csv",
+        "rows": 14479,
+        "columns": 7,
+        "has_url_column": false,
+        "class_counts": {
+          "1.00": 7781,
+          "0.00": 6698
+        },
+        "duplicate_rows": 13926
+      },
+      {
+        "file": "Spam_Infogain.csv",
+        "rows": 14479,
+        "columns": 6,
+        "has_url_column": false,
+        "class_counts": {
+          "benign": 7781,
+          "spam": 6698
+        },
+        "duplicate_rows": 14085
+      },
+      {
+        "file": "Spam_Infogain_test.csv",
+        "rows": 14479,
+        "columns": 6,
+        "has_url_column": false,
+        "class_counts": {
+          "0": 7781,
+          "1": 6698
+        },
+        "duplicate_rows": 14082
+      }
+    ],
+    "identical_file_groups": [
+      [
+        "All_BestFirst_test (1).csv",
+        "All_BestFirst_test (2).csv",
+        "All_BestFirst_test.csv"
+      ],
+      [
+        "Defacement_Infogain (1).csv",
+        "Defacement_Infogain.csv"
+      ],
+      [
+        "Phishing_Infogain_test (1).csv",
+        "Phishing_Infogain_test.csv"
+      ]
+    ]
+  },
+  "uci_url_reputation": {
+    "note": "see archive check"
+  }
+}

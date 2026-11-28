@@ -1,0 +1,353 @@
+{
+  "version": "url-charlr-2026.11.28",
+  "candidates": {
+    "alpha_3e-07": {
+      "alpha": 3e-07,
+      "epochs_run": 20,
+      "seconds": 20.2,
+      "n": 158762,
+      "malicious": 83021,
+      "pr_auc": 0.96758,
+      "roc_auc": 0.96099,
+      "at_threshold": {
+        "threshold": 2.124496,
+        "tp": 56034,
+        "fp": 757,
+        "fn": 26987,
+        "tn": 74984,
+        "precision": 0.9867,
+        "recall": 0.6749,
+        "f1": 0.8016,
+        "false_positive_rate": 0.00999,
+        "false_negative_rate": 0.3251
+      }
+    },
+    "alpha_1e-06": {
+      "alpha": 1e-06,
+      "epochs_run": 16,
+      "seconds": 15.9,
+      "n": 158762,
+      "malicious": 83021,
+      "pr_auc": 0.96644,
+      "roc_auc": 0.95971,
+      "at_threshold": {
+        "threshold": 1.721258,
+        "tp": 55420,
+        "fp": 757,
+        "fn": 27601,
+        "tn": 74984,
+        "precision": 0.9865,
+        "recall": 0.6675,
+        "f1": 0.7963,
+        "false_positive_rate": 0.00999,
+        "false_negative_rate": 0.3325
+      }
+    }
+  },
+  "selected_alpha": 3e-07,
+  "calibration": {
+    "method": "Platt scaling on the model's margin, fitted on half of validation",
+    "platt": {
+      "a": 0.9875646233558655,
+      "b": 0.13206146657466888
+    },
+    "held_out_half_uncalibrated": {
+      "ece": 0.00748,
+      "brier": 0.07752,
+      "bins": [
+        {
+          "bin": "0.00-0.07",
+          "n": 22349,
+          "mean_score": 0.0196,
+          "malicious_share": 0.0235
+        },
+        {
+          "bin": "0.07-0.13",
+          "n": 5503,
+          "mean_score": 0.0968,
+          "malicious_share": 0.1143
+        },
+        {
+          "bin": "0.13-0.20",
+          "n": 3560,
+          "mean_score": 0.1651,
+          "malicious_share": 0.1772
+        },
+        {
+          "bin": "0.20-0.27",
+          "n": 2765,
+          "mean_score": 0.2317,
+          "malicious_share": 0.2514
+        },
+        {
+          "bin": "0.27-0.33",
+          "n": 2230,
+          "mean_score": 0.299,
+          "malicious_share": 0.2991
+        },
+        {
+          "bin": "0.33-0.40",
+          "n": 2043,
+          "mean_score": 0.3661,
+          "malicious_share": 0.3578
+        },
+        {
+          "bin": "0.40-0.47",
+          "n": 1819,
+          "mean_score": 0.4325,
+          "malicious_share": 0.4244
+        },
+        {
+          "bin": "0.47-0.53",
+          "n": 1790,
+          "mean_score": 0.5004,
+          "malicious_share": 0.5168
+        },
+        {
+          "bin": "0.53-0.60",
+          "n": 1708,
+          "mean_score": 0.567,
+          "malicious_share": 0.6019
+        },
+        {
+          "bin": "0.60-0.67",
+          "n": 1763,
+          "mean_score": 0.6328,
+          "malicious_share": 0.6256
+        },
+        {
+          "bin": "0.67-0.73",
+          "n": 1857,
+          "mean_score": 0.7009,
+          "malicious_share": 0.7211
+        },
+        {
+          "bin": "0.73-0.80",
+          "n": 2124,
+          "mean_score": 0.7681,
+          "malicious_share": 0.774
+        },
+        {
+          "bin": "0.80-0.87",
+          "n": 2656,
+          "mean_score": 0.8348,
+          "malicious_share": 0.8358
+        },
+        {
+          "bin": "0.87-0.93",
+          "n": 3817,
+          "mean_score": 0.903,
+          "malicious_share": 0.9114
+        },
+        {
+          "bin": "0.93-1.00",
+          "n": 26530,
+          "mean_score": 0.9866,
+          "malicious_share": 0.991
+        }
+      ]
+    },
+    "held_out_half_calibrated": {
+      "ece": 0.00726,
+      "brier": 0.07758,
+      "bins": [
+        {
+          "bin": "0.00-0.07",
+          "n": 21122,
+          "mean_score": 0.0203,
+          "malicious_share": 0.0201
+        },
+        {
+          "bin": "0.07-0.13",
+          "n": 5583,
+          "mean_score": 0.0965,
+          "malicious_share": 0.1021
+        },
+        {
+          "bin": "0.13-0.20",
+          "n": 3571,
+          "mean_score": 0.1648,
+          "malicious_share": 0.154
+        },
+        {
+          "bin": "0.20-0.27",
+          "n": 2850,
+          "mean_score": 0.2321,
+          "malicious_share": 0.2277
+        },
+        {
+          "bin": "0.27-0.33",
+          "n": 2308,
+          "mean_score": 0.2992,
+          "malicious_share": 0.2773
+        },
+        {
+          "bin": "0.33-0.40",
+          "n": 2045,
+          "mean_score": 0.3667,
+          "malicious_share": 0.3403
+        },
+        {
+          "bin": "0.40-0.47",
+          "n": 1910,
+          "mean_score": 0.433,
+          "malicious_share": 0.3806
+        },
+        {
+          "bin": "0.47-0.53",
+          "n": 1755,
+          "mean_score": 0.5,
+          "malicious_share": 0.4712
+        },
+        {
+          "bin": "0.53-0.60",
+          "n": 1817,
+          "mean_score": 0.5657,
+          "malicious_share": 0.568
+        },
+        {
+          "bin": "0.60-0.67",
+          "n": 1832,
+          "mean_score": 0.6338,
+          "malicious_share": 0.6152
+        },
+        {
+          "bin": "0.67-0.73",
+          "n": 1866,
+          "mean_score": 0.7003,
+          "malicious_share": 0.6742
+        },
+        {
+          "bin": "0.73-0.80",
+          "n": 2170,
+          "mean_score": 0.7671,
+          "malicious_share": 0.7548
+        },
+        {
+          "bin": "0.80-0.87",
+          "n": 2738,
+          "mean_score": 0.8344,
+          "malicious_share": 0.8232
+        },
+        {
+          "bin": "0.87-0.93",
+          "n": 3910,
+          "mean_score": 0.9026,
+          "malicious_share": 0.8985
+        },
+        {
+          "bin": "0.93-1.00",
+          "n": 27037,
+          "mean_score": 0.9867,
+          "malicious_share": 0.9903
+        }
+      ]
+    },
+    "note": "Calibrated where about half the validation URLs are malicious. It is not the chance that a URL a person receives is malicious, which depends on how common malicious URLs are among those they see."
+  },
+  "thresholds": {
+    "high": 0.902924,
+    "moderate": 0.740223,
+    "popular_high": 0.920732,
+    "popular_moderate": 0.783749,
+    "chosen_on": "validation",
+    "rule": "high: at most 1% of validation benign URLs reach it; moderate: 4%. Popular domains (Tranco top 10k) get lines set the same way on their own benign URLs."
+  },
+  "validation": {
+    "overall": {
+      "n": 158762,
+      "malicious": 83021,
+      "pr_auc": 0.96758,
+      "roc_auc": 0.96099,
+      "at_threshold": {
+        "threshold": 0.902924,
+        "tp": 56034,
+        "fp": 757,
+        "fn": 26987,
+        "tn": 74984,
+        "precision": 0.9867,
+        "recall": 0.6749,
+        "f1": 0.8016,
+        "false_positive_rate": 0.00999,
+        "false_negative_rate": 0.3251
+      }
+    },
+    "at_moderate": {
+      "threshold": 0.740223,
+      "tp": 66102,
+      "fp": 3029,
+      "fn": 16919,
+      "tn": 72712,
+      "precision": 0.9562,
+      "recall": 0.7962,
+      "f1": 0.8689,
+      "false_positive_rate": 0.03999,
+      "false_negative_rate": 0.2038
+    },
+    "popular_domain_benign": {
+      "n": 14794,
+      "false_positive_rate_at_global_high": 0.0139,
+      "false_positive_rate_at_popular_high": 0.0099
+    },
+    "per_category": {
+      "benign": {
+        "n": 75741,
+        "malicious": 0,
+        "benign": 75741,
+        "recall": null,
+        "false_positive_rate": 0.00999
+      },
+      "phishing": {
+        "n": 66333,
+        "malicious": 66333,
+        "benign": 0,
+        "recall": 0.6673,
+        "false_positive_rate": null
+      },
+      "defacement": {
+        "n": 14046,
+        "malicious": 14046,
+        "benign": 0,
+        "recall": 0.6825,
+        "false_positive_rate": null
+      },
+      "malware": {
+        "n": 2638,
+        "malicious": 2638,
+        "benign": 0,
+        "recall": 0.8275,
+        "false_positive_rate": null
+      }
+    },
+    "per_source": {
+      "ealvaradob_urls": {
+        "n": 98223,
+        "malicious": 48024,
+        "benign": 50199,
+        "recall": 0.698,
+        "false_positive_rate": 0.0047
+      },
+      "phiusiil": {
+        "n": 32748,
+        "malicious": 12787,
+        "benign": 19961,
+        "recall": 0.6173,
+        "false_positive_rate": 0.01653
+      },
+      "kaggle_malicious_phish": {
+        "n": 27491,
+        "malicious": 21910,
+        "benign": 5581,
+        "recall": 0.6553,
+        "false_positive_rate": 0.03422
+      },
+      "phishtank": {
+        "n": 300,
+        "malicious": 300,
+        "benign": 0,
+        "recall": 0.8667,
+        "false_positive_rate": null
+      }
+    }
+  }
+}

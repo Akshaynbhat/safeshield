@@ -113,6 +113,15 @@ def metrics(rows: list[dict[str, Any]], levels: list[str], scores: list[float]) 
         ),
         4,
     ) if rows else None
+    if rows and 0 < out["scams"] < len(rows):
+        from backend.text.evaluation.run_scam_crossval import summary
+
+        part = summary(scores, [row["label"] for row in rows])
+        out |= {"pr_auc": part["pr_auc"], "brier": part["brier"], "ece": part.get("ece")}
+    recall = out["recall_at_high"]
+    out["false_negative_rate"] = round(1 - recall, 4) if recall is not None else None
+    precision = out["precision_at_high"]
+    out["f1_at_high"] = round(2 * precision * recall / (precision + recall), 4) if recall and precision else None
     out["by_source"] = {}
     for source in dict.fromkeys(row["source"] for row in rows):
         part = [(row, level) for row, level in zip(rows, levels, strict=True) if row["source"] == source]

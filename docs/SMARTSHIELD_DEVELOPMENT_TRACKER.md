@@ -36,3 +36,23 @@ Last updated 28 November 2026. Nothing is committed: the owner commits.
 5. **scikit-learn:** install `requirements-eval.txt` into `.venv312` to build the ambiguous collection.
 6. **Withholding warnings:** the brief's rule hides a Critical warning until review. The general advice softens it; a
    reviewer on call keeps the delay short.
+
+## 28 November, afternoon: immediate results and verified feedback (SafeShield brief)
+
+The morning's review gate (B6) was **reversed on purpose**: results now reach users at once, and administrators verify
+feedback and training eligibility. Details: [SAFESHIELD_FEEDBACK_ARCHITECTURE.md](SAFESHIELD_FEEDBACK_ARCHITECTURE.md).
+
+| ID | Task | Status | Evidence |
+|---|---|---|---|
+| C1 | Decision engine: contextual reading, conditional secondary analysis, final assessment, classification | VERIFIED | `test_review.py`, scenarios 8/8 with the live model, dev-split effect measured (23 genuine Low→Inconclusive, 0 scams changed) |
+| C2 | Immediate results; gate removed | VERIFIED | Scenario 1 test; browser run |
+| C3 | User feedback with suggestion, explanation, evidence, information requests | VERIFIED | Scenarios 2, 3; browser run |
+| C4 | Admin verification: start, approve, reject, uncertain, request information | VERIFIED (approve: tests only) | Scenarios 4–6; reject done in the browser |
+| C5 | Separate training eligibility, second administrator, evaluation lock | TESTED | Scenarios 7, 8; export test |
+| C6 | Abuse controls, append-only hash-chained audit log | TESTED | Scenario 9, rate-limit and tampering tests |
+| C7 | Results index, server-side paging, filters, sorting, analytics | TESTED | Dashboard tests; browser run |
+| C8 | My Results and admin dashboards, charts from analytics endpoints | VERIFIED | 48 frontend tests; browser run |
+| C9 | Independent performance panel (held-out gate file, final split of 25 Nov) | TESTED | Admin analytics test; live model re-measured |
+| C10 | Dataset versions recorded on export | TESTED | Scenario 8 test |
+| C11 | Candidate model passes evaluation before deployment (scenario 10) | TESTED | `test_model_registry.py`; no real candidate trained |
+| C12 | Image or other file submissions, OCR | NOT STARTED | Out of this project's scope |

@@ -31,17 +31,3 @@ def no_models_or_outside_services(monkeypatch, tmp_path):
     monkeypatch.setattr(verification, "_comparer", None)
     monkeypatch.setattr(verification, "default_providers", list)
 
-
-def pytest_configure(config):
-    config.addinivalue_line("markers", "review_gate: run with the real review gate, as a submitter who is not a reviewer")
-
-
-@pytest.fixture(autouse=True)
-def reviewer_view(request, monkeypatch):
-    """The tests written before the review gate (28 November 2026) check what the automated checks found, which only a
-    reviewer may now see before review. So they read results as a reviewer does. Tests marked ``review_gate`` run with
-    the real gate instead, and test_review.py checks it."""
-    if request.node.get_closest_marker("review_gate") is None:
-        from backend.api.app import review
-
-        monkeypatch.setattr(review, "sees_unreviewed", lambda: True)

@@ -31,12 +31,9 @@ isolate_app()
 
 from fastapi.testclient import TestClient
 
-from backend.api.app import review
 from backend.api.app.address import score_address
 from backend.api.app.main import analyze_case, app
 
-# Measures the automated checks, which reviewers see before review (review.evaluation_run).
-review.evaluation_run()
 from backend.api.app.models import AnalyzeRequest
 from backend.api.app.risk import _level, _link, build_unified_risk, load_weights
 from backend.text.analysis import analyze_url

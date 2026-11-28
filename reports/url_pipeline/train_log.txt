@@ -1,0 +1,44 @@
+train 791539 rows, nnz 90418872, vectorised in 20 s
+.venv312\Lib\site-packages\sklearn\linear_model\_stochastic_gradient.py:741: ConvergenceWarning: Maximum number of iteration reached before convergence. Consider increasing max_iter to improve the fit.
+  warnings.warn(
+alpha 3e-07: PR-AUC 0.96758 recall@1% 0.6749 (20 s)
+alpha 1e-06: PR-AUC 0.96644 recall@1% 0.6675 (16 s)
+{
+ "version": "url-charlr-2026.11.28",
+ "alpha": 3e-07,
+ "thresholds": {
+  "high": 0.902924,
+  "moderate": 0.740223,
+  "popular_high": 0.920732,
+  "popular_moderate": 0.783749,
+  "chosen_on": "validation",
+  "rule": "high: at most 1% of validation benign URLs reach it; moderate: 4%. Popular domains (Tranco top 10k) get lines set the same way on their own benign URLs."
+ },
+ "validation_overall": {
+  "n": 158762,
+  "malicious": 83021,
+  "pr_auc": 0.96758,
+  "roc_auc": 0.96099,
+  "at_threshold": {
+   "threshold": 0.902924,
+   "tp": 56034,
+   "fp": 757,
+   "fn": 26987,
+   "tn": 74984,
+   "precision": 0.9867,
+   "recall": 0.6749,
+   "f1": 0.8016,
+   "false_positive_rate": 0.00999,
+   "false_negative_rate": 0.3251
+  }
+ },
+ "popular": {
+  "n": 14794,
+  "false_positive_rate_at_global_high": 0.0139,
+  "false_positive_rate_at_popular_high": 0.0099
+ },
+ "ece_before_after": [
+  0.00748,
+  0.00726
+ ]
+}

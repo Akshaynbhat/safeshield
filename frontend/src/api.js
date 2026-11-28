@@ -141,7 +141,47 @@ export const api = {
   setFeedbackState(recordId, state, reason) { return request(`/api/admin/feedback/${id(recordId)}/state`, { method: 'POST', headers: json, body: JSON.stringify({ state, reason }) }); },
   /** @returns {Promise<Record<string, unknown>>} */
   getMonitoring() { return request('/api/admin/monitoring'); },
+
+  // My Results and feedback. The server returns only the signed-in user's own records.
+  /** @param {Record<string, string | number>} params @returns {Promise<import('./types').ResultsPage>} */
+  myResults(params) { return request(`/api/me/results?${query(params)}`); },
+  /** @returns {Promise<import('./types').Analytics>} */
+  myAnalytics() { return request('/api/me/analytics'); },
+  /** @param {string} caseId @returns {Promise<{feedback: import('./types').MyFeedback | null}>} */
+  getMyFeedback(caseId) { return request(`/api/cases/${id(caseId)}/feedback`); },
+  /** @param {string} caseId @param {Record<string, unknown>} body @returns {Promise<{feedback: import('./types').MyFeedback}>} */
+  giveFeedback(caseId, body) { return request(`/api/cases/${id(caseId)}/feedback`, { method: 'POST', headers: json, body: JSON.stringify(body) }); },
+  /** @param {string} caseId @param {string} body @returns {Promise<{feedback: import('./types').MyFeedback}>} */
+  addFeedbackInfo(caseId, body) { return request(`/api/cases/${id(caseId)}/feedback/messages`, { method: 'POST', headers: json, body: JSON.stringify({ body }) }); },
+
+  // Administrator dashboard. Every route checks the role on the server.
+  /** @param {Record<string, string | number>} params @returns {Promise<import('./types').ResultsPage>} */
+  adminResults(params) { return request(`/api/admin/results?${query(params)}`); },
+  /** @returns {Promise<import('./types').AdminAnalytics>} */
+  adminAnalytics() { return request('/api/admin/analytics'); },
+  /** @param {string[]} statuses @param {string} [verdict] @returns {Promise<{items: import('./types').AdminFeedback[], total: number}>} */
+  feedbackQueue(statuses, verdict = '') {
+    const params = new URLSearchParams({ limit: '100' });
+    statuses.forEach(status => params.append('status', status));
+    if (verdict) params.set('verdict', verdict);
+    return request(`/api/admin/user-feedback?${params}`);
+  },
+  /** @param {string} feedbackId */
+  startFeedbackReview(feedbackId) { return request(`/api/admin/user-feedback/${id(feedbackId)}/start`, { method: 'POST' }); },
+  /** @param {string} feedbackId @param {Record<string, unknown>} body */
+  decideFeedback(feedbackId, body) { return request(`/api/admin/user-feedback/${id(feedbackId)}/decision`, { method: 'POST', headers: json, body: JSON.stringify(body) }); },
+  /** @param {string} feedbackId @param {string} decision @param {string} reason */
+  decideTraining(feedbackId, decision, reason) { return request(`/api/admin/user-feedback/${id(feedbackId)}/training`, { method: 'POST', headers: json, body: JSON.stringify({ decision, reason }) }); },
+  /** @returns {Promise<{entries: import('./types').AuditEntry[], chain: {intact: boolean, broken_at: number | null, entries: number}}>} */
+  auditLog() { return request('/api/admin/audit?limit=100'); },
 };
+
+/** @param {Record<string, string | number | undefined | null>} params */
+function query(params) {
+  const out = new URLSearchParams();
+  Object.entries(params).forEach(([key, value]) => { if (value !== '' && value != null) out.set(key, String(value)); });
+  return out.toString();
+}
 
 /**
  * @param {string | null | undefined} value

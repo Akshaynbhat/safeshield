@@ -216,7 +216,15 @@ def _link(analysis: LinkAnalysis | None, url: ModuleResult | None, weights: Mapp
             )
         elif analysis.url_model_counts:
             evidence.append(f"The URL model flagged the address, but it isn't counted, as the domain belongs to {analysis.lookalike.owned_by}.")
-    elif analysis.model_score is not None and analysis.model_score >= LINK_MODEL_LINE and not analysis.lookalike.owned_by:
+    classifier = analysis.url_classifier
+    if classifier is not None and classifier.counted and not owned:
+        # The dedicated URL classifier, measured in reports/url_pipeline/independent_evaluation.md. Never above High.
+        score = max(score, classifier.link_risk)
+        evidence.append(
+            f"The dedicated URL model ({classifier.model_version}) rated this address {(classifier.risk_score or 0) * 100:.1f} out of 100"
+            f" ({classifier.prediction}). " + " ".join(classifier.evidence[:2])
+        )
+    if analysis.url_model_score is None and analysis.model_score is not None and analysis.model_score >= LINK_MODEL_LINE and not analysis.lookalike.owned_by:
         score = max(score, _WEAK)
         evidence.append(f"The link model scored this host {analysis.model_score * 100:.2f} out of 100, above its line of {LINK_MODEL_LINE * 100:.0f}.")
     evidence += [line for line in (url.evidence if url else []) if not line.startswith("Link warning sign:")] if rules >= _WEAK else []
@@ -265,7 +273,7 @@ def _link_trust(link: LinkAnalysis | None, url: ModuleResult | None) -> tuple[in
         return None
     if link.model_score is not None and link.model_score >= LINK_MODEL_LINE:
         return None
-    if link.url_model_counts or link.host_kind in _OTHERS_CONTENT:
+    if link.url_model_counts or link.host_kind in _OTHERS_CONTENT or (link.url_classifier is not None and link.url_classifier.counted):
         return None
     threats = link.threat_lists
     clean = threats.status is ModuleStatus.COMPLETE and not threats.listed

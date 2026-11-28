@@ -270,8 +270,11 @@ def set_state(path: str, record_id: str, state: DataState, reason: str | None, w
     return _public(updated)
 
 
-def export(path: str, out: Path) -> dict[str, Any]:
-    """Write the curated training rows and the isolated evaluation rows, with lineage and a manifest. Never overwrites."""
+def export(path: str, out: Path, *, created_by: str = "cli") -> dict[str, Any]:
+    """Write the curated training rows and the isolated evaluation rows, with lineage and a manifest. Never overwrites.
+
+    The folder's name is the dataset version: it is recorded in ``dataset_versions``, stamped on every exported sample,
+    and written to the audit log."""
     if out.exists() and any(out.iterdir()):
         raise FeedbackError(409, f"{out} isn't empty. Choose a new folder, so earlier exports stay as they were.")
     with _connect(path) as connection:
@@ -313,8 +316,24 @@ def export(path: str, out: Path) -> dict[str, Any]:
         body = ("\n".join(lines) + "\n") if lines else ""
         (out / name).write_text(body, encoding="utf-8")
         files[name] = {"rows": len(lines), "sha256": hashlib.sha256(body.encode()).hexdigest()}
-    manifest = {"exported_at": datetime.now(UTC).isoformat(timespec="seconds"), "database": os.path.basename(path), "files": files, "dropped": dropped}
-    (out / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    version = out.name
+    manifest = {"version": version, "exported_at": datetime.now(UTC).isoformat(timespec="seconds"), "database": os.path.basename(path),
+                "files": files, "dropped": dropped}
+    body = json.dumps(manifest, indent=2)
+    (out / "manifest.json").write_text(body, encoding="utf-8")
+    from backend.api.app import audit
+
+    with _connect(path) as connection:
+        tables = {row[0] for row in connection.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
+        if "dataset_versions" in tables:
+            connection.execute(
+                "INSERT INTO dataset_versions (version, created_at, created_by, training_rows, evaluation_rows, manifest_sha256, path) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                (version, manifest["exported_at"], created_by, len(training), len(isolated), hashlib.sha256(body.encode()).hexdigest(), str(out)),
+            )
+            for row in [*training, *isolated]:
+                connection.execute("UPDATE feedback SET dataset_version = ? WHERE id = ?", (version, row["id"]))
+            audit.record(connection, actor_id=None, actor_role=created_by, action="dataset_exported", target_type="dataset_version",
+                         target_id=version, details={"training_rows": len(training), "evaluation_rows": len(isolated), "dropped": len(dropped)})
     return manifest
 
 

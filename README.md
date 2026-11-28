@@ -2,8 +2,9 @@
 
 Analyses suspicious messages, emails (as pasted text) and URLs. It returns a risk level and score, the warning signs
 with the exact words that raised them, and what to do next. Every check is saved, with a dashboard of results.
-Results are signals for a person to review, not proof. Since 28 November 2026 a reviewer checks every result before its
-submitter sees a verdict ([docs/REVIEW_AND_FEEDBACK.md](docs/REVIEW_AND_FEEDBACK.md)). The app is currently named TrustFeed on screen.
+Results are signals for a person to review, not proof. Users see the AI result at once; their feedback goes to an
+administrator for verification, and only verified, training-approved samples can reach a future model
+([docs/SAFESHIELD_FEEDBACK_ARCHITECTURE.md](docs/SAFESHIELD_FEEDBACK_ARCHITECTURE.md)). The app is currently named TrustFeed on screen.
 
 This prototype was extracted from the text and URL parts of an earlier project, TrustFeed: see [docs/ORIGIN.md](docs/ORIGIN.md).
 
@@ -13,12 +14,12 @@ This prototype was extracted from the text and URL parts of an earlier project, 
 |---|---|
 | SMS and URL analysis | Built |
 | Email analysis | Partial: pasted text only |
-| Safe / Suspicious / Potentially Fraudulent | Partial: shows Low, Moderate, High, Critical, Inconclusive |
+| Safe / Suspicious / Potentially Fraudulent | Built: Likely safe, Suspicious, Potentially fraudulent, plus Inconclusive, beside the level |
 | Suspicious phrases and URL indicators | Built |
 | Explainable risk score | Built |
 | Analysis history and dashboard | Built |
 | Combined text and URL assessment (stretch) | Built |
-| Admin feedback, correct or incorrect (stretch) | Built: mandatory review, corrections, feedback records |
+| Admin feedback, correct or incorrect (stretch) | Built: user feedback, administrator verification, training eligibility |
 | False positive and false negative evaluation (stretch) | Built, figures from earlier code |
 
 Details: [docs/MAPPING.md](docs/MAPPING.md) and [docs/PROBLEM_STATEMENT_COMPLIANCE.md](docs/PROBLEM_STATEMENT_COMPLIANCE.md).
@@ -34,8 +35,8 @@ Set up once with [SETUP.md](SETUP.md). Then, from this folder:
 
 Dashboard: http://localhost:5183. API: http://localhost:8010 (its map is at `/docs`).
 
-To review cases, sign up in the dashboard, then give that account the reviewer role (a second reviewer account is needed
-to review your own test submissions and to approve training data):
+To verify feedback, sign up in the dashboard, then give that account the administrator role (a second administrator is
+needed to verify your own test submissions and to approve training data):
 
 ```powershell
 .venv312\Scripts\python -m backend.api.app.auth grant-admin you@example.com
@@ -76,6 +77,9 @@ to a weaker public one. [docs/ORIGIN.md](docs/ORIGIN.md) lists the hashes.
 .venv312\Scripts\python -m pytest backend/text -q
 ```
 ```powershell
+.venv312\Scripts\python -m pytest tests/url_detection -q
+```
+```powershell
 npm --prefix frontend run check
 ```
 
@@ -85,6 +89,7 @@ npm --prefix frontend run check
 |---|---|
 | `backend/api` | The web API, scoring, history, accounts, reports |
 | `backend/text` | Message and URL checks, models, training and evaluation scripts |
+| `src/url_detection` | The dedicated URL classifier: dataset audit and build, features, training, evaluation, inference ([reports/url_pipeline](reports/url_pipeline)) |
 | `evaluation/stress` | Text and URL stress tests and their recorded results |
 | `frontend` | The dashboard (React) |
 | `extension` | Optional browser extension for selected text and links |

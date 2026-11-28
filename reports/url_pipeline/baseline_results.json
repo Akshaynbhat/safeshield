@@ -1,0 +1,791 @@
+{
+  "train_sample": 300313,
+  "validation": 158762,
+  "target_fpr": 0.01,
+  "seed": 20261128,
+  "models": {
+    "A_alpha_1e-06": {
+      "model": "A char-TFIDF + logistic (alpha 1e-06)",
+      "n": 158762,
+      "malicious": 83021,
+      "pr_auc": 0.96361,
+      "roc_auc": 0.95613,
+      "at_threshold": {
+        "threshold": 0.869769,
+        "tp": 54066,
+        "fp": 757,
+        "fn": 28955,
+        "tn": 74984,
+        "precision": 0.9862,
+        "recall": 0.6512,
+        "f1": 0.7845,
+        "false_positive_rate": 0.00999,
+        "false_negative_rate": 0.3488
+      },
+      "per_category": {
+        "benign": {
+          "n": 75741,
+          "malicious": 0,
+          "benign": 75741,
+          "recall": null,
+          "false_positive_rate": 0.00999
+        },
+        "phishing": {
+          "n": 66333,
+          "malicious": 66333,
+          "benign": 0,
+          "recall": 0.6372,
+          "false_positive_rate": null
+        },
+        "defacement": {
+          "n": 14046,
+          "malicious": 14046,
+          "benign": 0,
+          "recall": 0.6902,
+          "false_positive_rate": null
+        },
+        "malware": {
+          "n": 2638,
+          "malicious": 2638,
+          "benign": 0,
+          "recall": 0.7961,
+          "false_positive_rate": null
+        }
+      },
+      "per_source": {
+        "ealvaradob_urls": {
+          "n": 98223,
+          "malicious": 48024,
+          "benign": 50199,
+          "recall": 0.6674,
+          "false_positive_rate": 0.00494
+        },
+        "phiusiil": {
+          "n": 32748,
+          "malicious": 12787,
+          "benign": 19961,
+          "recall": 0.5911,
+          "false_positive_rate": 0.01814
+        },
+        "kaggle_malicious_phish": {
+          "n": 27491,
+          "malicious": 21910,
+          "benign": 5581,
+          "recall": 0.6481,
+          "false_positive_rate": 0.02634
+        },
+        "phishtank": {
+          "n": 300,
+          "malicious": 300,
+          "benign": 0,
+          "recall": 0.85,
+          "false_positive_rate": null
+        }
+      },
+      "hard_negatives": {
+        "n": 337,
+        "false_positive_rate": 0.089
+      },
+      "train_seconds": 19.2,
+      "single_url_ms_pure_python": 0.31,
+      "artifact_bytes": 8388608
+    },
+    "A_alpha_3e-06": {
+      "model": "A char-TFIDF + logistic (alpha 3e-06)",
+      "n": 158762,
+      "malicious": 83021,
+      "pr_auc": 0.96083,
+      "roc_auc": 0.95304,
+      "at_threshold": {
+        "threshold": 0.831844,
+        "tp": 52447,
+        "fp": 757,
+        "fn": 30574,
+        "tn": 74984,
+        "precision": 0.9858,
+        "recall": 0.6317,
+        "f1": 0.77,
+        "false_positive_rate": 0.00999,
+        "false_negative_rate": 0.3683
+      },
+      "per_category": {
+        "benign": {
+          "n": 75741,
+          "malicious": 0,
+          "benign": 75741,
+          "recall": null,
+          "false_positive_rate": 0.00999
+        },
+        "phishing": {
+          "n": 66333,
+          "malicious": 66333,
+          "benign": 0,
+          "recall": 0.6137,
+          "false_positive_rate": null
+        },
+        "defacement": {
+          "n": 14046,
+          "malicious": 14046,
+          "benign": 0,
+          "recall": 0.6882,
+          "false_positive_rate": null
+        },
+        "malware": {
+          "n": 2638,
+          "malicious": 2638,
+          "benign": 0,
+          "recall": 0.7839,
+          "false_positive_rate": null
+        }
+      },
+      "per_source": {
+        "ealvaradob_urls": {
+          "n": 98223,
+          "malicious": 48024,
+          "benign": 50199,
+          "recall": 0.6431,
+          "false_positive_rate": 0.00524
+        },
+        "phiusiil": {
+          "n": 32748,
+          "malicious": 12787,
+          "benign": 19961,
+          "recall": 0.5746,
+          "false_positive_rate": 0.01814
+        },
+        "kaggle_malicious_phish": {
+          "n": 27491,
+          "malicious": 21910,
+          "benign": 5581,
+          "recall": 0.6371,
+          "false_positive_rate": 0.02365
+        },
+        "phishtank": {
+          "n": 300,
+          "malicious": 300,
+          "benign": 0,
+          "recall": 0.85,
+          "false_positive_rate": null
+        }
+      },
+      "hard_negatives": {
+        "n": 337,
+        "false_positive_rate": 0.1039
+      },
+      "train_seconds": 19.1,
+      "single_url_ms_pure_python": 0.314,
+      "artifact_bytes": 8388608
+    },
+    "A_alpha_1e-05": {
+      "model": "A char-TFIDF + logistic (alpha 1e-05)",
+      "n": 158762,
+      "malicious": 83021,
+      "pr_auc": 0.95348,
+      "roc_auc": 0.94454,
+      "at_threshold": {
+        "threshold": 0.801027,
+        "tp": 49054,
+        "fp": 757,
+        "fn": 33967,
+        "tn": 74984,
+        "precision": 0.9848,
+        "recall": 0.5909,
+        "f1": 0.7386,
+        "false_positive_rate": 0.00999,
+        "false_negative_rate": 0.4091
+      },
+      "per_category": {
+        "benign": {
+          "n": 75741,
+          "malicious": 0,
+          "benign": 75741,
+          "recall": null,
+          "false_positive_rate": 0.00999
+        },
+        "phishing": {
+          "n": 66333,
+          "malicious": 66333,
+          "benign": 0,
+          "recall": 0.5672,
+          "false_positive_rate": null
+        },
+        "defacement": {
+          "n": 14046,
+          "malicious": 14046,
+          "benign": 0,
+          "recall": 0.6727,
+          "false_positive_rate": null
+        },
+        "malware": {
+          "n": 2638,
+          "malicious": 2638,
+          "benign": 0,
+          "recall": 0.7498,
+          "false_positive_rate": null
+        }
+      },
+      "per_source": {
+        "ealvaradob_urls": {
+          "n": 98223,
+          "malicious": 48024,
+          "benign": 50199,
+          "recall": 0.5965,
+          "false_positive_rate": 0.00552
+        },
+        "phiusiil": {
+          "n": 32748,
+          "malicious": 12787,
+          "benign": 19961,
+          "recall": 0.5327,
+          "false_positive_rate": 0.01999
+        },
+        "kaggle_malicious_phish": {
+          "n": 27491,
+          "malicious": 21910,
+          "benign": 5581,
+          "recall": 0.6094,
+          "false_positive_rate": 0.01451
+        },
+        "phishtank": {
+          "n": 300,
+          "malicious": 300,
+          "benign": 0,
+          "recall": 0.8167,
+          "false_positive_rate": null
+        }
+      },
+      "hard_negatives": {
+        "n": 337,
+        "false_positive_rate": 0.095
+      },
+      "train_seconds": 19.2,
+      "single_url_ms_pure_python": 0.328,
+      "artifact_bytes": 8388608
+    },
+    "B_C_0.1": {
+      "model": "B char-TFIDF + linear SVM (C 0.1)",
+      "n": 158762,
+      "malicious": 83021,
+      "pr_auc": 0.96052,
+      "roc_auc": 0.95275,
+      "at_threshold": {
+        "threshold": 0.546486,
+        "tp": 51826,
+        "fp": 757,
+        "fn": 31195,
+        "tn": 74984,
+        "precision": 0.9856,
+        "recall": 0.6243,
+        "f1": 0.7644,
+        "false_positive_rate": 0.00999,
+        "false_negative_rate": 0.3757
+      },
+      "per_category": {
+        "benign": {
+          "n": 75741,
+          "malicious": 0,
+          "benign": 75741,
+          "recall": null,
+          "false_positive_rate": 0.00999
+        },
+        "phishing": {
+          "n": 66333,
+          "malicious": 66333,
+          "benign": 0,
+          "recall": 0.6094,
+          "false_positive_rate": null
+        },
+        "defacement": {
+          "n": 14046,
+          "malicious": 14046,
+          "benign": 0,
+          "recall": 0.6645,
+          "false_positive_rate": null
+        },
+        "malware": {
+          "n": 2638,
+          "malicious": 2638,
+          "benign": 0,
+          "recall": 0.7839,
+          "false_positive_rate": null
+        }
+      },
+      "per_source": {
+        "ealvaradob_urls": {
+          "n": 98223,
+          "malicious": 48024,
+          "benign": 50199,
+          "recall": 0.6378,
+          "false_positive_rate": 0.00464
+        },
+        "phiusiil": {
+          "n": 32748,
+          "malicious": 12787,
+          "benign": 19961,
+          "recall": 0.5715,
+          "false_positive_rate": 0.01984
+        },
+        "kaggle_malicious_phish": {
+          "n": 27491,
+          "malicious": 21910,
+          "benign": 5581,
+          "recall": 0.6222,
+          "false_positive_rate": 0.02293
+        },
+        "phishtank": {
+          "n": 300,
+          "malicious": 300,
+          "benign": 0,
+          "recall": 0.8467,
+          "false_positive_rate": null
+        }
+      },
+      "hard_negatives": {
+        "n": 337,
+        "false_positive_rate": 0.092
+      },
+      "train_seconds": 16.4,
+      "artifact_bytes": 8388608
+    },
+    "B_C_0.5": {
+      "model": "B char-TFIDF + linear SVM (C 0.5)",
+      "n": 158762,
+      "malicious": 83021,
+      "pr_auc": 0.96281,
+      "roc_auc": 0.95517,
+      "at_threshold": {
+        "threshold": 0.636943,
+        "tp": 53176,
+        "fp": 757,
+        "fn": 29845,
+        "tn": 74984,
+        "precision": 0.986,
+        "recall": 0.6405,
+        "f1": 0.7766,
+        "false_positive_rate": 0.00999,
+        "false_negative_rate": 0.3595
+      },
+      "per_category": {
+        "benign": {
+          "n": 75741,
+          "malicious": 0,
+          "benign": 75741,
+          "recall": null,
+          "false_positive_rate": 0.00999
+        },
+        "phishing": {
+          "n": 66333,
+          "malicious": 66333,
+          "benign": 0,
+          "recall": 0.6335,
+          "false_positive_rate": null
+        },
+        "defacement": {
+          "n": 14046,
+          "malicious": 14046,
+          "benign": 0,
+          "recall": 0.6449,
+          "false_positive_rate": null
+        },
+        "malware": {
+          "n": 2638,
+          "malicious": 2638,
+          "benign": 0,
+          "recall": 0.7926,
+          "false_positive_rate": null
+        }
+      },
+      "per_source": {
+        "ealvaradob_urls": {
+          "n": 98223,
+          "malicious": 48024,
+          "benign": 50199,
+          "recall": 0.6625,
+          "false_positive_rate": 0.00424
+        },
+        "phiusiil": {
+          "n": 32748,
+          "malicious": 12787,
+          "benign": 19961,
+          "recall": 0.589,
+          "false_positive_rate": 0.02044
+        },
+        "kaggle_malicious_phish": {
+          "n": 27491,
+          "malicious": 21910,
+          "benign": 5581,
+          "recall": 0.6196,
+          "false_positive_rate": 0.02437
+        },
+        "phishtank": {
+          "n": 300,
+          "malicious": 300,
+          "benign": 0,
+          "recall": 0.84,
+          "false_positive_rate": null
+        }
+      },
+      "hard_negatives": {
+        "n": 337,
+        "false_positive_rate": 0.0445
+      },
+      "train_seconds": 17.8,
+      "artifact_bytes": 8388608
+    },
+    "C_lightgbm": {
+      "model": "C LightGBM on engineered features",
+      "n": 158762,
+      "malicious": 83021,
+      "pr_auc": 0.93168,
+      "roc_auc": 0.91873,
+      "at_threshold": {
+        "threshold": 0.928111,
+        "tp": 41130,
+        "fp": 757,
+        "fn": 41891,
+        "tn": 74984,
+        "precision": 0.9819,
+        "recall": 0.4954,
+        "f1": 0.6586,
+        "false_positive_rate": 0.00999,
+        "false_negative_rate": 0.5046
+      },
+      "per_category": {
+        "benign": {
+          "n": 75741,
+          "malicious": 0,
+          "benign": 75741,
+          "recall": null,
+          "false_positive_rate": 0.00999
+        },
+        "phishing": {
+          "n": 66333,
+          "malicious": 66333,
+          "benign": 0,
+          "recall": 0.4775,
+          "false_positive_rate": null
+        },
+        "defacement": {
+          "n": 14046,
+          "malicious": 14046,
+          "benign": 0,
+          "recall": 0.5105,
+          "false_positive_rate": null
+        },
+        "malware": {
+          "n": 2638,
+          "malicious": 2638,
+          "benign": 0,
+          "recall": 0.8669,
+          "false_positive_rate": null
+        }
+      },
+      "per_source": {
+        "ealvaradob_urls": {
+          "n": 98223,
+          "malicious": 48024,
+          "benign": 50199,
+          "recall": 0.4926,
+          "false_positive_rate": 0.00815
+        },
+        "phiusiil": {
+          "n": 32748,
+          "malicious": 12787,
+          "benign": 19961,
+          "recall": 0.4589,
+          "false_positive_rate": 0.00266
+        },
+        "kaggle_malicious_phish": {
+          "n": 27491,
+          "malicious": 21910,
+          "benign": 5581,
+          "recall": 0.521,
+          "false_positive_rate": 0.05286
+        },
+        "phishtank": {
+          "n": 300,
+          "malicious": 300,
+          "benign": 0,
+          "recall": 0.64,
+          "false_positive_rate": null
+        }
+      },
+      "hard_negatives": {
+        "n": 337,
+        "false_positive_rate": 0.1395
+      },
+      "train_seconds": 40.1,
+      "best_iteration": 586,
+      "single_url_ms": 17.641,
+      "single_url_peak_python_bytes": 194445,
+      "top_features_by_gain": {
+        "path_length": 277792.09130489826,
+        "tld_length": 215402.52609360218,
+        "url_dot_count": 201454.7963578701,
+        "host_digit_count": 184213.0915311575,
+        "longest_token_length": 102837.49490535259,
+        "longest_digit_run": 92508.49647092819,
+        "registered_domain_length": 67772.5728982687,
+        "host_entropy": 60988.23934781551,
+        "consonant_run_count": 60004.67018818855,
+        "path_depth": 57685.76326584816,
+        "keyword_count": 55462.828998565674,
+        "url_entropy": 52038.7287620306
+      }
+    },
+    "D_alpha_3e-06": {
+      "model": "D char-TFIDF + engineered, logistic (alpha 3e-06)",
+      "n": 158762,
+      "malicious": 83021,
+      "pr_auc": 0.94319,
+      "roc_auc": 0.93596,
+      "at_threshold": {
+        "threshold": 0.999996,
+        "tp": 44274,
+        "fp": 756,
+        "fn": 38747,
+        "tn": 74985,
+        "precision": 0.9832,
+        "recall": 0.5333,
+        "f1": 0.6915,
+        "false_positive_rate": 0.00998,
+        "false_negative_rate": 0.4667
+      },
+      "per_category": {
+        "benign": {
+          "n": 75741,
+          "malicious": 0,
+          "benign": 75741,
+          "recall": null,
+          "false_positive_rate": 0.00998
+        },
+        "phishing": {
+          "n": 66333,
+          "malicious": 66333,
+          "benign": 0,
+          "recall": 0.5137,
+          "false_positive_rate": null
+        },
+        "defacement": {
+          "n": 14046,
+          "malicious": 14046,
+          "benign": 0,
+          "recall": 0.5779,
+          "false_positive_rate": null
+        },
+        "malware": {
+          "n": 2638,
+          "malicious": 2638,
+          "benign": 0,
+          "recall": 0.7892,
+          "false_positive_rate": null
+        }
+      },
+      "per_source": {
+        "ealvaradob_urls": {
+          "n": 98223,
+          "malicious": 48024,
+          "benign": 50199,
+          "recall": 0.529,
+          "false_positive_rate": 0.00729
+        },
+        "phiusiil": {
+          "n": 32748,
+          "malicious": 12787,
+          "benign": 19961,
+          "recall": 0.4912,
+          "false_positive_rate": 0.00381
+        },
+        "kaggle_malicious_phish": {
+          "n": 27491,
+          "malicious": 21910,
+          "benign": 5581,
+          "recall": 0.5626,
+          "false_positive_rate": 0.05626
+        },
+        "phishtank": {
+          "n": 300,
+          "malicious": 300,
+          "benign": 0,
+          "recall": 0.87,
+          "false_positive_rate": null
+        }
+      },
+      "hard_negatives": {
+        "n": 337,
+        "false_positive_rate": 0.1632
+      },
+      "train_seconds": 54.4
+    },
+    "D_alpha_1e-05": {
+      "model": "D char-TFIDF + engineered, logistic (alpha 1e-05)",
+      "n": 158762,
+      "malicious": 83021,
+      "pr_auc": 0.94337,
+      "roc_auc": 0.93356,
+      "at_threshold": {
+        "threshold": 0.99315,
+        "tp": 42911,
+        "fp": 757,
+        "fn": 40110,
+        "tn": 74984,
+        "precision": 0.9827,
+        "recall": 0.5169,
+        "f1": 0.6774,
+        "false_positive_rate": 0.00999,
+        "false_negative_rate": 0.4831
+      },
+      "per_category": {
+        "benign": {
+          "n": 75741,
+          "malicious": 0,
+          "benign": 75741,
+          "recall": null,
+          "false_positive_rate": 0.00999
+        },
+        "phishing": {
+          "n": 66333,
+          "malicious": 66333,
+          "benign": 0,
+          "recall": 0.4986,
+          "false_positive_rate": null
+        },
+        "defacement": {
+          "n": 14046,
+          "malicious": 14046,
+          "benign": 0,
+          "recall": 0.5558,
+          "false_positive_rate": null
+        },
+        "malware": {
+          "n": 2638,
+          "malicious": 2638,
+          "benign": 0,
+          "recall": 0.7691,
+          "false_positive_rate": null
+        }
+      },
+      "per_source": {
+        "ealvaradob_urls": {
+          "n": 98223,
+          "malicious": 48024,
+          "benign": 50199,
+          "recall": 0.5121,
+          "false_positive_rate": 0.00731
+        },
+        "phiusiil": {
+          "n": 32748,
+          "malicious": 12787,
+          "benign": 19961,
+          "recall": 0.483,
+          "false_positive_rate": 0.00396
+        },
+        "kaggle_malicious_phish": {
+          "n": 27491,
+          "malicious": 21910,
+          "benign": 5581,
+          "recall": 0.5424,
+          "false_positive_rate": 0.05572
+        },
+        "phishtank": {
+          "n": 300,
+          "malicious": 300,
+          "benign": 0,
+          "recall": 0.8633,
+          "false_positive_rate": null
+        }
+      },
+      "hard_negatives": {
+        "n": 337,
+        "false_positive_rate": 0.1602
+      },
+      "train_seconds": 60.7
+    },
+    "E_legacy": {
+      "model": "E current app URL model (reference)",
+      "n": 158762,
+      "malicious": 83021,
+      "pr_auc": 0.88693,
+      "roc_auc": 0.85033,
+      "at_threshold": {
+        "threshold": 0.999375,
+        "tp": 35801,
+        "fp": 757,
+        "fn": 47220,
+        "tn": 74984,
+        "precision": 0.9793,
+        "recall": 0.4312,
+        "f1": 0.5988,
+        "false_positive_rate": 0.00999,
+        "false_negative_rate": 0.5688
+      },
+      "per_category": {
+        "benign": {
+          "n": 75741,
+          "malicious": 0,
+          "benign": 75741,
+          "recall": null,
+          "false_positive_rate": 0.00999
+        },
+        "phishing": {
+          "n": 66333,
+          "malicious": 66333,
+          "benign": 0,
+          "recall": 0.5011,
+          "false_positive_rate": null
+        },
+        "defacement": {
+          "n": 14046,
+          "malicious": 14046,
+          "benign": 0,
+          "recall": 0.0481,
+          "false_positive_rate": null
+        },
+        "malware": {
+          "n": 2638,
+          "malicious": 2638,
+          "benign": 0,
+          "recall": 0.7138,
+          "false_positive_rate": null
+        }
+      },
+      "per_source": {
+        "ealvaradob_urls": {
+          "n": 98223,
+          "malicious": 48024,
+          "benign": 50199,
+          "recall": 0.5241,
+          "false_positive_rate": 0.01126
+        },
+        "phiusiil": {
+          "n": 32748,
+          "malicious": 12787,
+          "benign": 19961,
+          "recall": 0.448,
+          "false_positive_rate": 0.00611
+        },
+        "kaggle_malicious_phish": {
+          "n": 27491,
+          "malicious": 21910,
+          "benign": 5581,
+          "recall": 0.2176,
+          "false_positive_rate": 0.01254
+        },
+        "phishtank": {
+          "n": 300,
+          "malicious": 300,
+          "benign": 0,
+          "recall": 0.4633,
+          "false_positive_rate": null
+        }
+      },
+      "hard_negatives": {
+        "n": 337,
+        "false_positive_rate": 0.0178
+      },
+      "note": "Trained 25 Nov on PhreshPhish, PhishTank (to 25 Nov 2026), Phishing.Database and Common Crawl; some validation URLs may be in its training data.",
+      "single_url_ms": 0.068
+    }
+  },
+  "seconds": 109
+}

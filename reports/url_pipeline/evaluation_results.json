@@ -1,0 +1,1485 @@
+{
+  "model": "url-charlr-2026.11.28",
+  "model_folder": "models\\url_detection\\url-charlr-2026.11.28",
+  "evaluated_at": "2026-11-28T21:03:30",
+  "test_rows": 198469,
+  "test_malicious": 117048,
+  "thresholds": {
+    "high": 0.902924,
+    "moderate": 0.8407,
+    "popular_high": 0.920732,
+    "popular_moderate": 0.8511,
+    "chosen_on": "validation",
+    "rule": "high: at most 1% of validation benign URLs reach it; moderate: at most 2%. Chosen on validation with the app's fusion rule (fusion_selection.json): the existing model decides alone on popular and vetted domains and on shared platforms."
+  },
+  "overall": {
+    "pr_auc": 0.97901,
+    "roc_auc": 0.96784,
+    "standalone_high": {
+      "threshold": 0.5,
+      "tp": 84782,
+      "fp": 900,
+      "fn": 32266,
+      "tn": 80521,
+      "precision": 0.9895,
+      "recall": 0.7243,
+      "f1": 0.8364,
+      "false_positive_rate": 0.01105,
+      "false_negative_rate": 0.2757
+    },
+    "standalone_moderate": {
+      "threshold": 0.5,
+      "tp": 91083,
+      "fp": 1616,
+      "fn": 25965,
+      "tn": 79805,
+      "precision": 0.9826,
+      "recall": 0.7782,
+      "f1": 0.8685,
+      "false_positive_rate": 0.01985,
+      "false_negative_rate": 0.2218
+    },
+    "calibration": {
+      "ece": 0.00998,
+      "brier": 0.06895
+    },
+    "app_high": {
+      "threshold": 0.6,
+      "tp": 65966,
+      "fp": 724,
+      "fn": 51082,
+      "tn": 80697,
+      "precision": 0.9891,
+      "recall": 0.5636,
+      "f1": 0.718,
+      "false_positive_rate": 0.00889,
+      "false_negative_rate": 0.4364
+    },
+    "app_moderate_or_above": {
+      "threshold": 0.3,
+      "tp": 78152,
+      "fp": 1741,
+      "fn": 38896,
+      "tn": 79680,
+      "precision": 0.9782,
+      "recall": 0.6677,
+      "f1": 0.7937,
+      "false_positive_rate": 0.02138,
+      "false_negative_rate": 0.3323
+    },
+    "current_app_model": {
+      "pr_auc": 0.92875,
+      "roc_auc": 0.88525,
+      "at_its_validation_line": {
+        "threshold": 0.999375,
+        "tp": 58668,
+        "fp": 949,
+        "fn": 58380,
+        "tn": 80472,
+        "precision": 0.9841,
+        "recall": 0.5012,
+        "f1": 0.6642,
+        "false_positive_rate": 0.01166,
+        "false_negative_rate": 0.4988
+      }
+    }
+  },
+  "per_category": {
+    "phishing": {
+      "n": 163211,
+      "malicious": 81790,
+      "pr_auc": 0.96844,
+      "roc_auc": 0.96556,
+      "standalone_high": {
+        "threshold": 0.5,
+        "tp": 56172,
+        "fp": 900,
+        "fn": 25618,
+        "tn": 80521,
+        "precision": 0.9842,
+        "recall": 0.6868,
+        "f1": 0.809,
+        "false_positive_rate": 0.01105,
+        "false_negative_rate": 0.3132
+      },
+      "app_high": {
+        "threshold": 0.6,
+        "tp": 41430,
+        "fp": 724,
+        "fn": 40360,
+        "tn": 80697,
+        "precision": 0.9828,
+        "recall": 0.5065,
+        "f1": 0.6685,
+        "false_positive_rate": 0.00889,
+        "false_negative_rate": 0.4935
+      },
+      "app_moderate_or_above": {
+        "threshold": 0.3,
+        "tp": 52009,
+        "fp": 1741,
+        "fn": 29781,
+        "tn": 79680,
+        "precision": 0.9676,
+        "recall": 0.6359,
+        "f1": 0.7674,
+        "false_positive_rate": 0.02138,
+        "false_negative_rate": 0.3641
+      },
+      "current_app_model_at_its_validation_line": {
+        "threshold": 0.999375,
+        "tp": 43003,
+        "fp": 949,
+        "fn": 38787,
+        "tn": 80472,
+        "precision": 0.9784,
+        "recall": 0.5258,
+        "f1": 0.684,
+        "false_positive_rate": 0.01166,
+        "false_negative_rate": 0.4742
+      }
+    },
+    "malware": {
+      "n": 102700,
+      "malicious": 21279,
+      "pr_auc": 0.97567,
+      "roc_auc": 0.99191,
+      "standalone_high": {
+        "threshold": 0.5,
+        "tp": 19204,
+        "fp": 900,
+        "fn": 2075,
+        "tn": 80521,
+        "precision": 0.9552,
+        "recall": 0.9025,
+        "f1": 0.9281,
+        "false_positive_rate": 0.01105,
+        "false_negative_rate": 0.0975
+      },
+      "app_high": {
+        "threshold": 0.6,
+        "tp": 15047,
+        "fp": 724,
+        "fn": 6232,
+        "tn": 80697,
+        "precision": 0.9541,
+        "recall": 0.7071,
+        "f1": 0.8123,
+        "false_positive_rate": 0.00889,
+        "false_negative_rate": 0.2929
+      },
+      "app_moderate_or_above": {
+        "threshold": 0.3,
+        "tp": 15829,
+        "fp": 1741,
+        "fn": 5450,
+        "tn": 79680,
+        "precision": 0.9009,
+        "recall": 0.7439,
+        "f1": 0.8149,
+        "false_positive_rate": 0.02138,
+        "false_negative_rate": 0.2561
+      },
+      "current_app_model_at_its_validation_line": {
+        "threshold": 0.999375,
+        "tp": 14876,
+        "fp": 949,
+        "fn": 6403,
+        "tn": 80472,
+        "precision": 0.94,
+        "recall": 0.6991,
+        "f1": 0.8019,
+        "false_positive_rate": 0.01166,
+        "false_negative_rate": 0.3009
+      }
+    },
+    "defacement": {
+      "n": 95397,
+      "malicious": 13976,
+      "pr_auc": 0.86457,
+      "roc_auc": 0.94453,
+      "standalone_high": {
+        "threshold": 0.5,
+        "tp": 9404,
+        "fp": 900,
+        "fn": 4572,
+        "tn": 80521,
+        "precision": 0.9127,
+        "recall": 0.6729,
+        "f1": 0.7746,
+        "false_positive_rate": 0.01105,
+        "false_negative_rate": 0.3271
+      },
+      "app_high": {
+        "threshold": 0.6,
+        "tp": 9487,
+        "fp": 724,
+        "fn": 4489,
+        "tn": 80697,
+        "precision": 0.9291,
+        "recall": 0.6788,
+        "f1": 0.7845,
+        "false_positive_rate": 0.00889,
+        "false_negative_rate": 0.3212
+      },
+      "app_moderate_or_above": {
+        "threshold": 0.3,
+        "tp": 10312,
+        "fp": 1741,
+        "fn": 3664,
+        "tn": 79680,
+        "precision": 0.8556,
+        "recall": 0.7378,
+        "f1": 0.7923,
+        "false_positive_rate": 0.02138,
+        "false_negative_rate": 0.2622
+      },
+      "current_app_model_at_its_validation_line": {
+        "threshold": 0.999375,
+        "tp": 787,
+        "fp": 949,
+        "fn": 13189,
+        "tn": 80472,
+        "precision": 0.4533,
+        "recall": 0.0563,
+        "f1": 0.1002,
+        "false_positive_rate": 0.01166,
+        "false_negative_rate": 0.9437
+      }
+    }
+  },
+  "per_source": {
+    "kaggle_malicious_phish": {
+      "n": 82603,
+      "malicious": 26507,
+      "pr_auc": 0.95272,
+      "roc_auc": 0.96907,
+      "standalone_high": {
+        "threshold": 0.5,
+        "tp": 18230,
+        "fp": 458,
+        "fn": 8277,
+        "tn": 55638,
+        "precision": 0.9755,
+        "recall": 0.6877,
+        "f1": 0.8067,
+        "false_positive_rate": 0.00816,
+        "false_negative_rate": 0.3123
+      },
+      "app_high": {
+        "threshold": 0.6,
+        "tp": 15230,
+        "fp": 284,
+        "fn": 11277,
+        "tn": 55812,
+        "precision": 0.9817,
+        "recall": 0.5746,
+        "f1": 0.7249,
+        "false_positive_rate": 0.00506,
+        "false_negative_rate": 0.4254
+      },
+      "app_moderate_or_above": {
+        "threshold": 0.3,
+        "tp": 16984,
+        "fp": 824,
+        "fn": 9523,
+        "tn": 55272,
+        "precision": 0.9537,
+        "recall": 0.6407,
+        "f1": 0.7665,
+        "false_positive_rate": 0.01469,
+        "false_negative_rate": 0.3593
+      },
+      "current_app_model_at_its_validation_line": {
+        "threshold": 0.999375,
+        "tp": 5311,
+        "fp": 759,
+        "fn": 21196,
+        "tn": 55337,
+        "precision": 0.875,
+        "recall": 0.2004,
+        "f1": 0.3261,
+        "false_positive_rate": 0.01353,
+        "false_negative_rate": 0.7996
+      }
+    },
+    "malicious_600k": {
+      "n": 82586,
+      "malicious": 26499,
+      "pr_auc": 0.95272,
+      "roc_auc": 0.96907,
+      "standalone_high": {
+        "threshold": 0.5,
+        "tp": 18222,
+        "fp": 458,
+        "fn": 8277,
+        "tn": 55629,
+        "precision": 0.9755,
+        "recall": 0.6876,
+        "f1": 0.8067,
+        "false_positive_rate": 0.00817,
+        "false_negative_rate": 0.3124
+      },
+      "app_high": {
+        "threshold": 0.6,
+        "tp": 15223,
+        "fp": 284,
+        "fn": 11276,
+        "tn": 55803,
+        "precision": 0.9817,
+        "recall": 0.5745,
+        "f1": 0.7248,
+        "false_positive_rate": 0.00506,
+        "false_negative_rate": 0.4255
+      },
+      "app_moderate_or_above": {
+        "threshold": 0.3,
+        "tp": 16977,
+        "fp": 824,
+        "fn": 9522,
+        "tn": 55263,
+        "precision": 0.9537,
+        "recall": 0.6407,
+        "f1": 0.7665,
+        "false_positive_rate": 0.01469,
+        "false_negative_rate": 0.3593
+      },
+      "current_app_model_at_its_validation_line": {
+        "threshold": 0.999375,
+        "tp": 5304,
+        "fp": 759,
+        "fn": 21195,
+        "tn": 55328,
+        "precision": 0.8748,
+        "recall": 0.2002,
+        "f1": 0.3258,
+        "false_positive_rate": 0.01353,
+        "false_negative_rate": 0.7998
+      }
+    },
+    "ealvaradob_urls": {
+      "n": 102216,
+      "malicious": 46628,
+      "pr_auc": 0.97853,
+      "roc_auc": 0.98016,
+      "standalone_high": {
+        "threshold": 0.5,
+        "tp": 33089,
+        "fp": 264,
+        "fn": 13539,
+        "tn": 55324,
+        "precision": 0.9921,
+        "recall": 0.7096,
+        "f1": 0.8274,
+        "false_positive_rate": 0.00475,
+        "false_negative_rate": 0.2904
+      },
+      "app_high": {
+        "threshold": 0.6,
+        "tp": 29549,
+        "fp": 355,
+        "fn": 17079,
+        "tn": 55233,
+        "precision": 0.9881,
+        "recall": 0.6337,
+        "f1": 0.7722,
+        "false_positive_rate": 0.00639,
+        "false_negative_rate": 0.3663
+      },
+      "app_moderate_or_above": {
+        "threshold": 0.3,
+        "tp": 33262,
+        "fp": 963,
+        "fn": 13366,
+        "tn": 54625,
+        "precision": 0.9719,
+        "recall": 0.7133,
+        "f1": 0.8228,
+        "false_positive_rate": 0.01732,
+        "false_negative_rate": 0.2867
+      },
+      "current_app_model_at_its_validation_line": {
+        "threshold": 0.999375,
+        "tp": 24780,
+        "fp": 714,
+        "fn": 21848,
+        "tn": 54874,
+        "precision": 0.972,
+        "recall": 0.5314,
+        "f1": 0.6872,
+        "false_positive_rate": 0.01284,
+        "false_negative_rate": 0.4686
+      }
+    },
+    "phishing_legit_urls": {
+      "n": 100509,
+      "malicious": 45917,
+      "pr_auc": 0.97978,
+      "roc_auc": 0.98105,
+      "standalone_high": {
+        "threshold": 0.5,
+        "tp": 32539,
+        "fp": 203,
+        "fn": 13378,
+        "tn": 54389,
+        "precision": 0.9938,
+        "recall": 0.7086,
+        "f1": 0.8273,
+        "false_positive_rate": 0.00372,
+        "false_negative_rate": 0.2914
+      },
+      "app_high": {
+        "threshold": 0.6,
+        "tp": 29035,
+        "fp": 320,
+        "fn": 16882,
+        "tn": 54272,
+        "precision": 0.9891,
+        "recall": 0.6323,
+        "f1": 0.7715,
+        "false_positive_rate": 0.00586,
+        "false_negative_rate": 0.3677
+      },
+      "app_moderate_or_above": {
+        "threshold": 0.3,
+        "tp": 32664,
+        "fp": 912,
+        "fn": 13253,
+        "tn": 53680,
+        "precision": 0.9728,
+        "recall": 0.7114,
+        "f1": 0.8218,
+        "false_positive_rate": 0.01671,
+        "false_negative_rate": 0.2886
+      },
+      "current_app_model_at_its_validation_line": {
+        "threshold": 0.999375,
+        "tp": 24278,
+        "fp": 701,
+        "fn": 21639,
+        "tn": 53891,
+        "precision": 0.9719,
+        "recall": 0.5287,
+        "f1": 0.6849,
+        "false_positive_rate": 0.01284,
+        "false_negative_rate": 0.4713
+      }
+    },
+    "phiusiil": {
+      "n": 33760,
+      "malicious": 13572,
+      "pr_auc": 0.91751,
+      "roc_auc": 0.92007,
+      "standalone_high": {
+        "threshold": 0.5,
+        "tp": 9104,
+        "fp": 320,
+        "fn": 4468,
+        "tn": 19868,
+        "precision": 0.966,
+        "recall": 0.6708,
+        "f1": 0.7918,
+        "false_positive_rate": 0.01585,
+        "false_negative_rate": 0.3292
+      },
+      "app_high": {
+        "threshold": 0.6,
+        "tp": 4509,
+        "fp": 345,
+        "fn": 9063,
+        "tn": 19843,
+        "precision": 0.9289,
+        "recall": 0.3322,
+        "f1": 0.4894,
+        "false_positive_rate": 0.01709,
+        "false_negative_rate": 0.6678
+      },
+      "app_moderate_or_above": {
+        "threshold": 0.3,
+        "tp": 7344,
+        "fp": 753,
+        "fn": 6228,
+        "tn": 19435,
+        "precision": 0.907,
+        "recall": 0.5411,
+        "f1": 0.6778,
+        "false_positive_rate": 0.0373,
+        "false_negative_rate": 0.4589
+      },
+      "current_app_model_at_its_validation_line": {
+        "threshold": 0.999375,
+        "tp": 6043,
+        "fp": 100,
+        "fn": 7529,
+        "tn": 20088,
+        "precision": 0.9837,
+        "recall": 0.4453,
+        "f1": 0.613,
+        "false_positive_rate": 0.00495,
+        "false_negative_rate": 0.5547
+      }
+    },
+    "phishtank": {
+      "n": 16658,
+      "malicious": 16658,
+      "pr_auc": null,
+      "roc_auc": null,
+      "standalone_high": {
+        "threshold": 0.5,
+        "tp": 11421,
+        "fp": 0,
+        "fn": 5237,
+        "tn": 0,
+        "precision": 1.0,
+        "recall": 0.6856,
+        "f1": 0.8135,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.3144
+      },
+      "app_high": {
+        "threshold": 0.6,
+        "tp": 4744,
+        "fp": 0,
+        "fn": 11914,
+        "tn": 0,
+        "precision": 1.0,
+        "recall": 0.2848,
+        "f1": 0.4433,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.7152
+      },
+      "app_moderate_or_above": {
+        "threshold": 0.3,
+        "tp": 8353,
+        "fp": 0,
+        "fn": 8305,
+        "tn": 0,
+        "precision": 1.0,
+        "recall": 0.5014,
+        "f1": 0.6679,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.4986
+      },
+      "current_app_model_at_its_validation_line": {
+        "threshold": 0.999375,
+        "tp": 9936,
+        "fp": 0,
+        "fn": 6722,
+        "tn": 0,
+        "precision": 1.0,
+        "recall": 0.5965,
+        "f1": 0.7472,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.4035
+      }
+    },
+    "openphish": {
+      "n": 282,
+      "malicious": 282,
+      "pr_auc": null,
+      "roc_auc": null,
+      "standalone_high": {
+        "threshold": 0.5,
+        "tp": 208,
+        "fp": 0,
+        "fn": 74,
+        "tn": 0,
+        "precision": 1.0,
+        "recall": 0.7376,
+        "f1": 0.849,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.2624
+      },
+      "app_high": {
+        "threshold": 0.6,
+        "tp": 65,
+        "fp": 0,
+        "fn": 217,
+        "tn": 0,
+        "precision": 1.0,
+        "recall": 0.2305,
+        "f1": 0.3746,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.7695
+      },
+      "app_moderate_or_above": {
+        "threshold": 0.3,
+        "tp": 222,
+        "fp": 0,
+        "fn": 60,
+        "tn": 0,
+        "precision": 1.0,
+        "recall": 0.7872,
+        "f1": 0.881,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.2128
+      },
+      "current_app_model_at_its_validation_line": {
+        "threshold": 0.999375,
+        "tp": 223,
+        "fp": 0,
+        "fn": 59,
+        "tn": 0,
+        "precision": 1.0,
+        "recall": 0.7908,
+        "f1": 0.8832,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.2092
+      }
+    },
+    "urlhaus": {
+      "n": 14475,
+      "malicious": 14475,
+      "pr_auc": null,
+      "roc_auc": null,
+      "standalone_high": {
+        "threshold": 0.5,
+        "tp": 13508,
+        "fp": 0,
+        "fn": 967,
+        "tn": 0,
+        "precision": 1.0,
+        "recall": 0.9332,
+        "f1": 0.9654,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0668
+      },
+      "app_high": {
+        "threshold": 0.6,
+        "tp": 12366,
+        "fp": 0,
+        "fn": 2109,
+        "tn": 0,
+        "precision": 1.0,
+        "recall": 0.8543,
+        "f1": 0.9214,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.1457
+      },
+      "app_moderate_or_above": {
+        "threshold": 0.3,
+        "tp": 12682,
+        "fp": 0,
+        "fn": 1793,
+        "tn": 0,
+        "precision": 1.0,
+        "recall": 0.8761,
+        "f1": 0.934,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.1239
+      },
+      "current_app_model_at_its_validation_line": {
+        "threshold": 0.999375,
+        "tp": 12970,
+        "fp": 0,
+        "fn": 1505,
+        "tn": 0,
+        "precision": 1.0,
+        "recall": 0.896,
+        "f1": 0.9452,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.104
+      }
+    }
+  },
+  "current_feeds_only_new_domains": {
+    "n": 31071,
+    "malicious": 31071,
+    "pr_auc": null,
+    "roc_auc": null,
+    "standalone_high": {
+      "threshold": 0.5,
+      "tp": 24822,
+      "fp": 0,
+      "fn": 6249,
+      "tn": 0,
+      "precision": 1.0,
+      "recall": 0.7989,
+      "f1": 0.8882,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.2011
+    },
+    "app_high": {
+      "threshold": 0.6,
+      "tp": 17092,
+      "fp": 0,
+      "fn": 13979,
+      "tn": 0,
+      "precision": 1.0,
+      "recall": 0.5501,
+      "f1": 0.7098,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.4499
+    },
+    "app_moderate_or_above": {
+      "threshold": 0.3,
+      "tp": 21073,
+      "fp": 0,
+      "fn": 9998,
+      "tn": 0,
+      "precision": 1.0,
+      "recall": 0.6782,
+      "f1": 0.8083,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.3218
+    },
+    "current_app_model_at_its_validation_line": {
+      "threshold": 0.999375,
+      "tp": 22936,
+      "fp": 0,
+      "fn": 8135,
+      "tn": 0,
+      "precision": 1.0,
+      "recall": 0.7382,
+      "f1": 0.8494,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.2618
+    }
+  },
+  "older_sources_only": {
+    "n": 167398,
+    "malicious": 85977,
+    "pr_auc": 0.96845,
+    "roc_auc": 0.96246,
+    "standalone_high": {
+      "threshold": 0.5,
+      "tp": 59960,
+      "fp": 900,
+      "fn": 26017,
+      "tn": 80521,
+      "precision": 0.9852,
+      "recall": 0.6974,
+      "f1": 0.8167,
+      "false_positive_rate": 0.01105,
+      "false_negative_rate": 0.3026
+    },
+    "app_high": {
+      "threshold": 0.6,
+      "tp": 48874,
+      "fp": 724,
+      "fn": 37103,
+      "tn": 80697,
+      "precision": 0.9854,
+      "recall": 0.5685,
+      "f1": 0.721,
+      "false_positive_rate": 0.00889,
+      "false_negative_rate": 0.4315
+    },
+    "app_moderate_or_above": {
+      "threshold": 0.3,
+      "tp": 57079,
+      "fp": 1741,
+      "fn": 28898,
+      "tn": 79680,
+      "precision": 0.9704,
+      "recall": 0.6639,
+      "f1": 0.7884,
+      "false_positive_rate": 0.02138,
+      "false_negative_rate": 0.3361
+    },
+    "current_app_model_at_its_validation_line": {
+      "threshold": 0.999375,
+      "tp": 35732,
+      "fp": 949,
+      "fn": 50245,
+      "tn": 80472,
+      "precision": 0.9741,
+      "recall": 0.4156,
+      "f1": 0.5826,
+      "false_positive_rate": 0.01166,
+      "false_negative_rate": 0.5844
+    }
+  },
+  "by_host_kind": {
+    "ordinary": {
+      "n": 133444,
+      "app_high": {
+        "threshold": 0.6,
+        "tp": 65150,
+        "fp": 688,
+        "fn": 24699,
+        "tn": 42907,
+        "precision": 0.9896,
+        "recall": 0.7251,
+        "f1": 0.8369,
+        "false_positive_rate": 0.01578,
+        "false_negative_rate": 0.2749
+      }
+    },
+    "popular": {
+      "n": 39983,
+      "app_high": {
+        "threshold": 0.6,
+        "tp": 816,
+        "fp": 36,
+        "fn": 7043,
+        "tn": 32088,
+        "precision": 0.9577,
+        "recall": 0.1038,
+        "f1": 0.1873,
+        "false_positive_rate": 0.00112,
+        "false_negative_rate": 0.8962
+      }
+    },
+    "shortener": {
+      "n": 4273,
+      "app_high": {
+        "threshold": 0.6,
+        "tp": 0,
+        "fp": 0,
+        "fn": 4248,
+        "tn": 25,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 1.0
+      }
+    },
+    "user_content": {
+      "n": 18352,
+      "app_high": {
+        "threshold": 0.6,
+        "tp": 0,
+        "fp": 0,
+        "fn": 15075,
+        "tn": 3277,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 1.0
+      }
+    },
+    "vetted": {
+      "n": 2417,
+      "app_high": {
+        "threshold": 0.6,
+        "tp": 0,
+        "fp": 0,
+        "fn": 17,
+        "tn": 2400,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 1.0
+      }
+    }
+  },
+  "hard_negatives": {
+    "popular_domain_with_sensitive_words": {
+      "n": 350,
+      "standalone_high": 0.0486,
+      "app_high": 0.0057,
+      "app_moderate_or_above": 0.0057,
+      "current_app_model": 0.02
+    },
+    "any_benign_with_sensitive_words": {
+      "n": 1372,
+      "standalone_high": 0.0466,
+      "app_high": 0.0321,
+      "app_moderate_or_above": 0.0452,
+      "current_app_model": 0.019
+    },
+    "benign_shortened_links": {
+      "n": 25,
+      "standalone_high": 0.32,
+      "app_high": 0.0,
+      "app_moderate_or_above": 0.0,
+      "current_app_model": 0.04
+    },
+    "benign_long_urls_over_150_chars": {
+      "n": 1122,
+      "standalone_high": 0.0062,
+      "app_high": 0.0045,
+      "app_moderate_or_above": 0.0053,
+      "current_app_model": 0.016
+    },
+    "benign_on_shared_platforms": {
+      "n": 3277,
+      "standalone_high": 0.0076,
+      "app_high": 0.0,
+      "app_moderate_or_above": 0.0641,
+      "current_app_model": 0.0732
+    }
+  },
+  "hard_positives": {
+    "malicious_on_top100k_domains": {
+      "n": 10630,
+      "standalone_high": 0.6923,
+      "app_high": 0.0767,
+      "app_moderate_or_above": 0.0815,
+      "current_app_model": 0.3969
+    },
+    "malicious_short_without_sensitive_words": {
+      "n": 40504,
+      "standalone_high": 0.5901,
+      "app_high": 0.4148,
+      "app_moderate_or_above": 0.5292,
+      "current_app_model": 0.3833
+    },
+    "malicious_https_from_current_feeds": {
+      "n": 17198,
+      "standalone_high": 0.6666,
+      "app_high": 0.2699,
+      "app_moderate_or_above": 0.4801,
+      "current_app_model": 0.5741
+    },
+    "malicious_on_shared_platforms": {
+      "n": 15075,
+      "standalone_high": 0.9022,
+      "app_high": 0.0,
+      "app_moderate_or_above": 0.4757,
+      "current_app_model": 0.523
+    }
+  },
+  "speed": {
+    "single_url_ms_pure_python": 6.351,
+    "whole_test_seconds_with_app_reading": 224.9
+  },
+  "memory": {
+    "weights_file_bytes": 5350587,
+    "python_peak_bytes_loading": 9557783,
+    "python_peak_bytes_scoring_2000": 588647
+  },
+  "errors": {
+    "false_positives_app_high": {
+      "n": 724,
+      "category": {
+        "benign": 724
+      },
+      "first_source": {
+        "ealvaradob_urls": 355,
+        "phiusiil": 344,
+        "kaggle_malicious_phish": 25
+      },
+      "host_kind": {
+        "ordinary": 688,
+        "popular": 36
+      },
+      "length": {
+        "30-59": 135,
+        "<30": 510,
+        "60-119": 66,
+        "120+": 13
+      },
+      "has_sensitive_word": 44,
+      "bare_domain": 425,
+      "top_tlds": {
+        "com": 283,
+        "info": 52,
+        "net": 32,
+        "br": 27,
+        "ru": 24,
+        "org": 16,
+        "cn": 12,
+        "id": 11,
+        "pl": 11,
+        "in": 11
+      },
+      "top_domains": {
+        "lastpass.com": 10,
+        "unity3d.com": 10,
+        "9rank.com": 7,
+        "websters-online-dictionary.org": 7,
+        "swapalop.com": 6,
+        "net84.net": 5,
+        "icefilms.info": 5,
+        "robichaud.info": 5,
+        "craigslist.ca": 5,
+        "blogspot.ru": 5
+      }
+    },
+    "false_negatives_app_below_moderate": {
+      "n": 38896,
+      "category": {
+        "phishing": 29781,
+        "malware": 5450,
+        "defacement": 3664,
+        "other_malicious": 1
+      },
+      "first_source": {
+        "ealvaradob_urls": 13366,
+        "kaggle_malicious_phish": 9377,
+        "phishtank": 8301,
+        "phiusiil": 5999,
+        "urlhaus": 1793,
+        "openphish": 60
+      },
+      "host_kind": {
+        "ordinary": 19684,
+        "user_content": 7904,
+        "popular": 7043,
+        "shortener": 4248,
+        "vetted": 17
+      },
+      "length": {
+        "30-59": 9129,
+        "<30": 25532,
+        "60-119": 3974,
+        "120+": 261
+      },
+      "has_sensitive_word": 851,
+      "bare_domain": 20706,
+      "top_tlds": {
+        "com": 16894,
+        "jp": 3289,
+        "org": 1983,
+        "ly": 1978,
+        "app": 1413,
+        "net": 1278,
+        "dev": 1269,
+        "io": 732,
+        "uk": 545,
+        "ru": 539
+      },
+      "top_domains": {
+        "mixh.jp": 3040,
+        "bit.ly": 1968,
+        "campaign-archive.com": 822,
+        "webwave.dev": 701,
+        "jotform.com": 440,
+        "beget.tech": 424,
+        "hentaiwonderland.com": 387,
+        "9779.info": 348,
+        "complianceportals.com": 238,
+        "is.gd": 237
+      }
+    },
+    "false_positive_samples": [
+      "qandadhd[.]com  (p=0.905, phiusiil)",
+      "vek[.]osobnosti[.]cz/35  (p=0.917, ealvaradob_urls,kaggle_malicious_phish,malicious_600k,phishing_legit_urls)",
+      "jacowater12[.]com  (p=0.941, ealvaradob_urls,kaggle_malicious_phish,malicious_600k,phishing_legit_urls)",
+      "newworldqatar[.]com/home[.]php  (p=0.845, ealvaradob_urls,kaggle_malicious_phish,malicious_600k,phishing_legit_urls)",
+      "mamaibeba[.]rs  (p=0.932, phiusiil)",
+      "bgmea[.]com[.]bd  (p=0.929, phiusiil)",
+      "accentosrl[.]com  (p=0.966, phiusiil)",
+      "hostip[.]info  (p=0.989, phiusiil)",
+      "wesbanco[.]com  (p=0.960, phiusiil)",
+      "store[.]suitecrm[.]com/addons/google-login  (p=0.923, ealvaradob_urls)",
+      "gosicur[.]zh[.]md  (p=0.931, ealvaradob_urls,kaggle_malicious_phish,malicious_600k,phishing_legit_urls)",
+      "lyngsat-address[.]com/ln/musimax[.]html  (p=0.154, ealvaradob_urls,kaggle_malicious_phish,malicious_600k,phishing_legit_urls)",
+      "yoganiketan[.]net  (p=0.906, phiusiil)",
+      "marcel-media[.]topseos[.]com  (p=0.962, ealvaradob_urls,kaggle_malicious_phish,malicious_600k,phishing_legit_urls)",
+      "ateliers-de-mireia[.]com  (p=0.927, phiusiil)",
+      "el-com[.]ru  (p=0.950, phiusiil)",
+      "magnets-energy[.]info  (p=0.337, ealvaradob_urls,kaggle_malicious_phish,malicious_600k,phishing_legit_urls)",
+      "dulichmucangchai[.]com[.]vn  (p=0.979, phiusiil)",
+      "favicon[.]cc  (p=0.974, ealvaradob_urls,kaggle_malicious_phish,malicious_600k,phishing_legit_urls)",
+      "desarrollo-organizacional[.]cl  (p=0.951, phiusiil)",
+      "montreal-business-kit[.]com/ile-bizard[.]html  (p=0.011, ealvaradob_urls,kaggle_malicious_phish,malicious_600k,phishing_legit_urls)",
+      "radyotodo[.]ph  (p=0.944, phiusiil)",
+      "iiroonfilms[.]com/index[.]php?option=com_xmovie&view=single&catid=3:category&id=140:movie&itemid=70  (p=0.978, ealvaradob_urls,kaggle_malicious_phish,malicious_600k,phishing_legit_urls)",
+      "unity3d[.]com/sites/default/files/css/css_uuboywsjnquv4wlpee1lnxveso2-xs94hwh4fkg8ahu[.]css  (p=0.894, kaggle_malicious_phish,malicious_600k)",
+      "learnblockchain[.]cn  (p=0.994, phiusiil)",
+      "valence-espaces-evenements[.]com  (p=0.612, phiusiil)",
+      "maiko3[.]com  (p=0.932, phiusiil)",
+      "kloster-benediktbeuern[.]de  (p=0.602, phiusiil)",
+      "work-wallet[.]com  (p=0.891, phiusiil)",
+      "verificationhandbook[.]com  (p=0.924, phiusiil)",
+      "numubu[.]com/profile[.]php?id=28575  (p=0.055, ealvaradob_urls,kaggle_malicious_phish,malicious_600k,phishing_legit_urls)",
+      "utah-county-homes-for-sale[.]us  (p=0.026, ealvaradob_urls,kaggle_malicious_phish,malicious_600k,phishing_legit_urls)",
+      "hotelinfantado[.]com  (p=0.910, phiusiil)",
+      "aksssssss[.]xyz/auto+racing+suits+-+saferacer  (p=0.947, ealvaradob_urls,phishing_legit_urls)",
+      "guiadoscuriosos[.]com[.]br  (p=0.899, phiusiil)",
+      "swapalop[.]com/meteomedia[.]com  (p=0.105, ealvaradob_urls,kaggle_malicious_phish,malicious_600k,phishing_legit_urls)",
+      "4somaliwomen[.]com/index[.]php/component/content/article/1/1594  (p=0.982, ealvaradob_urls,kaggle_malicious_phish,malicious_600k,phishing_legit_urls)",
+      "sca[.]sa  (p=0.923, phiusiil)",
+      "icefilms[.]info/ip[.]php?v=12313&  (p=0.325, ealvaradob_urls,kaggle_malicious_phish,malicious_600k,phishing_legit_urls)",
+      "icc[.]extensionfile[.]net  (p=0.935, ealvaradob_urls,kaggle_malicious_phish,malicious_600k,phishing_legit_urls)"
+    ],
+    "false_negative_samples": [
+      "095-097-225-242[.]static[.]chello[.]nl/personal  (p=0.758, phishing, ealvaradob_urls,phishing_legit_urls)",
+      "redcapinforma[.]com  (p=0.715, phishing, phiusiil)",
+      "controlmytraffic[.]com  (p=0.749, phishing, phiusiil)",
+      "2jdch8u[.]blob[.]core[.]windows[.]net  (p=0.996, phishing, ealvaradob_urls,phishing_legit_urls)",
+      "montgomeryareainspectors[.]com  (p=0.251, phishing, ealvaradob_urls,phishing_legit_urls)",
+      "btrgnfvds[.]ikwb[.]com  (p=0.825, phishing, ealvaradob_urls,phishing_legit_urls)",
+      "bit[.]ly/2dy7t9p  (p=0.983, phishing, ealvaradob_urls,phishing_legit_urls)",
+      "resume[.]io/r/zgxuebh3f  (p=0.928, phishing, phishtank)",
+      "bit[.]ly/4gck510  (p=0.983, phishing, phishtank)",
+      "beeonlink[.]com  (p=0.677, phishing, ealvaradob_urls,phishing_legit_urls)",
+      "timcard25[.]airmiles[.]ca/1dxo3gp5kt0[.]jspx?d42pxgccgg19cdm3tcccwnc5cgbzjsj3mcbbbcl  (p=0.604, phishing, phishtank)",
+      "artzvuk[.]by  (p=0.594, phishing, phiusiil)",
+      "ount[.]wheeloffortune-tarot[.]com  (p=0.220, phishing, ealvaradob_urls,phishing_legit_urls)",
+      "dovehouse[.]us/about-us/history  (p=0.304, defacement, kaggle_malicious_phish,malicious_600k)",
+      "wxdoxkybhp[.]duckdns[.]org  (p=0.999, phishing, ealvaradob_urls,phishing_legit_urls)",
+      "goo[.]gl/hiaiew  (p=0.969, phishing, ealvaradob_urls,phishing_legit_urls)",
+      "matthi5w[.]beget[.]tech  (p=0.441, phishing, kaggle_malicious_phish,malicious_600k)",
+      "tehpucukharumadadipucuknya[.]com  (p=0.791, phishing, kaggle_malicious_phish,malicious_600k)",
+      "courodaterra[.]com[.]br  (p=0.837, phishing, kaggle_malicious_phish,malicious_600k)",
+      "mktbtk[.]com/dir/ibnshahin[.]htm  (p=0.560, phishing, ealvaradob_urls,kaggle_malicious_phish,malicious_600k,phishing_legit_urls)",
+      "styleket[.]com  (p=0.299, phishing, phiusiil)",
+      "mitsui-jyuku[.]mixh[.]jp/uploads/63113687ead846bae3d6dc2187ebf1d00be[.]exe  (p=0.987, malware, kaggle_malicious_phish,malicious_600k)",
+      "s-tab[.]ru/tablichki-iz-dyuralya[.]html  (p=0.580, defacement, kaggle_malicious_phish,malicious_600k)",
+      "osborne-legal-0utlook[.]firebaseapp[.]com  (p=0.996, phishing, phiusiil)",
+      "hotlinegsm[.]com/products/mobile-and-tablet/apple-iphone-4s-detail  (p=0.258, malware, kaggle_malicious_phish,malicious_600k)",
+      "i[.]4see[.]mobi  (p=0.795, phishing, ealvaradob_urls,phishing_legit_urls)",
+      "2014[.]zzux[.]com  (p=0.798, phishing, phiusiil)",
+      "toeicreviewserfr[.]web[.]app  (p=0.995, phishing, phishtank)",
+      "patjam[.]com  (p=0.185, phishing, phiusiil)",
+      "retail[.]santander[.]uk[.]com[.]preview[.]binero[.]se  (p=0.901, phishing, ealvaradob_urls,phishing_legit_urls)",
+      "sabbzai2[.]duckdns[.]org  (p=1.000, phishing, ealvaradob_urls,phishing_legit_urls)",
+      "trimbleconstructionservices[.]com  (p=0.766, phishing, kaggle_malicious_phish,malicious_600k)",
+      "5qjqx7[.]duckdns[.]org  (p=1.000, phishing, ealvaradob_urls,phishing_legit_urls)",
+      "mitsui-jyuku[.]mixh[.]jp/uploads/934d4fe8115bf6b56a9f2357e2c9e699c5[.]exe  (p=0.990, malware, kaggle_malicious_phish,malicious_600k)",
+      "danielraj4[.]wixsite[.]com/my-site  (p=0.992, phishing, phishtank)",
+      "steep-fire-7934[.]d3-pm01m[.]workers[.]dev  (p=0.994, phishing, ealvaradob_urls,phishing_legit_urls)",
+      "bankauditsystemfr[.]firebaseapp[.]com  (p=0.996, phishing, phishtank)",
+      "h03s6dq[.]duckdns[.]org  (p=1.000, phishing, ealvaradob_urls,phishing_legit_urls)",
+      "y98wr0[.]webwave[.]dev  (p=0.986, phishing, phiusiil)",
+      "goldlives[.]pages[.]dev  (p=0.732, phishing, phishtank)"
+    ]
+  },
+  "synthetic_link_pattern": {
+    "n": 998,
+    "pr_auc": 0.75916,
+    "roc_auc": 0.84728,
+    "at_high": {
+      "threshold": 0.902924,
+      "tp": 379,
+      "fp": 98,
+      "fn": 121,
+      "tn": 400,
+      "precision": 0.7945,
+      "recall": 0.758,
+      "f1": 0.7758,
+      "false_positive_rate": 0.19679,
+      "false_negative_rate": 0.242
+    }
+  },
+  "robustness_cases": [
+    {
+      "url": "hxxps://accounts[.]google[.]com/signin/v2/identifier",
+      "probe": "real login page of a major provider",
+      "expected": "benign",
+      "status": "complete",
+      "model_score": 0.8699,
+      "model_level": "moderate",
+      "host_kind": "popular",
+      "app_link_level": "none",
+      "crashed": false
+    },
+    {
+      "url": "hxxps://www[.]paypal[.]com/signin",
+      "probe": "real payment login",
+      "expected": "benign",
+      "status": "complete",
+      "model_score": 0.9992,
+      "model_level": "high",
+      "host_kind": "popular",
+      "app_link_level": "none",
+      "crashed": false
+    },
+    {
+      "url": "hxxps://login[.]microsoftonline[.]com/common/oauth2/authorize",
+      "probe": "real enterprise sign-in",
+      "expected": "benign",
+      "status": "complete",
+      "model_score": 0.9894,
+      "model_level": "high",
+      "host_kind": "popular",
+      "app_link_level": "none",
+      "crashed": false
+    },
+    {
+      "url": "hxxps://www[.]amazon[.]in/ap/signin",
+      "probe": "real retail sign-in",
+      "expected": "benign",
+      "status": "complete",
+      "model_score": 0.9988,
+      "model_level": "high",
+      "host_kind": "popular",
+      "app_link_level": "none",
+      "crashed": false
+    },
+    {
+      "url": "hxxps://onlinesbi[.]sbi/",
+      "probe": "real Indian bank portal",
+      "expected": "benign",
+      "status": "complete",
+      "model_score": 0.7202,
+      "model_level": "none",
+      "host_kind": "popular",
+      "app_link_level": "none",
+      "crashed": false
+    },
+    {
+      "url": "hxxps://www[.]irctc[.]co[.]in/nget/train-search",
+      "probe": "real Indian rail booking",
+      "expected": "benign",
+      "status": "complete",
+      "model_score": 0.3136,
+      "model_level": "none",
+      "host_kind": "popular",
+      "app_link_level": "none",
+      "crashed": false
+    },
+    {
+      "url": "hxxps://github[.]com/settings/security",
+      "probe": "real account security page",
+      "expected": "benign",
+      "status": "complete",
+      "model_score": 0.5132,
+      "model_level": "none",
+      "host_kind": "popular",
+      "app_link_level": "none",
+      "crashed": false
+    },
+    {
+      "url": "hxxps://support[.]apple[.]com/en-in/HT204915",
+      "probe": "real support article",
+      "expected": "benign",
+      "status": "complete",
+      "model_score": 0.1388,
+      "model_level": "none",
+      "host_kind": "popular",
+      "app_link_level": "none",
+      "crashed": false
+    },
+    {
+      "url": "hxxps://www[.]icicibank[.]com/personal-banking/payments",
+      "probe": "real bank payments page",
+      "expected": "benign",
+      "status": "complete",
+      "model_score": 0.0703,
+      "model_level": "none",
+      "host_kind": "popular",
+      "app_link_level": "none",
+      "crashed": false
+    },
+    {
+      "url": "hxxps://example[.]com/account/verify-email?token=abc123",
+      "probe": "generic verify-email link on a reserved domain",
+      "expected": "benign",
+      "status": "complete",
+      "model_score": 0.9844,
+      "model_level": "high",
+      "host_kind": "popular",
+      "app_link_level": "none",
+      "crashed": false
+    },
+    {
+      "url": "hxxps://bit[.]ly/3xYzAbC",
+      "probe": "shortened link: the address alone can't tell",
+      "expected": "benign",
+      "status": "complete",
+      "model_score": 0.9955,
+      "model_level": "high",
+      "host_kind": "shortener",
+      "app_link_level": "none",
+      "crashed": false
+    },
+    {
+      "url": "hxxps://en[.]wikipedia[.]org/wiki/Phishing_(computer_security)_and_xxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "probe": "very long legitimate URL",
+      "expected": "benign",
+      "status": "complete",
+      "model_score": 0.0165,
+      "model_level": "none",
+      "host_kind": "popular",
+      "app_link_level": "high",
+      "crashed": false
+    },
+    {
+      "url": "hxxps://docs[.]python[.]org/3/library/urllib[.]parse[.]html#url-parsing",
+      "probe": "long technical URL with fragment",
+      "expected": "benign",
+      "status": "complete",
+      "model_score": 0.305,
+      "model_level": "none",
+      "host_kind": "popular",
+      "app_link_level": "none",
+      "crashed": false
+    },
+    {
+      "url": "hxxp://paypal[.]com[.]secure-login[.]verify-account[.]example/webscr?cmd=_login",
+      "probe": "brand as a subdomain of another domain",
+      "expected": "malicious",
+      "status": "complete",
+      "model_score": 1.0,
+      "model_level": "high",
+      "host_kind": "ordinary",
+      "app_link_level": "high",
+      "crashed": false
+    },
+    {
+      "url": "hxxp://192[.]0[.]2[.]15/sbi/netbanking/login[.]php",
+      "probe": "bank login on a raw IP",
+      "expected": "malicious",
+      "status": "complete",
+      "model_score": 0.9988,
+      "model_level": "high",
+      "host_kind": "ordinary",
+      "app_link_level": "high",
+      "crashed": false
+    },
+    {
+      "url": "hxxp://203[.]0[.]113[.]9:8080/bins/mozi[.]arm7",
+      "probe": "malware binary on an IP and port",
+      "expected": "malicious",
+      "status": "complete",
+      "model_score": 0.9967,
+      "model_level": "high",
+      "host_kind": "ordinary",
+      "app_link_level": "high",
+      "crashed": false
+    },
+    {
+      "url": "hxxp://amaz0n-account-update[.]test/confirm/billing",
+      "probe": "digit swap lookalike with account words",
+      "expected": "malicious",
+      "status": "complete",
+      "model_score": 0.9999,
+      "model_level": "high",
+      "host_kind": "ordinary",
+      "app_link_level": "high",
+      "crashed": false
+    },
+    {
+      "url": "hxxps://xn--pypal-4ve[.]example/signin",
+      "probe": "punycode lookalike",
+      "expected": "malicious",
+      "status": "complete",
+      "model_score": 0.9989,
+      "model_level": "high",
+      "host_kind": "ordinary",
+      "app_link_level": "high",
+      "crashed": false
+    },
+    {
+      "url": "hxxp://login[.]microsoftonline[.]com[.]auth-check[.]example/common/oauth2",
+      "probe": "real host name as a prefix",
+      "expected": "malicious",
+      "status": "complete",
+      "model_score": 0.9992,
+      "model_level": "high",
+      "host_kind": "ordinary",
+      "app_link_level": "high",
+      "crashed": false
+    },
+    {
+      "url": "hxxp://example[.]test/redirect[.]php?url=hxxp%3A%2F%2Fevil[.]example%2Flogin",
+      "probe": "open redirect to a login page",
+      "expected": "malicious",
+      "status": "complete",
+      "model_score": 0.9958,
+      "model_level": "high",
+      "host_kind": "ordinary",
+      "app_link_level": "high",
+      "crashed": false
+    },
+    {
+      "url": "hxxps://secure-kyc-update-sbi[.]example/aadhaar/verify",
+      "probe": "Indian KYC scam pattern",
+      "expected": "malicious",
+      "status": "complete",
+      "model_score": 0.9998,
+      "model_level": "high",
+      "host_kind": "ordinary",
+      "app_link_level": "high",
+      "crashed": false
+    },
+    {
+      "url": "hxxps://kyc[.]example/",
+      "probe": "short clean-looking malicious domain (hard positive)",
+      "expected": "malicious",
+      "status": "complete",
+      "model_score": 0.9701,
+      "model_level": "high",
+      "host_kind": "ordinary",
+      "app_link_level": "high",
+      "crashed": false
+    },
+    {
+      "url": "",
+      "probe": "empty",
+      "expected": "no-crash",
+      "status": "not_applicable",
+      "model_score": null,
+      "model_level": "none",
+      "host_kind": "ordinary",
+      "app_link_level": "none",
+      "crashed": false
+    },
+    {
+      "url": "not a url at all",
+      "probe": "plain text",
+      "expected": "no-crash",
+      "status": "complete",
+      "model_score": 0.8713,
+      "model_level": "moderate",
+      "host_kind": "ordinary",
+      "app_link_level": "moderate",
+      "crashed": false
+    },
+    {
+      "url": "javascript:alert(1)",
+      "probe": "script scheme",
+      "expected": "no-crash",
+      "status": "complete",
+      "model_score": 0.1331,
+      "model_level": "none",
+      "host_kind": "ordinary",
+      "app_link_level": "none",
+      "crashed": false
+    },
+    {
+      "url": "hxxp://[::1",
+      "probe": "broken IPv6",
+      "expected": "no-crash",
+      "status": "not_applicable",
+      "model_score": null,
+      "model_level": "none",
+      "host_kind": "ordinary",
+      "app_link_level": "none",
+      "crashed": false
+    },
+    {
+      "url": "hxxp://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "probe": "5,000-character host",
+      "expected": "no-crash",
+      "status": "complete",
+      "model_score": 0.9974,
+      "model_level": "high",
+      "host_kind": "ordinary",
+      "app_link_level": "high",
+      "crashed": false
+    },
+    {
+      "url": "hxxp://\u4f8b\u5b50[.]\u6d4b\u8bd5/\u8def\u5f84?\u67e5\u8be2=\u503c",
+      "probe": "non-Latin host and path",
+      "expected": "no-crash",
+      "status": "complete",
+      "model_score": 0.8988,
+      "model_level": "moderate",
+      "host_kind": "ordinary",
+      "app_link_level": "high",
+      "crashed": false
+    },
+    {
+      "url": "hxxp://ex%00ample[.]com/\u0000\u0001",
+      "probe": "control characters",
+      "expected": "no-crash",
+      "status": "complete",
+      "model_score": 0.4729,
+      "model_level": "none",
+      "host_kind": "ordinary",
+      "app_link_level": "none",
+      "crashed": false
+    },
+    {
+      "url": "%%%%%%%%%%%%",
+      "probe": "only percent signs",
+      "expected": "no-crash",
+      "status": "complete",
+      "model_score": 0.9316,
+      "model_level": "high",
+      "host_kind": "ordinary",
+      "app_link_level": "high",
+      "crashed": false
+    }
+  ],
+  "seconds": 241
+}

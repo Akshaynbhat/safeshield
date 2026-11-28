@@ -10,7 +10,7 @@ import ReportTab from './ReportTab';
 import FindingsTab from './FindingsTab';
 import TextLinkTab from './TextLinkTab';
 import VerdictCard, { EvidenceFold } from './VerdictCard';
-import { isWithheld, PendingCase, ReviewBanner } from './ReviewNotice';
+import { AssessmentPanel, FeedbackPanel, VerifiedCorrection } from './ResultPanels';
 import TrustPanel from './TrustPanel';
 
 export interface CaseDetails {
@@ -44,7 +44,7 @@ function SignalStrip({ report }: { report: AnalysisResponse }) {
   );
 }
 
-export default function CaseFile({ caseId, tab, reviewer = false }: { caseId: string; tab: string; reviewer?: boolean }) {
+export default function CaseFile({ caseId, tab, signedIn = false }: { caseId: string; tab: string; signedIn?: boolean }) {
   const [report, setReport] = useState<AnalysisResponse | null>(() => freshResult(caseId) || null);
   const [details, setDetails] = useState<CaseDetails>({});
   const [loading, setLoading] = useState(true);
@@ -65,8 +65,6 @@ export default function CaseFile({ caseId, tab, reviewer = false }: { caseId: st
         const base = known || await api.getCase(caseId);
         if (!live) return;
         setReport(base);
-        // A withheld case has no explanation to show until it is reviewed.
-        if (isWithheld(base)) return;
         try {
           const explanation = await api.getExplanation(caseId);
           if (live) setDetails({ explanation });
@@ -116,8 +114,6 @@ export default function CaseFile({ caseId, tab, reviewer = false }: { caseId: st
   }
   if (!report) return <div className="page"><Loading>Opening the case</Loading></div>;
 
-  if (isWithheld(report)) return <div className="page"><PendingCase report={report} /></div>;
-
   const current = TABS.some(([key]) => key === tab) ? tab : 'findings';
   const onTabKey = (event: KeyboardEvent<HTMLDivElement>) => {
     const index = TABS.findIndex(([key]) => key === current);
@@ -138,8 +134,12 @@ export default function CaseFile({ caseId, tab, reviewer = false }: { caseId: st
   return (
     <div className="case">
       {report.is_replay && <Tape>{report.replay_label || 'Replay data, not a live result'}</Tape>}
-      <ReviewBanner report={report} reviewer={reviewer} />
       <VerdictCard report={report} />
+      <div className="page-inner result-extras">
+        <AssessmentPanel report={report} />
+        <VerifiedCorrection report={report} />
+        <FeedbackPanel report={report} signedIn={signedIn} />
+      </div>
       <EvidenceFold forceOpen={printing || current !== 'findings'}>
       <header className={`verdict verdict-${report.overall_risk}`}>
         <div className="verdict-word">

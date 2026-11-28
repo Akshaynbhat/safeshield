@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-11-28T10:32:57+00:00",
+  "run_at": "2026-11-28T13:37:51+00:00",
   "model": "google/muril-base-cased (trained here on corrected labels and real Indian messages, 2026-11-25, 347ce44b)",
   "threat_feeds": "stand-in for S6 only; off otherwise",
   "met": 8,
@@ -48,8 +48,9 @@
       "scam_score": 0.9469,
       "score_basis": "finetuned",
       "rules": [],
-      "contextual_intent": "account_notice",
+      "contextual_intent": "credential_request",
       "contextual_suspicious": [
+        "credential_request",
         "urgency"
       ],
       "contextual_legitimate": [],

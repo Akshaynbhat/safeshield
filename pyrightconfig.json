@@ -5,6 +5,9 @@
   "typeCheckingMode": "basic",
   "include": [
     "backend/api/app",
-    "backend/text"
+    "backend/text",
+    "src/url_detection/inference.py",
+    "src/url_detection/fusion.py",
+    "src/url_detection/features"
   ]
 }

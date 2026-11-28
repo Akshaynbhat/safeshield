@@ -1,0 +1,69 @@
+train sample 300313 (0.499 malicious), validation 158762 (0.523), hard negatives 337
+char TF-IDF built in 13.6 s, nnz train 34316987
+.venv312\Lib\site-packages\sklearn\linear_model\_stochastic_gradient.py:741: ConvergenceWarning: Maximum number of iteration reached before convergence. Consider increasing max_iter to improve the fit.
+  warnings.warn(
+A char-TFIDF + logistic (alpha 1e-06)    PR-AUC 0.96361  recall@FPR1% 0.6512  hard-neg FPR 0.089
+.venv312\Lib\site-packages\sklearn\linear_model\_stochastic_gradient.py:741: ConvergenceWarning: Maximum number of iteration reached before convergence. Consider increasing max_iter to improve the fit.
+  warnings.warn(
+A char-TFIDF + logistic (alpha 3e-06)    PR-AUC 0.96083  recall@FPR1% 0.6317  hard-neg FPR 0.1039
+.venv312\Lib\site-packages\sklearn\linear_model\_stochastic_gradient.py:741: ConvergenceWarning: Maximum number of iteration reached before convergence. Consider increasing max_iter to improve the fit.
+  warnings.warn(
+A char-TFIDF + logistic (alpha 1e-05)    PR-AUC 0.95348  recall@FPR1% 0.5909  hard-neg FPR 0.095
+B char-TFIDF + linear SVM (C 0.1)        PR-AUC 0.96052  recall@FPR1% 0.6243  hard-neg FPR 0.092
+B char-TFIDF + linear SVM (C 0.5)        PR-AUC 0.96281  recall@FPR1% 0.6405  hard-neg FPR 0.0445
+engineered features in 33.9 s
+C LightGBM on engineered features        PR-AUC 0.93168  recall@FPR1% 0.4954  hard-neg FPR 0.1395
+.venv312\Lib\site-packages\sklearn\linear_model\_stochastic_gradient.py:741: ConvergenceWarning: Maximum number of iteration reached before convergence. Consider increasing max_iter to improve the fit.
+  warnings.warn(
+D char-TFIDF + engineered, logistic (alpha 3e-06) PR-AUC 0.94319  recall@FPR1% 0.5333  hard-neg FPR 0.1632
+.venv312\Lib\site-packages\sklearn\linear_model\_stochastic_gradient.py:741: ConvergenceWarning: Maximum number of iteration reached before convergence. Consider increasing max_iter to improve the fit.
+  warnings.warn(
+D char-TFIDF + engineered, logistic (alpha 1e-05) PR-AUC 0.94337  recall@FPR1% 0.5169  hard-neg FPR 0.1602
+E current app URL model (reference)      PR-AUC 0.88693  recall@FPR1% 0.4312  hard-neg FPR 0.0178
+{
+ "A_alpha_1e-06": {
+  "pr_auc": 0.96361,
+  "recall@1%": 0.6512,
+  "hard_neg_fpr": 0.089
+ },
+ "A_alpha_3e-06": {
+  "pr_auc": 0.96083,
+  "recall@1%": 0.6317,
+  "hard_neg_fpr": 0.1039
+ },
+ "A_alpha_1e-05": {
+  "pr_auc": 0.95348,
+  "recall@1%": 0.5909,
+  "hard_neg_fpr": 0.095
+ },
+ "B_C_0.1": {
+  "pr_auc": 0.96052,
+  "recall@1%": 0.6243,
+  "hard_neg_fpr": 0.092
+ },
+ "B_C_0.5": {
+  "pr_auc": 0.96281,
+  "recall@1%": 0.6405,
+  "hard_neg_fpr": 0.0445
+ },
+ "C_lightgbm": {
+  "pr_auc": 0.93168,
+  "recall@1%": 0.4954,
+  "hard_neg_fpr": 0.1395
+ },
+ "D_alpha_3e-06": {
+  "pr_auc": 0.94319,
+  "recall@1%": 0.5333,
+  "hard_neg_fpr": 0.1632
+ },
+ "D_alpha_1e-05": {
+  "pr_auc": 0.94337,
+  "recall@1%": 0.5169,
+  "hard_neg_fpr": 0.1602
+ },
+ "E_legacy": {
+  "pr_auc": 0.88693,
+  "recall@1%": 0.4312,
+  "hard_neg_fpr": 0.0178
+ }
+}

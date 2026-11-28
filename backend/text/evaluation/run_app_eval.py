@@ -109,11 +109,7 @@ def app_levels(texts: list[str], scores: dict[str, float] | None) -> list[tuple[
     os.environ["CASE_STORE_PATH"] = str(Path(tempfile.mkdtemp()) / "eval.db")
     os.environ["LINK_THREAT_FEEDS"] = "off"
     os.environ["TEXT_SCAM_CLASSIFIER_WARMUP"] = "off"
-    from backend.api.app import review
     from backend.api.app.main import analyze_case
-
-    # Measures the automated checks, which reviewers see before review (review.evaluation_run).
-    review.evaluation_run()
     from backend.api.app.models import AnalyzeRequest
     from backend.text import scam_classifier
     from backend.text.scam_model import PhishingOutcome

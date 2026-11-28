@@ -67,3 +67,11 @@ htmlcov/
 
 # Downloaded datasets, trained weights and annotation sheets: never commit
 local_data/
+
+# URL dataset pipeline (28 November 2026): downloaded datasets, processed data and trained weights stay local.
+safeshield_url_dataset_downloader/
+data/processed/
+data/raw_extracted/
+models/url_detection/**/*.joblib
+models/url_detection/**/*.npz
+models/url_detection/**/*.txt

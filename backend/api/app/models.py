@@ -280,6 +280,29 @@ class LinkSign(BaseModel):
     why: str
 
 
+class UrlClassification(BaseModel):
+    """The dedicated URL classifier (src/url_detection, 28 November 2026): its own verdict, kept apart from the older URL model."""
+
+    # complete, unavailable (model not on this machine, or failed) or not_applicable (no address could be read).
+    status: str
+    # malicious, suspicious, benign or unknown, from the model's own lines, before the app's host rules.
+    prediction: str = "unknown"
+    # Calibrated where about half the URLs are malicious: a ranking, not the chance that this link is malicious.
+    risk_score: float | None = Field(default=None, ge=0, le=1)
+    confidence: str | None = None
+    level: str = "none"
+    evidence: list[str] = Field(default_factory=list)
+    features: dict[str, float] = Field(default_factory=dict)
+    model_version: str | None = None
+    uncertainty: list[str] = Field(default_factory=list)
+    reason: str | None = None
+    # What it adds to the link risk after the app's host rules: 0, Moderate (0.3-0.59) or High (0.6-0.75). Never Critical.
+    link_risk: float = 0.0
+    counted: bool = False
+    # Why it was or wasn't counted, in a sentence.
+    note: str | None = None
+
+
 class LinkAnalysis(BaseModel):
     # warning_signs_found, weak_signs_only or none_found. None of these means safe, or proven.
     assessment: str
@@ -310,6 +333,8 @@ class LinkAnalysis(BaseModel):
     signs: list[LinkSign] = Field(default_factory=list)
     results_file: str
     limitations: list[str] = Field(default_factory=list)
+    # Null when the models are turned off, and for cases saved before 28 November 2026.
+    url_classifier: UrlClassification | None = None
 
 
 class RiskComponent(BaseModel):
@@ -339,6 +364,53 @@ class UnifiedRisk(BaseModel):
     weights: dict[str, float] = Field(default_factory=dict)
 
 
+class Classification(StrEnum):
+    """The brief's three names, plus Inconclusive. Mapped from the final level (decision.classify)."""
+
+    LIKELY_SAFE = "likely_safe"
+    SUSPICIOUS = "suspicious"
+    POTENTIALLY_FRAUDULENT = "potentially_fraudulent"
+    INCONCLUSIVE = "inconclusive"
+
+
+class DecisionStep(BaseModel):
+    """One step of how the final assessment was reached, in order."""
+
+    stage: str
+    outcome: str
+    # True when this step changed the level.
+    changed_level: bool = False
+
+
+class SecondaryAnalysis(BaseModel):
+    """A closer look, run only when the first pass is borderline, contradictory or thin."""
+
+    triggered: bool = False
+    triggers: list[str] = Field(default_factory=list)
+    # What it looked at, such as the model's reading of each sentence, or a language model's second reading.
+    checks: list[str] = Field(default_factory=list)
+    findings: list[str] = Field(default_factory=list)
+    # confirmed, escalated or uncertain.
+    resolution: str | None = None
+
+
+class FinalAssessment(BaseModel):
+    """What the decision engine concluded from every component. The components stay beside it, unchanged."""
+
+    classification: Classification
+    risk_level: RiskLevel
+    # The fused score from measured checks. Null when nothing measured reached a result. A ranking, not a probability.
+    risk_score: float | None = Field(default=None, ge=0, le=1)
+    # The level the fused, measured checks gave before contextual and secondary findings.
+    fusion_level: RiskLevel
+    explanation: str
+    evidence: list[str] = Field(default_factory=list)
+    uncertainty: list[str] = Field(default_factory=list)
+    steps: list[DecisionStep] = Field(default_factory=list)
+    secondary: SecondaryAnalysis = Field(default_factory=SecondaryAnalysis)
+    model_version: str | None = None
+
+
 class ReviewStatus(StrEnum):
     """Where a case stands in the mandatory review (since 28 November 2026)."""
 
@@ -365,13 +437,15 @@ class ReviewState(BaseModel):
     original_risk: RiskLevel | None = None
     # false_positive, false_negative or resolved_inconclusive when a reviewer changed the level.
     correction: str | None = None
+    # The administrator's verified classification, when one was given.
+    final_classification: Classification | None = None
     # Written by the reviewer for the submitter. The internal reason is kept for reviewers only.
     note_to_user: str | None = None
     reviewed_at: datetime | None = None
     # Increases with every decision, so two reviewers can't silently overwrite each other.
     version: int = 0
     # A plain sentence for the submitter about where the case stands.
-    message: str = "Awaiting review. A reviewer checks every result before it is shown as a verdict."
+    message: str = "Not verified by an administrator."
 
 
 class ContextualFinding(BaseModel):
@@ -416,7 +490,7 @@ class ContextualAnalysis(BaseModel):
     limitations: list[str] = Field(default_factory=list)
     usage: ContextualUsage | None = None
     latency_ms: int | None = None
-    # Always False: these findings are shown to reviewers and never scored, as they haven't been measured.
+    # Always False: these findings are never scored, as they haven't been measured. decision.py uses them only to add caution.
     scored: bool = False
 
 
@@ -457,9 +531,12 @@ class AnalysisResponse(BaseModel):
     extracted_urls: list[str] = Field(default_factory=list)
     is_replay: bool = False
     replay_label: str | None = None
-    # Shown to reviewers. Null for the submitter, and for cases saved before 28 November 2026.
     contextual_analysis: ContextualAnalysis | None = None
-    # Attached when the case is read, never stored with it. Null only inside the store.
+    # The decision engine's conclusion (decision.py). Null for cases saved before 28 November 2026.
+    final_assessment: FinalAssessment | None = None
+    # Null for cases saved before 28 November 2026.
+    classification: Classification | None = None
+    # An administrator's verified decision, attached when read and never stored with the prediction. Null when none.
     review: ReviewState | None = None
 
 
@@ -529,6 +606,7 @@ class CaseSummary(BaseModel):
     is_replay: bool = False
     replay_label: str | None = None
     review_status: ReviewStatus | None = None
+    classification: Classification | None = None
 
 
 class CaseHistoryResponse(BaseModel):

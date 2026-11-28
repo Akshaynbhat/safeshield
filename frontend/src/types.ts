@@ -36,6 +36,8 @@ export interface AnalysisResponse {
   is_replay: boolean;
   replay_label: string | null;
   contextual_analysis?: ContextualAnalysis | null;
+  final_assessment?: FinalAssessment | null;
+  classification?: Classification | null;
   review?: ReviewState | null;
 }
 
@@ -47,6 +49,7 @@ export interface CaseSummary {
   is_replay: boolean;
   replay_label: string | null;
   review_status?: ReviewStatus | null;
+  classification?: Classification | null;
 }
 
 export interface CaseHistory {
@@ -120,6 +123,11 @@ export interface LinkAnalysis {
   threat_lists: LinkPart;
   signs: { sign: string; strength: string; why: string }[];
   limitations: string[];
+  url_classifier?: UrlClassification | null;
+}
+export interface UrlClassification {
+  status: string; prediction: string; risk_score: number | null; confidence: string | null; level: string; evidence: string[];
+  features: Record<string, number>; model_version: string | null; uncertainty: string[]; reason: string | null; link_risk: number; counted: boolean; note: string | null;
 }
 export interface RiskComponent {
   name: string;
@@ -181,6 +189,7 @@ export interface ReviewState {
   published: boolean;
   final_risk: RiskLevel | null;
   original_risk: RiskLevel | null;
+  final_classification?: Classification | null;
   correction: string | null;
   note_to_user: string | null;
   reviewed_at: string | null;
@@ -223,9 +232,12 @@ export interface ReviewEvent {
 }
 export interface ReviewCase {
   case: AnalysisResponse;
+  user: string;
   submission: { text: string | null; url: string | null; redacted_text: string | null; input_hash: string | null; raw_purged_at: string | null };
   pipeline: Record<string, unknown> | null;
   history: ReviewEvent[];
+  user_feedback: AdminFeedback[];
+  audit: AuditEntry[];
   duplicates: string[];
   submitted_by_you: boolean;
 }
@@ -233,3 +245,76 @@ export interface FeedbackRecord {
   id: string; case_id: string; final_label: string; final_risk: string; original_risk: string; correction: string | null;
   category: string | null; data_state: string; quality_flags: string[]; reviewer_id: string; created_at: string; sample_text: string | null;
 }
+
+// Immediate results, feedback and dashboards (28 November 2026).
+export type Classification = 'likely_safe' | 'suspicious' | 'potentially_fraudulent' | 'inconclusive';
+export type FeedbackStatus = 'PENDING_REVIEW' | 'UNDER_REVIEW' | 'APPROVED' | 'REJECTED' | 'UNCERTAIN' | 'TRAINING_APPROVED' | 'EVALUATION_LOCKED';
+export interface DecisionStep { stage: string; outcome: string; changed_level: boolean }
+export interface FinalAssessment {
+  classification: Classification;
+  risk_level: RiskLevel;
+  risk_score: number | null;
+  fusion_level: RiskLevel;
+  explanation: string;
+  evidence: string[];
+  uncertainty: string[];
+  steps: DecisionStep[];
+  secondary: { triggered: boolean; triggers: string[]; checks: string[]; findings: string[]; resolution: string | null };
+  model_version: string | null;
+}
+export interface FeedbackMessage { author_role: string; body: string; created_at: string }
+export interface MyFeedback {
+  id: string; case_id: string; verdict: 'correct' | 'incorrect'; suggested_classification: Classification | null;
+  explanation: string | null; evidence: string | null; created_at: string; status: FeedbackStatus; status_label: string;
+  info_requested: boolean; verified_classification: Classification | null; messages: FeedbackMessage[]; note: string;
+}
+export interface ResultRow {
+  case_id: string; created_at: string; submission_type: string; classification: Classification; risk_level: RiskLevel;
+  risk_score: number | null; fusion_level: RiskLevel; category: string | null; language: string | null; model_version: string | null;
+  preview: string | null; is_replay: boolean; feedback_status: string; feedback_verdict: string | null;
+  verification_status: string | null; verified_classification: Classification | null; training_state: string | null; user?: string;
+}
+export interface ResultsPage { items: ResultRow[]; total: number; page: number; page_size: number; pages: number }
+export interface Analytics {
+  total: number;
+  classification: Record<string, number>;
+  risk_level: Record<string, number>;
+  submission_type: Record<string, number>;
+  feedback_status: Record<string, number>;
+  submissions_per_day: { date: string; count: number }[];
+  feedback_submitted: number;
+  feedback_awaiting_review: number;
+  days: number;
+  category?: Record<string, number>;
+  language?: Record<string, number>;
+  model_version?: Record<string, number>;
+  risk_score_histogram?: { from: number; to: number; count: number }[];
+}
+export interface PerformanceEntry {
+  source: string; dataset_version: string | null; evaluated_at: string | null; model: string | null; n: number | null; line: string;
+  precision: number | null; recall: number | null; f1: number | null; false_positive_rate: number | null; false_negative_rate: number | null;
+  pr_auc: number | null; brier: number | null; ece: number | null; note: string;
+}
+export interface AdminAnalytics extends Analytics {
+  feedback: Record<FeedbackStatus, number>;
+  feedback_by_verdict: Record<string, number>;
+  feedback_decisions_per_day: { date: string; status: string; count: number }[];
+  admin_activity: { date: string; actor: string; actions: number }[];
+  training_samples_per_day: { date: string; count: number }[];
+  training_approved_samples: number;
+  evaluation_locked_samples: number;
+  dataset_versions: { version: string; created_at: string; training_rows: number; evaluation_rows: number }[];
+  verified_corrections: { verified_cases: number; ai_result_kept: number; ai_result_corrected: number; false_positives_found: number; false_negatives_found: number; note: string };
+  deployed_model: { registry_active: string; label: string };
+  model_performance: PerformanceEntry[];
+  audit_chain: { intact: boolean; broken_at: number | null; entries: number };
+}
+export interface AdminFeedback {
+  id: string; case_id: string; user: string; verdict: 'correct' | 'incorrect'; suggested_classification: Classification | null;
+  explanation: string | null; evidence: string | null; status: FeedbackStatus; info_requested: boolean; flags: string[];
+  original_classification: Classification; original_risk_level: RiskLevel; original_risk_score: number | null; original_model_version: string | null;
+  created_at: string; decided_by: string | null; decided_at: string | null; decision_explanation: string | null;
+  verified_classification: Classification | null; verified_sample_id: string | null; training_decided_by: string | null;
+  messages: FeedbackMessage[]; preview?: string | null;
+}
+export interface AuditEntry { seq: number; at: string; actor: string; actor_role: string; action: string; target_type: string; target_id: string; details: Record<string, unknown> }

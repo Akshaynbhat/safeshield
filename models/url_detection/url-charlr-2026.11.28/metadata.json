@@ -1,0 +1,89 @@
+{
+  "version": "url-charlr-2026.11.28",
+  "created_at": "2026-11-28T15:07:21+00:00",
+  "status": "candidate",
+  "model": "character 3-5-gram TF-IDF (hashed, 2^20) + logistic regression (SGD, log loss, averaged)",
+  "input": "normalised address: backend.text.url_model.normalize, host + path + query, lower case, no scheme, no www., no closing slash",
+  "vectorizer": {
+    "analyzer": "char",
+    "ngram_range": [
+      3,
+      5
+    ],
+    "n_features": 1048576,
+    "alternate_sign": false,
+    "lowercase": false,
+    "sublinear_tf": true,
+    "norm": "l2",
+    "hash": "MurmurHash3 x86 32, seed 0 (src/url_detection/features/char_hashing.py)"
+  },
+  "hyperparameters": {
+    "alpha": 3e-07,
+    "epochs_max": 20,
+    "tol": 1e-05,
+    "average": true,
+    "seed": 20261128,
+    "candidates": [
+      3e-07,
+      1e-06
+    ]
+  },
+  "thresholds": {
+    "high": 0.902924,
+    "moderate": 0.8407,
+    "popular_high": 0.920732,
+    "popular_moderate": 0.8511,
+    "chosen_on": "validation",
+    "rule": "high: at most 1% of validation benign URLs reach it; moderate: at most 2%. Chosen on validation with the app's fusion rule (fusion_selection.json): the existing model decides alone on popular and vetted domains and on shared platforms."
+  },
+  "calibration": {
+    "platt": {
+      "a": 0.9875646233558655,
+      "b": 0.13206146657466888
+    }
+  },
+  "dataset": {
+    "split_manifest": {
+      "seed": 20261128,
+      "test_share": 15,
+      "validation_share": 15,
+      "files": {
+        "train": {
+          "sha256": "410657f4b86e8d1c1a66dbe16839fb4cb1835f0b3f51343ad239c9c1e14eca42"
+        },
+        "validation": {
+          "sha256": "1102756753e1de4f94b53d918cfa9189c665d353025ae924de6a3a7d641dd426"
+        },
+        "test": {
+          "sha256": "69e24aa34c4d2e680e94a25d59e8654526c88240c7e2575c7b2257f17e5f64f8"
+        }
+      },
+      "created_at": "2026-11-28T15:03:29+00:00"
+    },
+    "train_rows": 791539,
+    "train_malicious": 395267,
+    "validation_rows": 158762,
+    "label_policy": "reports/url_pipeline/label_mapping.md"
+  },
+  "weights_sha256": "cc8923adfb8850fc374bce2bd30e194d1b9d91a5d20dffae551433a8343c71cd",
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1",
+    "pyarrow": "26.0.1",
+    "lightgbm": "4.7.0",
+    "machine": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel"
+  },
+  "training_seconds": {
+    "vectorising": 20.4,
+    "fitting_selected": 20.2,
+    "total": 63.7
+  },
+  "hardware_note": "Trained on the CPU: a linear model on sparse features gains nothing from the RTX 4050.",
+  "app_fusion": {
+    "popular_policy": "legacy_decides_popular_and_platforms",
+    "chosen_on": "validation",
+    "selection": "reports/url_pipeline/fusion_selection.json"
+  }
+}

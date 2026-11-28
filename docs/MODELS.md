@@ -1,6 +1,7 @@
 # Models
 
-> Carried over from TrustFeed unchanged.
+> The message model and the first link model were carried over from TrustFeed unchanged. The dedicated URL classifier
+> at the end was added here.
 
 | | Message model | Link model |
 |---|---|---|
@@ -28,3 +29,22 @@
 | No new model, no weight editing | No gap that a model is shown to close |
 
 **To move the message model:** `python -m backend.text pack-scam-classifier m.zip`, copy it, `install-scam-classifier m.zip`, `check-scam-classifier`. Publishing the weights needs a decision: some training text has no stated licence or is AGPL.
+
+## Dedicated URL classifier (added 28 Nov 2026)
+
+`url-charlr-2026.11.28` is the second link model and sits alongside the older one, which it doesn't replace. It is
+character 3–5-gram TF-IDF (hashed to 2^20) with logistic regression, trained on 791,539 deduplicated URLs from seven
+public datasets. They were split by registered domain, and the 28 Nov feeds were held out for testing only. At run time
+it is pure Python and NumPy (`src/url_detection/inference.py`), with the weights checked by SHA-256 when they load.
+
+| | |
+|---|---|
+| Weights | `models/url_detection/url-charlr-2026.11.28/model.npz` (5.35 MB). Not in the repository: rebuild it with the commands in `reports/url_pipeline/training_report.md` |
+| How the app uses it | `src/url_detection/fusion.py`: the larger of the older and new risks. The older model decides on popular and vetted domains and shared platforms. Short links can't be judged. An address alone is at most 0.75 |
+| Test split, app link risk at High | Recall 38.5% → 56.4%, false positives 0.42% → 0.89% (`reports/url_pipeline/independent_evaluation.md`) |
+| Test split, Moderate or above | Recall 49.0% → 66.8%, false positives 1.21% → 2.14% |
+| Known faults | Short, bare, unfamiliar domains (most false alarms). Hosting services that give out random subdomains. On its own it flags real sign-in pages of popular sites, which is why the older model decides there (`reports/url_pipeline/error_analysis.md`) |
+| Turning it off | `URL_CLASSIFIER=off` |
+
+These are measured on public datasets with about 59% malicious URLs. They are signals, not proof of how it does on the
+links a person receives.

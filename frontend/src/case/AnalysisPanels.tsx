@@ -67,6 +67,18 @@ export function LinkPanel({ report }: { report: AnalysisResponse }) {
                   : 'The URL model did not run on this server.'}
               </td>
             </tr>
+            {link.url_classifier && (
+              <tr>
+                <th scope="row">Dedicated URL model</th>
+                <td>{link.url_classifier.status === 'complete' ? 'Checked' : 'Not checked'}</td>
+                <td>
+                  {link.url_classifier.status === 'complete'
+                    ? `${link.url_classifier.prediction}: ${((link.url_classifier.risk_score ?? 0) * 100).toFixed(1)} out of 100 (${link.url_classifier.model_version}). ${link.url_classifier.note || ''}`
+                    : link.url_classifier.reason || 'Not run.'}
+                  {link.url_classifier.evidence.length > 0 && <ul className="fineprint">{link.url_classifier.evidence.slice(0, 4).map(item => <li key={item}>{item}</li>)}</ul>}
+                </td>
+              </tr>
+            )}
           </tbody>
         </table>
       </div>

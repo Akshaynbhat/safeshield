@@ -6,7 +6,8 @@ export type Route =
   | { page: 'account' }
   | { page: 'cases' }
   | { page: 'limits' }
-  | { page: 'review'; caseId: string }
+  | { page: 'results' }
+  | { page: 'admin'; section: string; caseId: string }
   | { page: 'case'; caseId: string; tab: string };
 
 export function parseRoute(hash: string): Route {
@@ -14,7 +15,11 @@ export function parseRoute(hash: string): Route {
   if (parts[0] === 'case' && parts[1]) {
     return { page: 'case', caseId: decodeURIComponent(parts[1]), tab: parts[2] || 'findings' };
   }
-  if (parts[0] === 'review') return { page: 'review', caseId: parts[1] ? decodeURIComponent(parts[1]) : '' };
+  if (parts[0] === 'results') return { page: 'results' };
+  if (parts[0] === 'admin') {
+    if (parts[1] === 'case' && parts[2]) return { page: 'admin', section: 'case', caseId: decodeURIComponent(parts[2]) };
+    return { page: 'admin', section: parts[1] || '', caseId: '' };
+  }
   if (parts[0] === 'account' || parts[0] === 'overview' || parts[0] === 'cases' || parts[0] === 'limits') {
     return { page: parts[0] };
   }

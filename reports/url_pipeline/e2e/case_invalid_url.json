@@ -1,0 +1,26 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/cases/analyze",
+    "body": {
+      "url": "not a url at all"
+    }
+  },
+  "response_status": 422,
+  "response": {
+    "detail": [
+      {
+        "type": "url_parsing",
+        "loc": [
+          "body",
+          "url"
+        ],
+        "msg": "Input should be a valid URL, relative URL without a base",
+        "input": "not a url at all",
+        "ctx": {
+          "error": "relative URL without a base"
+        }
+      }
+    ]
+  }
+}

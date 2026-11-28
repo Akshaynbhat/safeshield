@@ -36,13 +36,12 @@ def run() -> dict:
     os.environ["TEXT_SCAM_CLASSIFIER_WARMUP"] = "off"
     from fastapi.testclient import TestClient
 
-    from backend.api.app import main, review
+    from backend.api.app import main
     from backend.text import scam_classifier
     from backend.text.links import ThreatFeeds
     from backend.text.safe_http import HttpResponse
 
     # Read as a reviewer would, since nothing here is reviewed.
-    review.evaluation_run()
     cases = json.loads((HERE / "cases.json").read_text(encoding="utf-8"))["cases"]
     client = TestClient(main.app)
     real_investigate, real_feeds = main.investigate_link, main.DEFAULT_FEEDS

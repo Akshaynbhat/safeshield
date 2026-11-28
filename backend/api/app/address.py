@@ -8,9 +8,10 @@ Three things are kept apart:
 
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass
 
-from backend.api.app.models import LinkAnalysis
+from backend.api.app.models import LinkAnalysis, UrlClassification
 from backend.text.host_kind import (
     POPULAR,
     SHORTENER,
@@ -91,6 +92,35 @@ def score_address(link: LinkAnalysis, url: str | None) -> None:
     link.url_model_score = chosen.score
     link.url_model_counts = chosen.risk > 0
     link.url_model_risk = chosen.risk
+    addresses = [address for address in dict.fromkeys((url, link.redirects.final_url)) if address]
+    link.url_classifier = classify_address(addresses[read.index(chosen)] if chosen in read else addresses[-1], chosen)
+
+
+def classify_address(url: str, address: Address) -> UrlClassification:
+    """The dedicated URL classifier's verdict, and what it adds under the app's host rules (src/url_detection/fusion.py).
+
+    Rule chosen on validation: on popular and vetted domains the older model decides alone, as genuine login and payment
+    pages live there; short links and IDs on shared platforms can't be judged; shared platforms reach Moderate at most.
+    """
+    if os.getenv("URL_CLASSIFIER", "on").casefold() == "off":
+        return UrlClassification(status="unavailable", reason="The dedicated URL model is turned off on this server.")
+    from src.url_detection.fusion import fuse
+    from src.url_detection.inference import classify, to_dict
+
+    popular = address.kind.kind in (POPULAR, VETTED)
+    verdict = classify(url, popular=popular)
+    contribution = fuse(0.0, verdict, unjudgeable=address.unjudgeable, shared_platform=address.kind.kind == USER_CONTENT, popular=popular).risk
+    if verdict.status != "complete":
+        note = verdict.reason or "The dedicated URL model didn't run."
+    elif address.unjudgeable:
+        note = "Not counted: the address is a short link or an ID on a shared platform, which says nothing either way."
+    elif popular and verdict.level != "none":
+        note = "Not counted: on popular and vetted domains the older URL model decides, as genuine login and payment pages live there."
+    elif contribution:
+        note = "Counted in the link risk" + (", at Moderate at most because anyone can publish on this platform." if address.kind.kind == USER_CONTENT else ".")
+    else:
+        note = "Below its lines, so it adds nothing."
+    return UrlClassification(**to_dict(verdict), link_risk=round(contribution, 4), counted=contribution > 0, note=note)
 
 
 def address_risk(url: str) -> float:

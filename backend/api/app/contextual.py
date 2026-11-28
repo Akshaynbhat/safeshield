@@ -1,13 +1,14 @@
-"""A second, structured reading of each message, for reviewers (since 28 November 2026).
+"""A second, structured reading of each message (since 28 November 2026). It feeds the decision engine (decision.py).
 
 It asks what the message wants from its reader, what in it is suspicious and what is ordinary, where the automated
-checks disagree, and what nothing here could verify (who sent it, who owns a domain). It is not a chatbot and it never
-sets or changes the risk level: its findings haven't been measured on labelled data, so they are shown to reviewers
-and kept out of the score. Above all it can't make a listed or flagged link look safe.
+checks disagree, and what nothing here could verify (who sent it, who owns a domain). It is not a chatbot. Its findings
+haven't been measured on labelled data, so they are kept out of the score; the decision engine uses them only to add
+caution (a Low result can become Inconclusive), never to lower a level. It can't make a listed or flagged link look safe.
 
 Providers, chosen by CONTEXTUAL_AI_PROVIDER:
   local (default)  rules on this machine. Not a language model, and labelled as such. Always runs.
-  anthropic        a Claude model, through the official SDK. Runs only when the server is configured for it, outside
+  anthropic        a Claude model, through the official SDK, asked only by the secondary analysis on cases that need it
+                   (decision.py). Runs only when the server is configured for it, outside
                    requests aren't turned off, and the submitter allowed outside requests for this check. It is sent the
                    message with links, phone numbers, email addresses and long numbers masked, and a summary of what
                    the checks found. Its answer must match a fixed schema, or it is discarded. Paid per use.
@@ -423,12 +424,14 @@ def provider() -> str:
     return os.getenv("CONTEXTUAL_AI_PROVIDER", "local").strip().casefold() or "local"
 
 
-def analyse(text: str | None, signals: Signals, *, outside_allowed: bool) -> ContextualAnalysis | None:
-    """Run the configured reading. Never raises: a failure is reported in the result."""
+def analyse(text: str | None, signals: Signals) -> ContextualAnalysis | None:
+    """The first-pass reading, on this machine. Never raises: a failure is reported in the result.
+
+    The language model, when configured, is asked only by the secondary analysis (decision.py), on cases that need it.
+    """
     if not text or not text.strip():
         return None
-    chosen = provider()
-    if chosen == "none":
+    if provider() == "none":
         return ContextualAnalysis(status=ModuleStatus.UNAVAILABLE, provider="none", reason="Contextual reading is turned off on this server.")
     started = time.monotonic()
     try:
@@ -437,7 +440,12 @@ def analyse(text: str | None, signals: Signals, *, outside_allowed: bool) -> Con
         logger.warning("Local contextual reading failed: %s", type(exc).__name__)
         return ContextualAnalysis(status=ModuleStatus.UNAVAILABLE, provider="local_rules", reason="The contextual reading failed.")
     local.latency_ms = int((time.monotonic() - started) * 1000)
-    if chosen != "anthropic":
+    return local
+
+
+def second_reading(text: str, signals: Signals, local: ContextualAnalysis, *, outside_allowed: bool) -> ContextualAnalysis:
+    """A language model's reading, for the secondary analysis. Returns ``local`` itself when none may run."""
+    if provider() != "anthropic" or local.status is not ModuleStatus.COMPLETE:
         return local
     if os.getenv("OFFLINE_MODE"):
         return local.model_copy(update={"limitations": [*local.limitations, "Offline mode, so the language model wasn't asked."]})

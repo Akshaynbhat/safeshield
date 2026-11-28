@@ -1,0 +1,719 @@
+{
+  "generated_with": "src/url_detection/data_processing/audit.py",
+  "files": [
+    {
+      "path": "safeshield_url_dataset_downloader/All.csv",
+      "bytes": 11661240,
+      "sha256": "39bd96b0c4738daf7be9db7fb9561512afa5599ab34484aa5b7e70c1c55034c5",
+      "format": "csv",
+      "role": "data",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/All_BestFirst.csv",
+      "bytes": 1227885,
+      "sha256": "d2ca43bf280107f8f632a250ccdab289e33be32554c256e4a9f77eed13916eec",
+      "format": "csv",
+      "role": "data",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/All_BestFirst_test (1).csv",
+      "bytes": 1004230,
+      "sha256": "0e17d02266717d008a798e19b345ff788a2b89c1907fba374b32693e4ba6cabe",
+      "format": "csv",
+      "role": "data",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/All_BestFirst_test (2).csv",
+      "bytes": 1004230,
+      "sha256": "0e17d02266717d008a798e19b345ff788a2b89c1907fba374b32693e4ba6cabe",
+      "format": "csv",
+      "role": "data",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/All_BestFirst_test.csv",
+      "bytes": 1004230,
+      "sha256": "0e17d02266717d008a798e19b345ff788a2b89c1907fba374b32693e4ba6cabe",
+      "format": "csv",
+      "role": "data",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/All_Infogain.csv",
+      "bytes": 2625775,
+      "sha256": "79327679c2998655e3f28dab82254a0e3c0dcf7bee5e0d810c0d935492260100",
+      "format": "csv",
+      "role": "data",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/All_Infogain_test.csv",
+      "bytes": 2726558,
+      "sha256": "ebad857bfff4a5c8f8efc730bd1ac7d340a44c7198944a27e6b2294e53495b5d",
+      "format": "csv",
+      "role": "data",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/archive (1).zip",
+      "bytes": 17748901,
+      "sha256": "8d085ce1fb4e462111e233a6a302970f699264ae129e3f6e5ac0496f5b69ca79",
+      "format": "zip",
+      "role": "archive",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/archive (3).zip",
+      "bytes": 13084460,
+      "sha256": "3b888fbf950e34cc04716c9f57da139c586bdc4e1f95c2940f6ad471456390ce",
+      "format": "zip",
+      "role": "archive",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/datasets/manifests/url_acquisition_report.md",
+      "bytes": 6705,
+      "sha256": "978e426c561985520d1f61e2e726fcb993278aa11bffae6704df07aa420203af",
+      "format": "md",
+      "role": "downloader_manifest",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/datasets/manifests/url_dataset_registry.csv",
+      "bytes": 3532,
+      "sha256": "0d0ee430f85293381fcb80a8e952d8555bbff0c7aa45cede2e3bf061b94f5cee",
+      "format": "csv",
+      "role": "downloader_manifest",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/datasets/manifests/url_dataset_registry.json",
+      "bytes": 13560,
+      "sha256": "09372a3c4bf7decfe7b4e964256ee5938d669a8ecc5d624a71c0dc16a64e273d",
+      "format": "json",
+      "role": "downloader_manifest",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/datasets/manifests/url_failed_downloads.md",
+      "bytes": 754,
+      "sha256": "f140af61ec2d2ffd88962566362af48b236c09dbfc0de6e793a0dc8151abb9e1",
+      "format": "md",
+      "role": "downloader_manifest",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/datasets/raw/urls/benign/tranco/extracted/top-1m.csv",
+      "bytes": 22693943,
+      "sha256": "98a74ada9d0564cc4d8503f28f8938a8b7efe38f08689abff33cbe505a06f131",
+      "format": "csv",
+      "role": "data",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/datasets/raw/urls/benign/tranco/top-1m.csv.zip",
+      "bytes": 9701236,
+      "sha256": "67510327a9d82cd67787906bbc358a8540198d19384d3a3920fb3c18994a22d6",
+      "format": "zip",
+      "role": "archive",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/datasets/raw/urls/malicious/malicious_600k/.cache/huggingface/.gitignore",
+      "bytes": 1,
+      "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1",
+      "format": "none",
+      "role": "huggingface_cache_metadata",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/datasets/raw/urls/malicious/malicious_600k/.cache/huggingface/CACHEDIR.TAG",
+      "bytes": 195,
+      "sha256": "e8893e2dcb3f4545ef67a0a5b7b769113d38eef1aa61c7c7ba14659b02af955f",
+      "format": "TAG",
+      "role": "huggingface_cache_metadata",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/datasets/raw/urls/malicious/malicious_600k/.cache/huggingface/download/README.md.metadata",
+      "bytes": 103,
+      "sha256": "0dc2ff5feeb6cff87e4d6bd761ef623c5b28328a26e7c57a425709f4d0f6bcc5",
+      "format": "metadata",
+      "role": "huggingface_cache_metadata",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/datasets/raw/urls/malicious/malicious_600k/.cache/huggingface/download/test.csv.metadata",
+      "bytes": 104,
+      "sha256": "22637216524467942e49b0a1ef963d0aa81183321f5a01c75f4a0a6f57544f1a",
+      "format": "metadata",
+      "role": "huggingface_cache_metadata",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/datasets/raw/urls/malicious/malicious_600k/.cache/huggingface/download/train.csv.metadata",
+      "bytes": 128,
+      "sha256": "416b165bc5036b2751458c5f783d4f4f7e39281c3382fca8f4f94df869085542",
+      "format": "metadata",
+      "role": "huggingface_cache_metadata",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/datasets/raw/urls/malicious/malicious_600k/.cache/huggingface/download/val.csv.metadata",
+      "bytes": 104,
+      "sha256": "28b7bf5b521051de13b1b13810358baa55e753c8918744357db0bc26dab9b684",
+      "format": "metadata",
+      "role": "huggingface_cache_metadata",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/datasets/raw/urls/malicious/malicious_600k/.cache/huggingface/trees/555f452d1f2068b4be9ef2e3e6b11f78c25aba3d.json",
+      "bytes": 750,
+      "sha256": "4a19495d1349a567d887f9fefc1ec5bdad06014d35ff9cbaa5f8c09de94617e8",
+      "format": "json",
+      "role": "huggingface_cache_metadata",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/datasets/raw/urls/malicious/malicious_600k/README.md",
+      "bytes": 257,
+      "sha256": "535dd823947a84a95c130a4bb4eab573156cd80a05471534e5d5127626cc7921",
+      "format": "md",
+      "role": "readme",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/datasets/raw/urls/malicious/malicious_600k/test.csv",
+      "bytes": 4000375,
+      "sha256": "865d560761e20423f311755389a338c839d288e851a3ec0bdfea157783d63202",
+      "format": "csv",
+      "role": "data",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/datasets/raw/urls/malicious/malicious_600k/train.csv",
+      "bytes": 32145807,
+      "sha256": "7bb383f3e1ae33ec971fb521f16bbf830dfd64430bf781067a5a90a3035a5b69",
+      "format": "csv",
+      "role": "data",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/datasets/raw/urls/malicious/malicious_600k/val.csv",
+      "bytes": 4011892,
+      "sha256": "8f23ae7d188da07f3026dc48a49a6efd3d970057b732d84b71e5af4030b62c45",
+      "format": "csv",
+      "role": "data",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/datasets/raw/urls/malicious/phishing_link_pattern/.cache/huggingface/.gitignore",
+      "bytes": 1,
+      "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1",
+      "format": "none",
+      "role": "huggingface_cache_metadata",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/datasets/raw/urls/malicious/phishing_link_pattern/.cache/huggingface/CACHEDIR.TAG",
+      "bytes": 195,
+      "sha256": "e8893e2dcb3f4545ef67a0a5b7b769113d38eef1aa61c7c7ba14659b02af955f",
+      "format": "TAG",
+      "role": "huggingface_cache_metadata",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/datasets/raw/urls/malicious/phishing_link_pattern/.cache/huggingface/download/advanced phishing link pattern dataset.jsonl.metadata",
+      "bytes": 103,
+      "sha256": "d06696225ccd45fb05b35124313bb3034cdce3e1d4f35cafa79401638a532f4d",
+      "format": "metadata",
+      "role": "huggingface_cache_metadata",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/datasets/raw/urls/malicious/phishing_link_pattern/.cache/huggingface/download/README.md.metadata",
+      "bytes": 104,
+      "sha256": "e30ef6c320ab434956bb10fefd80dc530821cc8143fdfa72ecc7900e665211cf",
+      "format": "metadata",
+      "role": "huggingface_cache_metadata",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/datasets/raw/urls/malicious/phishing_link_pattern/.cache/huggingface/trees/a466268b73099ce378fe7f49390b18c36292eb4d.json",
+      "bytes": 385,
+      "sha256": "48e16e93203a20c48198ffe9ece5e5c242caa7a8f059c5d3935dd1b0c77ee85d",
+      "format": "json",
+      "role": "huggingface_cache_metadata",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/datasets/raw/urls/malicious/phishing_link_pattern/advanced phishing link pattern dataset.jsonl",
+      "bytes": 357649,
+      "sha256": "c2d9321a8a0d58a5f3f0368ee976040ee6566b7afc15fe084d23f82fb7bace4f",
+      "format": "jsonl",
+      "role": "data",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/datasets/raw/urls/malicious/phishing_link_pattern/README.md",
+      "bytes": 4511,
+      "sha256": "3a279e46b1bcc422cc5eb39ea238a72df329ada1b90b771fe14b2a15f0c2ddf8",
+      "format": "md",
+      "role": "readme",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/datasets/raw/urls/malicious/phishtank/online-valid.csv",
+      "bytes": 8175679,
+      "sha256": "78d4d8a5ba15593293d067646e1f98447f678cb93a1724585a2d90f38611735d",
+      "format": "csv",
+      "role": "data",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/datasets/raw/urls/mixed/ealvaradob_phishing/.cache/huggingface/.gitignore",
+      "bytes": 1,
+      "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1",
+      "format": "none",
+      "role": "huggingface_cache_metadata",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/datasets/raw/urls/mixed/ealvaradob_phishing/.cache/huggingface/CACHEDIR.TAG",
+      "bytes": 195,
+      "sha256": "e8893e2dcb3f4545ef67a0a5b7b769113d38eef1aa61c7c7ba14659b02af955f",
+      "format": "TAG",
+      "role": "huggingface_cache_metadata",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/datasets/raw/urls/mixed/ealvaradob_phishing/.cache/huggingface/download/combined_full.json.metadata",
+      "bytes": 127,
+      "sha256": "1c7d421be853ac2c008a3ac5b6399a478f789c3fee0e7eeb471787d8e3a53cc8",
+      "format": "metadata",
+      "role": "huggingface_cache_metadata",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/datasets/raw/urls/mixed/ealvaradob_phishing/.cache/huggingface/download/combined_reduced.json.metadata",
+      "bytes": 127,
+      "sha256": "3086a45f16fc32b3bd9de4fb83a17937a795077a30fc3de9ebdd298464afe720",
+      "format": "metadata",
+      "role": "huggingface_cache_metadata",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/datasets/raw/urls/mixed/ealvaradob_phishing/.cache/huggingface/download/README.md.metadata",
+      "bytes": 104,
+      "sha256": "101bef2fc8147905096c6be3fd78321be441bfa33361cfa82be61884e3a81ab3",
+      "format": "metadata",
+      "role": "huggingface_cache_metadata",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/datasets/raw/urls/mixed/ealvaradob_phishing/.cache/huggingface/download/texts.json.metadata",
+      "bytes": 128,
+      "sha256": "1a8a5e9f4b1d7609cf8fc9df9b4548412ce9b0dbdd11fdd3b3d316e0990f954c",
+      "format": "metadata",
+      "role": "huggingface_cache_metadata",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/datasets/raw/urls/mixed/ealvaradob_phishing/.cache/huggingface/download/urls.json.metadata",
+      "bytes": 128,
+      "sha256": "c0572e13e18553d29daba32456d7c9634e7827d1679af52659c2685cfb1c917f",
+      "format": "metadata",
+      "role": "huggingface_cache_metadata",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/datasets/raw/urls/mixed/ealvaradob_phishing/.cache/huggingface/download/webs.json.metadata",
+      "bytes": 128,
+      "sha256": "d1784851015b20d84a53234d26860202cda6629ca2f2e77400843be6b9511a3f",
+      "format": "metadata",
+      "role": "huggingface_cache_metadata",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/datasets/raw/urls/mixed/ealvaradob_phishing/.cache/huggingface/trees/55caf9af01ae498d68ff44886ff69a4b165eb54b.json",
+      "bytes": 1990,
+      "sha256": "6c8064d51689ca77b11d296e6762e644e4a3cb17a131db148a299053d4c302a7",
+      "format": "json",
+      "role": "huggingface_cache_metadata",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/datasets/raw/urls/mixed/ealvaradob_phishing/combined_full.json",
+      "bytes": 590657583,
+      "sha256": "25d1abdeaee577c96d5a11292209485ad30095ff04903de49236b4364ea84b5d",
+      "format": "json",
+      "role": "data",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/datasets/raw/urls/mixed/ealvaradob_phishing/combined_reduced.json",
+      "bytes": 521149713,
+      "sha256": "222fd5f841a0565841f8ede2e21b9b48cfea933a6b5c3a7da3e3a2cbc156d3d5",
+      "format": "json",
+      "role": "data",
+      "looks_like_html": true,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/datasets/raw/urls/mixed/ealvaradob_phishing/README.md",
+      "bytes": 6752,
+      "sha256": "7ee2edd6449a8aa12b43edbc1c3f902d6f5437bf058eb7e4facb92bacf3dacc2",
+      "format": "md",
+      "role": "readme",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/datasets/raw/urls/mixed/ealvaradob_phishing/texts.json",
+      "bytes": 52079789,
+      "sha256": "2479fdb94abb59332cc747f7b823a1651921b9828240c5dad0ffdba66ab02581",
+      "format": "json",
+      "role": "data",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/datasets/raw/urls/mixed/ealvaradob_phishing/urls.json",
+      "bytes": 73157496,
+      "sha256": "32cfba42892c915b041a3f0ca6ffd0f484b2590c4c2ca91b13d3ea1330b2c9bd",
+      "format": "json",
+      "role": "data",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/datasets/raw/urls/mixed/ealvaradob_phishing/webs.json",
+      "bytes": 465420302,
+      "sha256": "fae81236be413f7e97df0c5347714037e07418c65fbbde5cad1a0a65a344e258",
+      "format": "json",
+      "role": "data",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/datasets/raw/urls/mixed/phiusiil/features.csv",
+      "bytes": 55991038,
+      "sha256": "3be7716cf7bc8a56a0d112ce77ea2d04b4f960109175aced5c9f49f1034d4398",
+      "format": "csv",
+      "role": "data",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/datasets/raw/urls/mixed/phiusiil/targets.csv",
+      "bytes": 707392,
+      "sha256": "b61e9e8036b88e4acdb0454f5a979dfe87984dc106bf5a524e0b15f33aec2799",
+      "format": "csv",
+      "role": "data",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/datasets/raw/urls/mixed/phiusiil/uci_metadata.json",
+      "bytes": 11771,
+      "sha256": "857dfbc2d36a98bf60da45336194c3673df1cf391539fe599705ac86730f824c",
+      "format": "json",
+      "role": "data",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/datasets/raw/urls/threat_feeds/openphish/feed.txt",
+      "bytes": 13796,
+      "sha256": "70060be4a474c183645322585753e0427dd69987f411071395d74647b998dde4",
+      "format": "txt",
+      "role": "data",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/datasets/raw/urls/urlhaus/recent.csv",
+      "bytes": 8399059,
+      "sha256": "ba7b835591e59782be32f0bae59b14a8aede08ed8d136ee739e5a35179785a86",
+      "format": "csv",
+      "role": "data",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/Defacement.csv",
+      "bytes": 5009625,
+      "sha256": "ed552508e28d6c1c9f635bbd9b53c7a39e7ca3c28e002573274044a1770b5047",
+      "format": "csv",
+      "role": "data",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/Defacement_BestFirst.csv",
+      "bytes": 831663,
+      "sha256": "f192149630f3aa040442571e722aeba904abb3bb00aca291dd3887b77386cff9",
+      "format": "csv",
+      "role": "data",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/Defacement_Infogain (1).csv",
+      "bytes": 1580839,
+      "sha256": "d9ab210e5fe2f836895e93a02e232a468b3a0d676711e83d937dd0e76ca0c0a4",
+      "format": "csv",
+      "role": "data",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/Defacement_Infogain.csv",
+      "bytes": 1580839,
+      "sha256": "d9ab210e5fe2f836895e93a02e232a468b3a0d676711e83d937dd0e76ca0c0a4",
+      "format": "csv",
+      "role": "data",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/Defacement_Infogain_test.csv",
+      "bytes": 1494354,
+      "sha256": "dc417704e025279018fd4a51b37733ae8ab4132ffc6f293ef2f306afad9c12ea",
+      "format": "csv",
+      "role": "data",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/download_url_datasets.py",
+      "bytes": 16342,
+      "sha256": "b2987e0e579d6e0824623444aecd014fce262e1e32730db4310207a1523db37a",
+      "format": "py",
+      "role": "downloader_script",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/Malware.csv",
+      "bytes": 4503417,
+      "sha256": "0f897ee39fc10cf053da4603f2b2c34e73da838f64d9d68f3dfb5508d09ac23c",
+      "format": "csv",
+      "role": "data",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/Malware_BestFirst.csv",
+      "bytes": 1169305,
+      "sha256": "cee41a375008181479030cec0c1d2569755384f47dec2cd49d39603ad3c934a5",
+      "format": "csv",
+      "role": "data",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/Malware_Infogain.csv",
+      "bytes": 683969,
+      "sha256": "a4acf4b487d7b0b20a1845da6912e40cb4e78e0d028157ef5c150a970ad6825c",
+      "format": "csv",
+      "role": "data",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/Malware_Infogain_test.csv",
+      "bytes": 604792,
+      "sha256": "6c47dc688a870eaa02b803f999e0e3dd52917ea20830b294d45c1a4cc30d153e",
+      "format": "csv",
+      "role": "data",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/Phishing_BestFirst.csv",
+      "bytes": 1783415,
+      "sha256": "467bae5f622834a41429b78e9d5e63d614b27bd5719d6e47f10ac625be671958",
+      "format": "csv",
+      "role": "data",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/Phishing_Infogain_test (1).csv",
+      "bytes": 825703,
+      "sha256": "235cf50ca7eb29cf55239185da53b32f45db2af47b4ce45ee3dfb66cb62d15f9",
+      "format": "csv",
+      "role": "data",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/Phishing_Infogain_test.csv",
+      "bytes": 825703,
+      "sha256": "235cf50ca7eb29cf55239185da53b32f45db2af47b4ce45ee3dfb66cb62d15f9",
+      "format": "csv",
+      "role": "data",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/README.md",
+      "bytes": 3529,
+      "sha256": "5f0bda2818f9971f077370acf9927f2c09a54f7d810f6462212234118136a3db",
+      "format": "md",
+      "role": "readme",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/requirements.txt",
+      "bytes": 55,
+      "sha256": "3e57822c84de3761155496679a86e87e6cfbccc9e6e743500008c1e1df1e0f66",
+      "format": "txt",
+      "role": "downloader_script",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/Spam.csv",
+      "bytes": 4584548,
+      "sha256": "627cabf2291d2c7037e9a3870875b5303bc209c9afdfad5f9eacf4d6259e4e3b",
+      "format": "csv",
+      "role": "data",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/Spam_BestFirst.csv",
+      "bytes": 264906,
+      "sha256": "346065c3ba059917dba896b83932d21eed63b29f54c6f09f1ea8fae1d137d0d1",
+      "format": "csv",
+      "role": "data",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/Spam_BestFirst_test.csv",
+      "bytes": 509966,
+      "sha256": "4d17627b2445f3e50bbaebe24f3e034777b8c1fd6f4f1b12a502d73748bd0621",
+      "format": "csv",
+      "role": "data",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/Spam_Infogain.csv",
+      "bytes": 594925,
+      "sha256": "e96e9ec855482d8d1de7b57af7cbb31da999c76bf2823ef0e8ab610d142d6033",
+      "format": "csv",
+      "role": "data",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/Spam_Infogain_test.csv",
+      "bytes": 266459,
+      "sha256": "b7cbaf3f0ddd938ca0eec280d6631f565f75ebc5ef44aaa52eda36be0fa213a4",
+      "format": "csv",
+      "role": "data",
+      "looks_like_html": false,
+      "empty": false
+    },
+    {
+      "path": "safeshield_url_dataset_downloader/url+reputation.zip",
+      "bytes": 245053605,
+      "sha256": "373b33d806a83bab7258b2d3f6ceeffc02f4e1bb98cd17a0d1c938e6156944d1",
+      "format": "zip",
+      "role": "archive",
+      "looks_like_html": false,
+      "empty": false
+    }
+  ],
+  "archives": [
+    {
+      "archive": "safeshield_url_dataset_downloader/archive (1).zip",
+      "member": "malicious_phish.csv",
+      "crc_ok": true,
+      "member_bytes": 45664439,
+      "extracted_to": "data/raw_extracted/kaggle_malicious_phish/malicious_phish.csv",
+      "extracted_sha256": "d83ce942075dd63ed4d11560cfdcd9d512caa3d680e292f22cab484e8f074d01",
+      "status": "extracted"
+    },
+    {
+      "archive": "safeshield_url_dataset_downloader/archive (3).zip",
+      "member": "new_data_urls.csv",
+      "crc_ok": true,
+      "member_bytes": 42004106,
+      "extracted_to": "data/raw_extracted/phishing_legit_urls/new_data_urls.csv",
+      "extracted_sha256": "330901bb4fbb63ffc25d371cf0bed919c1ca031ea1c809bfc9a154a2d79e4a29",
+      "status": "extracted"
+    },
+    {
+      "archive": "safeshield_url_dataset_downloader/datasets/raw/urls/benign/tranco/top-1m.csv.zip",
+      "member": "top-1m.csv",
+      "crc_ok": true,
+      "member_bytes": 22693943,
+      "extracted_to": "safeshield_url_dataset_downloader/datasets/raw/urls/benign/tranco/extracted/top-1m.csv",
+      "extracted_matches_archive": true,
+      "status": "already extracted by the downloader; counted once"
+    },
+    {
+      "archive": "safeshield_url_dataset_downloader/url+reputation.zip",
+      "member": "url_svmlight.tar.gz",
+      "crc_ok": true,
+      "tar_members": 123,
+      "svm_day_files": 121,
+      "uncompressed_bytes": 2210273352,
+      "extracted_to": "data/raw_extracted/uci_url_reputation/url.names",
+      "status": "integrity checked by reading every member; vectors not written (no URL strings)"
+    }
+  ]
+}

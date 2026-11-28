@@ -1,0 +1,688 @@
+{
+  "validation_urls": 158762,
+  "hard_negatives": 337,
+  "limits": {
+    "high_fpr": 0.01,
+    "moderate_fpr": 0.025,
+    "hard_negative_high_fpr": 0.01
+  },
+  "host_kinds": {
+    "ordinary": 118015,
+    "popular": 28020,
+    "shortener": 772,
+    "user_content": 9261,
+    "vetted": 2694
+  },
+  "variants": {
+    "moderate@0.04|capped_at_moderate_unless_legacy_agrees": {
+      "moderate_line_fpr_target": 0.04,
+      "popular_policy": "capped_at_moderate_unless_legacy_agrees",
+      "lines": {
+        "high": 0.902924,
+        "moderate": 0.7402,
+        "popular_high": 0.920732,
+        "popular_moderate": 0.7402
+      },
+      "high": {
+        "recall": 0.5823,
+        "false_positive_rate": 0.00982,
+        "malicious": 83021,
+        "benign": 75741
+      },
+      "moderate_or_above": {
+        "recall": 0.8001,
+        "false_positive_rate": 0.05009,
+        "malicious": 83021,
+        "benign": 75741
+      },
+      "hard_negatives_high": {
+        "recall": null,
+        "false_positive_rate": 0.00297,
+        "malicious": 0,
+        "benign": 337
+      },
+      "hard_negatives_moderate": {
+        "recall": null,
+        "false_positive_rate": 0.18694,
+        "malicious": 0,
+        "benign": 337
+      },
+      "by_host_kind": {
+        "ordinary": {
+          "high": {
+            "recall": 0.6784,
+            "false_positive_rate": 0.01531,
+            "malicious": 70065,
+            "benign": 47950
+          },
+          "moderate_or_above": {
+            "recall": 0.7892,
+            "false_positive_rate": 0.05247,
+            "malicious": 70065,
+            "benign": 47950
+          }
+        },
+        "popular": {
+          "high": {
+            "recall": 0.1976,
+            "false_positive_rate": 0.00042,
+            "malicious": 4090,
+            "benign": 23930
+          },
+          "moderate_or_above": {
+            "recall": 0.8643,
+            "false_positive_rate": 0.04434,
+            "malicious": 4090,
+            "benign": 23930
+          }
+        },
+        "shortener": {
+          "high": {
+            "recall": 0.0,
+            "false_positive_rate": 0.0,
+            "malicious": 765,
+            "benign": 7
+          },
+          "moderate_or_above": {
+            "recall": 0.0,
+            "false_positive_rate": 0.0,
+            "malicious": 765,
+            "benign": 7
+          }
+        },
+        "user_content": {
+          "high": {
+            "recall": 0.0,
+            "false_positive_rate": 0.0,
+            "malicious": 8078,
+            "benign": 1183
+          },
+          "moderate_or_above": {
+            "recall": 0.94,
+            "false_positive_rate": 0.18174,
+            "malicious": 8078,
+            "benign": 1183
+          }
+        },
+        "vetted": {
+          "high": {
+            "recall": 0.2174,
+            "false_positive_rate": 0.0,
+            "malicious": 23,
+            "benign": 2671
+          },
+          "moderate_or_above": {
+            "recall": 0.3043,
+            "false_positive_rate": 0.00075,
+            "malicious": 23,
+            "benign": 2671
+          }
+        }
+      },
+      "within_limits": false
+    },
+    "moderate@0.04|legacy_decides": {
+      "moderate_line_fpr_target": 0.04,
+      "popular_policy": "legacy_decides",
+      "lines": {
+        "high": 0.902924,
+        "moderate": 0.7402,
+        "popular_high": 0.920732,
+        "popular_moderate": 0.7402
+      },
+      "high": {
+        "recall": 0.5823,
+        "false_positive_rate": 0.00982,
+        "malicious": 83021,
+        "benign": 75741
+      },
+      "moderate_or_above": {
+        "recall": 0.7673,
+        "false_positive_rate": 0.03619,
+        "malicious": 83021,
+        "benign": 75741
+      },
+      "hard_negatives_high": {
+        "recall": null,
+        "false_positive_rate": 0.00297,
+        "malicious": 0,
+        "benign": 337
+      },
+      "hard_negatives_moderate": {
+        "recall": null,
+        "false_positive_rate": 0.00297,
+        "malicious": 0,
+        "benign": 337
+      },
+      "by_host_kind": {
+        "ordinary": {
+          "high": {
+            "recall": 0.6784,
+            "false_positive_rate": 0.01531,
+            "malicious": 70065,
+            "benign": 47950
+          },
+          "moderate_or_above": {
+            "recall": 0.7892,
+            "false_positive_rate": 0.05247,
+            "malicious": 70065,
+            "benign": 47950
+          }
+        },
+        "popular": {
+          "high": {
+            "recall": 0.1976,
+            "false_positive_rate": 0.00042,
+            "malicious": 4090,
+            "benign": 23930
+          },
+          "moderate_or_above": {
+            "recall": 0.1976,
+            "false_positive_rate": 0.00042,
+            "malicious": 4090,
+            "benign": 23930
+          }
+        },
+        "shortener": {
+          "high": {
+            "recall": 0.0,
+            "false_positive_rate": 0.0,
+            "malicious": 765,
+            "benign": 7
+          },
+          "moderate_or_above": {
+            "recall": 0.0,
+            "false_positive_rate": 0.0,
+            "malicious": 765,
+            "benign": 7
+          }
+        },
+        "user_content": {
+          "high": {
+            "recall": 0.0,
+            "false_positive_rate": 0.0,
+            "malicious": 8078,
+            "benign": 1183
+          },
+          "moderate_or_above": {
+            "recall": 0.94,
+            "false_positive_rate": 0.18174,
+            "malicious": 8078,
+            "benign": 1183
+          }
+        },
+        "vetted": {
+          "high": {
+            "recall": 0.2174,
+            "false_positive_rate": 0.0,
+            "malicious": 23,
+            "benign": 2671
+          },
+          "moderate_or_above": {
+            "recall": 0.2174,
+            "false_positive_rate": 0.0,
+            "malicious": 23,
+            "benign": 2671
+          }
+        }
+      },
+      "within_limits": false
+    },
+    "moderate@0.02|capped_at_moderate_unless_legacy_agrees": {
+      "moderate_line_fpr_target": 0.02,
+      "popular_policy": "capped_at_moderate_unless_legacy_agrees",
+      "lines": {
+        "high": 0.902924,
+        "moderate": 0.8407,
+        "popular_high": 0.920732,
+        "popular_moderate": 0.8511
+      },
+      "high": {
+        "recall": 0.5823,
+        "false_positive_rate": 0.00982,
+        "malicious": 83021,
+        "benign": 75741
+      },
+      "moderate_or_above": {
+        "recall": 0.7489,
+        "false_positive_rate": 0.03054,
+        "malicious": 83021,
+        "benign": 75741
+      },
+      "hard_negatives_high": {
+        "recall": null,
+        "false_positive_rate": 0.00297,
+        "malicious": 0,
+        "benign": 337
+      },
+      "hard_negatives_moderate": {
+        "recall": null,
+        "false_positive_rate": 0.13056,
+        "malicious": 0,
+        "benign": 337
+      },
+      "by_host_kind": {
+        "ordinary": {
+          "high": {
+            "recall": 0.6784,
+            "false_positive_rate": 0.01531,
+            "malicious": 70065,
+            "benign": 47950
+          },
+          "moderate_or_above": {
+            "recall": 0.7362,
+            "false_positive_rate": 0.03262,
+            "malicious": 70065,
+            "benign": 47950
+          }
+        },
+        "popular": {
+          "high": {
+            "recall": 0.1976,
+            "false_positive_rate": 0.00042,
+            "malicious": 4090,
+            "benign": 23930
+          },
+          "moderate_or_above": {
+            "recall": 0.7531,
+            "false_positive_rate": 0.02236,
+            "malicious": 4090,
+            "benign": 23930
+          }
+        },
+        "shortener": {
+          "high": {
+            "recall": 0.0,
+            "false_positive_rate": 0.0,
+            "malicious": 765,
+            "benign": 7
+          },
+          "moderate_or_above": {
+            "recall": 0.0,
+            "false_positive_rate": 0.0,
+            "malicious": 765,
+            "benign": 7
+          }
+        },
+        "user_content": {
+          "high": {
+            "recall": 0.0,
+            "false_positive_rate": 0.0,
+            "malicious": 8078,
+            "benign": 1183
+          },
+          "moderate_or_above": {
+            "recall": 0.9289,
+            "false_positive_rate": 0.1809,
+            "malicious": 8078,
+            "benign": 1183
+          }
+        },
+        "vetted": {
+          "high": {
+            "recall": 0.2174,
+            "false_positive_rate": 0.0,
+            "malicious": 23,
+            "benign": 2671
+          },
+          "moderate_or_above": {
+            "recall": 0.3043,
+            "false_positive_rate": 0.0,
+            "malicious": 23,
+            "benign": 2671
+          }
+        }
+      },
+      "within_limits": false
+    },
+    "moderate@0.02|legacy_decides": {
+      "moderate_line_fpr_target": 0.02,
+      "popular_policy": "legacy_decides",
+      "lines": {
+        "high": 0.902924,
+        "moderate": 0.8407,
+        "popular_high": 0.920732,
+        "popular_moderate": 0.8511
+      },
+      "high": {
+        "recall": 0.5823,
+        "false_positive_rate": 0.00982,
+        "malicious": 83021,
+        "benign": 75741
+      },
+      "moderate_or_above": {
+        "recall": 0.7215,
+        "false_positive_rate": 0.02361,
+        "malicious": 83021,
+        "benign": 75741
+      },
+      "hard_negatives_high": {
+        "recall": null,
+        "false_positive_rate": 0.00297,
+        "malicious": 0,
+        "benign": 337
+      },
+      "hard_negatives_moderate": {
+        "recall": null,
+        "false_positive_rate": 0.00297,
+        "malicious": 0,
+        "benign": 337
+      },
+      "by_host_kind": {
+        "ordinary": {
+          "high": {
+            "recall": 0.6784,
+            "false_positive_rate": 0.01531,
+            "malicious": 70065,
+            "benign": 47950
+          },
+          "moderate_or_above": {
+            "recall": 0.7362,
+            "false_positive_rate": 0.03262,
+            "malicious": 70065,
+            "benign": 47950
+          }
+        },
+        "popular": {
+          "high": {
+            "recall": 0.1976,
+            "false_positive_rate": 0.00042,
+            "malicious": 4090,
+            "benign": 23930
+          },
+          "moderate_or_above": {
+            "recall": 0.1976,
+            "false_positive_rate": 0.00042,
+            "malicious": 4090,
+            "benign": 23930
+          }
+        },
+        "shortener": {
+          "high": {
+            "recall": 0.0,
+            "false_positive_rate": 0.0,
+            "malicious": 765,
+            "benign": 7
+          },
+          "moderate_or_above": {
+            "recall": 0.0,
+            "false_positive_rate": 0.0,
+            "malicious": 765,
+            "benign": 7
+          }
+        },
+        "user_content": {
+          "high": {
+            "recall": 0.0,
+            "false_positive_rate": 0.0,
+            "malicious": 8078,
+            "benign": 1183
+          },
+          "moderate_or_above": {
+            "recall": 0.9289,
+            "false_positive_rate": 0.1809,
+            "malicious": 8078,
+            "benign": 1183
+          }
+        },
+        "vetted": {
+          "high": {
+            "recall": 0.2174,
+            "false_positive_rate": 0.0,
+            "malicious": 23,
+            "benign": 2671
+          },
+          "moderate_or_above": {
+            "recall": 0.2174,
+            "false_positive_rate": 0.0,
+            "malicious": 23,
+            "benign": 2671
+          }
+        }
+      },
+      "within_limits": true
+    },
+    "moderate@0.015|capped_at_moderate_unless_legacy_agrees": {
+      "moderate_line_fpr_target": 0.015,
+      "popular_policy": "capped_at_moderate_unless_legacy_agrees",
+      "lines": {
+        "high": 0.902924,
+        "moderate": 0.8714,
+        "popular_high": 0.920732,
+        "popular_moderate": 0.8786
+      },
+      "high": {
+        "recall": 0.5823,
+        "false_positive_rate": 0.00982,
+        "malicious": 83021,
+        "benign": 75741
+      },
+      "moderate_or_above": {
+        "recall": 0.7297,
+        "false_positive_rate": 0.02601,
+        "malicious": 83021,
+        "benign": 75741
+      },
+      "hard_negatives_high": {
+        "recall": null,
+        "false_positive_rate": 0.00297,
+        "malicious": 0,
+        "benign": 337
+      },
+      "hard_negatives_moderate": {
+        "recall": null,
+        "false_positive_rate": 0.08902,
+        "malicious": 0,
+        "benign": 337
+      },
+      "by_host_kind": {
+        "ordinary": {
+          "high": {
+            "recall": 0.6784,
+            "false_positive_rate": 0.01531,
+            "malicious": 70065,
+            "benign": 47950
+          },
+          "moderate_or_above": {
+            "recall": 0.7171,
+            "false_positive_rate": 0.02822,
+            "malicious": 70065,
+            "benign": 47950
+          }
+        },
+        "popular": {
+          "high": {
+            "recall": 0.1976,
+            "false_positive_rate": 0.00042,
+            "malicious": 4090,
+            "benign": 23930
+          },
+          "moderate_or_above": {
+            "recall": 0.7051,
+            "false_positive_rate": 0.01684,
+            "malicious": 4090,
+            "benign": 23930
+          }
+        },
+        "shortener": {
+          "high": {
+            "recall": 0.0,
+            "false_positive_rate": 0.0,
+            "malicious": 765,
+            "benign": 7
+          },
+          "moderate_or_above": {
+            "recall": 0.0,
+            "false_positive_rate": 0.0,
+            "malicious": 765,
+            "benign": 7
+          }
+        },
+        "user_content": {
+          "high": {
+            "recall": 0.0,
+            "false_positive_rate": 0.0,
+            "malicious": 8078,
+            "benign": 1183
+          },
+          "moderate_or_above": {
+            "recall": 0.9221,
+            "false_positive_rate": 0.1809,
+            "malicious": 8078,
+            "benign": 1183
+          }
+        },
+        "vetted": {
+          "high": {
+            "recall": 0.2174,
+            "false_positive_rate": 0.0,
+            "malicious": 23,
+            "benign": 2671
+          },
+          "moderate_or_above": {
+            "recall": 0.3043,
+            "false_positive_rate": 0.0,
+            "malicious": 23,
+            "benign": 2671
+          }
+        }
+      },
+      "within_limits": false
+    },
+    "moderate@0.015|legacy_decides": {
+      "moderate_line_fpr_target": 0.015,
+      "popular_policy": "legacy_decides",
+      "lines": {
+        "high": 0.902924,
+        "moderate": 0.8714,
+        "popular_high": 0.920732,
+        "popular_moderate": 0.8786
+      },
+      "high": {
+        "recall": 0.5823,
+        "false_positive_rate": 0.00982,
+        "malicious": 83021,
+        "benign": 75741
+      },
+      "moderate_or_above": {
+        "recall": 0.7047,
+        "false_positive_rate": 0.02082,
+        "malicious": 83021,
+        "benign": 75741
+      },
+      "hard_negatives_high": {
+        "recall": null,
+        "false_positive_rate": 0.00297,
+        "malicious": 0,
+        "benign": 337
+      },
+      "hard_negatives_moderate": {
+        "recall": null,
+        "false_positive_rate": 0.00297,
+        "malicious": 0,
+        "benign": 337
+      },
+      "by_host_kind": {
+        "ordinary": {
+          "high": {
+            "recall": 0.6784,
+            "false_positive_rate": 0.01531,
+            "malicious": 70065,
+            "benign": 47950
+          },
+          "moderate_or_above": {
+            "recall": 0.7171,
+            "false_positive_rate": 0.02822,
+            "malicious": 70065,
+            "benign": 47950
+          }
+        },
+        "popular": {
+          "high": {
+            "recall": 0.1976,
+            "false_positive_rate": 0.00042,
+            "malicious": 4090,
+            "benign": 23930
+          },
+          "moderate_or_above": {
+            "recall": 0.1976,
+            "false_positive_rate": 0.00042,
+            "malicious": 4090,
+            "benign": 23930
+          }
+        },
+        "shortener": {
+          "high": {
+            "recall": 0.0,
+            "false_positive_rate": 0.0,
+            "malicious": 765,
+            "benign": 7
+          },
+          "moderate_or_above": {
+            "recall": 0.0,
+            "false_positive_rate": 0.0,
+            "malicious": 765,
+            "benign": 7
+          }
+        },
+        "user_content": {
+          "high": {
+            "recall": 0.0,
+            "false_positive_rate": 0.0,
+            "malicious": 8078,
+            "benign": 1183
+          },
+          "moderate_or_above": {
+            "recall": 0.9221,
+            "false_positive_rate": 0.1809,
+            "malicious": 8078,
+            "benign": 1183
+          }
+        },
+        "vetted": {
+          "high": {
+            "recall": 0.2174,
+            "false_positive_rate": 0.0,
+            "malicious": 23,
+            "benign": 2671
+          },
+          "moderate_or_above": {
+            "recall": 0.2174,
+            "false_positive_rate": 0.0,
+            "malicious": 23,
+            "benign": 2671
+          }
+        }
+      },
+      "within_limits": true
+    }
+  },
+  "current_app": {
+    "high": {
+      "recall": 0.3486,
+      "false_positive_rate": 0.00438,
+      "malicious": 83021,
+      "benign": 75741
+    },
+    "moderate_or_above": {
+      "recall": 0.4448,
+      "false_positive_rate": 0.0133,
+      "malicious": 83021,
+      "benign": 75741
+    },
+    "hard_negatives_high": {
+      "recall": null,
+      "false_positive_rate": 0.00297,
+      "malicious": 0,
+      "benign": 337
+    },
+    "hard_negatives_moderate": {
+      "recall": null,
+      "false_positive_rate": 0.00297,
+      "malicious": 0,
+      "benign": 337
+    }
+  },
+  "chosen": "moderate@0.02|legacy_decides",
+  "seconds": 166
+}

@@ -1,15 +1,10 @@
-"""Mandatory review: no automated result reaches its submitter as a verdict until a reviewer has decided (28 November 2026).
+"""Administrator verification of cases, the submitted content, and how a case is shown (28 November 2026).
 
-The automated result is saved once and never changed. A reviewer's decision is kept beside it, every decision is kept
-in ``review_events`` (append-only), and each one that publishes a result also writes a feedback record (feedback.py).
-
-What the submitter sees:
-  * pending or needs_evidence: that the case awaits review, the links found in their own message, and general advice.
-    No level, score or finding, as those would read as a verdict.
-  * approved, corrected or uncertain: the full analysis, with the reviewer's level as the headline and the automated one
-    kept beside it.
-A reviewer (role "admin", granted with ``python -m backend.api.app.auth grant-admin``) sees everything, but can't decide
-a case they submitted themselves.
+Results reach their submitter at once (decision.py). An administrator's verified decision is kept beside the AI
+prediction, never in place of it: ``cases.response_json`` is saved once and never changed, ``review_events`` keeps every
+decision (append-only), ``case_reviews`` the current one, and each decision is in the audit log (audit.py). A published
+decision also writes a verified sample (feedback.py), which still can't reach training until a second administrator
+approves it. Decisions usually come from user feedback (user_feedback.py); an administrator can also verify a case directly.
 """
 
 from __future__ import annotations
@@ -27,38 +22,16 @@ from uuid import uuid4
 from pydantic import BaseModel, Field, field_validator
 
 from backend.api.app import migrations
-from backend.api.app.auth import current_is_admin
 from backend.api.app.models import (
     PUBLISHED_STATUSES,
     AnalysisResponse,
     CaseSummary,
-    ModuleResult,
-    ModuleStatus,
     ReviewState,
     ReviewStatus,
     RiskLevel,
-    SafetyRecommendation,
 )
 
-AWAITING = "Awaiting review. A reviewer checks every result before it is shown as a verdict."
-NEEDS_EVIDENCE = "A reviewer needs more information before deciding. This is not a verdict."
-HIDDEN = "Hidden until a reviewer has checked this case."
 _RANK = {RiskLevel.LOW: 0, RiskLevel.MODERATE: 1, RiskLevel.HIGH: 2, RiskLevel.CRITICAL: 3}
-# While a case waits, the submitter still gets advice that is safe whatever the result turns out to be.
-PENDING_ADVICE = [
-    SafetyRecommendation(
-        id="pending-hold",
-        action="Until the review is done, don't pay, share a code or password, or open links in this message.",
-        because="The result hasn't been checked by a reviewer yet.",
-        priority="advice",
-    ),
-    SafetyRecommendation(
-        id="pending-official",
-        action="If it claims to be from a bank, company or government office, contact them through their official website or number.",
-        because="Who sent a message can't be confirmed from its text.",
-        priority="advice",
-    ),
-]
 
 
 class ReviewAction(StrEnum):
@@ -109,25 +82,6 @@ class ReviewError(Exception):
         self.message = message
 
 
-_EVALUATION_RUN = False
-
-
-def evaluation_run() -> None:
-    """For offline evaluation scripts, which measure the automated checks themselves in their own process.
-
-    Only code in the same process can call it: no request, header or setting reaches it, so a running server's gate
-    can't be turned off from outside. Until 28 November 2026 these scripts read results directly; without this they
-    would now read every case as withheld (Inconclusive) and report nonsense.
-    """
-    global _EVALUATION_RUN
-    _EVALUATION_RUN = True
-
-
-def sees_unreviewed() -> bool:
-    """Whether the person asking may see automated results that no reviewer has checked."""
-    return _EVALUATION_RUN or current_is_admin()
-
-
 def input_hash(text: str | None, url: str | None) -> str:
     """The same message with different spacing or capitals hashes the same."""
     clean = re.sub(r"\s+", " ", (text or "").casefold()).strip()
@@ -161,16 +115,16 @@ def correction_kind(original: RiskLevel, final: RiskLevel) -> str | None:
 
 def _message(status: ReviewStatus, final: RiskLevel | None, original: RiskLevel, note: str | None) -> str:
     if status is ReviewStatus.PENDING:
-        return AWAITING
+        return "Not verified by an administrator."
     if status is ReviewStatus.NEEDS_EVIDENCE:
-        return NEEDS_EVIDENCE + (f" {note}" if note else "")
+        return "An administrator asked for more information." + (f" {note}" if note else "")
     if status is ReviewStatus.UNCERTAIN:
-        text = "A reviewer couldn't confirm either way, so this stays Inconclusive. Treat it with care."
+        text = "An administrator couldn't confirm either way."
     elif status is ReviewStatus.CORRECTED and final is not None:
-        text = f"A reviewer changed the automated result from {original.value.title()} to {final.value.title()}."
+        text = f"An administrator verified a different result: {final.value.title()} (the AI said {original.value.title()})."
     else:
-        text = "A reviewer checked the automated result and kept it."
-    return text + (f" Reviewer's note: {note}" if note else "") + " A review is a person's judgement, not proof."
+        text = "An administrator verified the AI result."
+    return text + (f" Note: {note}" if note else "") + " A verification is a person's judgement, not proof."
 
 
 class ReviewStore:
@@ -196,6 +150,13 @@ class ReviewStore:
                 (case_id, digest, text, url, redact(text), _now()),
             )
         return digest
+
+    def index(self, case: AnalysisResponse, owner_id: str | None, text: str | None, url: str | None, model_version: str | None) -> None:
+        """Add the case to the results index the dashboards query (results.py)."""
+        from backend.api.app.results import index_row, write_index
+
+        with self._connect() as connection:
+            write_index(connection, index_row(case, owner_id, text, url, model_version))
 
     def submission(self, case_id: str) -> dict[str, Any] | None:
         with self._connect() as connection:
@@ -230,6 +191,10 @@ class ReviewStore:
             connection.execute("PRAGMA secure_delete = ON")
             connection.execute("DELETE FROM case_inputs WHERE case_id = ?", (case_id,))
             connection.execute("DELETE FROM case_reviews WHERE case_id = ?", (case_id,))
+            connection.execute("DELETE FROM case_index WHERE case_id = ?", (case_id,))
+            from backend.api.app import user_feedback
+
+            user_feedback.forget_case(connection, case_id)
             connection.execute(
                 "UPDATE feedback SET sample_text = NULL, sample_url = NULL, data_state = 'withdrawn', state_reason = ?, state_changed_at = ? WHERE case_id = ?",
                 ("The submitter deleted the case.", _now(), case_id),
@@ -280,6 +245,9 @@ class ReviewStore:
         reviewer_id: str,
         owner_id: str | None,
         pipeline: dict[str, Any] | None = None,
+        *,
+        user_feedback_id: str | None = None,
+        final_classification: str | None = None,
     ) -> tuple[ReviewState, dict[str, Any], dict[str, Any] | None]:
         """Record a decision. Returns the new state, the event, and the feedback record when one was written."""
         if owner_id is not None and owner_id == reviewer_id:
@@ -288,8 +256,11 @@ class ReviewStore:
         status, final = _resolve(decision, original)
         if decision.category is not None:
             _check_category(decision.category, final)
-        from backend.api.app import feedback
+        from backend.api.app import audit, feedback
+        from backend.api.app.decision import classify
 
+        if final is not None and final_classification is None:
+            final_classification = classify(final).value
         now = _now()
         event_id = str(uuid4())
         correction = correction_kind(original, final) if final is not None else None
@@ -305,22 +276,31 @@ class ReviewStore:
                 "original_risk": original.value, "final_risk": final.value if final else None, "correction": correction,
                 "reason": decision.reason, "category": decision.category.value if decision.category else None,
                 "note_to_user": decision.note_to_user, "reviewer_id": reviewer_id, "created_at": now, "version": version,
+                "final_classification": final_classification if final is not None else None,
             }
             connection.execute(
                 f"INSERT INTO review_events ({', '.join(event)}) VALUES ({', '.join('?' * len(event))})", list(event.values())
             )
             connection.execute(
-                """INSERT INTO case_reviews (case_id, status, final_risk, original_risk, correction, note_to_user, reviewer_id, reviewed_at, version)
-                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """INSERT INTO case_reviews (case_id, status, final_risk, original_risk, correction, note_to_user, reviewer_id, reviewed_at,
+                   version, final_classification) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                    ON CONFLICT(case_id) DO UPDATE SET status = excluded.status, final_risk = excluded.final_risk,
                    correction = excluded.correction, note_to_user = excluded.note_to_user, reviewer_id = excluded.reviewer_id,
-                   reviewed_at = excluded.reviewed_at, version = excluded.version""",
-                (case.case_id, status.value, event["final_risk"], original.value, correction, decision.note_to_user, reviewer_id, now, version),
+                   reviewed_at = excluded.reviewed_at, version = excluded.version, final_classification = excluded.final_classification""",
+                (case.case_id, status.value, event["final_risk"], original.value, correction, decision.note_to_user, reviewer_id, now, version,
+                 event["final_classification"]),
+            )
+            audit.record(
+                connection, actor_id=reviewer_id, actor_role="admin", action=f"case_{decision.action.value}", target_type="case",
+                target_id=case.case_id,
+                details={"status": status.value, "original_risk": original.value, "final_risk": event["final_risk"],
+                         "final_classification": event["final_classification"], "reason": decision.reason, "user_feedback_id": user_feedback_id},
             )
             record = None
             if status in PUBLISHED_STATUSES and final is not None:
                 inputs = connection.execute("SELECT * FROM case_inputs WHERE case_id = ?", (case.case_id,)).fetchone()
                 record = feedback.build_record(connection, case, event, dict(inputs) if inputs else None, pipeline or {})
+                record["user_feedback_id"] = user_feedback_id
                 feedback.insert(connection, record)
         self.purge_raw()
         return self.state(case), event, record
@@ -350,6 +330,7 @@ def _state_from(row: sqlite3.Row) -> ReviewState:
         published=status in PUBLISHED_STATUSES,
         final_risk=final,
         original_risk=original,
+        final_classification=row["final_classification"],
         correction=row["correction"],
         note_to_user=row["note_to_user"],
         reviewed_at=datetime.fromisoformat(row["reviewed_at"]) if row["reviewed_at"] else None,
@@ -392,45 +373,15 @@ def _check_category(category: LabelCategory, final: RiskLevel | None) -> None:
 # --- what each reader is shown ----------------------------------------------------------------------------------------
 
 
-def for_viewer(case: AnalysisResponse, state: ReviewState, *, reviewer: bool | None = None) -> AnalysisResponse:
-    """The case as the person asking may see it. The stored case is never changed."""
-    reviewer = sees_unreviewed() if reviewer is None else reviewer
-    if reviewer:
-        return case.model_copy(update={"review": state})
-    if not state.published or state.final_risk is None:
-        return _withheld(case, state)
-    summary = f"{state.message} Automated summary: {case.summary}"
-    return case.model_copy(update={"review": state, "overall_risk": state.final_risk, "summary": summary, "contextual_analysis": None})
+def for_viewer(case: AnalysisResponse, state: ReviewState | None, *, admin: bool = False) -> AnalysisResponse:
+    """The case as saved, with an administrator's published decision beside it. The AI result is never replaced."""
+    if state is None or (not admin and not state.published):
+        return case.model_copy(update={"review": None})
+    return case.model_copy(update={"review": state})
 
 
-def _withheld(case: AnalysisResponse, state: ReviewState) -> AnalysisResponse:
-    modules = {
-        name: ModuleResult(status=module.status if module.status is ModuleStatus.NOT_APPLICABLE else ModuleStatus.UNAVAILABLE, limitations=[HIDDEN])
-        for name, module in case.modules.items()
-    }
-    return AnalysisResponse(
-        case_id=case.case_id,
-        created_at=case.created_at,
-        overall_risk=RiskLevel.INCONCLUSIVE,
-        summary=state.message,
-        modules=modules,
-        uncertainties=[state.message],
-        recommended_actions=[item.action for item in PENDING_ADVICE],
-        safety_recommendations=PENDING_ADVICE,
-        extracted_urls=case.extracted_urls,
-        is_replay=case.is_replay,
-        replay_label=case.replay_label,
-        review=state.model_copy(update={"original_risk": None}),
-    )
-
-
-def summary_for_viewer(summary: CaseSummary, state: ReviewState, *, reviewer: bool | None = None) -> CaseSummary:
-    reviewer = sees_unreviewed() if reviewer is None else reviewer
-    if reviewer:
-        return summary.model_copy(update={"review_status": state.status})
-    if not state.published or state.final_risk is None:
-        return summary.model_copy(update={"overall_risk": RiskLevel.INCONCLUSIVE, "summary": state.message, "review_status": state.status})
-    return summary.model_copy(update={"overall_risk": state.final_risk, "summary": f"{state.message} {summary.summary}", "review_status": state.status})
+def summary_for_viewer(summary: CaseSummary, state: ReviewState) -> CaseSummary:
+    return summary.model_copy(update={"review_status": state.status})
 
 
 def pipeline_versions() -> dict[str, Any]:

@@ -3,50 +3,72 @@
 | Route | Does |
 |---|---|
 | `GET /health` | Liveness |
-| `POST /api/cases/analyze` | `text`, `url` or both, optional `search_web`. Returns the case, as the caller may see it (below) |
-| `GET /api/cases` | Saved cases. `limit`, `risk_level`, `q`, `kind` (`link`, `text`, `scam`). Each has `review_status` |
-| `GET /api/cases/{id}` and `/export` | One saved case, as the caller may see it |
-| `DELETE /api/cases/{id}` | Delete it. Its submitted text goes too, and its feedback record is withdrawn |
-| `GET /api/cases/{id}/explanation` | What each check did, found and can't show. **409 `awaiting_review`** until reviewed |
-| `GET /api/cases/{id}/report` and `/report.pdf` | The report. **409 `awaiting_review`** until reviewed |
-| `GET /api/overview` | Counts for the dashboard, from what the caller may see, plus `awaiting_review` |
+| `POST /api/cases/analyze` | `text`, `url` or both, optional `search_web`. Returns the AI result **at once**, with `classification` and `final_assessment` |
+| `GET /api/cases` | Saved cases. `limit`, `risk_level`, `q`, `kind` (`link`, `text`, `scam`). Each has `classification` and `review_status` |
+| `GET /api/cases/{id}` and `/export` | One saved case, with an administrator's published verification in `review` when there is one |
+| `DELETE /api/cases/{id}` | Delete it. Its submitted text and the words of its feedback go too; the decision trail stays |
+| `GET /api/cases/{id}/explanation` | What each check did, found and can't show |
+| `GET /api/cases/{id}/report` and `/report.pdf` | The report |
+| `GET /api/overview` | Counts for the dashboard |
 | `GET /api/replay/scenarios`, `POST /api/replay/{id}/start` | Offline synthetic demo |
-| `/api/auth/me`, `signup`, `login`, `logout`, `DELETE /api/auth/account` | Accounts. `me` now also says `is_admin` |
+| `/api/auth/me`, `signup`, `login`, `logout`, `DELETE /api/auth/account` | Accounts. `me` also says `is_admin` |
 
 `search_web` is off by default: nothing about a submission leaves the server without it. The response shapes are in
-`backend/api/app/models.py`. Environment settings are in `.env.example`.
+`backend/api/app/models.py`. Environment settings are in `.env.example`. A case's `/api/cases/{id}...` routes answer only
+its owner (404 for anyone else), as before.
 
-## Mandatory review (since 28 November 2026)
+## Dedicated URL classifier in `link_analysis.url_classifier`
 
-No automated result is shown to its submitter as a verdict until a reviewer has decided. Every case carries `review`:
+When a URL is analysed with models on (`TRUST_MODELS` not `off`), `link_analysis.url_classifier` carries the dedicated
+classifier's reading. It is `null` when models are off.
 
-| `review.status` | Submitter sees | In the queue |
-|---|---|---|
-| `pending` | `overall_risk` `inconclusive`, a waiting message, general advice and the links found in their own text. No score, finding, `scam_analysis`, `link_analysis`, `unified_risk` or `contextual_analysis` | Yes |
-| `needs_evidence` | The same, with the reviewer's note | Yes |
-| `approved` | The full analysis. `overall_risk` is the reviewer's level | No |
-| `corrected` | The full analysis, with `overall_risk` the reviewer's level and `review.original_risk` the automated one | No |
-| `uncertain` | The full analysis, `overall_risk` `inconclusive` | No |
+| Field | Meaning |
+|---|---|
+| `status` | `complete`, or `unavailable` with a `reason` (no weights on this server, checksum mismatch, `URL_CLASSIFIER=off`) |
+| `prediction` | `malicious`, `suspicious` or `benign` from the model's own lines |
+| `risk_score` | Calibrated 0–1 on data where half the URLs are malicious. It isn't the chance that this link is |
+| `confidence`, `level`, `evidence`, `features`, `uncertainty` | How sure, which line it crossed, the address parts that moved it, structural facts, what it can't see |
+| `model_version` | For example `url-charlr-2026.11.28` |
+| `counted`, `link_risk`, `note` | Whether the app counted it, the link risk it added (0.3–0.75, never Critical alone), and why not when it didn't. On popular and vetted domains and shared platforms the older model decides, and short links can't be judged |
 
-Reviewers (accounts with the admin role) see every case in full, with `contextual_analysis`. The automated result is stored
-once and never changed.
+The unified risk's `link` component takes the larger of the older risk and `link_risk`, and says so in its evidence. The
+weights aren't in the repository: without them `status` is `unavailable` and the app behaves as before. Measured results
+and how to rebuild them: `reports/url_pipeline/`.
 
-**Changed for existing clients:** a non-reviewer now gets `overall_risk` `inconclusive` and null analysis fields for an
-unreviewed case, including from `POST /api/cases/analyze`. The browser extension reads that as "We can't tell".
-`AnalysisResponse` gained `review` and `contextual_analysis`; `CaseSummary` gained `review_status`; `AccountState` gained
-`is_admin`. All additions are optional fields.
-
-## Reviewer routes (admin role only: 401 signed out, 403 for anyone else)
+## My Results and feedback (signed in)
 
 | Route | Does |
 |---|---|
-| `GET /api/admin/reviews` | The queue, oldest first. `status` (repeatable; default `pending` and `needs_evidence`), `risk_level`, `limit`, `offset`. Each row counts its `duplicates` |
-| `GET /api/admin/cases/{id}` | The whole case, what was submitted (raw text until purged, masked text, hash), model versions, decision history, duplicate cases, `submitted_by_you` |
-| `POST /api/admin/cases/{id}/review` | `{action, final_risk?, reason?, category?, note_to_user?, expected_version?}`. `action` is `approve`, `correct`, `uncertain` or `request_evidence`. A reason is required except to approve. 403 for your own submission, 409 if `expected_version` is stale, 422 for an inconsistent decision |
-| `GET /api/admin/feedback` | Feedback records. `state`, `limit`, `offset` |
-| `POST /api/admin/feedback/{id}/state` | `{state, reason}`: `training_approved`, `evaluation_isolated`, `rejected`, or back to `reviewed` from `rejected` |
-| `GET /api/admin/monitoring` | Queue size, decisions, correction rates, reviewed precision and recall at High, per-model counts, contextual-reading failures and cost, processing time |
-| `GET /api/admin/models` | The model registry: active model, candidates, deployment history |
+| `GET /api/me/results` | The user's own results, paged, sorted and filtered on the server: `page`, `page_size` (≤ 100), `sort` (`created_at`, `risk_score`, `risk_level`, `classification`), `order`, `classification`, `risk_level`, `submission_type`, `feedback_status` (or `not_submitted`), `date_from`, `date_to`, `q` |
+| `GET /api/me/analytics` | Counts and series for the user's charts: totals, classification, level, type, feedback status, submissions per day |
+| `GET /api/cases/{id}/feedback` | The user's feedback on that result and its status, in plain words |
+| `POST /api/cases/{id}/feedback` | `{verdict: correct or incorrect, suggested_classification?, explanation?, evidence?}`. 401 signed out, 403 on a result that isn't theirs, 409 if already given, 429 after 20 an hour. Any other field (a status, a verified label, a training flag) is ignored |
+| `POST /api/cases/{id}/feedback/messages` | `{body}`: add information while the feedback is open |
+
+Feedback never changes the prediction, the model, the rules or how any sender is judged.
+
+## Administrator routes (admin role: 401 signed out, 403 for anyone else, checked on the server)
+
+| Route | Does |
+|---|---|
+| `GET /api/admin/results` | Every user's results, paged and filtered on the server, users as a short reference (`u-…`): adds `user`, `verification_status` (`unverified` or a state), `training` (`none` or a sample state), `model_version`, `language`, `category`, `include_replays` |
+| `GET /api/admin/analytics` | Cards and charts, feedback counts and decisions by day, administrator activity, training samples by day, dataset versions, verified-correction counts, the deployed model, independently measured performance, the audit chain's state |
+| `GET /api/admin/user-feedback` | Feedback by `status` (repeatable; default pending and under review) and `verdict`, with flags |
+| `POST /api/admin/user-feedback/{id}/start` | `PENDING_REVIEW` to `UNDER_REVIEW` |
+| `POST /api/admin/user-feedback/{id}/decision` | `{action: approve, reject, uncertain or request_info, verified_classification?, verified_risk_level?, explanation}`. Approval verifies the case and writes a verified sample that still can't be trained on. 403 for your own submission or feedback |
+| `POST /api/admin/user-feedback/{id}/training` | `{decision: training_approved or evaluation_locked, reason}`. Only for approved feedback, and only by an administrator other than the one who verified it |
+| `POST /api/admin/user-feedback/{id}/messages` | A note on open feedback |
+| `GET /api/admin/cases/{id}` | One submission: the AI result, what was submitted, model versions, every feedback, decisions, duplicates and its audit trail |
+| `POST /api/admin/cases/{id}/review` | Verify a case directly, without feedback |
+| `GET /api/admin/reviews` | Cases by verification state |
+| `GET /api/admin/feedback`, `POST /api/admin/feedback/{id}/state` | Verified samples and their training states |
+| `GET /api/admin/audit` | The audit log and whether its hash chain is intact |
+| `GET /api/admin/monitoring`, `GET /api/admin/models` | Pipeline counts; the model registry |
 
 The role is granted only from the command line: `python -m backend.api.app.auth grant-admin someone@example.com`.
-Details: [REVIEW_AND_FEEDBACK.md](REVIEW_AND_FEEDBACK.md).
+Details: [SAFESHIELD_FEEDBACK_ARCHITECTURE.md](SAFESHIELD_FEEDBACK_ARCHITECTURE.md).
+
+**Changed on 28 November 2026 for existing clients:** `overall_risk` is now the decision engine's level (it differs from
+`unified_risk.level` only where Low became Inconclusive). Added fields: `classification`, `final_assessment`, `review`
+(only when published), `CaseSummary.classification`. The morning's review gate, which withheld unreviewed results and
+answered 409 on reports, is gone.

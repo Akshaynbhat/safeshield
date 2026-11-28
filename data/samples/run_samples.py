@@ -53,11 +53,8 @@ def write_files():
 def main():
     from fastapi.testclient import TestClient
 
-    from backend.api.app import review
     from backend.api.app.main import app
 
-    # Measures the automated checks, which reviewers see before review (review.evaluation_run).
-    review.evaluation_run()
     from backend.text.links import find_lookalike
 
     write_files()

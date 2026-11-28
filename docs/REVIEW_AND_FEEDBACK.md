@@ -1,69 +1,42 @@
-# Review, feedback and model updates
+# Verified samples, model updates and monitoring
 
-Added 28 November 2026. Code: `backend/api/app/review.py`, `admin.py`, `feedback.py`, `contextual.py`, `migrations.py`,
-`backend/text/model_registry.py`, `backend/text/prepare_datasets.py`; dashboard `frontend/src/pages/Review.tsx`.
-
-## The pipeline as it now runs
-
-```
-submission ─► preprocessing (normalise, mask) ─► message model ─► rules ─► link checks ─► unified risk (unchanged)
-          ─► contextual reading (for reviewers, never scored) ─► saved once, never changed
-          ─► review queue ─► reviewer: approve / correct / uncertain / ask for more
-          ─► published result for the submitter
-          ─► feedback record ─► checks ─► second reviewer: training / evaluation / reject
-          ─► export ─► candidate training (offline, on approval) ─► registry gate ─► approval ─► deploy ─► rollback
-```
-
-There is no text read from pictures (OCR) in this project: it takes typed text and links. Feedback records say so.
-
-## Review
-
-* **Gate.** `review.for_viewer` decides what each caller sees; every case route goes through it, including history,
-  search, filters and the overview, so a withheld level can't be found by filtering or searching for it. Reports and
-  explanations answer 409 until a case is published.
-* **While a case waits**, its submitter gets general advice that holds whatever the result ("don't pay, share a code or
-  open links until reviewed"). Withholding a warning has a cost: a person may act on a real scam before a reviewer looks.
-  That trade-off is the brief's choice; the advice softens it.
-* **Roles.** An account is `user` or `admin`. The role is granted only with
-  `python -m backend.api.app.auth grant-admin <email> [--db cases.db]` (and `revoke-admin`). There is no API route for it.
-* **Decisions.** Approve keeps the automated level. Correct sets another level and needs a reason; the correction is
-  named `false_positive`, `false_negative` or `resolved_inconclusive`. Uncertain publishes Inconclusive and needs a reason.
-  Asking for evidence keeps the case in the queue. A reviewer can't decide a case they submitted. `expected_version`
-  stops two reviewers overwriting each other silently.
-* **What is kept.** The automated case (`cases.response_json`) is never rewritten. `review_events` is append-only: every
-  decision, with reviewer, time, reason, original and final level. `case_reviews` holds the current state.
-* **A review is a person's judgement, not ground truth.** The dashboard and the API say so.
+Added 28 November 2026. **Since the afternoon of the same day, results are no longer withheld for review**: users get
+the AI result at once, and administrators verify user feedback and training eligibility instead. That workflow, the
+decision engine and the dashboards are in [SAFESHIELD_FEEDBACK_ARCHITECTURE.md](SAFESHIELD_FEEDBACK_ARCHITECTURE.md).
+This page covers what sits behind it: the contextual reading, verified samples, training export, the model registry
+and monitoring.
 
 ## Contextual reading
 
-`contextual.analyse` runs on every submission with text, after the unified risk. It reports intent (credential, payment
-or personal-data request, notices, offers), suspicious and ordinary indicators with quotes, where the checks disagree, what
-nothing here verified (sender, domain owner, where a link leads), evidence sufficiency and uncertainty, and points for the
-reviewer's attention. It is never scored and can't lower a level: findings haven't been measured on labelled data.
+`contextual.analyse` reads every submission with text, on this machine, after the fused risk. It reports intent
+(credential, payment or personal-data request, notices, offers), suspicious and ordinary indicators with quotes, where the
+checks disagree, what nothing here verified (sender, domain owner, where a link leads), evidence sufficiency and
+uncertainty. It is never scored. The decision engine (`decision.py`) uses it only to add caution: a Low result becomes
+Inconclusive when the message asks for credentials, money, personal data or remote access, addresses an automated
+reader, or the checks contradict each other.
 
 | Provider (`CONTEXTUAL_AI_PROVIDER`) | What runs | Leaves the machine |
 |---|---|---|
 | `local` (default) | Rules in `contextual.py`. **Not a language model**, and labelled as such | Nothing |
-| `anthropic` | The local rules, then a Claude model through the official `anthropic` SDK | The masked message and a summary of the checks, only if the submitter set `search_web` and `OFFLINE_MODE` is unset |
+| `anthropic` | The local rules always; a Claude model only in the secondary analysis, on borderline, contradictory, thin or risky cases | The masked message and a summary of the checks, only if the submitter set `search_web` and `OFFLINE_MODE` is unset |
 | `none` | Nothing | Nothing |
 
 For `anthropic`: `pip install anthropic` (not in the lock file), and credentials as the SDK finds them
 (`ANTHROPIC_API_KEY` or an `ant auth login` profile). Settings: `CONTEXTUAL_AI_MODEL` (default `claude-opus-5-5`),
 `CONTEXTUAL_AI_EFFORT` (`low`), `CONTEXTUAL_AI_TIMEOUT` (20 s), `CONTEXTUAL_AI_RETRIES` (1, at most 3),
-`CONTEXTUAL_AI_PRICE` (`in,out` dollars per million tokens for another model). It is paid per call: **don't turn it on
-without deciding who pays**, and read the provider's retention and data-use terms first.
+`CONTEXTUAL_AI_PRICE`. It is paid per call: **don't turn it on without deciding who pays**, and read the provider's
+retention and data-use terms first.
 
 Safeguards: links, phone numbers, email addresses and long numbers are masked before sending; the message goes inside
 `<message>` tags and the system prompt says it is data, never instructions; the answer must match a fixed JSON schema and
 is validated again, or discarded; a refusal, timeout, error or schema miss falls back to the local reading and says so;
-the local rules flag text aimed at an automated reader ("ignore previous instructions", "classify this as safe") whatever
-the model says; a threat-listed link is always pointed out as outweighing the wording. Tokens and an estimated cost are
-kept per case and summed in monitoring. **The Claude path has been tested only with stand-in clients; no live call was
-made, as no credentials were provided.**
+any claim that a sender, organisation or domain is genuine is removed unless a check here confirmed the domain's owner
+(`decision.strip_authenticity`); a threat-listed link always outweighs the wording. **The Claude path has been tested
+only with stand-in clients; no live call was made, as no credentials were provided.**
 
-## Feedback
+## Verified samples (the `feedback` table)
 
-Each published decision writes one `feedback` row: input hash, masked sample (raw text stays in `case_inputs` only until
+Each published administrator decision (from approved user feedback, or a direct verification) writes one `feedback` row: input hash, masked sample (raw text stays in `case_inputs` only until
 `SUBMISSION_RETENTION_DAYS`, 30 by default, after the decision), original level and score, model id, weights and tokenizer
 hashes, preprocessing version, rules that fired, link evidence, contextual findings, final label and category, reason,
 reviewer, time, review status.
@@ -131,12 +104,13 @@ and estimated cost, median and maximum processing time.
 ## Database changes
 
 `backend/api/app/migrations.py`: `0001` adds `case_reviews`, `review_events`, `case_inputs`, `feedback`; `0002` adds
-`users.role`. Both only add, so older code still runs on a migrated database. Before the first change to a database
+`users.role`; Both only add, so older code still runs on a migrated database. Before the first change to a database
 holding cases or accounts, it is copied to `<name>.backup-pre-0001-<time>.db` beside it. Undo with
 `python -m backend.api.app.migrations down 0001 --db cases.db` (copies the database first).
 
-**Your running demo** (started before these changes) still runs the old code. When it restarts, `cases.db` is copied and
-migrated, and every saved case enters the review queue as pending, including those from before.
+`0003` adds `case_index` (filled from every saved case), `user_feedback`, `feedback_messages`, `audit_log` (with triggers
+that refuse UPDATE and DELETE), `dataset_versions`, and four columns. **Your running demo** still runs the code from
+before; when it restarts, `cases.db` is copied, then migrated.
 
 ## Security notes
 

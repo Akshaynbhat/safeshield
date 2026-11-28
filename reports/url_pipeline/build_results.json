@@ -1,0 +1,558 @@
+{
+  "label_evidence": {
+    "phishing_legit_urls": {
+      "0": {
+        "records": 394977,
+        "share_on_top10k_domains": 0.0253,
+        "overlap_with_reference": {
+          "reference_malicious": 4674,
+          "reference_benign": 43773
+        },
+        "overlap_with_ealvaradob": {
+          "ealvaradob_phishing": 394948,
+          "ealvaradob_benign": 29
+        }
+      },
+      "1": {
+        "records": 427009,
+        "share_on_top10k_domains": 0.3442,
+        "overlap_with_reference": {
+          "reference_malicious": 48090,
+          "reference_benign": 344867
+        },
+        "overlap_with_ealvaradob": {
+          "ealvaradob_benign": 426989,
+          "ealvaradob_phishing": 20
+        }
+      }
+    },
+    "phiusiil": {
+      "0": {
+        "records": 100945,
+        "share_on_top10k_domains": 0.056,
+        "overlap_with_reference": {
+          "reference_malicious": 2333,
+          "reference_benign": 1
+        },
+        "overlap_with_ealvaradob": {}
+      },
+      "1": {
+        "records": 134850,
+        "share_on_top10k_domains": 0.0248,
+        "overlap_with_reference": {
+          "reference_benign": 1167,
+          "reference_malicious": 16
+        },
+        "overlap_with_ealvaradob": {}
+      }
+    },
+    "ealvaradob_urls": {
+      "0": {
+        "records": 444914,
+        "share_on_top10k_domains": 0.3394,
+        "overlap_with_reference": {
+          "reference_benign": 344922,
+          "reference_malicious": 48096
+        },
+        "overlap_with_ealvaradob": {}
+      },
+      "1": {
+        "records": 390759,
+        "share_on_top10k_domains": 0.0254,
+        "overlap_with_reference": {
+          "reference_benign": 43772,
+          "reference_malicious": 5722
+        },
+        "overlap_with_ealvaradob": {}
+      }
+    },
+    "malicious_600k": {
+      "0": {
+        "records": 427982,
+        "share_on_top10k_domains": 0.3173,
+        "overlap_with_reference": {
+          "reference_benign": 423756
+        },
+        "overlap_with_ealvaradob": {}
+      },
+      "1": {
+        "records": 95308,
+        "share_on_top10k_domains": 0.0006,
+        "overlap_with_reference": {
+          "reference_malicious": 95308
+        },
+        "overlap_with_ealvaradob": {}
+      },
+      "2": {
+        "records": 23645,
+        "share_on_top10k_domains": 0.0733,
+        "overlap_with_reference": {
+          "reference_malicious": 23644
+        },
+        "overlap_with_ealvaradob": {}
+      },
+      "3": {
+        "records": 94040,
+        "share_on_top10k_domains": 0.2173,
+        "overlap_with_reference": {
+          "reference_malicious": 89946
+        },
+        "overlap_with_ealvaradob": {}
+      }
+    }
+  },
+  "mappings": {
+    "kaggle_malicious_phish": {
+      "benign": "benign",
+      "phishing": "phishing",
+      "malware": "malware",
+      "defacement": "defacement"
+    },
+    "phishing_legit_urls": {
+      "0": "phishing",
+      "1": "benign"
+    },
+    "malicious_600k": {
+      "0": "benign",
+      "1": "defacement",
+      "2": "malware",
+      "3": "phishing"
+    },
+    "phiusiil": {
+      "0": "phishing",
+      "1": "benign"
+    },
+    "ealvaradob_urls": {
+      "1": "phishing",
+      "0": "benign"
+    },
+    "phishtank": {
+      "verified=yes": "phishing"
+    },
+    "openphish": {
+      "listed": "phishing"
+    },
+    "urlhaus": {
+      "malware_download": "malware",
+      "c2": "other_malicious"
+    },
+    "phishing_link_pattern": {
+      "legitimate": "benign",
+      "phishing": "phishing"
+    }
+  },
+  "normalised": {
+    "kaggle_malicious_phish": {
+      "rows_by_category": {
+        "phishing": 94093,
+        "benign": 428103,
+        "defacement": 96457,
+        "malware": 32520,
+        "dropped_unparseable": 18
+      },
+      "unmapped_original_labels": {},
+      "file": "data/processed/urls/normalized/kaggle_malicious_phish.parquet",
+      "sha256": "b24fb5799a54846c36a76e6fa353a7853ea4d3fe97dd3ce7ddc470c9ffdf575f"
+    },
+    "phishing_legit_urls": {
+      "rows_by_category": {
+        "phishing": 394977,
+        "dropped_unparseable": 24,
+        "benign": 427009
+      },
+      "unmapped_original_labels": {},
+      "file": "data/processed/urls/normalized/phishing_legit_urls.parquet",
+      "sha256": "b7e106662416d62e969aa925302dfe82709d63e8a2f31cc1ef41c6cf28aa7678"
+    },
+    "malicious_600k": {
+      "rows_by_category": {
+        "benign": 427982,
+        "defacement": 95308,
+        "phishing": 94040,
+        "malware": 23645,
+        "dropped_unparseable": 18
+      },
+      "unmapped_original_labels": {},
+      "file": "data/processed/urls/normalized/malicious_600k.parquet",
+      "sha256": "864d51813e9ea3987c4d77cdc6e32120f81f006b29a739e45a1c7ce4b83a880a"
+    },
+    "phiusiil": {
+      "rows_by_category": {
+        "benign": 134850,
+        "phishing": 100945
+      },
+      "unmapped_original_labels": {},
+      "file": "data/processed/urls/normalized/phiusiil.parquet",
+      "sha256": "d9c5480f7ebe830ab9d85e551d73729ea34baa73518307e3c9d615b91120ee1f"
+    },
+    "ealvaradob_urls": {
+      "rows_by_category": {
+        "phishing": 390759,
+        "benign": 444914,
+        "dropped_unparseable": 24
+      },
+      "unmapped_original_labels": {},
+      "file": "data/processed/urls/normalized/ealvaradob_urls.parquet",
+      "sha256": "adc30142fe75026210e0f4016094911c07b473befb387b8390dafb4a62e5b470"
+    },
+    "phishtank": {
+      "rows_by_category": {
+        "phishing": 42416
+      },
+      "unmapped_original_labels": {},
+      "file": "data/processed/urls/normalized/phishtank.parquet",
+      "sha256": "70556ea924a4159b3ff909a65b1c839375dbb03596a2ce871b21d570f3ee124c"
+    },
+    "openphish": {
+      "rows_by_category": {
+        "phishing": 300
+      },
+      "unmapped_original_labels": {},
+      "file": "data/processed/urls/normalized/openphish.parquet",
+      "sha256": "875a24bfdd39e9296d2856775f6266c194bd6965b20fb8049651b1f0a525fdd8"
+    },
+    "urlhaus": {
+      "rows_by_category": {
+        "malware": 36662,
+        "other_malicious": 2
+      },
+      "unmapped_original_labels": {},
+      "file": "data/processed/urls/normalized/urlhaus.parquet",
+      "sha256": "bc0091f7890a092ba13c72b37157a061a5788a2b038a07688193792ebd32ac81"
+    },
+    "phishing_link_pattern": {
+      "rows_by_category": {
+        "phishing": 500,
+        "benign": 498,
+        "unknown": 1,
+        "dropped_unparseable": 1
+      },
+      "unmapped_original_labels": {
+        "ph phishing": 1
+      },
+      "file": "data/processed/urls/normalized/phishing_link_pattern.parquet",
+      "sha256": "2d031d34ec4a578ab40c0eeb3226ff4f7c8430413bd8fba6695f33e24b754771"
+    }
+  },
+  "merge": {
+    "records_in": 3264982,
+    "unknown_label_dropped": 0,
+    "distinct_urls": 1286376,
+    "cross_source_or_repeat_merged": 1978606,
+    "label_conflicts": 94589,
+    "conflict_source_sets": {
+      "ealvaradob_urls + kaggle_malicious_phish + malicious_600k + phishing_legit_urls": 94342,
+      "ealvaradob_urls + phishing_legit_urls + phiusiil": 97,
+      "ealvaradob_urls + kaggle_malicious_phish + phishing_legit_urls": 67,
+      "phiusiil": 40,
+      "ealvaradob_urls + phishing_legit_urls": 23,
+      "kaggle_malicious_phish + malicious_600k + phiusiil": 11,
+      "ealvaradob_urls + kaggle_malicious_phish + malicious_600k + phishing_legit_urls + phiusiil": 4,
+      "phishtank + phiusiil": 4,
+      "ealvaradob_urls + phiusiil": 1
+    },
+    "shared_url_source_sets": {
+      "ealvaradob_urls + kaggle_malicious_phish + malicious_600k + phishing_legit_urls": 346874,
+      "ealvaradob_urls + phishing_legit_urls": 339448,
+      "kaggle_malicious_phish + malicious_600k": 188306,
+      "phishtank + phiusiil": 2141,
+      "ealvaradob_urls + phishing_legit_urls + phiusiil": 1410,
+      "ealvaradob_urls + kaggle_malicious_phish + malicious_600k + phishing_legit_urls + phiusiil": 1202,
+      "ealvaradob_urls + kaggle_malicious_phish + malicious_600k": 777,
+      "ealvaradob_urls + phiusiil": 94,
+      "ealvaradob_urls + phishing_legit_urls + phishtank + phiusiil": 25,
+      "kaggle_malicious_phish + malicious_600k + phiusiil": 16,
+      "ealvaradob_urls + kaggle_malicious_phish + phishing_legit_urls": 16,
+      "ealvaradob_urls + kaggle_malicious_phish + malicious_600k + phishing_legit_urls + phishtank + phiusiil": 15,
+      "ealvaradob_urls + phishing_legit_urls + phishtank": 10,
+      "ealvaradob_urls + kaggle_malicious_phish + malicious_600k + phishing_legit_urls + phishtank": 9,
+      "kaggle_malicious_phish + malicious_600k + phishtank + phiusiil": 6,
+      "openphish + phishtank": 5,
+      "ealvaradob_urls + kaggle_malicious_phish": 4,
+      "ealvaradob_urls + phishtank": 2,
+      "kaggle_malicious_phish + malicious_600k + phishtank": 1,
+      "ealvaradob_urls + phishtank + phiusiil": 1
+    }
+  },
+  "near_duplicates": {
+    "groups_differing_only_by_query": 14678,
+    "urls_in_those_groups": 118229,
+    "groups_sharing_a_parent_path": 50395,
+    "note": "Near-duplicates share a registered domain, and the split is by registered domain, so none crosses splits."
+  },
+  "split": {
+    "train": {
+      "urls": 791539,
+      "benign": 396272,
+      "malicious": 395267,
+      "categories": {
+        "phishing": 314597,
+        "benign": 396272,
+        "defacement": 67240,
+        "malware": 13423,
+        "other_malicious": 7
+      },
+      "registered_domains": 380496,
+      "fresh_feed_only_urls": 0,
+      "by_source_listing": {
+        "kaggle_malicious_phish": 382286,
+        "malicious_600k": 382254,
+        "ealvaradob_urls": 500277,
+        "phishing_legit_urls": 492058,
+        "phiusiil": 164156,
+        "phishtank": 1552
+      }
+    },
+    "validation": {
+      "urls": 158762,
+      "benign": 75741,
+      "malicious": 83021,
+      "categories": {
+        "defacement": 14046,
+        "benign": 75741,
+        "phishing": 66333,
+        "malware": 2638,
+        "other_malicious": 4
+      },
+      "registered_domains": 81634,
+      "fresh_feed_only_urls": 0,
+      "by_source_listing": {
+        "kaggle_malicious_phish": 72378,
+        "malicious_600k": 72366,
+        "ealvaradob_urls": 98223,
+        "phishing_legit_urls": 96442,
+        "phiusiil": 33466,
+        "phishtank": 316
+      }
+    },
+    "test": {
+      "urls": 198469,
+      "benign": 81421,
+      "malicious": 117048,
+      "categories": {
+        "benign": 81421,
+        "defacement": 13976,
+        "phishing": 81790,
+        "malware": 21279,
+        "other_malicious": 3
+      },
+      "registered_domains": 98428,
+      "fresh_feed_only_urls": 31071,
+      "by_source_listing": {
+        "kaggle_malicious_phish": 82603,
+        "malicious_600k": 82586,
+        "ealvaradob_urls": 102216,
+        "phishing_legit_urls": 100509,
+        "phiusiil": 33760,
+        "phishtank": 16658,
+        "openphish": 282,
+        "urlhaus": 14475
+      }
+    },
+    "excluded_fresh_on_seen_domain": {
+      "urls": 43017,
+      "benign": 0,
+      "malicious": 43017,
+      "categories": {
+        "phishing": 23246,
+        "malware": 19771
+      },
+      "registered_domains": 345,
+      "fresh_feed_only_urls": 43017,
+      "by_source_listing": {
+        "openphish": 13,
+        "phishtank": 23236,
+        "urlhaus": 19771
+      }
+    },
+    "domains_in_more_than_one_split": 0,
+    "largest_domain_groups": [
+      [
+        "wikipedia.org",
+        14200
+      ],
+      [
+        "github.com",
+        9998
+      ],
+      [
+        "raw.githubusercontent.com",
+        9190
+      ],
+      [
+        "youtube.com",
+        9065
+      ],
+      [
+        "000webhostapp.com",
+        9034
+      ],
+      [
+        "facebook.com",
+        8725
+      ],
+      [
+        "google.com",
+        7314
+      ],
+      [
+        "linkedin.com",
+        5175
+      ],
+      [
+        "yahoo.com",
+        5161
+      ],
+      [
+        "amazon.com",
+        4884
+      ],
+      [
+        "qrco.de",
+        4611
+      ],
+      [
+        "imdb.com",
+        3618
+      ]
+    ]
+  },
+  "synthetic_robustness_rows": 998,
+  "scheme_artifacts": {
+    "kaggle_malicious_phish": {
+      "malicious": {
+        "n": 223070,
+        "https": 0.062,
+        "http": 0.623,
+        "no_scheme": 0.316,
+        "www": 0.479,
+        "trailing_slash": 0.137,
+        "bare_domain": 0.11
+      },
+      "benign": {
+        "n": 428103,
+        "https": 0.005,
+        "http": 0.078,
+        "no_scheme": 0.917,
+        "www": 0.031,
+        "trailing_slash": 0.26,
+        "bare_domain": 0.111
+      }
+    },
+    "phishing_legit_urls": {
+      "malicious": {
+        "n": 394977,
+        "https": 0.301,
+        "http": 0.155,
+        "no_scheme": 0.544,
+        "www": 0.136,
+        "trailing_slash": 0.301,
+        "bare_domain": 0.532
+      },
+      "benign": {
+        "n": 427009,
+        "https": 0.033,
+        "http": 0.047,
+        "no_scheme": 0.92,
+        "www": 0.119,
+        "trailing_slash": 0.278,
+        "bare_domain": 0.112
+      }
+    },
+    "malicious_600k": {
+      "benign": {
+        "n": 427982,
+        "https": 0.005,
+        "http": 0.078,
+        "no_scheme": 0.917,
+        "www": 0.031,
+        "trailing_slash": 0.26,
+        "bare_domain": 0.111
+      },
+      "malicious": {
+        "n": 212993,
+        "https": 0.064,
+        "http": 0.605,
+        "no_scheme": 0.331,
+        "www": 0.486,
+        "trailing_slash": 0.124,
+        "bare_domain": 0.115
+      }
+    },
+    "phiusiil": {
+      "benign": {
+        "n": 134850,
+        "https": 1.0,
+        "http": 0.0,
+        "no_scheme": 0.0,
+        "www": 1.0,
+        "trailing_slash": 0.0,
+        "bare_domain": 1.0
+      },
+      "malicious": {
+        "n": 100945,
+        "https": 0.487,
+        "http": 0.513,
+        "no_scheme": 0.0,
+        "www": 0.414,
+        "trailing_slash": 0.365,
+        "bare_domain": 0.716
+      }
+    },
+    "ealvaradob_urls": {
+      "malicious": {
+        "n": 390759,
+        "https": 0.292,
+        "http": 0.158,
+        "no_scheme": 0.55,
+        "www": 0.135,
+        "trailing_slash": 0.299,
+        "bare_domain": 0.526
+      },
+      "benign": {
+        "n": 444914,
+        "https": 0.066,
+        "http": 0.051,
+        "no_scheme": 0.883,
+        "www": 0.136,
+        "trailing_slash": 0.283,
+        "bare_domain": 0.114
+      }
+    },
+    "phishtank": {
+      "malicious": {
+        "n": 42416,
+        "https": 0.955,
+        "http": 0.045,
+        "no_scheme": 0.0,
+        "www": 0.041,
+        "trailing_slash": 0.231,
+        "bare_domain": 0.242
+      }
+    },
+    "openphish": {
+      "malicious": {
+        "n": 300,
+        "https": 0.437,
+        "http": 0.563,
+        "no_scheme": 0.0,
+        "www": 0.09,
+        "trailing_slash": 0.827,
+        "bare_domain": 0.817
+      }
+    },
+    "urlhaus": {
+      "malicious": {
+        "n": 36664,
+        "https": 0.599,
+        "http": 0.401,
+        "no_scheme": 0.0,
+        "www": 0.011,
+        "trailing_slash": 0.004,
+        "bare_domain": 0.001
+      }
+    }
+  },
+  "seconds": 80,
+  "pid": 29532
+}
