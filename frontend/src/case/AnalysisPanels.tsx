@@ -1,0 +1,199 @@
+import { scoreText } from '../lib/format';
+import { SOURCE_WORDS } from '../lib/headline';
+import type { AnalysisResponse, ExplanationCheck, LinkPart, UnifiedRisk } from '../types';
+import { Limits, Lines, Section } from '../ui/ui';
+
+const HOST_WORDS: Record<string, string> = {
+  shortener: 'A short link, which hides where it goes.',
+  user_content: "A shared platform. The page's author isn't the platform's owner, so its good name says nothing about the page.",
+  popular: "One operator's own site, on one of the most visited domains. Still checked, as popular doesn't mean safe.",
+  vetted: 'A registry that only gives names to checked bodies. Such a site can still be hacked.',
+  ordinary: 'No particular reputation is known.',
+};
+const PART_WORDS: Record<string, string> = { complete: 'Checked', unavailable: 'Not checked', not_applicable: 'Does not apply' };
+
+function PartRow({ label, part, result }: { label: string; part: LinkPart; result?: string | null }) {
+  return (
+    <tr>
+      <th scope="row">{label}</th>
+      <td>{PART_WORDS[part.status] || part.status}</td>
+      <td>{part.status === 'complete' ? result || 'Nothing to note.' : part.reason || 'No reason was given.'}</td>
+    </tr>
+  );
+}
+
+/** Page titles and hosts come from outside sites, and React shows them as plain text. */
+export function LinkPanel({ report }: { report: AnalysisResponse }) {
+  const link = report.link_analysis;
+  if (!link) return null;
+  const { lookalike, redirects, domain, page, official, threat_lists: threats } = link;
+  const asks = [page.asks_for_login && 'a password', page.asks_for_payment && 'card or account details', page.asks_for_code && 'a code'].filter(Boolean);
+  const pageResult = [page.title && `Title: ${page.title}`, asks.length ? `Asks for ${asks.join(', ')}.` : 'No sign-in or payment fields seen.', page.form_posts_to.length ? `Form sends to ${page.form_posts_to.join(', ')}.` : ''].filter(Boolean).join(' ');
+  return (
+    <Section title={`Link check: ${link.requested_host}`} kind="observed" lead="A warning sign is a reason to look closer, not proof. A part that wasn't checked hasn't found anything either way.">
+      {link.signs.length
+        ? <Lines items={link.signs.map(sign => `${sign.strength === 'strong' ? 'Strong sign' : sign.strength === 'context' ? 'Context, not scored' : 'Weak sign'}: ${sign.why}`)} className="lines lines-concern" />
+        : <p>No warning signs found. That doesn't make the link safe.</p>}
+      <div className="table-scroll">
+        <table className="table">
+          <thead><tr><th>Part</th><th>State</th><th>Result</th></tr></thead>
+          <tbody>
+            <PartRow
+              label="Lookalike domain"
+              part={lookalike}
+              result={lookalike.brand ? `${lookalike.host} ${lookalike.how} ${lookalike.brand}.` : lookalike.owned_by ? `Belongs to ${lookalike.owned_by}.` : 'No imitation of a listed name.'}
+            />
+            <PartRow label="Redirects" part={redirects} result={redirects.hops.map(hop => hop.host).join(' → ') || null} />
+            <PartRow label="Domain age" part={domain} result={domain.age_days != null ? `${domain.domain}, registered ${domain.registered_on}, ${domain.age_days} days ago.` : null} />
+            <PartRow label="Page" part={page} result={pageResult} />
+            <PartRow
+              label="Official site"
+              part={official}
+              result={official.official_domain ? `Compared with ${official.official_domain}: title overlap ${official.title_similarity}, text overlap ${official.text_similarity}.` : null}
+            />
+            <PartRow label="Threat lists" part={threats} />
+            <tr>
+              <th scope="row">Who publishes here</th>
+              <td>Checked</td>
+              <td>{HOST_WORDS[link.host_kind || ''] || 'Not classified.'}{link.host_operator ? ` (${link.host_operator})` : ''}</td>
+            </tr>
+            <tr>
+              <th scope="row">URL model</th>
+              <td>{link.url_model_score != null ? 'Checked' : 'Not checked'}</td>
+              <td>
+                {link.url_model_score != null
+                  ? `${(link.url_model_score * 100).toFixed(1)} out of 100 from the whole address. Calibrated where half the links are phishing, so it isn't the chance that this one is. ${link.url_model_counts ? 'High enough to count.' : 'Not high enough to count.'}`
+                  : link.address_unjudgeable ? "The address holds no evidence, so the model wasn't used."
+                  : 'The URL model did not run on this server.'}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <Limits items={link.limitations} />
+    </Section>
+  );
+}
+
+export function ScamPanel({ report }: { report: AnalysisResponse }) {
+  const scam = report.scam_analysis;
+  if (!scam) return null;
+  const sources = scam.sources || [];
+  const read = sources.map(item => `${SOURCE_WORDS[item.source] || item.source} (${item.characters} characters${item.confidence != null ? `, OCR confidence ${item.confidence.toFixed(0)} of 100${item.uncertain ? ', low' : ''}` : ''})`);
+  return (
+    <Section title="Scam message checks" kind="observed" lead={read.length ? `Read: ${read.join('; ')}.` : undefined}>
+      {scam.signs.length
+        ? <Lines
+            items={scam.signs.map(sign => `${sign.strength === 'strong' ? 'Strong' : 'Weak'} (${sign.category.replaceAll('_', ' ')}): ${sign.why} Found${sign.source && sign.source !== 'user_text' ? ` in ${SOURCE_WORDS[sign.source] || sign.source}` : ''}: “${sign.quote}”`)}
+            className="lines lines-concern"
+          />
+        : <p>No rule matched. Scammers change their wording, so this doesn't show it's safe.</p>}
+      {scam.scam_score != null && (
+        <p><strong>Scam risk score: </strong>{(scam.scam_score * 100).toFixed(1)} out of 100. {scam.score_meaning}</p>
+      )}
+      {(scam.factors || []).length > 0 && (
+        <div className="table-scroll">
+          <table className="table">
+            <thead><tr><th>What moved the score</th><th>Effect (log-odds)</th></tr></thead>
+            <tbody>
+              {(scam.factors || []).map(item => (
+                <tr key={item.name}><th scope="row">{item.label}</th><td>{item.effect > 0 ? '+' : ''}{item.effect.toFixed(2)}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {(scam.influences || []).length > 0 && (
+        <>
+          <p><strong>Where the model's score comes from. </strong>Each part as the model scores it when it reads nothing else.</p>
+          <Lines items={(scam.influences || []).map(item => `${(item.alone * 100).toFixed(0)} out of 100: “${item.quote}”`)} />
+        </>
+      )}
+      {scam.nothing_asked && <p>It has no link, number, money, account, prize, threat or request in it, so its wording alone isn't counted.</p>}
+      {scam.too_little_text && <p>There are too few words to judge.</p>}
+      <p>
+        <strong>Scam-message model: </strong>
+        {scam.model_status === 'complete' && scam.model_score != null
+          ? `its own score is ${(scam.model_score * 100).toFixed(1)} out of 100, which isn't a probability (${scam.model_id}).`
+          : `did not run. ${scam.model_reason || ''}`}
+      </p>
+      {scam.model_results_file && <p className="fineprint">Measured results: <span className="mono">{scam.model_results_file}</span></p>}
+      {(report.extracted_urls || []).length > 0 && (
+        <p><strong>Links found in the message: </strong>{(report.extracted_urls || []).join(', ')}</p>
+      )}
+      <Limits items={scam.limitations} />
+    </Section>
+  );
+}
+
+/** Pictures and notes a check attaches, such as suspicious frames and regions. Only inline images are shown. */
+export function CheckArtifacts({ check }: { check: ExplanationCheck }) {
+  const items = (check.artifacts || []) as Record<string, string>[];
+  if (!items.length) return null;
+  return (
+    <ul className="check-artifacts">
+      {items.map((item, index) => (
+        <li key={index}>
+          {item.data_url?.startsWith('data:image/') && <img src={item.data_url} alt={item.label || item.type || 'Attached by this check'} />}
+          <small>{[item.type?.replace('_', ' '), item.label].filter(Boolean).join(': ')}</small>
+          {item.text && <p>{item.start_s ? `${item.start_s}s: ` : ''}{item.text}</p>}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Say plainly what really ran for this case, so nothing looks like more than it was. */
+export function WhatRan({ report }: { report: AnalysisResponse }) {
+  const claims = report.claim_analysis;
+  const verification = claims?.verification;
+  const rows: [string, string, string][] = [];
+  if (claims) {
+    rows.push(['Local model', 'Named people and places (dslim/bert-base-NER)', claims.entity_model_status === 'complete' ? 'Ran' : 'Did not run']);
+    rows.push(['Fixed rules', 'Language, scam signs and link address. Their round scores are set weights, not model output', 'Ran']);
+    if (verification?.status === 'complete') {
+      (verification.providers || []).forEach(item => rows.push(['Live search', item.name, item.status === 'complete' ? `Ran, ${item.result_count} result(s)` : item.reason || 'Did not run']));
+      rows.push(['Local model', 'Compared claims with the sources found', verification.comparison_status === 'complete' ? 'Ran' : verification.comparison_reason || 'Did not run']);
+    } else {
+      rows.push(['Live search', 'Claim sources', verification?.reason || 'Did not run. Tick the search box to compare claims with sources.']);
+    }
+  }
+  if (report.link_analysis) rows.push(['Local model', 'Link model, reads the host name', report.link_analysis.model_score != null ? `Ran, ${scoreText(report.link_analysis.model_score)} out of 100` : 'Did not run']);
+  if (!rows.length) return null;
+  return (
+    <Section title="What actually ran" kind="observed">
+      <div className="table-scroll">
+        <table className="table">
+          <thead><tr><th>Kind</th><th>What</th><th>Result</th></tr></thead>
+          <tbody>{rows.map(([kind, what, result], index) => <tr key={index}><td>{kind}</td><th scope="row">{what}</th><td>{result}</td></tr>)}</tbody>
+        </table>
+      </div>
+    </Section>
+  );
+}
+
+export function RiskPanel({ risk }: { risk: UnifiedRisk }) {
+  return (
+    <Section title="What makes up this risk level" kind="estimate" lead="Only checks measured on labelled data are scored. The rest are shown, and can stop a result reading Low.">
+      <div className="table-scroll">
+        <table className="table">
+          <thead><tr><th>Component</th><th>Scored</th><th>Value</th><th>Evidence</th></tr></thead>
+          <tbody>
+            {risk.components.filter(item => item.status !== 'not_applicable' || item.evidence.length).map(item => (
+              <tr key={item.name}>
+                <th scope="row">{item.label}</th>
+                <td>{item.counted ? `Yes, weight ${item.weight}` : 'No'}</td>
+                <td>{item.score != null ? scoreText(item.score) : 'None'}</td>
+                <td>
+                  {item.evidence.length ? <Lines items={item.evidence.slice(0, 5)} /> : <span>Nothing raised.</span>}
+                  {item.note && <small className="fineprint">{item.note}</small>}
+                  {item.results_file && <small className="fineprint mono">Measured in {item.results_file}</small>}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </Section>
+  );
+}

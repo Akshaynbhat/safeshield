@@ -1,0 +1,186 @@
+{
+  "trained_on": "2026-11-25",
+  "training_minutes": 0.9,
+  "data": {
+    "phreshphish": "phreshphish/phreshphish, CC BY 4.0, address columns only",
+    "common_crawl": "CC-MAIN-2026-47 index, random blocks",
+    "feeds": "Phishing.Database (MIT), PhishTank verified and OpenPhish, all saved 2026-11-25",
+    "manifest": {
+      "built": "2026-11-25",
+      "rows": 914060,
+      "crawl_rows_on_a_phishing_list_dropped": 397,
+      "counts": {
+        "cc_any_login|ordinary|0": 39937,
+        "cc_any_login|popular|0": 5344,
+        "cc_any_login|user_content|0": 78,
+        "cc_any_login|vetted|0": 2168,
+        "cc_any_page|ordinary|0": 15509,
+        "cc_any_page|popular|0": 2000,
+        "cc_any_page|user_content|0": 120,
+        "cc_any_page|vetted|0": 204,
+        "cc_in_login|ordinary|0": 31435,
+        "cc_in_login|popular|0": 2488,
+        "cc_in_login|vetted|0": 3911,
+        "cc_in_page|ordinary|0": 8792,
+        "cc_in_page|popular|0": 593,
+        "cc_in_page|vetted|0": 1320,
+        "openphish|ordinary|1": 75,
+        "openphish|popular|1": 15,
+        "openphish|user_content|1": 201,
+        "pdb|ordinary|1": 83615,
+        "pdb|popular|1": 5739,
+        "pdb|shortener|1": 134,
+        "pdb|user_content|1": 27905,
+        "pdb|vetted|1": 233,
+        "phishtank|ordinary|1": 9462,
+        "phishtank|popular|1": 6876,
+        "phishtank|shortener|1": 5810,
+        "phishtank|user_content|1": 9598,
+        "phishtank|vetted|1": 2,
+        "phresh_test|ordinary|0": 35461,
+        "phresh_test|ordinary|1": 47261,
+        "phresh_test|popular|0": 50584,
+        "phresh_test|popular|1": 11879,
+        "phresh_test|shortener|1": 177,
+        "phresh_test|user_content|0": 400,
+        "phresh_test|user_content|1": 14176,
+        "phresh_test|vetted|0": 4789,
+        "phresh_test|vetted|1": 293,
+        "phresh_train|ordinary|0": 97661,
+        "phresh_train|ordinary|1": 76990,
+        "phresh_train|popular|0": 163137,
+        "phresh_train|popular|1": 32539,
+        "phresh_train|shortener|0": 1,
+        "phresh_train|shortener|1": 4401,
+        "phresh_train|user_content|0": 1271,
+        "phresh_train|user_content|1": 94709,
+        "phresh_train|vetted|0": 14478,
+        "phresh_train|vetted|1": 289
+      }
+    }
+  },
+  "sizes_used": {
+    "train": 338994,
+    "train_phishing": 95748,
+    "validation": 57042
+  },
+  "model": "SGD logistic regression, 1048576 hashed features (float16), alpha 1e-07, 8 epochs, averaged",
+  "candidates": [
+    {
+      "alpha": 1e-07,
+      "mean_recall_over_path_types": 0.7268,
+      "recall": {
+        "root": 0.618,
+        "action": 0.7863,
+        "other": 0.7762,
+        ".in": 0.6193,
+        "phishtank": 0.6388,
+        "phresh_train": 0.6748,
+        "phresh_test": 0.7593,
+        "pdb": 0.7353
+      }
+    },
+    {
+      "alpha": 3e-07,
+      "mean_recall_over_path_types": 0.7188,
+      "recall": {
+        "root": 0.6103,
+        "action": 0.7782,
+        "other": 0.768,
+        ".in": 0.6078,
+        "phishtank": 0.6284,
+        "phresh_train": 0.6644,
+        "phresh_test": 0.758,
+        "pdb": 0.7262
+      }
+    },
+    {
+      "alpha": 1e-06,
+      "mean_recall_over_path_types": 0.6739,
+      "recall": {
+        "root": 0.5667,
+        "action": 0.7339,
+        "other": 0.7212,
+        ".in": 0.5367,
+        "phishtank": 0.595,
+        "phresh_train": 0.6198,
+        "phresh_test": 0.7289,
+        "pdb": 0.6716
+      }
+    }
+  ],
+  "calibration": {
+    "method": "Platt",
+    "fitted_on": "Validation domains on ordinary hosts, equal numbers of both labels for each kind of path.",
+    "platt": {
+      "a": 0.354657,
+      "b": 0.170848
+    },
+    "phishing_share": 0.5,
+    "validation_ece": 0.0091,
+    "validation_roc_auc": 0.9735,
+    "validation_pr_auc_balanced": 0.9779
+  },
+  "count_line": {
+    "value": 0.95,
+    "rule": "Lowest line from 0.50 that flags at most 1% of every kind of genuine link on validation.",
+    "genuine_flagged": {
+      "root": 0.0044,
+      "action": 0.0053,
+      "other": 0.0039,
+      ".in": 0.0036,
+      ".in action": 0.004,
+      "with a query": 0.0092
+    },
+    "phishing_found": {
+      "root": 0.6119,
+      "action": 0.7802,
+      "other": 0.7685,
+      ".in": 0.6055,
+      "phishtank": 0.6347,
+      "phresh_train": 0.6684,
+      "phresh_test": 0.7545,
+      "pdb": 0.7268
+    }
+  },
+  "moderate_line": {
+    "value": 0.895,
+    "rule": "Lowest line from 0.30 that flags at most 3% of every kind of genuine link on validation. Counts as Moderate at most.",
+    "genuine_flagged": {
+      "root": 0.0087,
+      "action": 0.0124,
+      "other": 0.0096,
+      ".in": 0.0104,
+      ".in action": 0.011,
+      "with a query": 0.0294
+    },
+    "phishing_found": {
+      "root": 0.6818,
+      "action": 0.8407,
+      "other": 0.8387,
+      ".in": 0.6995,
+      "phishtank": 0.6952,
+      "phresh_train": 0.7377,
+      "phresh_test": 0.8089,
+      "pdb": 0.8029
+    }
+  },
+  "platforms": {
+    "note": "Shared platforms take no part in training. All buckets but the locked ones.",
+    "genuine": 594,
+    "at_count_line": {
+      "genuine_flagged": 0.1347,
+      "phishing_found": 0.5718
+    },
+    "at_moderate_line": {
+      "genuine_flagged": 0.2088,
+      "phishing_found": 0.6814
+    }
+  },
+  "caveats": [
+    "The address only. Threat lists, redirects, page content and domain age are separate checks.",
+    "Phishing feeds list what people report. Phishing that nobody reported isn't represented.",
+    "Common Crawl favours sites that other sites link to, so genuine sites nobody links to are under-represented.",
+    "The score is calibrated where half the links are phishing and half of each kind of path. It isn't the chance that a link you receive is phishing."
+  ]
+}

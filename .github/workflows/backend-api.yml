@@ -1,0 +1,43 @@
+name: Checks
+
+# Not yet run in GitHub Actions. The steps were run by hand on Windows in .venv312, which has more packages than
+# these jobs install.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONPATH: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r backend/api/requirements-dev.txt -c requirements-lock-py312.txt
+      - name: Lint
+        run: ruff check backend
+      - name: Type-check
+        run: pyright
+      - name: Test API
+        run: python -m pytest -p no:cacheprovider backend/api/tests -q
+      - name: Test message and link checks
+        run: python -m pytest -p no:cacheprovider backend/text -q
+  dashboard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm --prefix frontend ci
+      - run: npm --prefix frontend run check

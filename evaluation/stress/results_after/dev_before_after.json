@@ -1,0 +1,447 @@
+{
+ "about": "The development half (historically exposed: trained and tuned on), through the whole app with out-of-fold model scores, before and after the fixes. Not written to backend/text/evaluation/results/app_real_eval.json.",
+ "before": {
+  "levels": {
+   "scam": {
+    "low": 5,
+    "inconclusive": 0,
+    "moderate": 6,
+    "high": 31,
+    "critical": 12
+   },
+   "service": {
+    "low": 57,
+    "inconclusive": 4,
+    "moderate": 22,
+    "high": 7,
+    "critical": 1
+   },
+   "bank_alert": {
+    "low": 77,
+    "inconclusive": 2,
+    "moderate": 4,
+    "high": 2,
+    "critical": 0
+   },
+   "promo": {
+    "low": 393,
+    "inconclusive": 109,
+    "moderate": 65,
+    "high": 63,
+    "critical": 1
+   },
+   "chat": {
+    "low": 816,
+    "inconclusive": 29,
+    "moderate": 18,
+    "high": 9,
+    "critical": 0
+   },
+   "Devanagari: scam": {
+    "low": 1,
+    "inconclusive": 0,
+    "moderate": 1,
+    "high": 7,
+    "critical": 1
+   },
+   "Devanagari: not scam": {
+    "low": 6,
+    "inconclusive": 1,
+    "moderate": 4,
+    "high": 3,
+    "critical": 0
+   },
+   "Latin: scam": {
+    "low": 4,
+    "inconclusive": 0,
+    "moderate": 5,
+    "high": 24,
+    "critical": 11
+   },
+   "Latin: not scam": {
+    "low": 1335,
+    "inconclusive": 143,
+    "moderate": 103,
+    "high": 76,
+    "critical": 2
+   },
+   "other Indian script: not scam": {
+    "low": 2,
+    "inconclusive": 0,
+    "moderate": 2,
+    "high": 2,
+    "critical": 0
+   },
+   "iiitd2011: scam": {
+    "low": 1,
+    "inconclusive": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 2
+   },
+   "iiitd2011: not scam": {
+    "low": 652,
+    "inconclusive": 33,
+    "moderate": 43,
+    "high": 36,
+    "critical": 1
+   },
+   "imc25: scam": {
+    "low": 4,
+    "inconclusive": 0,
+    "moderate": 3,
+    "high": 28,
+    "critical": 10
+   },
+   "imc25: not scam": {
+    "low": 66,
+    "inconclusive": 3,
+    "moderate": 27,
+    "high": 12,
+    "critical": 1
+   },
+   "junioralive: scam": {
+    "low": 0,
+    "inconclusive": 0,
+    "moderate": 3,
+    "high": 3,
+    "critical": 0
+   },
+   "junioralive: not scam": {
+    "low": 514,
+    "inconclusive": 90,
+    "moderate": 32,
+    "high": 26,
+    "critical": 0
+   },
+   "paulpriyam: not scam": {
+    "low": 34,
+    "inconclusive": 16,
+    "moderate": 3,
+    "high": 5,
+    "critical": 0
+   },
+   "pennywise_issue: not scam": {
+    "low": 1,
+    "inconclusive": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0
+   },
+   "pennywise_test: not scam": {
+    "low": 76,
+    "inconclusive": 2,
+    "moderate": 4,
+    "high": 2,
+    "critical": 0
+   },
+   "banking": {
+    "low": 0,
+    "inconclusive": 0,
+    "moderate": 0,
+    "high": 7,
+    "critical": 2
+   },
+   "delivery": {
+    "low": 2,
+    "inconclusive": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0
+   },
+   "government": {
+    "low": 0,
+    "inconclusive": 0,
+    "moderate": 1,
+    "high": 4,
+    "critical": 0
+   },
+   "not given": {
+    "low": 1,
+    "inconclusive": 0,
+    "moderate": 3,
+    "high": 3,
+    "critical": 2
+   },
+   "others": {
+    "low": 1,
+    "inconclusive": 0,
+    "moderate": 0,
+    "high": 7,
+    "critical": 5
+   },
+   "spam": {
+    "low": 0,
+    "inconclusive": 0,
+    "moderate": 1,
+    "high": 4,
+    "critical": 2
+   },
+   "telecom": {
+    "low": 0,
+    "inconclusive": 0,
+    "moderate": 1,
+    "high": 6,
+    "critical": 1
+   },
+   "wrong number": {
+    "low": 1,
+    "inconclusive": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0
+   }
+  },
+  "score": {
+   "pr_auc": 0.6629,
+   "brier": 0.0591,
+   "ece": 0.1363
+  },
+  "moderate_or_above": {
+   "confusion": {
+    "scam_flagged": 49,
+    "scam_missed": 5,
+    "genuine_flagged": 192,
+    "genuine_passed": 1487
+   },
+   "precision": 0.2033,
+   "recall": 0.9074,
+   "f1": 0.3322,
+   "false_positive_rate": 0.1144
+  },
+  "high_or_above": {
+   "confusion": {
+    "scam_flagged": 43,
+    "scam_missed": 11,
+    "genuine_flagged": 83,
+    "genuine_passed": 1596
+   },
+   "precision": 0.3413,
+   "recall": 0.7963,
+   "f1": 0.4778,
+   "false_positive_rate": 0.0494
+  }
+ },
+ "after": {
+  "levels": {
+   "scam": {
+    "low": 5,
+    "inconclusive": 0,
+    "moderate": 7,
+    "high": 30,
+    "critical": 12
+   },
+   "service": {
+    "low": 57,
+    "inconclusive": 4,
+    "moderate": 22,
+    "high": 7,
+    "critical": 1
+   },
+   "bank_alert": {
+    "low": 77,
+    "inconclusive": 2,
+    "moderate": 4,
+    "high": 2,
+    "critical": 0
+   },
+   "promo": {
+    "low": 392,
+    "inconclusive": 110,
+    "moderate": 69,
+    "high": 59,
+    "critical": 1
+   },
+   "chat": {
+    "low": 792,
+    "inconclusive": 53,
+    "moderate": 25,
+    "high": 2,
+    "critical": 0
+   },
+   "Devanagari: scam": {
+    "low": 1,
+    "inconclusive": 0,
+    "moderate": 1,
+    "high": 7,
+    "critical": 1
+   },
+   "Devanagari: not scam": {
+    "low": 6,
+    "inconclusive": 1,
+    "moderate": 4,
+    "high": 3,
+    "critical": 0
+   },
+   "Latin: scam": {
+    "low": 4,
+    "inconclusive": 0,
+    "moderate": 6,
+    "high": 23,
+    "critical": 11
+   },
+   "Latin: not scam": {
+    "low": 1310,
+    "inconclusive": 168,
+    "moderate": 113,
+    "high": 66,
+    "critical": 2
+   },
+   "other Indian script: not scam": {
+    "low": 2,
+    "inconclusive": 0,
+    "moderate": 3,
+    "high": 1,
+    "critical": 0
+   },
+   "iiitd2011: scam": {
+    "low": 1,
+    "inconclusive": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 2
+   },
+   "iiitd2011: not scam": {
+    "low": 649,
+    "inconclusive": 36,
+    "moderate": 48,
+    "high": 31,
+    "critical": 1
+   },
+   "imc25: scam": {
+    "low": 4,
+    "inconclusive": 0,
+    "moderate": 4,
+    "high": 27,
+    "critical": 10
+   },
+   "imc25: not scam": {
+    "low": 65,
+    "inconclusive": 4,
+    "moderate": 29,
+    "high": 10,
+    "critical": 1
+   },
+   "junioralive: scam": {
+    "low": 0,
+    "inconclusive": 0,
+    "moderate": 3,
+    "high": 3,
+    "critical": 0
+   },
+   "junioralive: not scam": {
+    "low": 495,
+    "inconclusive": 109,
+    "moderate": 36,
+    "high": 22,
+    "critical": 0
+   },
+   "paulpriyam: not scam": {
+    "low": 32,
+    "inconclusive": 18,
+    "moderate": 3,
+    "high": 5,
+    "critical": 0
+   },
+   "pennywise_issue: not scam": {
+    "low": 1,
+    "inconclusive": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0
+   },
+   "pennywise_test: not scam": {
+    "low": 76,
+    "inconclusive": 2,
+    "moderate": 4,
+    "high": 2,
+    "critical": 0
+   },
+   "banking": {
+    "low": 0,
+    "inconclusive": 0,
+    "moderate": 0,
+    "high": 7,
+    "critical": 2
+   },
+   "delivery": {
+    "low": 2,
+    "inconclusive": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0
+   },
+   "government": {
+    "low": 0,
+    "inconclusive": 0,
+    "moderate": 1,
+    "high": 4,
+    "critical": 0
+   },
+   "not given": {
+    "low": 1,
+    "inconclusive": 0,
+    "moderate": 3,
+    "high": 3,
+    "critical": 2
+   },
+   "others": {
+    "low": 1,
+    "inconclusive": 0,
+    "moderate": 1,
+    "high": 6,
+    "critical": 5
+   },
+   "spam": {
+    "low": 0,
+    "inconclusive": 0,
+    "moderate": 1,
+    "high": 4,
+    "critical": 2
+   },
+   "telecom": {
+    "low": 0,
+    "inconclusive": 0,
+    "moderate": 1,
+    "high": 6,
+    "critical": 1
+   },
+   "wrong number": {
+    "low": 1,
+    "inconclusive": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0
+   }
+  },
+  "score": {
+   "pr_auc": 0.6639,
+   "brier": 0.0578,
+   "ece": 0.1352
+  },
+  "moderate_or_above": {
+   "confusion": {
+    "scam_flagged": 49,
+    "scam_missed": 5,
+    "genuine_flagged": 192,
+    "genuine_passed": 1487
+   },
+   "precision": 0.2033,
+   "recall": 0.9074,
+   "f1": 0.3322,
+   "false_positive_rate": 0.1144
+  },
+  "high_or_above": {
+   "confusion": {
+    "scam_flagged": 42,
+    "scam_missed": 12,
+    "genuine_flagged": 72,
+    "genuine_passed": 1607
+   },
+   "precision": 0.3684,
+   "recall": 0.7778,
+   "f1": 0.5,
+   "false_positive_rate": 0.0429
+  }
+ }
+}

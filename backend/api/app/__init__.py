@@ -1,0 +1,1 @@
+"""TrustFeed API application."""

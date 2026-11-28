@@ -1,0 +1,13 @@
+{
+  "track": "EVAL-I_application",
+  "cases": 28,
+  "statuses": {
+    "PASS": 26,
+    "NOT_IMPLEMENTED": 1,
+    "FAIL": 1
+  },
+  "first_request_s": 10.17,
+  "peak_memory_mb": 3455.6,
+  "store_size_kb": 7516,
+  "minutes": 3.3
+}

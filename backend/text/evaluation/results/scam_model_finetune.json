@@ -1,0 +1,61 @@
+{
+  "trained_on": "2026-11-25",
+  "start": {
+    "id": "google/muril-base-cased",
+    "revision": "afd9f36c7923d54e97903922ff1b260d091d202f"
+  },
+  "method": "2 epochs, lr 3e-05, batch 24, max 128 tokens, label smoothing 0.03, seed 13.",
+  "training_minutes": 10.4,
+  "device": "cuda",
+  "sizes": {
+    "scam_shield_after_relabelling": 21775,
+    "gemini_written": 880,
+    "real_dev": 1733
+  },
+  "datasets": {
+    "scamshield": {
+      "id": "rasheq/scam-shield-sms",
+      "revision": "08549fd9ca78fc14bd0f85fb07e7a7c8d7aca64e"
+    },
+    "indian_written": {
+      "id": "Ridham115/indian-scam-sms-synthetic-audited",
+      "revision": "45e92c38ba20e973ef3ff5d1893a0a710f622018"
+    },
+    "real": "collect_indian_messages.py"
+  },
+  "retained": true,
+  "why_retained": "See scam_model_choice.json and scam_real_eval.json.",
+  "weights_sha256": "347ce44b246cad39b0e2324c92760a14878115086a4121055025fe19913f5887",
+  "caveats": [
+    "Real Indian scams are few: 54 in training and 56 in the final test, one per template.",
+    "One annotator, an AI assistant, labelled the reports from their text alone.",
+    "Reports date from 2017 to 2023 and chats from 2011 to 2024. Newer scams aren't represented.",
+    "Weights are not committed. Without them the base model is used, which flags most genuine service messages."
+  ],
+  "files": {
+    "config.json": {
+      "bytes": 648,
+      "sha256": "ce31cff5cfaa63c8ad84a4e457c807dfd92c954c2fa1e96d512495802632d6fd"
+    },
+    "model.safetensors": {
+      "bytes": 475139068,
+      "sha256": "347ce44b246cad39b0e2324c92760a14878115086a4121055025fe19913f5887"
+    },
+    "special_tokens_map.json": {
+      "bytes": 132,
+      "sha256": "3c3507f36dff57bce437223db3b3081d1e2b52ec3e56ee55438193ecb2c94dd6"
+    },
+    "tokenizer.json": {
+      "bytes": 6408635,
+      "sha256": "54b98771b7ec873a2423ac7c1530abec77e615f430fd65d28fbccc4b86653341"
+    },
+    "tokenizer_config.json": {
+      "bytes": 1355,
+      "sha256": "8193645dc1c8f6b9ad5b6ae728bbc5bc6ea285db35337ed84df1bbe9cdf212b0"
+    },
+    "vocab.txt": {
+      "bytes": 3162999,
+      "sha256": "b96cc938b4009d063a605930cb82aef2c91ee52a94e94e6fcb78510d4ee5310b"
+    }
+  }
+}

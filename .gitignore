@@ -1,0 +1,69 @@
+# Personal Claude Code settings; .claude/settings.json is shared
+.claude/settings.local.json
+
+# Environment variables — NEVER commit .env
+.env
+.env.local
+.env.production
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+*.egg
+.python/
+.uv-cache/
+.tools/
+
+# Node / Frontend
+node_modules/
+frontend/node_modules/
+.next/
+out/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Model weights (large files, download at runtime)
+*.pt
+*.pth
+*.bin
+*.onnx
+*.safetensors
+
+# SQLite databases (generated at runtime)
+*.db
+*.sqlite3
+
+# Logs
+*.log
+logs/
+
+# Coverage / test artifacts
+.coverage
+htmlcov/
+.pytest_cache/
+.test-tmp/
+
+# Build artifacts
+*.pyc
+
+# Any local virtual environment
+.venv*/
+
+# Downloaded datasets, trained weights and annotation sheets: never commit
+local_data/

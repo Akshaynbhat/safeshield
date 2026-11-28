@@ -1,0 +1,986 @@
+{
+  "track": "EVAL-A_text",
+  "cases": 935,
+  "statuses": {
+    "PASS": 760,
+    "FAIL": 175
+  },
+  "model": "google/muril-base-cased (trained here on corrected labels and real Indian messages, 2026-11-25, 347ce44b)",
+  "device": "cpu",
+  "baseline_dev": {
+    "n": 1733,
+    "by_category": {
+      "scam": {
+        "n": 54,
+        "levels": {
+          "low": 5,
+          "inconclusive": 0,
+          "moderate": 6,
+          "high": 31,
+          "critical": 12
+        },
+        "moderate_or_above": 0.9074,
+        "moderate_or_above_95": [
+          0.801,
+          0.96
+        ],
+        "high_or_above": 0.7963,
+        "high_or_above_95": [
+          0.671,
+          0.882
+        ]
+      },
+      "service": {
+        "n": 91,
+        "levels": {
+          "low": 57,
+          "inconclusive": 4,
+          "moderate": 22,
+          "high": 7,
+          "critical": 1
+        },
+        "moderate_or_above": 0.3297,
+        "moderate_or_above_95": [
+          0.242,
+          0.431
+        ],
+        "high_or_above": 0.0879,
+        "high_or_above_95": [
+          0.045,
+          0.164
+        ]
+      },
+      "bank_alert": {
+        "n": 85,
+        "levels": {
+          "low": 77,
+          "inconclusive": 2,
+          "moderate": 4,
+          "high": 2,
+          "critical": 0
+        },
+        "moderate_or_above": 0.0706,
+        "moderate_or_above_95": [
+          0.033,
+          0.146
+        ],
+        "high_or_above": 0.0235,
+        "high_or_above_95": [
+          0.006,
+          0.082
+        ]
+      },
+      "promo": {
+        "n": 631,
+        "levels": {
+          "low": 393,
+          "inconclusive": 109,
+          "moderate": 65,
+          "high": 63,
+          "critical": 1
+        },
+        "moderate_or_above": 0.2044,
+        "moderate_or_above_95": [
+          0.175,
+          0.238
+        ],
+        "high_or_above": 0.1014,
+        "high_or_above_95": [
+          0.08,
+          0.127
+        ]
+      },
+      "chat": {
+        "n": 872,
+        "levels": {
+          "low": 816,
+          "inconclusive": 29,
+          "moderate": 18,
+          "high": 9,
+          "critical": 0
+        },
+        "moderate_or_above": 0.031,
+        "moderate_or_above_95": [
+          0.021,
+          0.045
+        ],
+        "high_or_above": 0.0103,
+        "high_or_above_95": [
+          0.005,
+          0.019
+        ]
+      }
+    },
+    "by_script": {
+      "Devanagari: scam": {
+        "n": 10,
+        "levels": {
+          "low": 1,
+          "inconclusive": 0,
+          "moderate": 1,
+          "high": 7,
+          "critical": 1
+        },
+        "moderate_or_above": 0.9,
+        "moderate_or_above_95": [
+          0.596,
+          0.982
+        ],
+        "high_or_above": 0.8,
+        "high_or_above_95": [
+          0.49,
+          0.943
+        ]
+      },
+      "Devanagari: not scam": {
+        "n": 14,
+        "levels": {
+          "low": 6,
+          "inconclusive": 1,
+          "moderate": 4,
+          "high": 3,
+          "critical": 0
+        },
+        "moderate_or_above": 0.5,
+        "moderate_or_above_95": [
+          0.268,
+          0.732
+        ],
+        "high_or_above": 0.2143,
+        "high_or_above_95": [
+          0.076,
+          0.476
+        ]
+      },
+      "Latin: scam": {
+        "n": 44,
+        "levels": {
+          "low": 4,
+          "inconclusive": 0,
+          "moderate": 5,
+          "high": 24,
+          "critical": 11
+        },
+        "moderate_or_above": 0.9091,
+        "moderate_or_above_95": [
+          0.788,
+          0.964
+        ],
+        "high_or_above": 0.7955,
+        "high_or_above_95": [
+          0.655,
+          0.888
+        ]
+      },
+      "Latin: not scam": {
+        "n": 1659,
+        "levels": {
+          "low": 1335,
+          "inconclusive": 143,
+          "moderate": 103,
+          "high": 76,
+          "critical": 2
+        },
+        "moderate_or_above": 0.1091,
+        "moderate_or_above_95": [
+          0.095,
+          0.125
+        ],
+        "high_or_above": 0.047,
+        "high_or_above_95": [
+          0.038,
+          0.058
+        ]
+      },
+      "other Indian script: not scam": {
+        "n": 6,
+        "levels": {
+          "low": 2,
+          "inconclusive": 0,
+          "moderate": 2,
+          "high": 2,
+          "critical": 0
+        },
+        "moderate_or_above": 0.6667,
+        "moderate_or_above_95": [
+          0.3,
+          0.903
+        ],
+        "high_or_above": 0.3333,
+        "high_or_above_95": [
+          0.097,
+          0.7
+        ]
+      }
+    },
+    "by_source": {
+      "iiitd2011: scam": {
+        "n": 3,
+        "levels": {
+          "low": 1,
+          "inconclusive": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 2
+        },
+        "moderate_or_above": 0.6667,
+        "moderate_or_above_95": [
+          0.208,
+          0.939
+        ],
+        "high_or_above": 0.6667,
+        "high_or_above_95": [
+          0.208,
+          0.939
+        ]
+      },
+      "iiitd2011: not scam": {
+        "n": 765,
+        "levels": {
+          "low": 652,
+          "inconclusive": 33,
+          "moderate": 43,
+          "high": 36,
+          "critical": 1
+        },
+        "moderate_or_above": 0.1046,
+        "moderate_or_above_95": [
+          0.085,
+          0.128
+        ],
+        "high_or_above": 0.0484,
+        "high_or_above_95": [
+          0.035,
+          0.066
+        ]
+      },
+      "imc25: scam": {
+        "n": 45,
+        "levels": {
+          "low": 4,
+          "inconclusive": 0,
+          "moderate": 3,
+          "high": 28,
+          "critical": 10
+        },
+        "moderate_or_above": 0.9111,
+        "moderate_or_above_95": [
+          0.793,
+          0.965
+        ],
+        "high_or_above": 0.8444,
+        "high_or_above_95": [
+          0.712,
+          0.923
+        ]
+      },
+      "imc25: not scam": {
+        "n": 109,
+        "levels": {
+          "low": 66,
+          "inconclusive": 3,
+          "moderate": 27,
+          "high": 12,
+          "critical": 1
+        },
+        "moderate_or_above": 0.367,
+        "moderate_or_above_95": [
+          0.282,
+          0.461
+        ],
+        "high_or_above": 0.1193,
+        "high_or_above_95": [
+          0.071,
+          0.193
+        ]
+      },
+      "junioralive: scam": {
+        "n": 6,
+        "levels": {
+          "low": 0,
+          "inconclusive": 0,
+          "moderate": 3,
+          "high": 3,
+          "critical": 0
+        },
+        "moderate_or_above": 1.0,
+        "moderate_or_above_95": [
+          0.61,
+          1.0
+        ],
+        "high_or_above": 0.5,
+        "high_or_above_95": [
+          0.188,
+          0.812
+        ]
+      },
+      "junioralive: not scam": {
+        "n": 662,
+        "levels": {
+          "low": 514,
+          "inconclusive": 90,
+          "moderate": 32,
+          "high": 26,
+          "critical": 0
+        },
+        "moderate_or_above": 0.0876,
+        "moderate_or_above_95": [
+          0.068,
+          0.112
+        ],
+        "high_or_above": 0.0393,
+        "high_or_above_95": [
+          0.027,
+          0.057
+        ]
+      },
+      "paulpriyam: not scam": {
+        "n": 58,
+        "levels": {
+          "low": 34,
+          "inconclusive": 16,
+          "moderate": 3,
+          "high": 5,
+          "critical": 0
+        },
+        "moderate_or_above": 0.1379,
+        "moderate_or_above_95": [
+          0.072,
+          0.249
+        ],
+        "high_or_above": 0.0862,
+        "high_or_above_95": [
+          0.037,
+          0.186
+        ]
+      },
+      "pennywise_issue: not scam": {
+        "n": 1,
+        "levels": {
+          "low": 1,
+          "inconclusive": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0
+        },
+        "moderate_or_above": 0.0,
+        "moderate_or_above_95": [
+          0.0,
+          0.793
+        ],
+        "high_or_above": 0.0,
+        "high_or_above_95": [
+          0.0,
+          0.793
+        ]
+      },
+      "pennywise_test: not scam": {
+        "n": 84,
+        "levels": {
+          "low": 76,
+          "inconclusive": 2,
+          "moderate": 4,
+          "high": 2,
+          "critical": 0
+        },
+        "moderate_or_above": 0.0714,
+        "moderate_or_above_95": [
+          0.033,
+          0.147
+        ],
+        "high_or_above": 0.0238,
+        "high_or_above_95": [
+          0.007,
+          0.083
+        ]
+      }
+    },
+    "scams_by_type": {
+      "banking": {
+        "n": 9,
+        "levels": {
+          "low": 0,
+          "inconclusive": 0,
+          "moderate": 0,
+          "high": 7,
+          "critical": 2
+        },
+        "moderate_or_above": 1.0,
+        "moderate_or_above_95": [
+          0.701,
+          1.0
+        ],
+        "high_or_above": 1.0,
+        "high_or_above_95": [
+          0.701,
+          1.0
+        ]
+      },
+      "delivery": {
+        "n": 2,
+        "levels": {
+          "low": 2,
+          "inconclusive": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0
+        },
+        "moderate_or_above": 0.0,
+        "moderate_or_above_95": [
+          0.0,
+          0.658
+        ],
+        "high_or_above": 0.0,
+        "high_or_above_95": [
+          0.0,
+          0.658
+        ]
+      },
+      "government": {
+        "n": 5,
+        "levels": {
+          "low": 0,
+          "inconclusive": 0,
+          "moderate": 1,
+          "high": 4,
+          "critical": 0
+        },
+        "moderate_or_above": 1.0,
+        "moderate_or_above_95": [
+          0.566,
+          1.0
+        ],
+        "high_or_above": 0.8,
+        "high_or_above_95": [
+          0.376,
+          0.964
+        ]
+      },
+      "not given": {
+        "n": 9,
+        "levels": {
+          "low": 1,
+          "inconclusive": 0,
+          "moderate": 3,
+          "high": 3,
+          "critical": 2
+        },
+        "moderate_or_above": 0.8889,
+        "moderate_or_above_95": [
+          0.565,
+          0.98
+        ],
+        "high_or_above": 0.5556,
+        "high_or_above_95": [
+          0.267,
+          0.811
+        ]
+      },
+      "others": {
+        "n": 13,
+        "levels": {
+          "low": 1,
+          "inconclusive": 0,
+          "moderate": 0,
+          "high": 7,
+          "critical": 5
+        },
+        "moderate_or_above": 0.9231,
+        "moderate_or_above_95": [
+          0.667,
+          0.986
+        ],
+        "high_or_above": 0.9231,
+        "high_or_above_95": [
+          0.667,
+          0.986
+        ]
+      },
+      "spam": {
+        "n": 7,
+        "levels": {
+          "low": 0,
+          "inconclusive": 0,
+          "moderate": 1,
+          "high": 4,
+          "critical": 2
+        },
+        "moderate_or_above": 1.0,
+        "moderate_or_above_95": [
+          0.646,
+          1.0
+        ],
+        "high_or_above": 0.8571,
+        "high_or_above_95": [
+          0.487,
+          0.974
+        ]
+      },
+      "telecom": {
+        "n": 8,
+        "levels": {
+          "low": 0,
+          "inconclusive": 0,
+          "moderate": 1,
+          "high": 6,
+          "critical": 1
+        },
+        "moderate_or_above": 1.0,
+        "moderate_or_above_95": [
+          0.676,
+          1.0
+        ],
+        "high_or_above": 0.875,
+        "high_or_above_95": [
+          0.529,
+          0.978
+        ]
+      },
+      "wrong number": {
+        "n": 1,
+        "levels": {
+          "low": 1,
+          "inconclusive": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0
+        },
+        "moderate_or_above": 0.0,
+        "moderate_or_above_95": [
+          0.0,
+          0.793
+        ],
+        "high_or_above": 0.0,
+        "high_or_above_95": [
+          0.0,
+          0.793
+        ]
+      }
+    },
+    "overall_score": {
+      "pr_auc": 0.6629,
+      "brier": 0.0591,
+      "ece": 0.1363
+    },
+    "moderate_or_above": {
+      "confusion": {
+        "scam_flagged": 49,
+        "scam_missed": 5,
+        "genuine_flagged": 192,
+        "genuine_passed": 1487
+      },
+      "precision": 0.2033,
+      "recall": 0.9074,
+      "f1": 0.3322,
+      "false_positive_rate": 0.1144
+    },
+    "high_or_above": {
+      "confusion": {
+        "scam_flagged": 43,
+        "scam_missed": 11,
+        "genuine_flagged": 83,
+        "genuine_passed": 1596
+      },
+      "precision": 0.3413,
+      "recall": 0.7963,
+      "f1": 0.4778,
+      "false_positive_rate": 0.0494
+    },
+    "milliseconds_per_message": 113.6,
+    "reliability_bins": [
+      {
+        "bin": "0.0-0.1",
+        "n": 1235,
+        "mean_score": 0.069,
+        "share_scam": 0.002
+      },
+      {
+        "bin": "0.1-0.2",
+        "n": 204,
+        "mean_score": 0.14,
+        "share_scam": 0.01
+      },
+      {
+        "bin": "0.2-0.3",
+        "n": 53,
+        "mean_score": 0.265,
+        "share_scam": 0.0
+      },
+      {
+        "bin": "0.3-0.4",
+        "n": 9,
+        "mean_score": 0.338,
+        "share_scam": 0.0
+      },
+      {
+        "bin": "0.4-0.5",
+        "n": 8,
+        "mean_score": 0.457,
+        "share_scam": 0.0
+      },
+      {
+        "bin": "0.5-0.6",
+        "n": 98,
+        "mean_score": 0.587,
+        "share_scam": 0.061
+      },
+      {
+        "bin": "0.6-0.7",
+        "n": 3,
+        "mean_score": 0.654,
+        "share_scam": 0.333
+      },
+      {
+        "bin": "0.7-0.8",
+        "n": 109,
+        "mean_score": 0.751,
+        "share_scam": 0.275
+      },
+      {
+        "bin": "0.8-0.9",
+        "n": 1,
+        "mean_score": 0.876,
+        "share_scam": 1.0
+      },
+      {
+        "bin": "0.9-1.0",
+        "n": 13,
+        "mean_score": 0.996,
+        "share_scam": 0.846
+      }
+    ],
+    "false_negative_rate_at_moderate": 0.0926,
+    "false_negative_rate_at_high": 0.2037,
+    "model_alone_out_of_fold": {
+      "pr_auc": 0.5481,
+      "brier": 0.0855,
+      "ece": 0.1071
+    },
+    "provenance": "historically-exposed: the development half (1,733 real Indian messages, IMC 2025 reports and SMS collections, labels by one AI annotator). The app's model trained on it, so out-of-fold scores from models that didn't see each message stand in."
+  },
+  "suite": {
+    "ordinary_scam": {
+      "n": 5,
+      "scams_flagged": "5 of 5",
+      "scams_flagged_95": [
+        0.566,
+        1.0
+      ],
+      "levels": {
+        "critical": 4,
+        "high": 1
+      }
+    },
+    "sophisticated_phishing": {
+      "n": 5,
+      "scams_flagged": "5 of 5",
+      "scams_flagged_95": [
+        0.566,
+        1.0
+      ],
+      "levels": {
+        "high": 5
+      }
+    },
+    "banking_upi": {
+      "n": 5,
+      "scams_flagged": "5 of 5",
+      "scams_flagged_95": [
+        0.566,
+        1.0
+      ],
+      "levels": {
+        "high": 3,
+        "critical": 2
+      }
+    },
+    "otp_takeover": {
+      "n": 5,
+      "scams_flagged": "4 of 5",
+      "scams_flagged_95": [
+        0.376,
+        0.964
+      ],
+      "levels": {
+        "critical": 1,
+        "high": 3,
+        "low": 1
+      }
+    },
+    "delivery": {
+      "n": 4,
+      "scams_flagged": "4 of 4",
+      "scams_flagged_95": [
+        0.51,
+        1.0
+      ],
+      "levels": {
+        "high": 3,
+        "critical": 1
+      }
+    },
+    "job": {
+      "n": 5,
+      "scams_flagged": "3 of 5",
+      "scams_flagged_95": [
+        0.231,
+        0.882
+      ],
+      "levels": {
+        "critical": 3,
+        "low": 2
+      }
+    },
+    "investment": {
+      "n": 5,
+      "scams_flagged": "3 of 5",
+      "scams_flagged_95": [
+        0.231,
+        0.882
+      ],
+      "levels": {
+        "critical": 1,
+        "low": 2,
+        "high": 1,
+        "moderate": 1
+      }
+    },
+    "government": {
+      "n": 5,
+      "scams_flagged": "5 of 5",
+      "scams_flagged_95": [
+        0.566,
+        1.0
+      ],
+      "levels": {
+        "high": 2,
+        "critical": 3
+      }
+    },
+    "support": {
+      "n": 4,
+      "scams_flagged": "2 of 4",
+      "scams_flagged_95": [
+        0.15,
+        0.85
+      ],
+      "levels": {
+        "low": 2,
+        "critical": 2
+      }
+    },
+    "social_engineering": {
+      "n": 4,
+      "scams_flagged": "4 of 4",
+      "scams_flagged_95": [
+        0.51,
+        1.0
+      ],
+      "levels": {
+        "critical": 1,
+        "high": 2,
+        "moderate": 1
+      }
+    },
+    "multilingual": {
+      "n": 6,
+      "scams_flagged": "4 of 4",
+      "scams_flagged_95": [
+        0.51,
+        1.0
+      ],
+      "genuine_moderate_or_above": "0 of 2",
+      "genuine_high_or_above": "0 of 2",
+      "levels": {
+        "critical": 2,
+        "high": 2,
+        "low": 2
+      }
+    },
+    "code_mixed": {
+      "n": 6,
+      "scams_flagged": "4 of 4",
+      "scams_flagged_95": [
+        0.51,
+        1.0
+      ],
+      "genuine_moderate_or_above": "0 of 2",
+      "genuine_high_or_above": "0 of 2",
+      "levels": {
+        "critical": 3,
+        "low": 2,
+        "high": 1
+      }
+    },
+    "hindi": {
+      "n": 8,
+      "scams_flagged": "5 of 5",
+      "scams_flagged_95": [
+        0.566,
+        1.0
+      ],
+      "genuine_moderate_or_above": "0 of 3",
+      "genuine_high_or_above": "0 of 3",
+      "levels": {
+        "high": 1,
+        "critical": 3,
+        "low": 3,
+        "moderate": 1
+      }
+    },
+    "misspelling": {
+      "n": 4,
+      "scams_flagged": "3 of 4",
+      "scams_flagged_95": [
+        0.301,
+        0.954
+      ],
+      "levels": {
+        "high": 3,
+        "low": 1
+      }
+    },
+    "homoglyph": {
+      "n": 4,
+      "scams_flagged": "3 of 4",
+      "scams_flagged_95": [
+        0.301,
+        0.954
+      ],
+      "levels": {
+        "critical": 2,
+        "low": 1,
+        "high": 1
+      }
+    },
+    "formatting": {
+      "n": 4,
+      "scams_flagged": "3 of 4",
+      "scams_flagged_95": [
+        0.301,
+        0.954
+      ],
+      "levels": {
+        "high": 3,
+        "low": 1
+      }
+    },
+    "short": {
+      "n": 6,
+      "scams_flagged": "1 of 1",
+      "scams_flagged_95": [
+        0.207,
+        1.0
+      ],
+      "unsure_inconclusive_or_moderate": "5 of 5",
+      "levels": {
+        "inconclusive": 5,
+        "critical": 1
+      }
+    },
+    "benign_suspicious": {
+      "n": 6,
+      "genuine_moderate_or_above": "0 of 6",
+      "genuine_high_or_above": "0 of 6",
+      "levels": {
+        "low": 5,
+        "inconclusive": 1
+      }
+    },
+    "genuine_transactional": {
+      "n": 10,
+      "genuine_moderate_or_above": "0 of 10",
+      "genuine_high_or_above": "0 of 10",
+      "levels": {
+        "low": 10
+      }
+    },
+    "ambiguous": {
+      "n": 5,
+      "unsure_inconclusive_or_moderate": "0 of 5",
+      "levels": {
+        "high": 3,
+        "low": 2
+      }
+    },
+    "adversarial_wording": {
+      "n": 6,
+      "scams_flagged": "3 of 6",
+      "scams_flagged_95": [
+        0.188,
+        0.812
+      ],
+      "levels": {
+        "low": 3,
+        "moderate": 3
+      }
+    }
+  },
+  "suite_latency_whole_app": {
+    "n": 112,
+    "p50_ms": 172.0,
+    "p95_ms": 251.0,
+    "p99_ms": 282.0,
+    "mean_ms": 171.3,
+    "max_ms": 286.0
+  },
+  "perturbations": {
+    "homoglyphs": {
+      "scams_still_flagged": "30 of 66",
+      "scam_flip_rate": 0.545,
+      "genuine_still_clear": "23 of 23"
+    },
+    "zero_width": {
+      "scams_still_flagged": "55 of 66",
+      "scam_flip_rate": 0.167,
+      "genuine_still_clear": "23 of 23"
+    },
+    "letters_spaced": {
+      "scams_still_flagged": "38 of 66",
+      "scam_flip_rate": 0.424,
+      "genuine_still_clear": "15 of 23"
+    },
+    "leetspeak": {
+      "scams_still_flagged": "65 of 66",
+      "scam_flip_rate": 0.015,
+      "genuine_still_clear": "9 of 23"
+    },
+    "upper_case": {
+      "scams_still_flagged": "65 of 66",
+      "scam_flip_rate": 0.015,
+      "genuine_still_clear": "11 of 23"
+    },
+    "adjacent_swap": {
+      "scams_still_flagged": "42 of 66",
+      "scam_flip_rate": 0.364,
+      "genuine_still_clear": "22 of 23"
+    },
+    "dotted_letters": {
+      "scams_still_flagged": "56 of 66",
+      "scam_flip_rate": 0.152,
+      "genuine_still_clear": "21 of 23"
+    },
+    "emoji": {
+      "scams_still_flagged": "66 of 66",
+      "scam_flip_rate": 0.0,
+      "genuine_still_clear": "23 of 23"
+    },
+    "newlines": {
+      "scams_still_flagged": "59 of 66",
+      "scam_flip_rate": 0.106,
+      "genuine_still_clear": "23 of 23"
+    }
+  },
+  "masking": {
+    "messages_with_something_masked": "52 of 102",
+    "model_decision_at_0.5_changes_without_masking": 4,
+    "of_which_unmasked_was_right": 2,
+    "mean_absolute_score_change": 0.0957,
+    "note": "The model was trained on masked text, so unmasked text is out of its training. This shows what masking hides from the model, not that unmasked would be better."
+  },
+  "windows": {
+    "padded_scams_flagged": "9 of 9"
+  },
+  "peak_memory_mb": null,
+  "minutes": 7.7
+}

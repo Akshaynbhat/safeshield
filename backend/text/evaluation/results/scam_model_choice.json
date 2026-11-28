@@ -1,0 +1,83 @@
+{
+  "about": "Development figures, 2026-11-25: three-fold cross-validation over the dev half of the real Indian messages, each fold scored by a model that never saw it. The final half was not read. The earlier model is scored as it was, not retrained.",
+  "candidates": {
+    "english": {
+      "real_dev_at_0.5": {
+        "scam": 0.7963,
+        "service": 0.2418,
+        "bank_alert": 0.0353,
+        "promo": 0.1632,
+        "chat": 0.0447,
+        "pr_auc": 0.3912,
+        "pr_auc_scam_against_service_and_alerts": 0.7827
+      },
+      "scams_in_devanagari_caught": "3 of 10",
+      "scams_in_latin_script_recall": 0.9091,
+      "unseen_generator": {
+        "roc_auc": 0.8882,
+        "recall": 0.7843,
+        "fpr": 0.1399
+      }
+    },
+    "muril": {
+      "real_dev_at_0.5": {
+        "scam": 0.7963,
+        "service": 0.2308,
+        "bank_alert": 0.0353,
+        "promo": 0.1569,
+        "chat": 0.0436,
+        "pr_auc": 0.5664,
+        "pr_auc_scam_against_service_and_alerts": 0.8302
+      },
+      "scams_in_devanagari_caught": "7 of 10",
+      "scams_in_latin_script_recall": 0.8182,
+      "unseen_generator": {
+        "roc_auc": 0.9345,
+        "recall": 0.7955,
+        "fpr": 0.0991
+      }
+    },
+    "earlier fine-tune (no retraining)": {
+      "real_dev_at_0.5": {
+        "scam": 0.9259,
+        "service": 0.9011,
+        "bank_alert": 0.7059,
+        "promo": 0.832,
+        "chat": 0.1594,
+        "pr_auc": 0.2955,
+        "pr_auc_scam_against_service_and_alerts": 0.5339
+      },
+      "scams_in_devanagari_caught": "6 of 10",
+      "scams_in_latin_script_recall": 1.0
+    }
+  },
+  "chosen": "muril",
+  "why": "Same recall at the same false alarms overall, better ranking, 7 of 10 scams in Devanagari against 3, and fewer false alarms on the unseen generator. Costs: 238 million parameters (475 MB in half precision, about 31 ms per message on this CPU) and lower recall on scams in Latin script at 0.5.",
+  "not_tried": "XLM-R, multilingual-e5 and an LLM: one multilingual candidate was enough to answer whether the English model had to be replaced.",
+  "more_epochs_tried_after_test_b_fell": {
+    "data": "Fold 0 of the development cross-validation only. Test B and the final half were not read for it.",
+    "two_epochs_kept": {
+      "scams_caught": 0.875,
+      "service_flagged": 0.25,
+      "promo_flagged": 0.1613,
+      "pr_auc_real": 0.7278
+    },
+    "four_epochs": {
+      "scams_caught": 0.7917,
+      "service_flagged": 0.3214,
+      "promo_flagged": 0.1659,
+      "pr_auc_real": 0.626,
+      "abroad_roc_auc": 0.993,
+      "written_roc_auc": 0.935
+    },
+    "english_model_two_epochs": {
+      "scams_caught": 0.6667,
+      "service_flagged": 0.3214,
+      "promo_flagged": 0.1659,
+      "pr_auc_real": 0.4346,
+      "abroad_roc_auc": 0.988,
+      "written_roc_auc": 0.883
+    },
+    "decision": "Kept two epochs. Longer training is better on international English and worse on real Indian messages. The fold holds 24 scams, so differences under about 10 points are noise."
+  }
+}

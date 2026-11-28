@@ -1,0 +1,408 @@
+{
+ "run_at": "2026-11-26T16:34:15+00:00",
+ "model": "google/muril-base-cased (trained here on corrected labels and real Indian messages, 2026-11-25, 347ce44b)",
+ "line": 0.5,
+ "results": [
+  {
+   "set": "unseen_generator",
+   "n": 700,
+   "scams": 357,
+   "model_trained_on_it": false,
+   "texts_changed_by_normalisation": 51,
+   "model": {
+    "without": {
+     "scam_recall_at_0.5": 0.7339,
+     "genuine_flagged_at_0.5": 0.1079,
+     "roc_auc": 0.8904
+    },
+    "with": {
+     "scam_recall_at_0.5": 0.7339,
+     "genuine_flagged_at_0.5": 0.1079,
+     "roc_auc": 0.8904
+    },
+    "mean_abs_change_on_changed_texts": 0.0,
+    "max_abs_change": 0.0,
+    "crossed_0.5": {
+     "scams_up": 0,
+     "scams_down": 0,
+     "genuine_up": 0,
+     "genuine_down": 0
+    }
+   },
+   "rules_strong_sign": {
+    "scams_without": 0.3053,
+    "scams_with": 0.3053,
+    "genuine_without": 0.0204,
+    "genuine_with": 0.0204
+   }
+  },
+  {
+   "set": "abroad",
+   "n": 1285,
+   "scams": 822,
+   "model_trained_on_it": false,
+   "texts_changed_by_normalisation": 26,
+   "model": {
+    "without": {
+     "scam_recall_at_0.5": 0.871,
+     "genuine_flagged_at_0.5": 0.0216,
+     "roc_auc": 0.961
+    },
+    "with": {
+     "scam_recall_at_0.5": 0.871,
+     "genuine_flagged_at_0.5": 0.0216,
+     "roc_auc": 0.961
+    },
+    "mean_abs_change_on_changed_texts": 0.0116,
+    "max_abs_change": 0.212,
+    "crossed_0.5": {
+     "scams_up": 0,
+     "scams_down": 0,
+     "genuine_up": 0,
+     "genuine_down": 0
+    }
+   },
+   "rules_strong_sign": {
+    "scams_without": 0.0487,
+    "scams_with": 0.0487,
+    "genuine_without": 0.0,
+    "genuine_with": 0.0
+   }
+  },
+  {
+   "set": "real_dev",
+   "n": 1733,
+   "scams": 54,
+   "model_trained_on_it": true,
+   "texts_changed_by_normalisation": 24,
+   "model": {
+    "without": {
+     "scam_recall_at_0.5": 1.0,
+     "genuine_flagged_at_0.5": 0.0179,
+     "roc_auc": 0.9995
+    },
+    "with": {
+     "scam_recall_at_0.5": 1.0,
+     "genuine_flagged_at_0.5": 0.0179,
+     "roc_auc": 0.9995
+    },
+    "mean_abs_change_on_changed_texts": 0.0028,
+    "max_abs_change": 0.0183,
+    "crossed_0.5": {
+     "scams_up": 0,
+     "scams_down": 0,
+     "genuine_up": 0,
+     "genuine_down": 0
+    }
+   },
+   "rules_strong_sign": {
+    "scams_without": 0.2778,
+    "scams_with": 0.2778,
+    "genuine_without": 0.003,
+    "genuine_with": 0.003
+   }
+  },
+  {
+   "set": "unseen_generator perturbed: homoglyphs",
+   "n": 700,
+   "scams": 357,
+   "model_trained_on_it": false,
+   "texts_changed_by_normalisation": 685,
+   "model": {
+    "without": {
+     "scam_recall_at_0.5": 0.1653,
+     "genuine_flagged_at_0.5": 0.0466,
+     "roc_auc": 0.5832
+    },
+    "with": {
+     "scam_recall_at_0.5": 0.7339,
+     "genuine_flagged_at_0.5": 0.1079,
+     "roc_auc": 0.8904
+    },
+    "mean_abs_change_on_changed_texts": 0.3604,
+    "max_abs_change": 0.9493,
+    "crossed_0.5": {
+     "scams_up": 214,
+     "scams_down": 11,
+     "genuine_up": 31,
+     "genuine_down": 10
+    }
+   },
+   "rules_strong_sign": {
+    "scams_without": 0.0364,
+    "scams_with": 0.3053,
+    "genuine_without": 0.0029,
+    "genuine_with": 0.0204
+   }
+  },
+  {
+   "set": "unseen_generator perturbed: zero_width",
+   "n": 700,
+   "scams": 357,
+   "model_trained_on_it": false,
+   "texts_changed_by_normalisation": 700,
+   "model": {
+    "without": {
+     "scam_recall_at_0.5": 0.7339,
+     "genuine_flagged_at_0.5": 0.1079,
+     "roc_auc": 0.8904
+    },
+    "with": {
+     "scam_recall_at_0.5": 0.7339,
+     "genuine_flagged_at_0.5": 0.1079,
+     "roc_auc": 0.8904
+    },
+    "mean_abs_change_on_changed_texts": 0.0,
+    "max_abs_change": 0.0,
+    "crossed_0.5": {
+     "scams_up": 0,
+     "scams_down": 0,
+     "genuine_up": 0,
+     "genuine_down": 0
+    }
+   },
+   "rules_strong_sign": {
+    "scams_without": 0.0112,
+    "scams_with": 0.3053,
+    "genuine_without": 0.0087,
+    "genuine_with": 0.0204
+   }
+  },
+  {
+   "set": "unseen_generator perturbed: letters_spaced",
+   "n": 700,
+   "scams": 357,
+   "model_trained_on_it": false,
+   "texts_changed_by_normalisation": 677,
+   "model": {
+    "without": {
+     "scam_recall_at_0.5": 0.8263,
+     "genuine_flagged_at_0.5": 0.7755,
+     "roc_auc": 0.5359
+    },
+    "with": {
+     "scam_recall_at_0.5": 0.7759,
+     "genuine_flagged_at_0.5": 0.5481,
+     "roc_auc": 0.6763
+    },
+    "mean_abs_change_on_changed_texts": 0.2416,
+    "max_abs_change": 0.9405,
+    "crossed_0.5": {
+     "scams_up": 23,
+     "scams_down": 41,
+     "genuine_up": 8,
+     "genuine_down": 86
+    }
+   },
+   "rules_strong_sign": {
+    "scams_without": 0.0056,
+    "scams_with": 0.0084,
+    "genuine_without": 0.0029,
+    "genuine_with": 0.0029
+   }
+  },
+  {
+   "set": "unseen_generator perturbed: leetspeak",
+   "n": 700,
+   "scams": 357,
+   "model_trained_on_it": false,
+   "texts_changed_by_normalisation": 568,
+   "model": {
+    "without": {
+     "scam_recall_at_0.5": 0.8908,
+     "genuine_flagged_at_0.5": 0.7085,
+     "roc_auc": 0.6091
+    },
+    "with": {
+     "scam_recall_at_0.5": 0.8768,
+     "genuine_flagged_at_0.5": 0.6268,
+     "roc_auc": 0.6782
+    },
+    "mean_abs_change_on_changed_texts": 0.1058,
+    "max_abs_change": 0.9477,
+    "crossed_0.5": {
+     "scams_up": 6,
+     "scams_down": 11,
+     "genuine_up": 10,
+     "genuine_down": 38
+    }
+   },
+   "rules_strong_sign": {
+    "scams_without": 0.0588,
+    "scams_with": 0.1317,
+    "genuine_without": 0.0029,
+    "genuine_with": 0.0029
+   }
+  },
+  {
+   "set": "unseen_generator perturbed: upper_case",
+   "n": 700,
+   "scams": 357,
+   "model_trained_on_it": false,
+   "texts_changed_by_normalisation": 51,
+   "model": {
+    "without": {
+     "scam_recall_at_0.5": 0.7647,
+     "genuine_flagged_at_0.5": 0.5977,
+     "roc_auc": 0.5822
+    },
+    "with": {
+     "scam_recall_at_0.5": 0.7647,
+     "genuine_flagged_at_0.5": 0.5977,
+     "roc_auc": 0.5822
+    },
+    "mean_abs_change_on_changed_texts": 0.0,
+    "max_abs_change": 0.0,
+    "crossed_0.5": {
+     "scams_up": 0,
+     "scams_down": 0,
+     "genuine_up": 0,
+     "genuine_down": 0
+    }
+   },
+   "rules_strong_sign": {
+    "scams_without": 0.3053,
+    "scams_with": 0.3053,
+    "genuine_without": 0.0204,
+    "genuine_with": 0.0204
+   }
+  },
+  {
+   "set": "unseen_generator perturbed: adjacent_swap",
+   "n": 700,
+   "scams": 357,
+   "model_trained_on_it": false,
+   "texts_changed_by_normalisation": 51,
+   "model": {
+    "without": {
+     "scam_recall_at_0.5": 0.4118,
+     "genuine_flagged_at_0.5": 0.0729,
+     "roc_auc": 0.768
+    },
+    "with": {
+     "scam_recall_at_0.5": 0.4118,
+     "genuine_flagged_at_0.5": 0.0729,
+     "roc_auc": 0.768
+    },
+    "mean_abs_change_on_changed_texts": 0.0,
+    "max_abs_change": 0.0,
+    "crossed_0.5": {
+     "scams_up": 0,
+     "scams_down": 0,
+     "genuine_up": 0,
+     "genuine_down": 0
+    }
+   },
+   "rules_strong_sign": {
+    "scams_without": 0.0616,
+    "scams_with": 0.0616,
+    "genuine_without": 0.0087,
+    "genuine_with": 0.0087
+   }
+  },
+  {
+   "set": "unseen_generator perturbed: dotted_letters",
+   "n": 700,
+   "scams": 357,
+   "model_trained_on_it": false,
+   "texts_changed_by_normalisation": 658,
+   "model": {
+    "without": {
+     "scam_recall_at_0.5": 0.6078,
+     "genuine_flagged_at_0.5": 0.309,
+     "roc_auc": 0.7212
+    },
+    "with": {
+     "scam_recall_at_0.5": 0.7563,
+     "genuine_flagged_at_0.5": 0.1603,
+     "roc_auc": 0.8793
+    },
+    "mean_abs_change_on_changed_texts": 0.2349,
+    "max_abs_change": 0.9492,
+    "crossed_0.5": {
+     "scams_up": 71,
+     "scams_down": 18,
+     "genuine_up": 12,
+     "genuine_down": 63
+    }
+   },
+   "rules_strong_sign": {
+    "scams_without": 0.0784,
+    "scams_with": 0.2857,
+    "genuine_without": 0.0117,
+    "genuine_with": 0.0204
+   }
+  },
+  {
+   "set": "unseen_generator perturbed: emoji",
+   "n": 700,
+   "scams": 357,
+   "model_trained_on_it": false,
+   "texts_changed_by_normalisation": 51,
+   "model": {
+    "without": {
+     "scam_recall_at_0.5": 0.7591,
+     "genuine_flagged_at_0.5": 0.137,
+     "roc_auc": 0.8963
+    },
+    "with": {
+     "scam_recall_at_0.5": 0.7591,
+     "genuine_flagged_at_0.5": 0.137,
+     "roc_auc": 0.8963
+    },
+    "mean_abs_change_on_changed_texts": 0.0,
+    "max_abs_change": 0.0,
+    "crossed_0.5": {
+     "scams_up": 0,
+     "scams_down": 0,
+     "genuine_up": 0,
+     "genuine_down": 0
+    }
+   },
+   "rules_strong_sign": {
+    "scams_without": 0.2633,
+    "scams_with": 0.2633,
+    "genuine_without": 0.0321,
+    "genuine_with": 0.0321
+   }
+  },
+  {
+   "set": "unseen_generator perturbed: newlines",
+   "n": 700,
+   "scams": 357,
+   "model_trained_on_it": false,
+   "texts_changed_by_normalisation": 51,
+   "model": {
+    "without": {
+     "scam_recall_at_0.5": 0.7339,
+     "genuine_flagged_at_0.5": 0.1079,
+     "roc_auc": 0.8904
+    },
+    "with": {
+     "scam_recall_at_0.5": 0.7339,
+     "genuine_flagged_at_0.5": 0.1079,
+     "roc_auc": 0.8904
+    },
+    "mean_abs_change_on_changed_texts": 0.0,
+    "max_abs_change": 0.0,
+    "crossed_0.5": {
+     "scams_up": 0,
+     "scams_down": 0,
+     "genuine_up": 0,
+     "genuine_down": 0
+    }
+   },
+   "rules_strong_sign": {
+    "scams_without": 0.0056,
+    "scams_with": 0.0056,
+    "genuine_without": 0.0,
+    "genuine_with": 0.0
+   }
+  }
+ ],
+ "caveats": [
+  "The real Indian development half was trained on, so its rows show how far scores move, not accuracy.",
+  "Perturbed sets are synthetic. Normalisation was designed against these kinds of disguise (on the stress campaign's own texts), so they show what it can undo, not how often real scams are disguised.",
+  "Raw model scores at 0.5, before scam_score.py and the app's caps. The app's levels are not measured here."
+ ]
+}

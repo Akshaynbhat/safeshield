@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "TrustFeed",
+  "version": "0.1.0",
+  "description": "Right-click a link or selected text to check it for scams with your TrustFeed server.",
+  "permissions": ["contextMenus", "storage"],
+  "host_permissions": ["http://localhost:8010/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "TrustFeed" }
+}

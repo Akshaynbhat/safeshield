@@ -1,0 +1,9 @@
+{
+  "track": "EVAL-H_fusion",
+  "cases": 18,
+  "statuses": {
+    "PASS": 16,
+    "FAIL": 2
+  },
+  "minutes": 0.4
+}

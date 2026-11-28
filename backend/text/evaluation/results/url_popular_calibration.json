@@ -1,0 +1,33 @@
+{
+  "fitted_on": "2026-11-25",
+  "data": "Validation domains on popular and vetted hosts, in the mix they come in.",
+  "platt": {
+    "a": 0.301223,
+    "b": -2.692675
+  },
+  "count_line": {
+    "value": 0.785,
+    "rule": "Lowest line that flags at most 0.5% of every kind of genuine link on validation.",
+    "genuine_flagged": {
+      "root": 0.0008,
+      "action": 0.0037,
+      "other": 0.0027,
+      ".in": 0.0,
+      ".in action": 0.0
+    },
+    "phishing_found": {
+      "root": 0.1887,
+      "action": 0.5,
+      "other": 0.3294,
+      ".in": 0.0526,
+      "phishtank": 0.2292,
+      "phresh_train": 0.2273,
+      "phresh_test": 0.4235,
+      "pdb": 0.4505
+    }
+  },
+  "validation": {
+    "genuine": 10409,
+    "phishing": 356
+  }
+}

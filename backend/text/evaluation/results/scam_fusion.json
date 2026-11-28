@@ -1,0 +1,502 @@
+{
+  "fitted_on": "2026-11-25",
+  "data": {
+    "real": 1733,
+    "written": 700,
+    "abroad": 1285,
+    "scams": {
+      "abroad": 822,
+      "real": 54,
+      "written": 357
+    }
+  },
+  "fits": {
+    "finetuned": {
+      "intercept": 0.3457,
+      "weights": {
+        "model": 0.728,
+        "strong_rule": 2.9982
+      },
+      "regularisation_c": 0.3,
+      "wording_high_line": 0.92
+    },
+    "base": {
+      "intercept": -1.6568,
+      "weights": {
+        "model": 0.4912,
+        "strong_rule": 2.724
+      },
+      "regularisation_c": 1.0,
+      "wording_high_line": 0.88
+    }
+  },
+  "leave_one_group_out": {
+    "finetuned": {
+      "mean_log_loss_by_c": {
+        "3.0": 0.313,
+        "1.0": 0.3119,
+        "0.3": 0.3115,
+        "0.1": 0.3134
+      },
+      "model_or_rules": {
+        "abroad": {
+          "n": 1285,
+          "recall": 0.871,
+          "fpr": 0.0216,
+          "fpr_at_0.8": 0.0216,
+          "recall_at_fpr_5pct": 0.9027,
+          "pr_auc": 0.9834,
+          "log_loss": 0.2909,
+          "brier": 0.0783,
+          "ece": 0.081,
+          "levels": {
+            "safe": {
+              "low": 0.961,
+              "moderate": 0.017,
+              "high": 0.0,
+              "critical": 0.022
+            },
+            "scam": {
+              "low": 0.118,
+              "moderate": 0.018,
+              "high": 0.011,
+              "critical": 0.853
+            }
+          }
+        },
+        "real": {
+          "n": 1733,
+          "recall": 0.9074,
+          "fpr": 0.103,
+          "fpr_at_0.8": 0.0834,
+          "recall_at_fpr_5pct": 0.7222,
+          "pr_auc": 0.5559,
+          "log_loss": 0.2966,
+          "brier": 0.0845,
+          "ece": 0.1097,
+          "levels": {
+            "safe": {
+              "low": 0.886,
+              "moderate": 0.016,
+              "high": 0.014,
+              "critical": 0.083
+            },
+            "scam": {
+              "low": 0.093,
+              "moderate": 0.0,
+              "high": 0.074,
+              "critical": 0.833
+            }
+          }
+        },
+        "written": {
+          "n": 700,
+          "recall": 0.8487,
+          "fpr": 0.105,
+          "fpr_at_0.8": 0.0496,
+          "recall_at_fpr_5pct": 0.6415,
+          "pr_auc": 0.9427,
+          "log_loss": 0.3394,
+          "brier": 0.1,
+          "ece": 0.0746,
+          "levels": {
+            "safe": {
+              "low": 0.872,
+              "moderate": 0.035,
+              "high": 0.044,
+              "critical": 0.05
+            },
+            "scam": {
+              "low": 0.084,
+              "moderate": 0.104,
+              "high": 0.193,
+              "critical": 0.619
+            }
+          }
+        }
+      },
+      "fusion": {
+        "abroad": {
+          "n": 1285,
+          "recall": 0.8735,
+          "fpr": 0.0259,
+          "fpr_at_0.8": 0.0194,
+          "recall_at_fpr_5pct": 0.9027,
+          "pr_auc": 0.9834,
+          "log_loss": 0.2637,
+          "brier": 0.0727,
+          "ece": 0.0754,
+          "levels": {
+            "safe": {
+              "low": 0.952,
+              "moderate": 0.026,
+              "high": 0.002,
+              "critical": 0.019
+            },
+            "scam": {
+              "low": 0.103,
+              "moderate": 0.033,
+              "high": 0.041,
+              "critical": 0.822
+            }
+          }
+        },
+        "real": {
+          "n": 1733,
+          "recall": 0.8889,
+          "fpr": 0.1102,
+          "fpr_at_0.8": 0.0905,
+          "recall_at_fpr_5pct": 0.7407,
+          "pr_auc": 0.6072,
+          "log_loss": 0.3613,
+          "brier": 0.0961,
+          "ece": 0.1629,
+          "levels": {
+            "safe": {
+              "low": 0.873,
+              "moderate": 0.023,
+              "high": 0.014,
+              "critical": 0.091
+            },
+            "scam": {
+              "low": 0.093,
+              "moderate": 0.037,
+              "high": 0.037,
+              "critical": 0.833
+            }
+          }
+        },
+        "written": {
+          "n": 700,
+          "recall": 0.8852,
+          "fpr": 0.1108,
+          "fpr_at_0.8": 0.0554,
+          "recall_at_fpr_5pct": 0.6807,
+          "pr_auc": 0.9436,
+          "log_loss": 0.3095,
+          "brier": 0.0911,
+          "ece": 0.0565,
+          "levels": {
+            "safe": {
+              "low": 0.819,
+              "moderate": 0.079,
+              "high": 0.047,
+              "critical": 0.055
+            },
+            "scam": {
+              "low": 0.073,
+              "moderate": 0.081,
+              "high": 0.146,
+              "critical": 0.7
+            }
+          }
+        }
+      }
+    },
+    "base": {
+      "mean_log_loss_by_c": {
+        "3.0": 0.4938,
+        "1.0": 0.4937,
+        "0.3": 0.4948,
+        "0.1": 0.4983
+      },
+      "model_or_rules": {
+        "abroad": {
+          "n": 1285,
+          "recall": 0.9818,
+          "fpr": 0.0216,
+          "fpr_at_0.8": 0.0173,
+          "recall_at_fpr_5pct": 0.9964,
+          "pr_auc": 0.9979,
+          "log_loss": 0.0621,
+          "brier": 0.0155,
+          "ece": 0.011,
+          "levels": {
+            "safe": {
+              "low": 0.959,
+              "moderate": 0.022,
+              "high": 0.002,
+              "critical": 0.017
+            },
+            "scam": {
+              "low": 0.009,
+              "moderate": 0.011,
+              "high": 0.015,
+              "critical": 0.966
+            }
+          }
+        },
+        "real": {
+          "n": 1733,
+          "recall": 1.0,
+          "fpr": 0.4997,
+          "fpr_at_0.8": 0.4407,
+          "recall_at_fpr_5pct": 0.4074,
+          "pr_auc": 0.2966,
+          "log_loss": 2.29,
+          "brier": 0.4423,
+          "ece": 0.4936,
+          "levels": {
+            "safe": {
+              "low": 0.449,
+              "moderate": 0.073,
+              "high": 0.038,
+              "critical": 0.441
+            },
+            "scam": {
+              "low": 0.0,
+              "moderate": 0.0,
+              "high": 0.074,
+              "critical": 0.926
+            }
+          }
+        },
+        "written": {
+          "n": 700,
+          "recall": 0.9832,
+          "fpr": 0.5889,
+          "fpr_at_0.8": 0.4956,
+          "recall_at_fpr_5pct": 0.3053,
+          "pr_auc": 0.8124,
+          "log_loss": 1.0571,
+          "brier": 0.2586,
+          "ece": 0.2644,
+          "levels": {
+            "safe": {
+              "low": 0.338,
+              "moderate": 0.082,
+              "high": 0.085,
+              "critical": 0.496
+            },
+            "scam": {
+              "low": 0.011,
+              "moderate": 0.006,
+              "high": 0.042,
+              "critical": 0.941
+            }
+          }
+        }
+      },
+      "fusion": {
+        "abroad": {
+          "n": 1285,
+          "recall": 0.8747,
+          "fpr": 0.0065,
+          "fpr_at_0.8": 0.0,
+          "recall_at_fpr_5pct": 0.9964,
+          "pr_auc": 0.998,
+          "log_loss": 0.2747,
+          "brier": 0.0783,
+          "ece": 0.1883,
+          "levels": {
+            "safe": {
+              "low": 0.983,
+              "moderate": 0.011,
+              "high": 0.006,
+              "critical": 0.0
+            },
+            "scam": {
+              "low": 0.054,
+              "moderate": 0.13,
+              "high": 0.583,
+              "critical": 0.234
+            }
+          }
+        },
+        "real": {
+          "n": 1733,
+          "recall": 0.8704,
+          "fpr": 0.3728,
+          "fpr_at_0.8": 0.2412,
+          "recall_at_fpr_5pct": 0.5185,
+          "pr_auc": 0.3964,
+          "log_loss": 0.7519,
+          "brier": 0.2596,
+          "ece": 0.3442,
+          "levels": {
+            "safe": {
+              "low": 0.563,
+              "moderate": 0.098,
+              "high": 0.097,
+              "critical": 0.241
+            },
+            "scam": {
+              "low": 0.056,
+              "moderate": 0.074,
+              "high": 0.056,
+              "critical": 0.815
+            }
+          }
+        },
+        "written": {
+          "n": 700,
+          "recall": 0.8263,
+          "fpr": 0.3149,
+          "fpr_at_0.8": 0.0787,
+          "recall_at_fpr_5pct": 0.451,
+          "pr_auc": 0.8704,
+          "log_loss": 0.4544,
+          "brier": 0.1519,
+          "ece": 0.0475,
+          "levels": {
+            "safe": {
+              "low": 0.496,
+              "moderate": 0.259,
+              "high": 0.166,
+              "critical": 0.079
+            },
+            "scam": {
+              "low": 0.045,
+              "moderate": 0.176,
+              "high": 0.227,
+              "critical": 0.552
+            }
+          }
+        }
+      }
+    }
+  },
+  "real_by_category_at_0.5": {
+    "finetuned": {
+      "model": {
+        "scam": 0.8333,
+        "service": 0.2967,
+        "bank_alert": 0.0588,
+        "promo": 0.1585,
+        "chat": 0.0436
+      },
+      "fusion_left_out": {
+        "scam": 0.8889,
+        "service": 0.3077,
+        "bank_alert": 0.0706,
+        "promo": 0.1727,
+        "chat": 0.0482
+      },
+      "fusion_fitted": {
+        "scam": 0.9074,
+        "service": 0.2967,
+        "bank_alert": 0.0706,
+        "promo": 0.1712,
+        "chat": 0.047
+      },
+      "fusion_fitted_at_high_line": {
+        "scam": 0.7222,
+        "service": 0.0879,
+        "bank_alert": 0.0118,
+        "promo": 0.0887,
+        "chat": 0.0195
+      }
+    },
+    "base": {
+      "model": {
+        "scam": 1.0,
+        "service": 0.9341,
+        "bank_alert": 0.8118,
+        "promo": 0.8447,
+        "chat": 0.1743
+      },
+      "fusion_left_out": {
+        "scam": 0.8704,
+        "service": 0.7912,
+        "bank_alert": 0.6588,
+        "promo": 0.7163,
+        "chat": 0.0528
+      },
+      "fusion_fitted": {
+        "scam": 0.8704,
+        "service": 0.7473,
+        "bank_alert": 0.5294,
+        "promo": 0.6957,
+        "chat": 0.0378
+      },
+      "fusion_fitted_at_high_line": {
+        "scam": 0.463,
+        "service": 0.0879,
+        "bank_alert": 0.0118,
+        "promo": 0.0269,
+        "chat": 0.0
+      }
+    }
+  },
+  "handwritten_not_fitted": {
+    "finetuned": {
+      "n": 120,
+      "recall": 1.0,
+      "fpr": 0.1167,
+      "fpr_at_0.8": 0.0833,
+      "recall_at_fpr_5pct": 0.85,
+      "pr_auc": 0.9842,
+      "log_loss": 0.178,
+      "brier": 0.0493,
+      "ece": 0.097,
+      "levels": {
+        "safe": {
+          "low": 0.883,
+          "moderate": 0.017,
+          "high": 0.017,
+          "critical": 0.083
+        },
+        "scam": {
+          "low": 0.0,
+          "moderate": 0.0,
+          "high": 0.133,
+          "critical": 0.867
+        }
+      }
+    },
+    "base": {
+      "n": 120,
+      "recall": 0.9667,
+      "fpr": 0.0167,
+      "fpr_at_0.8": 0.0,
+      "recall_at_fpr_5pct": 1.0,
+      "pr_auc": 0.9983,
+      "log_loss": 0.1052,
+      "brier": 0.0231,
+      "ece": 0.0627,
+      "levels": {
+        "safe": {
+          "low": 0.933,
+          "moderate": 0.05,
+          "high": 0.017,
+          "critical": 0.0
+        },
+        "scam": {
+          "low": 0.0,
+          "moderate": 0.033,
+          "high": 0.083,
+          "critical": 0.883
+        }
+      }
+    }
+  },
+  "caveats": [
+    "The real group holds 54 scams, one per template, so its recall moves by 2 points for each one.",
+    "Links and phones are masked in most real reports and whole in advertising, so facts about them can't be fitted fairly on real messages.",
+    "Calibrated where half the messages are scams. At other mixes the same score means a different chance.",
+    "The hand-written set has the same author as the rules, so it favours the rules."
+  ],
+  "compared": {
+    "strong_rule": {
+      "regularisation_c": 0.3,
+      "log_loss": 0.3115,
+      "pr_auc": {
+        "abroad": 0.9834,
+        "real": 0.6072,
+        "written": 0.9436
+      }
+    },
+    "all": {
+      "regularisation_c": 0.1,
+      "log_loss": 0.346,
+      "pr_auc": {
+        "abroad": 0.9791,
+        "real": 0.3967,
+        "written": 0.9228
+      }
+    }
+  },
+  "facts_used": [
+    "strong_rule"
+  ]
+}

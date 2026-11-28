@@ -1,0 +1,39 @@
+{
+  "measured_at": "2026-11-26 12:34",
+  "runs": [
+    {
+      "device": "cpu",
+      "first_status": "complete",
+      "cold_start_s": 10.41,
+      "warm_one_at_a_time": {
+        "n": 224,
+        "p50_ms": 45.9,
+        "p95_ms": 58.5,
+        "p99_ms": 77.5,
+        "mean_ms": 46.5,
+        "max_ms": 127.3
+      },
+      "batched_messages_per_s": 28.0,
+      "working_set_mb": 1607.2,
+      "peak_working_set_mb": 1917.3
+    },
+    {
+      "device": "cuda",
+      "first_status": "complete",
+      "cold_start_s": 10.16,
+      "warm_one_at_a_time": {
+        "n": 224,
+        "p50_ms": 11.8,
+        "p95_ms": 18.2,
+        "p99_ms": 20.0,
+        "mean_ms": 12.1,
+        "max_ms": 41.5
+      },
+      "batched_messages_per_s": 531.5,
+      "working_set_mb": 1866.1,
+      "peak_working_set_mb": 1916.9,
+      "gpu_peak_allocated_mb": 994.4,
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU"
+    }
+  ]
+}

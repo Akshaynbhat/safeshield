@@ -1,0 +1,335 @@
+{
+  "evaluated_on": "2026-11-23",
+  "dataset": {
+    "id": "pirocheto/phishing-url",
+    "revision": "1375d450d4540205ac11781b807249c9509739cd",
+    "split": "test",
+    "sha256": "8131f6e48b58136dac0222b419104d19d7d47938483d0a458403113750222a07",
+    "n": 3772,
+    "phishing": 1886
+  },
+  "mechanisms": {
+    "address_rules_at_0.3": {
+      "n": 3772,
+      "scams": 1886,
+      "true_positive": 264,
+      "false_positive": 14,
+      "false_negative": 1622,
+      "true_negative": 1872,
+      "precision": 0.9496,
+      "recall": 0.14,
+      "f1": 0.244,
+      "false_positive_rate": 0.0074,
+      "pr_auc": 0.6472
+    },
+    "offline_link_signs_any": {
+      "n": 3772,
+      "scams": 1886,
+      "true_positive": 237,
+      "false_positive": 56,
+      "false_negative": 1649,
+      "true_negative": 1830,
+      "precision": 0.8089,
+      "recall": 0.1257,
+      "f1": 0.2175,
+      "false_positive_rate": 0.0297
+    },
+    "host_model_at_0.8": {
+      "n": 3772,
+      "scams": 1886,
+      "true_positive": 640,
+      "false_positive": 129,
+      "false_negative": 1246,
+      "true_negative": 1757,
+      "precision": 0.8322,
+      "recall": 0.3393,
+      "f1": 0.4821,
+      "false_positive_rate": 0.0684,
+      "pr_auc": 0.7099
+    },
+    "url_model_at_0.5": {
+      "n": 3772,
+      "scams": 1886,
+      "true_positive": 1588,
+      "false_positive": 227,
+      "false_negative": 298,
+      "true_negative": 1659,
+      "precision": 0.8749,
+      "recall": 0.842,
+      "f1": 0.8581,
+      "false_positive_rate": 0.1204,
+      "pr_auc": 0.9431,
+      "brier": 0.1066,
+      "ece": 0.0616
+    }
+  },
+  "deployed": {
+    "without_url_model": {
+      "flag_at_0.3": {
+        "n": 3772,
+        "scams": 1886,
+        "true_positive": 807,
+        "false_positive": 130,
+        "false_negative": 1079,
+        "true_negative": 1756,
+        "precision": 0.8613,
+        "recall": 0.4279,
+        "f1": 0.5717,
+        "false_positive_rate": 0.0689,
+        "pr_auc": 0.7353
+      },
+      "flag_at_0.6": {
+        "n": 3772,
+        "scams": 1886,
+        "true_positive": 49,
+        "false_positive": 3,
+        "false_negative": 1837,
+        "true_negative": 1883,
+        "precision": 0.9423,
+        "recall": 0.026,
+        "f1": 0.0506,
+        "false_positive_rate": 0.0016,
+        "pr_auc": 0.7353
+      }
+    },
+    "with_url_model": {
+      "flag_at_0.3": {
+        "n": 3772,
+        "scams": 1886,
+        "true_positive": 1439,
+        "false_positive": 180,
+        "false_negative": 447,
+        "true_negative": 1706,
+        "precision": 0.8888,
+        "recall": 0.763,
+        "f1": 0.8211,
+        "false_positive_rate": 0.0954,
+        "pr_auc": 0.8643
+      },
+      "flag_at_0.6": {
+        "n": 3772,
+        "scams": 1886,
+        "true_positive": 1329,
+        "false_positive": 126,
+        "false_negative": 557,
+        "true_negative": 1760,
+        "precision": 0.9134,
+        "recall": 0.7047,
+        "f1": 0.7956,
+        "false_positive_rate": 0.0668,
+        "pr_auc": 0.8643
+      }
+    },
+    "with_url_model_no_popularity_rule": {
+      "flag_at_0.3": {
+        "n": 3772,
+        "scams": 1886,
+        "true_positive": 1583,
+        "false_positive": 214,
+        "false_negative": 303,
+        "true_negative": 1672,
+        "precision": 0.8809,
+        "recall": 0.8393,
+        "f1": 0.8596,
+        "false_positive_rate": 0.1135,
+        "pr_auc": 0.8792
+      },
+      "flag_at_0.6": {
+        "n": 3772,
+        "scams": 1886,
+        "true_positive": 1493,
+        "false_positive": 163,
+        "false_negative": 393,
+        "true_negative": 1723,
+        "precision": 0.9016,
+        "recall": 0.7916,
+        "f1": 0.843,
+        "false_positive_rate": 0.0864,
+        "pr_auc": 0.8792
+      }
+    }
+  },
+  "indian_genuine_urls": {
+    "n": 51,
+    "note": "Author-listed genuine URLs; only false alarms can be measured.",
+    "without_url_model": {
+      "flag_at_0.3": {
+        "n": 51,
+        "scams": 0,
+        "true_positive": 0,
+        "false_positive": 0,
+        "false_negative": 0,
+        "true_negative": 51,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "false_positive_rate": 0.0,
+        "pr_auc": null
+      },
+      "flag_at_0.6": {
+        "n": 51,
+        "scams": 0,
+        "true_positive": 0,
+        "false_positive": 0,
+        "false_negative": 0,
+        "true_negative": 51,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "false_positive_rate": 0.0,
+        "pr_auc": null
+      }
+    },
+    "with_url_model": {
+      "flag_at_0.3": {
+        "n": 51,
+        "scams": 0,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 0,
+        "true_negative": 50,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null,
+        "false_positive_rate": 0.0196,
+        "pr_auc": null
+      },
+      "flag_at_0.6": {
+        "n": 51,
+        "scams": 0,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 0,
+        "true_negative": 50,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null,
+        "false_positive_rate": 0.0196,
+        "pr_auc": null
+      }
+    },
+    "with_url_model_no_popularity_rule": {
+      "flag_at_0.3": {
+        "n": 51,
+        "scams": 0,
+        "true_positive": 0,
+        "false_positive": 4,
+        "false_negative": 0,
+        "true_negative": 47,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null,
+        "false_positive_rate": 0.0784,
+        "pr_auc": null
+      },
+      "flag_at_0.6": {
+        "n": 51,
+        "scams": 0,
+        "true_positive": 0,
+        "false_positive": 4,
+        "false_negative": 0,
+        "true_negative": 47,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null,
+        "false_positive_rate": 0.0784,
+        "pr_auc": null
+      }
+    }
+  },
+  "handwritten_link_examples": {
+    "n": 64,
+    "note": "Same author as the rules; favours the rules.",
+    "without_url_model": {
+      "flag_at_0.3": {
+        "n": 64,
+        "scams": 33,
+        "true_positive": 33,
+        "false_positive": 4,
+        "false_negative": 0,
+        "true_negative": 27,
+        "precision": 0.8919,
+        "recall": 1.0,
+        "f1": 0.9429,
+        "false_positive_rate": 0.129,
+        "pr_auc": 1.0
+      },
+      "flag_at_0.6": {
+        "n": 64,
+        "scams": 33,
+        "true_positive": 33,
+        "false_positive": 0,
+        "false_negative": 0,
+        "true_negative": 31,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "pr_auc": 1.0
+      }
+    },
+    "with_url_model": {
+      "flag_at_0.3": {
+        "n": 64,
+        "scams": 33,
+        "true_positive": 33,
+        "false_positive": 4,
+        "false_negative": 0,
+        "true_negative": 27,
+        "precision": 0.8919,
+        "recall": 1.0,
+        "f1": 0.9429,
+        "false_positive_rate": 0.129,
+        "pr_auc": 0.992
+      },
+      "flag_at_0.6": {
+        "n": 64,
+        "scams": 33,
+        "true_positive": 33,
+        "false_positive": 2,
+        "false_negative": 0,
+        "true_negative": 29,
+        "precision": 0.9429,
+        "recall": 1.0,
+        "f1": 0.9706,
+        "false_positive_rate": 0.0645,
+        "pr_auc": 0.992
+      }
+    },
+    "with_url_model_no_popularity_rule": {
+      "flag_at_0.3": {
+        "n": 64,
+        "scams": 33,
+        "true_positive": 33,
+        "false_positive": 5,
+        "false_negative": 0,
+        "true_negative": 26,
+        "precision": 0.8684,
+        "recall": 1.0,
+        "f1": 0.9296,
+        "false_positive_rate": 0.1613,
+        "pr_auc": 0.9603
+      },
+      "flag_at_0.6": {
+        "n": 64,
+        "scams": 33,
+        "true_positive": 33,
+        "false_positive": 3,
+        "false_negative": 0,
+        "true_negative": 28,
+        "precision": 0.9167,
+        "recall": 1.0,
+        "f1": 0.9565,
+        "false_positive_rate": 0.0968,
+        "pr_auc": 0.9603
+      }
+    }
+  },
+  "caveats": [
+    "Offline only: redirects, domain age, page content and threat feeds were not run, so the deployed figure is the address-only part of the link check.",
+    "The host model's phishing training list (Phishing.Database) may share hosts with this set's PhishTank/OpenPhish URLs, which would flatter it.",
+    "This set's legitimate URLs come mostly from popular sites, so the popularity rule helps more here than it may on real traffic.",
+    "Half the set is phishing, far more than in real traffic, so precision here overstates real precision.",
+    "URLs are from 2020-21; current phishing styles may differ."
+  ]
+}

@@ -1,0 +1,869 @@
+{
+  "before": {
+    "run_at": "2026-11-25T15:04:29+00:00",
+    "buckets": [
+      7,
+      8,
+      9
+    ],
+    "groups": {
+      "genuine .in/ordinary/action": {
+        "n": 2571,
+        "high": 0.0813,
+        "moderate_or_above": 0.112,
+        "cannot_be_judged": 0.0
+      },
+      "genuine .in/ordinary/other": {
+        "n": 2767,
+        "high": 0.0394,
+        "moderate_or_above": 0.0813,
+        "cannot_be_judged": 0.0
+      },
+      "genuine .in/ordinary/root": {
+        "n": 45,
+        "high": 0.1333,
+        "moderate_or_above": 0.2444,
+        "cannot_be_judged": 0.0
+      },
+      "genuine .in/popular/action": {
+        "n": 33,
+        "high": 0.1515,
+        "moderate_or_above": 0.1515,
+        "cannot_be_judged": 0.0
+      },
+      "genuine .in/popular/other": {
+        "n": 63,
+        "high": 0.0,
+        "moderate_or_above": 0.0,
+        "cannot_be_judged": 0.0
+      },
+      "genuine .in/vetted/action": {
+        "n": 195,
+        "high": 0.0923,
+        "moderate_or_above": 0.0923,
+        "cannot_be_judged": 0.0
+      },
+      "genuine .in/vetted/other": {
+        "n": 217,
+        "high": 0.0184,
+        "moderate_or_above": 0.0184,
+        "cannot_be_judged": 0.0
+      },
+      "genuine/ordinary/action": {
+        "n": 4000,
+        "high": 0.0635,
+        "moderate_or_above": 0.096,
+        "cannot_be_judged": 0.0
+      },
+      "genuine/ordinary/other": {
+        "n": 4000,
+        "high": 0.0155,
+        "moderate_or_above": 0.027,
+        "cannot_be_judged": 0.0
+      },
+      "genuine/ordinary/root": {
+        "n": 4000,
+        "high": 0.0158,
+        "moderate_or_above": 0.031,
+        "cannot_be_judged": 0.0
+      },
+      "genuine/platform/other": {
+        "n": 172,
+        "high": 0.1279,
+        "moderate_or_above": 0.157,
+        "cannot_be_judged": 0.0233
+      },
+      "genuine/platform/root": {
+        "n": 58,
+        "high": 0.1897,
+        "moderate_or_above": 0.3103,
+        "cannot_be_judged": 0.0345
+      },
+      "genuine/popular/action": {
+        "n": 971,
+        "high": 0.0968,
+        "moderate_or_above": 0.0968,
+        "cannot_be_judged": 0.0
+      },
+      "genuine/popular/other": {
+        "n": 4000,
+        "high": 0.0177,
+        "moderate_or_above": 0.0177,
+        "cannot_be_judged": 0.0
+      },
+      "genuine/popular/root": {
+        "n": 4000,
+        "high": 0.0437,
+        "moderate_or_above": 0.0437,
+        "cannot_be_judged": 0.0
+      },
+      "genuine/vetted/action": {
+        "n": 318,
+        "high": 0.0566,
+        "moderate_or_above": 0.0566,
+        "cannot_be_judged": 0.0
+      },
+      "genuine/vetted/other": {
+        "n": 1584,
+        "high": 0.0057,
+        "moderate_or_above": 0.0057,
+        "cannot_be_judged": 0.0
+      },
+      "genuine/vetted/root": {
+        "n": 207,
+        "high": 0.0,
+        "moderate_or_above": 0.0,
+        "cannot_be_judged": 0.0
+      },
+      "phishing .in/ordinary": {
+        "n": 1283,
+        "high": 0.4731,
+        "moderate_or_above": 0.5581,
+        "cannot_be_judged": 0.0
+      },
+      "phishing .in/vetted": {
+        "n": 43,
+        "high": 0.4186,
+        "moderate_or_above": 0.4186,
+        "cannot_be_judged": 0.0
+      },
+      "phishing/ordinary/by path: action": {
+        "n": 4000,
+        "high": 0.5593,
+        "moderate_or_above": 0.6518,
+        "cannot_be_judged": 0.0
+      },
+      "phishing/ordinary/by path: other": {
+        "n": 4000,
+        "high": 0.3282,
+        "moderate_or_above": 0.4248,
+        "cannot_be_judged": 0.0
+      },
+      "phishing/ordinary/by path: root": {
+        "n": 4000,
+        "high": 0.1517,
+        "moderate_or_above": 0.2028,
+        "cannot_be_judged": 0.0
+      },
+      "phishing/ordinary/pdb": {
+        "n": 4000,
+        "high": 0.392,
+        "moderate_or_above": 0.4715,
+        "cannot_be_judged": 0.0
+      },
+      "phishing/ordinary/phishtank older": {
+        "n": 573,
+        "high": 0.2897,
+        "moderate_or_above": 0.3525,
+        "cannot_be_judged": 0.0
+      },
+      "phishing/ordinary/phishtank since June 2026": {
+        "n": 900,
+        "high": 0.3367,
+        "moderate_or_above": 0.4344,
+        "cannot_be_judged": 0.0
+      },
+      "phishing/ordinary/phresh_test": {
+        "n": 4000,
+        "high": 0.131,
+        "moderate_or_above": 0.171,
+        "cannot_be_judged": 0.0
+      },
+      "phishing/ordinary/phresh_train": {
+        "n": 4000,
+        "high": 0.2685,
+        "moderate_or_above": 0.36,
+        "cannot_be_judged": 0.0
+      },
+      "phishing/platform/openphish": {
+        "n": 50,
+        "high": 0.62,
+        "moderate_or_above": 0.64,
+        "cannot_be_judged": 0.02
+      },
+      "phishing/platform/pdb": {
+        "n": 4000,
+        "high": 0.5747,
+        "moderate_or_above": 0.657,
+        "cannot_be_judged": 0.006
+      },
+      "phishing/platform/phishtank older": {
+        "n": 1160,
+        "high": 0.7733,
+        "moderate_or_above": 0.8259,
+        "cannot_be_judged": 0.0198
+      },
+      "phishing/platform/phishtank since June 2026": {
+        "n": 379,
+        "high": 0.4828,
+        "moderate_or_above": 0.6121,
+        "cannot_be_judged": 0.0158
+      },
+      "phishing/platform/phresh_test": {
+        "n": 3953,
+        "high": 0.1935,
+        "moderate_or_above": 0.2335,
+        "cannot_be_judged": 0.0058
+      },
+      "phishing/platform/phresh_train": {
+        "n": 4000,
+        "high": 0.6715,
+        "moderate_or_above": 0.7465,
+        "cannot_be_judged": 0.0065
+      },
+      "phishing/popular/pdb": {
+        "n": 240,
+        "high": 0.4583,
+        "moderate_or_above": 0.4583,
+        "cannot_be_judged": 0.0
+      },
+      "phishing/popular/phishtank older": {
+        "n": 79,
+        "high": 0.3544,
+        "moderate_or_above": 0.3544,
+        "cannot_be_judged": 0.0
+      },
+      "phishing/popular/phresh_test": {
+        "n": 166,
+        "high": 0.2289,
+        "moderate_or_above": 0.2289,
+        "cannot_be_judged": 0.0
+      },
+      "phishing/popular/phresh_train": {
+        "n": 305,
+        "high": 0.3082,
+        "moderate_or_above": 0.3082,
+        "cannot_be_judged": 0.0
+      },
+      "phishing/vetted/pdb": {
+        "n": 38,
+        "high": 0.4474,
+        "moderate_or_above": 0.4474,
+        "cannot_be_judged": 0.0
+      }
+    },
+    "milliseconds_per_link": 0.578
+  },
+  "after": {
+    "run_at": "2026-11-25T15:33:05+00:00",
+    "buckets": [
+      7,
+      8,
+      9
+    ],
+    "groups": {
+      "genuine .in/ordinary/action": {
+        "n": 2574,
+        "high": 0.0027,
+        "moderate_or_above": 0.007,
+        "cannot_be_judged": 0.0
+      },
+      "genuine .in/ordinary/other": {
+        "n": 2764,
+        "high": 0.0043,
+        "moderate_or_above": 0.0094,
+        "cannot_be_judged": 0.0
+      },
+      "genuine .in/ordinary/root": {
+        "n": 45,
+        "high": 0.0444,
+        "moderate_or_above": 0.0444,
+        "cannot_be_judged": 0.0
+      },
+      "genuine .in/popular/action": {
+        "n": 36,
+        "high": 0.0,
+        "moderate_or_above": 0.0,
+        "cannot_be_judged": 0.0
+      },
+      "genuine .in/popular/other": {
+        "n": 60,
+        "high": 0.0,
+        "moderate_or_above": 0.0,
+        "cannot_be_judged": 0.0
+      },
+      "genuine .in/vetted/action": {
+        "n": 190,
+        "high": 0.0,
+        "moderate_or_above": 0.0,
+        "cannot_be_judged": 0.0
+      },
+      "genuine .in/vetted/other": {
+        "n": 221,
+        "high": 0.0,
+        "moderate_or_above": 0.0,
+        "cannot_be_judged": 0.0
+      },
+      "genuine/ordinary/action": {
+        "n": 4000,
+        "high": 0.004,
+        "moderate_or_above": 0.0112,
+        "cannot_be_judged": 0.0
+      },
+      "genuine/ordinary/other": {
+        "n": 4000,
+        "high": 0.0043,
+        "moderate_or_above": 0.0077,
+        "cannot_be_judged": 0.0
+      },
+      "genuine/ordinary/root": {
+        "n": 4000,
+        "high": 0.004,
+        "moderate_or_above": 0.0095,
+        "cannot_be_judged": 0.0
+      },
+      "genuine/platform/other": {
+        "n": 171,
+        "high": 0.0,
+        "moderate_or_above": 0.0292,
+        "cannot_be_judged": 0.0175
+      },
+      "genuine/platform/root": {
+        "n": 58,
+        "high": 0.0,
+        "moderate_or_above": 0.2414,
+        "cannot_be_judged": 0.0345
+      },
+      "genuine/popular/action": {
+        "n": 965,
+        "high": 0.0021,
+        "moderate_or_above": 0.0021,
+        "cannot_be_judged": 0.0
+      },
+      "genuine/popular/other": {
+        "n": 4000,
+        "high": 0.0018,
+        "moderate_or_above": 0.0018,
+        "cannot_be_judged": 0.0
+      },
+      "genuine/popular/root": {
+        "n": 4000,
+        "high": 0.001,
+        "moderate_or_above": 0.001,
+        "cannot_be_judged": 0.0
+      },
+      "genuine/vetted/action": {
+        "n": 306,
+        "high": 0.0,
+        "moderate_or_above": 0.0,
+        "cannot_be_judged": 0.0
+      },
+      "genuine/vetted/other": {
+        "n": 1597,
+        "high": 0.0,
+        "moderate_or_above": 0.0,
+        "cannot_be_judged": 0.0
+      },
+      "genuine/vetted/root": {
+        "n": 205,
+        "high": 0.0,
+        "moderate_or_above": 0.0,
+        "cannot_be_judged": 0.0
+      },
+      "outside mitake/genuine/action": {
+        "n": 35,
+        "high": 0.0857,
+        "moderate_or_above": 0.1143,
+        "cannot_be_judged": 0.0
+      },
+      "outside mitake/genuine/other": {
+        "n": 4000,
+        "high": 0.0112,
+        "moderate_or_above": 0.0297,
+        "cannot_be_judged": 0.0
+      },
+      "outside mitake/genuine/root": {
+        "n": 4000,
+        "high": 0.0073,
+        "moderate_or_above": 0.0145,
+        "cannot_be_judged": 0.0
+      },
+      "outside mitake/phishing/action": {
+        "n": 1494,
+        "high": 0.7744,
+        "moderate_or_above": 0.836,
+        "cannot_be_judged": 0.0
+      },
+      "outside mitake/phishing/other": {
+        "n": 4000,
+        "high": 0.5535,
+        "moderate_or_above": 0.646,
+        "cannot_be_judged": 0.0
+      },
+      "outside mitake/phishing/root": {
+        "n": 3450,
+        "high": 0.6617,
+        "moderate_or_above": 0.7322,
+        "cannot_be_judged": 0.0
+      },
+      "outside pirocheto/genuine/other": {
+        "n": 1123,
+        "high": 0.0151,
+        "moderate_or_above": 0.0356,
+        "cannot_be_judged": 0.0
+      },
+      "outside pirocheto/genuine/root": {
+        "n": 1650,
+        "high": 0.0127,
+        "moderate_or_above": 0.0248,
+        "cannot_be_judged": 0.0
+      },
+      "outside pirocheto/phishing/action": {
+        "n": 944,
+        "high": 0.7913,
+        "moderate_or_above": 0.8422,
+        "cannot_be_judged": 0.0
+      },
+      "outside pirocheto/phishing/other": {
+        "n": 2275,
+        "high": 0.5305,
+        "moderate_or_above": 0.6448,
+        "cannot_be_judged": 0.0
+      },
+      "outside pirocheto/phishing/root": {
+        "n": 381,
+        "high": 0.3885,
+        "moderate_or_above": 0.4908,
+        "cannot_be_judged": 0.0
+      },
+      "phishing .in/ordinary": {
+        "n": 1277,
+        "high": 0.5975,
+        "moderate_or_above": 0.6868,
+        "cannot_be_judged": 0.0
+      },
+      "phishing .in/vetted": {
+        "n": 43,
+        "high": 0.2326,
+        "moderate_or_above": 0.2326,
+        "cannot_be_judged": 0.0
+      },
+      "phishing/ordinary/by path: action": {
+        "n": 4000,
+        "high": 0.8043,
+        "moderate_or_above": 0.8565,
+        "cannot_be_judged": 0.0
+      },
+      "phishing/ordinary/by path: other": {
+        "n": 4000,
+        "high": 0.764,
+        "moderate_or_above": 0.8283,
+        "cannot_be_judged": 0.0
+      },
+      "phishing/ordinary/by path: root": {
+        "n": 4000,
+        "high": 0.6088,
+        "moderate_or_above": 0.6793,
+        "cannot_be_judged": 0.0
+      },
+      "phishing/ordinary/pdb": {
+        "n": 4000,
+        "high": 0.7145,
+        "moderate_or_above": 0.781,
+        "cannot_be_judged": 0.0
+      },
+      "phishing/ordinary/phishtank older": {
+        "n": 560,
+        "high": 0.4768,
+        "moderate_or_above": 0.5554,
+        "cannot_be_judged": 0.0
+      },
+      "phishing/ordinary/phishtank since June 2026": {
+        "n": 895,
+        "high": 0.724,
+        "moderate_or_above": 0.7855,
+        "cannot_be_judged": 0.0
+      },
+      "phishing/ordinary/phresh_test": {
+        "n": 4000,
+        "high": 0.732,
+        "moderate_or_above": 0.7897,
+        "cannot_be_judged": 0.0
+      },
+      "phishing/ordinary/phresh_train": {
+        "n": 4000,
+        "high": 0.6715,
+        "moderate_or_above": 0.7385,
+        "cannot_be_judged": 0.0
+      },
+      "phishing/platform/openphish": {
+        "n": 51,
+        "high": 0.0,
+        "moderate_or_above": 0.6863,
+        "cannot_be_judged": 0.0196
+      },
+      "phishing/platform/pdb": {
+        "n": 4000,
+        "high": 0.0,
+        "moderate_or_above": 0.6823,
+        "cannot_be_judged": 0.0075
+      },
+      "phishing/platform/phishtank older": {
+        "n": 1142,
+        "high": 0.0,
+        "moderate_or_above": 0.3932,
+        "cannot_be_judged": 0.0201
+      },
+      "phishing/platform/phishtank since June 2026": {
+        "n": 365,
+        "high": 0.0,
+        "moderate_or_above": 0.5534,
+        "cannot_be_judged": 0.0164
+      },
+      "phishing/platform/phresh_test": {
+        "n": 3951,
+        "high": 0.0,
+        "moderate_or_above": 0.5599,
+        "cannot_be_judged": 0.0058
+      },
+      "phishing/platform/phresh_train": {
+        "n": 4000,
+        "high": 0.0,
+        "moderate_or_above": 0.5447,
+        "cannot_be_judged": 0.0085
+      },
+      "phishing/popular/pdb": {
+        "n": 237,
+        "high": 0.3671,
+        "moderate_or_above": 0.3671,
+        "cannot_be_judged": 0.0
+      },
+      "phishing/popular/phishtank older": {
+        "n": 80,
+        "high": 0.1875,
+        "moderate_or_above": 0.1875,
+        "cannot_be_judged": 0.0
+      },
+      "phishing/popular/phresh_test": {
+        "n": 159,
+        "high": 0.4025,
+        "moderate_or_above": 0.4025,
+        "cannot_be_judged": 0.0
+      },
+      "phishing/popular/phresh_train": {
+        "n": 314,
+        "high": 0.2293,
+        "moderate_or_above": 0.2293,
+        "cannot_be_judged": 0.0
+      },
+      "phishing/vetted/pdb": {
+        "n": 38,
+        "high": 0.2368,
+        "moderate_or_above": 0.2368,
+        "cannot_be_judged": 0.0
+      }
+    },
+    "milliseconds_per_link": 0.437
+  },
+  "after_short_codes_2026-11-26": {
+    "run_at": "2026-11-25T20:57:30+00:00",
+    "buckets": [
+      7,
+      8,
+      9
+    ],
+    "groups": {
+      "genuine .in/ordinary/action": {
+        "n": 2574,
+        "high": 0.0027,
+        "moderate_or_above": 0.007,
+        "cannot_be_judged": 0.0
+      },
+      "genuine .in/ordinary/other": {
+        "n": 2764,
+        "high": 0.0043,
+        "moderate_or_above": 0.0094,
+        "cannot_be_judged": 0.0004
+      },
+      "genuine .in/ordinary/root": {
+        "n": 45,
+        "high": 0.0444,
+        "moderate_or_above": 0.0444,
+        "cannot_be_judged": 0.0
+      },
+      "genuine .in/popular/action": {
+        "n": 36,
+        "high": 0.0,
+        "moderate_or_above": 0.0,
+        "cannot_be_judged": 0.0
+      },
+      "genuine .in/popular/other": {
+        "n": 60,
+        "high": 0.0,
+        "moderate_or_above": 0.0,
+        "cannot_be_judged": 0.0
+      },
+      "genuine .in/vetted/action": {
+        "n": 190,
+        "high": 0.0,
+        "moderate_or_above": 0.0,
+        "cannot_be_judged": 0.0
+      },
+      "genuine .in/vetted/other": {
+        "n": 221,
+        "high": 0.0,
+        "moderate_or_above": 0.0,
+        "cannot_be_judged": 0.0
+      },
+      "genuine/ordinary/action": {
+        "n": 4000,
+        "high": 0.004,
+        "moderate_or_above": 0.0112,
+        "cannot_be_judged": 0.0003
+      },
+      "genuine/ordinary/other": {
+        "n": 4000,
+        "high": 0.0043,
+        "moderate_or_above": 0.0077,
+        "cannot_be_judged": 0.001
+      },
+      "genuine/ordinary/root": {
+        "n": 4000,
+        "high": 0.004,
+        "moderate_or_above": 0.0095,
+        "cannot_be_judged": 0.0
+      },
+      "genuine/platform/other": {
+        "n": 171,
+        "high": 0.0,
+        "moderate_or_above": 0.0292,
+        "cannot_be_judged": 0.0175
+      },
+      "genuine/platform/root": {
+        "n": 58,
+        "high": 0.0,
+        "moderate_or_above": 0.2414,
+        "cannot_be_judged": 0.0345
+      },
+      "genuine/popular/action": {
+        "n": 965,
+        "high": 0.0021,
+        "moderate_or_above": 0.0021,
+        "cannot_be_judged": 0.0
+      },
+      "genuine/popular/other": {
+        "n": 4000,
+        "high": 0.0018,
+        "moderate_or_above": 0.0018,
+        "cannot_be_judged": 0.0
+      },
+      "genuine/popular/root": {
+        "n": 4000,
+        "high": 0.001,
+        "moderate_or_above": 0.001,
+        "cannot_be_judged": 0.0
+      },
+      "genuine/vetted/action": {
+        "n": 306,
+        "high": 0.0,
+        "moderate_or_above": 0.0,
+        "cannot_be_judged": 0.0
+      },
+      "genuine/vetted/other": {
+        "n": 1597,
+        "high": 0.0,
+        "moderate_or_above": 0.0,
+        "cannot_be_judged": 0.0
+      },
+      "genuine/vetted/root": {
+        "n": 205,
+        "high": 0.0,
+        "moderate_or_above": 0.0,
+        "cannot_be_judged": 0.0
+      },
+      "outside mitake/genuine/action": {
+        "n": 35,
+        "high": 0.0857,
+        "moderate_or_above": 0.1143,
+        "cannot_be_judged": 0.0
+      },
+      "outside mitake/genuine/other": {
+        "n": 4000,
+        "high": 0.0125,
+        "moderate_or_above": 0.0305,
+        "cannot_be_judged": 0.0
+      },
+      "outside mitake/genuine/root": {
+        "n": 4000,
+        "high": 0.0073,
+        "moderate_or_above": 0.0145,
+        "cannot_be_judged": 0.0
+      },
+      "outside mitake/phishing/action": {
+        "n": 1494,
+        "high": 0.7744,
+        "moderate_or_above": 0.836,
+        "cannot_be_judged": 0.0
+      },
+      "outside mitake/phishing/other": {
+        "n": 4000,
+        "high": 0.5595,
+        "moderate_or_above": 0.648,
+        "cannot_be_judged": 0.0
+      },
+      "outside mitake/phishing/root": {
+        "n": 3450,
+        "high": 0.6617,
+        "moderate_or_above": 0.7322,
+        "cannot_be_judged": 0.0
+      },
+      "outside pirocheto/genuine/other": {
+        "n": 1121,
+        "high": 0.0143,
+        "moderate_or_above": 0.0339,
+        "cannot_be_judged": 0.0
+      },
+      "outside pirocheto/genuine/root": {
+        "n": 1650,
+        "high": 0.0127,
+        "moderate_or_above": 0.0248,
+        "cannot_be_judged": 0.0
+      },
+      "outside pirocheto/phishing/action": {
+        "n": 943,
+        "high": 0.7911,
+        "moderate_or_above": 0.842,
+        "cannot_be_judged": 0.0
+      },
+      "outside pirocheto/phishing/other": {
+        "n": 2249,
+        "high": 0.5331,
+        "moderate_or_above": 0.6447,
+        "cannot_be_judged": 0.0
+      },
+      "outside pirocheto/phishing/root": {
+        "n": 381,
+        "high": 0.3885,
+        "moderate_or_above": 0.4908,
+        "cannot_be_judged": 0.0
+      },
+      "phishing .in/ordinary": {
+        "n": 1277,
+        "high": 0.5959,
+        "moderate_or_above": 0.6852,
+        "cannot_be_judged": 0.0094
+      },
+      "phishing .in/vetted": {
+        "n": 43,
+        "high": 0.2326,
+        "moderate_or_above": 0.2326,
+        "cannot_be_judged": 0.0
+      },
+      "phishing/ordinary/by path: action": {
+        "n": 4000,
+        "high": 0.8043,
+        "moderate_or_above": 0.8565,
+        "cannot_be_judged": 0.0003
+      },
+      "phishing/ordinary/by path: other": {
+        "n": 4000,
+        "high": 0.7588,
+        "moderate_or_above": 0.8223,
+        "cannot_be_judged": 0.0115
+      },
+      "phishing/ordinary/by path: root": {
+        "n": 4000,
+        "high": 0.6088,
+        "moderate_or_above": 0.6793,
+        "cannot_be_judged": 0.0
+      },
+      "phishing/ordinary/pdb": {
+        "n": 4000,
+        "high": 0.7123,
+        "moderate_or_above": 0.7785,
+        "cannot_be_judged": 0.0057
+      },
+      "phishing/ordinary/phishtank older": {
+        "n": 560,
+        "high": 0.4607,
+        "moderate_or_above": 0.5304,
+        "cannot_be_judged": 0.0554
+      },
+      "phishing/ordinary/phishtank since June 2026": {
+        "n": 895,
+        "high": 0.7128,
+        "moderate_or_above": 0.7732,
+        "cannot_be_judged": 0.0201
+      },
+      "phishing/ordinary/phresh_test": {
+        "n": 4000,
+        "high": 0.7302,
+        "moderate_or_above": 0.788,
+        "cannot_be_judged": 0.0032
+      },
+      "phishing/ordinary/phresh_train": {
+        "n": 4000,
+        "high": 0.6683,
+        "moderate_or_above": 0.7345,
+        "cannot_be_judged": 0.007
+      },
+      "phishing/platform/openphish": {
+        "n": 51,
+        "high": 0.0,
+        "moderate_or_above": 0.6863,
+        "cannot_be_judged": 0.0196
+      },
+      "phishing/platform/pdb": {
+        "n": 4000,
+        "high": 0.0,
+        "moderate_or_above": 0.6823,
+        "cannot_be_judged": 0.0075
+      },
+      "phishing/platform/phishtank older": {
+        "n": 1142,
+        "high": 0.0,
+        "moderate_or_above": 0.3932,
+        "cannot_be_judged": 0.0201
+      },
+      "phishing/platform/phishtank since June 2026": {
+        "n": 365,
+        "high": 0.0,
+        "moderate_or_above": 0.5534,
+        "cannot_be_judged": 0.0164
+      },
+      "phishing/platform/phresh_test": {
+        "n": 3951,
+        "high": 0.0,
+        "moderate_or_above": 0.5599,
+        "cannot_be_judged": 0.0058
+      },
+      "phishing/platform/phresh_train": {
+        "n": 4000,
+        "high": 0.0,
+        "moderate_or_above": 0.5447,
+        "cannot_be_judged": 0.0085
+      },
+      "phishing/popular/pdb": {
+        "n": 237,
+        "high": 0.3671,
+        "moderate_or_above": 0.3671,
+        "cannot_be_judged": 0.0
+      },
+      "phishing/popular/phishtank older": {
+        "n": 80,
+        "high": 0.1875,
+        "moderate_or_above": 0.1875,
+        "cannot_be_judged": 0.0
+      },
+      "phishing/popular/phresh_test": {
+        "n": 159,
+        "high": 0.4025,
+        "moderate_or_above": 0.4025,
+        "cannot_be_judged": 0.0
+      },
+      "phishing/popular/phresh_train": {
+        "n": 314,
+        "high": 0.2293,
+        "moderate_or_above": 0.2293,
+        "cannot_be_judged": 0.0
+      },
+      "phishing/vetted/pdb": {
+        "n": 38,
+        "high": 0.2368,
+        "moderate_or_above": 0.2368,
+        "cannot_be_judged": 0.0
+      }
+    },
+    "milliseconds_per_link": 0.403
+  }
+}

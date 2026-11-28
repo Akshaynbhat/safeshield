@@ -1,0 +1,124 @@
+{
+  "track": "EVAL-B_url",
+  "cases": 96,
+  "statuses": {
+    "PASS": 94,
+    "FAIL": 2
+  },
+  "suite": {
+    "phishing": {
+      "n": 6,
+      "moderate_or_above": 6,
+      "high_or_above": 6,
+      "inconclusive": 0
+    },
+    "legit_banking": {
+      "n": 6,
+      "moderate_or_above": 0,
+      "high_or_above": 0,
+      "inconclusive": 0
+    },
+    "fake_login": {
+      "n": 4,
+      "moderate_or_above": 4,
+      "high_or_above": 4,
+      "inconclusive": 0
+    },
+    "shortener": {
+      "n": 3,
+      "moderate_or_above": 0,
+      "high_or_above": 0,
+      "inconclusive": 3
+    },
+    "nested": {
+      "n": 3,
+      "moderate_or_above": 3,
+      "high_or_above": 3,
+      "inconclusive": 0
+    },
+    "subdomain_impersonation": {
+      "n": 4,
+      "moderate_or_above": 4,
+      "high_or_above": 4,
+      "inconclusive": 0
+    },
+    "homoglyph": {
+      "n": 4,
+      "moderate_or_above": 4,
+      "high_or_above": 4,
+      "inconclusive": 0
+    },
+    "punycode": {
+      "n": 4,
+      "moderate_or_above": 4,
+      "high_or_above": 4,
+      "inconclusive": 0
+    },
+    "ip_address": {
+      "n": 4,
+      "moderate_or_above": 4,
+      "high_or_above": 4,
+      "inconclusive": 0
+    },
+    "unusual_port": {
+      "n": 2,
+      "moderate_or_above": 1,
+      "high_or_above": 1,
+      "inconclusive": 0
+    },
+    "query_parameters": {
+      "n": 2,
+      "moderate_or_above": 1,
+      "high_or_above": 1,
+      "inconclusive": 0
+    },
+    "long_url": {
+      "n": 2,
+      "moderate_or_above": 1,
+      "high_or_above": 1,
+      "inconclusive": 0
+    },
+    "encoding": {
+      "n": 3,
+      "moderate_or_above": 3,
+      "high_or_above": 3,
+      "inconclusive": 0
+    },
+    "shared_platform_legit": {
+      "n": 4,
+      "moderate_or_above": 0,
+      "high_or_above": 0,
+      "inconclusive": 2
+    },
+    "shared_platform_phish": {
+      "n": 3,
+      "moderate_or_above": 3,
+      "high_or_above": 3,
+      "inconclusive": 0
+    },
+    "ordinary_legit": {
+      "n": 10,
+      "moderate_or_above": 0,
+      "high_or_above": 0,
+      "inconclusive": 0
+    }
+  },
+  "offline_link_latency_whole_app": {
+    "n": 192,
+    "p50_ms": 12.7,
+    "p95_ms": 15.6,
+    "p99_ms": 16.4,
+    "mean_ms": 13.0,
+    "max_ms": 20.1
+  },
+  "first_pass_latency": {
+    "n": 64,
+    "p50_ms": 13.3,
+    "p95_ms": 17.6,
+    "p99_ms": 20.1,
+    "mean_ms": 20.9,
+    "max_ms": 482.8
+  },
+  "peak_memory_mb": 2335.8,
+  "minutes": 0.2
+}
