@@ -249,6 +249,8 @@ input[type='checkbox'] { width: 18px; height: 18px; accent-color: var(--red); fl
 .score-track { border: 2px solid var(--ink); height: 16px; gap: 0; }
 .score-band + .score-band { border-left: 2px solid var(--ink); }
 .score-band:first-child, .score-band:last-child { border-radius: 0; }
+.score-band.is-level { outline: 3px solid var(--ink); outline-offset: 2px; position: relative; z-index: 1; }
+.score-held { margin: 4px 0 0; font-size: .92rem; color: var(--ink); max-width: 60ch; }
 .score-legend { display: grid; grid-template-columns: 30fr 30fr 20fr 20fr; color: var(--muted); font-size: .8rem; }
 .readings { display: grid; gap: 8px; }
 .readings ul { display: flex; flex-wrap: wrap; gap: 8px; }

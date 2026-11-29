@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { AnalysisResponse } from '../types';
-import { keyReasons, readings } from './ResultSheet';
+import { bandOf, keyReasons, levelNote, readings } from './ResultSheet';
 
 // The Internshala case of 29 November 2026: wording alone at 55, the AI 95% sure it is safe.
 const report = {
@@ -32,5 +32,22 @@ describe('readings', () => {
     expect(items['Wording model']).toBe('86/100');
     expect(items['Scam rules']).toBe('none found');
     expect(items['AI reading']).toBe('safe · 95% sure');
+  });
+});
+
+describe('score and level agree, or the page says why', () => {
+  it('says nothing when the level matches the score', () => {
+    expect(levelNote(10, 'low')).toBeNull();
+    expect(levelNote(45, 'moderate')).toBeNull();
+    expect(levelNote(null, 'moderate')).toBeNull();
+  });
+  it('explains a level held above the score', () => {
+    expect(levelNote(0, 'moderate')).toMatch(/0\/100.*held at Medium risk instead of Low risk/);
+  });
+  it('explains a level set below the score', () => {
+    expect(levelNote(65, 'low')).toMatch(/65\/100.*set the level to Low risk/);
+  });
+  it('puts each score in its band', () => {
+    expect([0, 29, 30, 59, 60, 79, 80, 100].map(bandOf)).toEqual(['low', 'low', 'moderate', 'moderate', 'high', 'high', 'critical', 'critical']);
   });
 });

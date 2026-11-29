@@ -79,9 +79,31 @@ function canAnimate(): boolean {
     && !(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false);
 }
 
+const RANK: Record<RiskLevel, number> = { low: 0, moderate: 1, inconclusive: 1, high: 2, critical: 3 };
+
+/** The band a score falls in on its own, before the decision rules set the level. */
+export function bandOf(value: number): RiskLevel {
+  return (BANDS.find(([, , to]) => value < to) ?? BANDS[BANDS.length - 1])[0];
+}
+
+/** Why the level differs from the band the score alone falls in, or null when they agree. */
+export function levelNote(value: number | null, level: RiskLevel): string | null {
+  if (value == null) return null;
+  const band = bandOf(value);
+  if (RANK[level] > RANK[band]) {
+    return `The warning signs found add up to ${value}/100, but not every check could vouch for this, so the level is held at ${LEVEL_WORDS[level]} instead of ${LEVEL_WORDS[band]}.`;
+  }
+  if (RANK[level] < RANK[band]) {
+    return `The warning signs add up to ${value}/100, but stronger evidence (such as a confirmed sender or a verified correction) set the level to ${LEVEL_WORDS[level]}.`;
+  }
+  return null;
+}
+
 export function ScoreScale({ score, level }: { score: number | null | undefined; level: RiskLevel }) {
   const value = score == null ? null : Math.round(score * 100);
   const shown = useCountUp(value);
+  const note = levelNote(value, level);
+  const shownLevel: RiskLevel = level === 'inconclusive' ? 'moderate' : level;
   return (
     <div className="score">
       <p className="score-figure">
@@ -89,10 +111,11 @@ export function ScoreScale({ score, level }: { score: number | null | undefined;
         <em className={`level level-${level}`}>{LEVEL_WORDS[level]}</em>
       </p>
       <div className="score-track" role="img" aria-label={value == null ? 'No risk score: the checks could not measure this.' : `Risk score ${value} out of 100, ${LEVEL_WORDS[level]}.`}>
-        {BANDS.map(([band, from, to]) => <span key={band} className={`score-band band-${band}`} style={{ flexGrow: to - from }} />)}
+        {BANDS.map(([band, from, to]) => <span key={band} className={`score-band band-${band}${note && band === shownLevel ? ' is-level' : ''}`} style={{ flexGrow: to - from }} />)}
         {value != null && <i className="score-marker" style={{ left: `${Math.min(99, Math.max(1, shown ?? value))}%` }} />}
       </div>
       <div className="score-legend" aria-hidden="true"><span>Low</span><span>Medium</span><span>High</span><span>Critical</span></div>
+      {note && <p className="score-held">{note}</p>}
     </div>
   );
 }
