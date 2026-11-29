@@ -20,6 +20,55 @@ describe('check page tiles', () => {
   });
 });
 
+describe('each tile asks only for what it needs', () => {
+  const show = () => {
+    vi.spyOn(api, 'getReplayScenarios').mockResolvedValue({ scenarios: [] });
+    vi.spyOn(api, 'getHistory').mockResolvedValue({ cases: [] } as never);
+    return render(<Home />);
+  };
+
+  it('shows no Link box until Links is picked', () => {
+    show();
+    expect(screen.queryByRole('textbox', { name: /^Link/ })).toBeNull();
+    for (const tile of [/SMS/, /Emails/, /Payment/]) {
+      fireEvent.click(screen.getByRole('button', { name: tile }));
+      expect(screen.queryByRole('textbox', { name: /^Link/ })).toBeNull();
+      expect(screen.queryByText(/HTML source/)).toBeNull();
+    }
+  });
+
+  it('shows only the link for Links, and a file drop only where a file fits', () => {
+    const { container } = show();
+    fireEvent.click(screen.getByRole('button', { name: /SMS/ }));
+    expect(container.querySelector('input[type=file]')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: /Links/ }));
+    expect(screen.queryByRole('textbox', { name: /message|email/i })).toBeNull();
+    expect(screen.getByRole('textbox', { name: /^Link/ })).toBeTruthy();
+    expect(screen.getByText(/saved web page/)).toBeTruthy();
+  });
+
+  it('sends a bare link typed in the message box as a link', async () => {
+    show();
+    const analyze = vi.spyOn(api, 'analyze').mockReturnValue(new Promise(() => undefined) as never);
+    fireEvent.change(screen.getByRole('textbox', { name: /Message or email text/ }), { target: { value: 'parcel-fee.example/pay' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Check it' }));
+    await waitFor(() => expect(analyze).toHaveBeenCalledTimes(1));
+    expect(analyze.mock.calls[0][0]).toMatchObject({ text: '', url: 'parcel-fee.example/pay' });
+  });
+
+  it("doesn't send a link typed before switching to another tile", async () => {
+    show();
+    const analyze = vi.spyOn(api, 'analyze').mockReturnValue(new Promise(() => undefined) as never);
+    fireEvent.click(screen.getByRole('button', { name: /Links/ }));
+    fireEvent.change(screen.getByRole('textbox', { name: /^Link/ }), { target: { value: 'https://old.example/x' } });
+    fireEvent.click(screen.getByRole('button', { name: /SMS/ }));
+    fireEvent.change(screen.getByRole('textbox', { name: /SMS or WhatsApp/ }), { target: { value: 'Share the OTP to keep your account open.' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Check it' }));
+    await waitFor(() => expect(analyze).toHaveBeenCalledTimes(1));
+    expect(analyze.mock.calls[0][0]).toMatchObject({ url: '', html: '' });
+  });
+});
+
 describe('check page', () => {
   const setup = () => {
     vi.spyOn(api, 'getReplayScenarios').mockResolvedValue({ scenarios: [] });

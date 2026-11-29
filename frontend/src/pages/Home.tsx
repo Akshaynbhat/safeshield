@@ -92,7 +92,18 @@ export function hasLink(url: string, ...texts: string[]): boolean {
 const PAGE_FILE = /\.(html?|xhtml)$/i;
 const TEXT_FILE = /\.(txt|eml|mbox|text)$/i;
 
-function Intake({ kind, nonce }: { kind: IntakeKind | null; nonce: number }) {
+// What each tile asks for. Nothing picked yet: just the message box, which also takes an email or a bare link.
+const SHOWS: Record<IntakeKind | 'any', { text: boolean; link: boolean; file: string | null }> = {
+  any: { text: true, link: false, file: 'An email saved as .eml, a .txt file or a saved web page (.html).' },
+  sms: { text: true, link: false, file: null },
+  payment: { text: true, link: false, file: null },
+  email: { text: true, link: false, file: 'An email saved as .eml (in Gmail: ⋮ → Download message), or a .txt file.' },
+  link: { text: false, link: true, file: 'A saved web page (.html).' },
+};
+const BARE_LINK = /^\s*(https?:\/\/\S+|(www\.)?[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}(\/\S*)?)\s*$/i;
+
+function Intake({ kind, nonce, onKind }: { kind: IntakeKind | null; nonce: number; onKind: (kind: IntakeKind) => void }) {
+  const shows = SHOWS[kind ?? 'any'];
   const [text, setText] = useState('');
   const [html, setHtml] = useState('');
   const [url, setUrl] = useState('');
@@ -119,12 +130,14 @@ function Intake({ kind, nonce }: { kind: IntakeKind | null; nonce: number }) {
   const [textLabel, textHint] = TEXT_FIELD[kind && kind !== 'link' ? kind : 'sms'];
 
   const run = async (given: { text: string; url: string; html: string }) => {
-    const cleanText = given.text.trim();
-    const cleanUrl = given.url.trim();
-    const cleanHtml = given.html.trim();
+    // Only what this tile shows is sent, so a box hidden by switching tiles can't sneak into the check.
+    let cleanText = shows.text ? given.text.trim() : '';
+    let cleanUrl = shows.link ? given.url.trim() : '';
+    const cleanHtml = shows.link ? given.html.trim() : '';
+    if (!shows.link && BARE_LINK.test(cleanText)) { cleanUrl = cleanText; cleanText = ''; }
     const isEmail = looksLikeEmail(cleanText);
     if (!cleanText && !cleanUrl && !cleanHtml) {
-      setMessage("Add the message text, a link or a page's HTML to check.");
+      setMessage(shows.link ? "Paste the link, or a page's HTML, to check." : 'Paste the text to check.');
       return;
     }
     if (!isEmail && cleanText.length > TEXT_LIMIT) {
@@ -165,7 +178,9 @@ function Intake({ kind, nonce }: { kind: IntakeKind | null; nonce: number }) {
       return;
     }
     const content = await file.text();
-    if (isPage) setHtml(content); else setText(content);
+    // A file of the other kind moves you to the tile it belongs to, so it is never dropped silently.
+    if (isPage) { setHtml(content); if (kind !== 'link') onKind('link'); }
+    else { setText(content); if (kind === 'link' || kind === 'sms' || kind === 'payment') onKind(looksLikeEmail(content) ? 'email' : 'sms'); }
     setMessage(`${file.name} is in. Press Check it when you're ready.`);
   };
 
@@ -176,7 +191,7 @@ function Intake({ kind, nonce }: { kind: IntakeKind | null; nonce: number }) {
     if (file) { void readFile(file); return; }
     const dropped = event.dataTransfer.getData('text/plain');
     if (dropped.trim()) {
-      if (/^\s*https?:\/\/\S+\s*$/i.test(dropped)) setUrl(dropped.trim()); else setText(dropped);
+      if (shows.link) setUrl(dropped.trim()); else setText(dropped);
     }
   };
 
@@ -188,32 +203,42 @@ function Intake({ kind, nonce }: { kind: IntakeKind | null; nonce: number }) {
       onDragOver={event => { event.preventDefault(); setDragging(true); }}
       onDragLeave={event => { if (event.currentTarget === event.target) setDragging(false); }}
       onDrop={drop}>
-      <label className={`field${pointed === 'text' ? ' is-pointed' : ''}`}>
-        <span className="field-name">{kind && kind !== 'link' ? textLabel : 'Message or email text'}{pointed === 'text' && <em className="paste-here">Paste it here</em>}</span>
-        <textarea id="intake-text" ref={textRef} className="textarea resize-none" value={text} onChange={event => setText(event.target.value)} maxLength={1000000} rows={4}
-          placeholder={kind && kind !== 'link' ? textHint : 'Paste a suspicious SMS, WhatsApp message or email. Links inside it are checked too.'} />
-      </label>
-      <label className={`field${pointed === 'link' ? ' is-pointed' : ''}`}>
-        <span className="field-name">Link{pointed === 'link' && <em className="paste-here">Paste it here</em>}</span>
-        <input id="intake-link" ref={linkRef} type="url" value={url} onChange={event => setUrl(event.target.value)}
-          placeholder={kind === 'link' ? 'Paste the link exactly as you got it, such as a short link from an SMS' : 'https://example.org/login'} />
-      </label>
-      <details className="field-details">
-        <summary>Check a web page's HTML source</summary>
-        <label className="field">Page HTML
-          <textarea className="textarea resize-none" value={html} onChange={event => setHtml(event.target.value)} maxLength={2000000} rows={4} placeholder="Paste the page's source (View source). It is read as text only: never opened or run. Put the page's address in Link above if you know it." />
+      {shows.text && (
+        <label className={`field${pointed === 'text' ? ' is-pointed' : ''}`}>
+          <span className="field-name">{kind && kind !== 'link' ? textLabel : 'Message or email text'}{pointed === 'text' && <em className="paste-here">Paste it here</em>}</span>
+          <textarea id="intake-text" ref={textRef} className="textarea resize-none" value={text} onChange={event => setText(event.target.value)} maxLength={1000000} rows={kind === 'email' ? 6 : 4}
+            placeholder={kind && kind !== 'link' ? textHint : 'Paste a suspicious SMS, WhatsApp message, email or link. Links inside it are checked too.'} />
         </label>
-      </details>
-      <label className="drop">
-        <Upload size={20} aria-hidden="true" />
-        <span><strong>Or drop a file here</strong>, or choose one</span>
-        <small>An email saved as .eml, a .txt file or a saved web page (.html).</small>
-        <input type="file" accept=".txt,.eml,.mbox,.html,.htm,text/plain,text/html,message/rfc822" onChange={event => { void readFile(event.target.files?.[0]); event.target.value = ''; }} />
-      </label>
+      )}
+      {shows.link && (
+        <>
+          <label className={`field${pointed === 'link' ? ' is-pointed' : ''}`}>
+            <span className="field-name">Link{pointed === 'link' && <em className="paste-here">Paste it here</em>}</span>
+            <input id="intake-link" ref={linkRef} type="text" inputMode="url" autoComplete="off" spellCheck={false} value={url} onChange={event => setUrl(event.target.value)}
+              placeholder="Paste the link exactly as you got it, such as a short link from an SMS" />
+          </label>
+          <details className="field-details">
+            <summary>Or check a web page's HTML source</summary>
+            <label className="field">Page HTML
+              <textarea className="textarea resize-none" value={html} onChange={event => setHtml(event.target.value)} maxLength={2000000} rows={4} placeholder="Paste the page's source (View source). It is read as text only: never opened or run. Put the page's address in Link above if you know it." />
+            </label>
+          </details>
+        </>
+      )}
+      {shows.file && (
+        <label className="drop">
+          <Upload size={20} aria-hidden="true" />
+          <span><strong>Or drop a file here</strong>, or choose one</span>
+          <small>{shows.file}</small>
+          <input type="file" accept=".txt,.eml,.mbox,.html,.htm,text/plain,text/html,message/rfc822" onChange={event => { void readFile(event.target.files?.[0]); event.target.value = ''; }} />
+        </label>
+      )}
       {message && <Problem>{message}</Problem>}
       <div className="intake-go">
         <button type="submit" className="button button-primary button-large">Check it</button>
-        <p className="fineprint">If there's a link, it's also opened on our server and compared with public sources automatically. Nothing is opened on your phone.</p>
+        <p className="fineprint">{shows.link
+          ? 'The link is opened on our server, never on your phone, and compared with public sources.'
+          : "If there's a link inside, it's opened on our server and compared with public sources. Nothing is opened on your phone."}</p>
       </div>
     </form>
   );
@@ -290,7 +315,7 @@ export default function Home() {
         </div>
         <KindTiles kind={kind} onPick={pick} />
         <div className="hero-form">
-          <Intake kind={kind} nonce={nonce} />
+          <Intake kind={kind} nonce={nonce} onKind={setKind} />
           <Demos scenarios={scenarios} onReplay={startReplay} replayError={replayError} />
         </div>
       </div>
