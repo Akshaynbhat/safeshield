@@ -1,4 +1,6 @@
-"""Start the API and dashboard from this checkout, and say plainly if the message model can't run.
+"""Start the API and dashboard from this checkout, the only command anyone needs. On a fresh clone it offers to set
+everything up (tools/setup.py). On every start it checks the models and, if any is missing, lists it and asks yes or no
+before installing.
 
 Run from the repository root: python tools/start_demo.py
 """
@@ -44,12 +46,30 @@ def optional_parts() -> list[str]:
 
 
 def main() -> int:
+    # First run on a fresh clone: build the environment, packages, models and dashboard packages (tools/setup.py).
+    if not VENV.exists():
+        sys.path.insert(0, str(ROOT))
+        from src.download_models import ask_yes_no
+
+        print("First run: nothing is set up yet. Setting up makes a Python 3.12 environment, installs the packages, the models\n"
+              "and the dashboard's packages (tools/setup.py): about 4 GB to download, once. Later starts are quick.")
+        if not ask_yes_no("Set everything up now?"):
+            print("Nothing was installed. Run this again, or `python tools/setup.py`, when you're ready.")
+            return 1
+        setup = subprocess.call([sys.executable, str(ROOT / "tools" / "setup.py"), "--yes"])
+        if setup or not VENV.exists():
+            return setup or 1
     # A global Python often lacks the packages, which is how the model silently ends up unavailable.
-    if VENV.exists() and Path(sys.prefix).resolve() != VENV.parent.parent.resolve():
+    if Path(sys.prefix).resolve() != VENV.parent.parent.resolve():
         return subprocess.call([str(VENV), __file__])
     if missing(("fastapi", "uvicorn")):
-        print("The API's packages are missing. Run: pip install -r backend/api/requirements-dev.txt")
+        print("The API's packages are missing. Run: python tools/setup.py")
         return 1
+    # Every start: check the models (a second or two). If any is missing or damaged, list it and ask before installing.
+    sys.path.insert(0, str(ROOT))
+    from src.download_models import ask_yes_no, ensure
+
+    ensure(confirm=ask_yes_no)
     for line in [*readiness(), *optional_parts()]:
         print(line)
     npm = shutil.which("npm")

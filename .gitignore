@@ -86,3 +86,10 @@ data/processed/html/
 models/email_detection/**/*.npz
 models/html_detection/**/*.npz
 models/html_detection/**/*.json.gz
+# ...except the weights the app uses, which are small enough to ship with the code (about 20 MB in all), so a clone
+# works without a download. email-tfidf-svm-2026.11.29 stays out: its vocabulary holds fragments of people's names.
+!models/url_detection/url-charlr-2026.11.28/model.npz
+!models/html_detection/html-hybrid-2026.11.29/model.npz
+!models/html_detection/html-hybrid-2026.11.29/trees.json.gz
+!models/email_detection/email-tfidf-svm-private-2026.11.29/model.npz
+!models/email_detection/email-tfidf-svm-private-2026.11.30/model.npz

@@ -27,13 +27,22 @@ Work in progress: [docs/SMARTSHIELD_DEVELOPMENT_TRACKER.md](docs/SMARTSHIELD_DEV
 
 ## Run it
 
-Set up once with [SETUP.md](SETUP.md). Then, from this folder:
+One command, from this folder, with any Python 3 and Node 18 or later installed:
 
 ```powershell
-.venv312\Scripts\python tools/start_demo.py
+python tools/start_demo.py
 ```
 
+The first time, it asks once (yes or no) and then sets everything up (`tools/setup.py`): a Python 3.12 environment, the
+packages (PyTorch with GPU support when an NVIDIA GPU is found), every model, and the dashboard's packages. This takes a
+while once, mostly downloading about 4 GB. Every later start checks the models in a second or two. If one is missing or
+damaged, it lists it and asks yes or no before installing; then it starts the app. No model needs installing by hand.
+
 Dashboard: http://localhost:5183. API: http://localhost:8010 (its map is at `/docs`).
+
+The one optional extra is the contextual AI reading (Nemotron). It needs an API key, which is never committed: put
+`CONTEXTUAL_AI_PROVIDER=openai` and `CONTEXTUAL_AI_API_KEY=...` in a `.env` file. Without one, that reading is skipped.
+Everything else works without it.
 
 To verify feedback, sign up in the dashboard, then give that account the administrator role (a second administrator is
 needed to verify your own test submissions and to approve training data):
@@ -65,37 +74,36 @@ Read [docs/EVALUATION.md](docs/EVALUATION.md) and [docs/DATASETS.md](docs/DATASE
 
 ## What is committed and what isn't
 
-| Part | In Git | Where |
-|---|---|---|
-| App, training and evaluation code, results, labels (hashes only) | Yes | `backend/`, `evaluation/`, `data/` |
-| URL model, host model, popular-domain list, score weights | Yes | `backend/text/` |
-| Trained message model (475 MB) | **No** | `local_data/models/` |
-| Downloaded datasets, folds, annotation sheets | **No** | `local_data/` |
-| Dedicated URL classifier weights, `model.npz` (5.4 MB) | **No**: [GitHub Release `url-charlr-2026.11.28`](https://github.com/bhuvanbapat/SafeShield/releases/tag/url-charlr-2026.11.28) | `models/url_detection/url-charlr-2026.11.28/` |
-| Website HTML model weights, `model.npz` + `trees.json.gz` (8.2 MB) | **No**: [GitHub Release `html-hybrid-2026.11.29`](https://github.com/bhuvanbapat/SafeShield/releases/tag/html-hybrid-2026.11.29) | `models/html_detection/html-hybrid-2026.11.29/` |
-| Email model weights, `model.npz` (2.2 MB): the default | **No**: [GitHub Release `email-tfidf-svm-private-2026.11.30`](https://github.com/bhuvanbapat/SafeShield/releases/tag/email-tfidf-svm-private-2026.11.30). The name-free model continued on recent phishing | `models/email_detection/email-tfidf-svm-private-2026.11.30/` |
-| Email model weights, the version before (2.2 MB) | **No**: [GitHub Release `email-tfidf-svm-private-2026.11.29`](https://github.com/bhuvanbapat/SafeShield/releases/tag/email-tfidf-svm-private-2026.11.29). People's names were removed from its vocabulary before release | `models/email_detection/email-tfidf-svm-private-2026.11.29/` |
+Every model the app uses, where it comes from, and what it is for. Each file is checked by SHA-256 before it is used,
+and a file that doesn't match is never kept.
 
-**Released model weights:** after cloning, fetch them in one step. Each file is checked against the SHA-256 in its
-`metadata.json` (for the URL classifier, `weights_sha256` = `cc8923adfb8850fc374bce2bd30e194d1b9d91a5d20dffae551433a8343c71cd`),
-and a file that doesn't match is deleted, not kept:
+| Model | Used for | Size | How it arrives |
+|---|---|---:|---|
+| Email model `email-tfidf-svm-private-2026.11.30` (default) | Email phishing reading | 2.3 MB | **In the repository** (`models/email_detection/`) |
+| Email model `email-tfidf-svm-private-2026.11.29` (the version before) | Fallback via `EMAIL_CLASSIFIER_VERSION` | 2.2 MB | **In the repository** |
+| URL classifier `url-charlr-2026.11.28` | Link risk from the address | 5.2 MB | **In the repository** (`models/url_detection/`) |
+| Website HTML model `html-hybrid-2026.11.29` | Pasted or uploaded web pages | 8.0 MB | **In the repository** (`models/html_detection/`) |
+| Older URL model and host-name model | Links on popular sites and platforms; host names | 3.0 MB | **In the repository** (`backend/text/`) |
+| Trained scam-message model (MuRIL, 17 Indian languages) | SMS, WhatsApp and message text | 463 MB | Offered at start (yes or no), then downloaded once from GitHub Release `scam-classifier-in-2026.11.25` |
+| `rasheq/scam-shield-distilbert` | Message fallback if the model above can't load | 257 MB | Offered at start (yes or no), then downloaded once from Hugging Face (pinned revision) |
+| `dslim/bert-base-NER` | Names, places and organisations in claims | 414 MB | Offered at start (yes or no), then downloaded once from Hugging Face (pinned revision) |
+| `all-MiniLM-L6-v2` and `DeBERTa-v3-base-mnli-fever-anli` | Checking claims against sources | 451 MB | Offered at start (yes or no), then downloaded once from Hugging Face (pinned revisions) |
 
-```powershell
-.venv312\Scripts\python -m src.download_models
-```
+**How the downloads are triggered.** `python tools/start_demo.py` runs `src/download_models.py` before every start.
+- **When every model is in place,** it checks them in a second or two and moves on.
+- **When one is missing or damaged,** it lists it with its size and asks yes or no. On yes it installs it into the
+  right place; on no (or with nobody to answer) the app starts without it and asks again next time.
+- **To see the state without downloading,** run `python -m src.download_models --list`.
 
-Each model folder gets its files next to its `metadata.json`:
+**If a download fails** (offline, say), the app still starts. The part that needs the missing model says it is
+unavailable instead of guessing.
 
-- `models/url_detection/url-charlr-2026.11.28/model.npz`
-- `models/html_detection/html-hybrid-2026.11.29/model.npz`
-- `models/html_detection/html-hybrid-2026.11.29/trees.json.gz`
-- `models/email_detection/email-tfidf-svm-private-2026.11.30/model.npz`
-- `models/email_detection/email-tfidf-svm-private-2026.11.29/model.npz`
+| Not in git | Where |
+|---|---|
+| Downloaded datasets, folds, annotation sheets | `local_data/` |
+| `email-tfidf-svm-2026.11.29`: its vocabulary holds fragments of people's names | Not shipped |
 
-`--list` shows what is present. The app checks the same checksums on load. Without the files, those models read
-`unavailable`: the older URL model is used, and the email and website HTML readings are skipped.
-
-The release notes carry the training data licences and attributions:
+Training data licences and attributions:
 
 - URL classifier: CC0, MIT, Apache-2.0, CC BY 4.0, PhishTank.
 - Website HTML model: PhreshPhish, CC BY 4.0.
@@ -105,8 +113,7 @@ The release notes carry the training data licences and attributions:
   weights are too), on CEAS 2008 legitimate mail (via Dror Rabin's Hugging Face set and PhishMMF, MIT), and on
   SpamAssassin ham (via PhishMMF).
 
-`local_data/` exists only on the machine this project was created on. **Back it up**: without the model the app falls back
-to a weaker public one. [docs/ORIGIN.md](docs/ORIGIN.md) lists the hashes.
+[docs/ORIGIN.md](docs/ORIGIN.md) lists the hashes.
 
 ## Tests
 
