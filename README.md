@@ -439,18 +439,68 @@ Then move the `.parquet` files into `SafeShield_Email_HTML_Datasets/datasets/Web
 
 ## Accuracy
 
-| Measured | Result |
-|---|---|
-| Real scam messages reading High or Critical (56 scams in a set of 1,691) | 80% |
-| Genuine messages reading High or Critical, same set | 3.9% |
-| Real scams reading Moderate or above | 91% |
-| Precision / F1 at High, at 3% scams | 42% / 0.55 |
-| Unseen phishing links reading High, by address alone | 61 to 80% |
+### The whole app on real Indian messages
 
-**These figures were measured on earlier code (TrustFeed commit `55e03ca`), not on the code here.** Job and investment
-scams have no labelled real examples. Each model's own test results are in `reports/` and
-`backend/text/evaluation/results/`. Read [docs/EVALUATION.md](docs/EVALUATION.md) and [docs/DATASETS.md](docs/DATASETS.md)
-before quoting any figure.
+Measured on 29 November 2026, commit `762d1ff`. Details: [docs/EVALUATION_CURRENT.md](docs/EVALUATION_CURRENT.md).
+
+**What was measured:** 1,733 real Indian messages from the development split: **54 scams**, plus 1,679 genuine service
+messages, bank alerts, adverts and chat. Each message went through the whole app. Its message-model score came from a
+model that never saw that message (3-fold held-out scores). The AI reading and live link checks were off.
+
+| Measured | Caught = High or above | Caught = Moderate or above |
+|---|---:|---:|
+| Scams caught (recall) | 81.5% (95% interval 69% to 90%) | 90.7% (80% to 96%) |
+| Genuine messages flagged (false positive rate) | 5.3% | 23.4% |
+| Precision | 33.1% | 11.1% |
+| F1 | 0.47 | 0.20 |
+| Accuracy | 94.3% | 77.1% |
+| TP / FP / FN / TN | 44 / 89 / 10 / 1,590 | 49 / 392 / 5 / 1,287 |
+
+**How to read these figures:**
+
+- **Precision is low because scams are rare here:** about 3% of messages. Most false positives are adverts, and
+  messages with short links that weren't followed in this offline run.
+- **Only 54 scams,** so recall has wide intervals.
+- **No labelled real examples** exist for job and investment scams.
+
+### The app on the labelled demo cases
+
+Measured on 62 invented SMS, email and URL cases (`data/samples/evaluation_cases.json`), through **Admin → Evaluation**.
+
+| Measure | Result |
+|---|---:|
+| Precision | 88.9% |
+| Recall | 97.0% |
+| F1 | 0.93 |
+| Accuracy | 91.9% |
+| False positive rate | 13.8% |
+| False negative rate | 3.0% |
+
+**The cases are invented,** so this checks the app behaves as designed. It isn't accuracy on real traffic.
+
+**By channel:**
+
+| Channel | Precision | Recall | False positive rate |
+|---|---:|---:|---:|
+| SMS | 95% | 95% | 6% |
+| URLs | 100% | 100% | 0% |
+| Email | 70% | 100% | **50%** (3 of 6 genuine emails flagged) |
+
+### Each model on its own held-out test set
+
+| Model | Test set | Result at its High line |
+|---|---|---|
+| URL classifier `url-charlr-2026.11.28` | 198,469 addresses on domains never seen in training | 72.4% of malicious caught, 1.1% of genuine flagged; current phishing feeds 79.9% caught |
+| Email model `email-tfidf-svm-private-2026.11.30` | First email test set (795 phishing, 4,024 genuine) | 90.1% caught, 0.30% false positives |
+| | Recent real phishing test (328 phishing, 987 genuine) | 89.0% caught, 2.5% false positives |
+| Website HTML model `html-hybrid-2026.11.29` | Pages from templates never seen in training, Sep to Dec 2025 | 65.4% caught, 1.2% false positives (PR-AUC 0.94) |
+
+**Where these come from:** `reports/` and `backend/text/evaluation/results/`.
+
+**The final split** is the set of real messages held back for one last check. It wasn't used for any figure here.
+
+**All results are signals, not proof.** Read [docs/EVALUATION.md](docs/EVALUATION.md) and
+[docs/DATASETS.md](docs/DATASETS.md) before quoting any figure.
 
 ---
 
