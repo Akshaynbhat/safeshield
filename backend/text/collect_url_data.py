@@ -85,7 +85,7 @@ def _phresh() -> list[tuple[str, int, str, str]]:
 
     path = CACHE / "phresh.parquet"
     if not path.exists():
-        from huggingface_hub import HfFileSystem
+        from huggingface_hub import HfFileSystem  # pyright: ignore[reportMissingImports]
 
         fs = HfFileSystem(token=False)
         # ls gives dicts by default. The stubs also allow plain names.

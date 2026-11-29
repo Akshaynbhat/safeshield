@@ -1,10 +1,13 @@
 """Run the real entity model when it has been downloaded. Skipped otherwise, and offline either way."""
 
+from importlib.util import find_spec
+
 import pytest
 
 from backend.text.ner import HuggingFaceNer, weights_path
 
-pytestmark = pytest.mark.skipif(not weights_path().exists(), reason="The NER model has not been downloaded")
+pytestmark = pytest.mark.skipif(find_spec("transformers") is None or not weights_path().exists(),
+                                reason="The NER model or its packages (requirements-model.txt) aren't installed")
 
 
 def test_real_model_finds_whole_names_and_places():

@@ -132,7 +132,7 @@ def metrics(rows: list[dict[str, Any]], levels: list[str], scores: list[float]) 
 
 def _load(model: str):
     """(tokenizer, model, folder, its score fit or None for the live one)."""
-    from transformers import AutoModelForSequenceClassification, AutoTokenizer
+    from transformers import AutoModelForSequenceClassification, AutoTokenizer  # pyright: ignore[reportMissingImports]
 
     from backend.text import scam_classifier
 
@@ -155,7 +155,7 @@ def _load(model: str):
 
 def raw_scores(tokenizer, network, texts: list[str], device: str) -> tuple[list[float], float, float | None]:
     """As the app scores: masked, long messages by their highest window. Returns scores, median ms and peak MB."""
-    import torch
+    import torch  # pyright: ignore[reportMissingImports]
 
     from backend.text.scam_classifier import MAX_TOKENS, combined, mask, windows
 

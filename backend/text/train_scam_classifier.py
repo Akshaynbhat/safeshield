@@ -113,7 +113,7 @@ MICRO_BATCH = 8
 
 class Trainer:
     def __init__(self, start: str, device: str, epochs: int, low_memory: bool = False):
-        from transformers import AutoTokenizer
+        from transformers import AutoTokenizer  # pyright: ignore[reportMissingImports]
 
         self.name, self.revision, self.rate, self.batch = STARTS[start]
         self.device, self.epochs, self.low_memory = device, epochs, low_memory
@@ -124,8 +124,8 @@ class Trainer:
         return {key: batch[key].to(self.device) for key in ("input_ids", "attention_mask")}
 
     def fit(self, rows: list[Row]):
-        import torch
-        from transformers import (
+        import torch  # pyright: ignore[reportMissingImports]
+        from transformers import (  # pyright: ignore[reportMissingImports]
             AutoModelForSequenceClassification,
             get_linear_schedule_with_warmup,
         )
@@ -141,7 +141,7 @@ class Trainer:
         steps = math.ceil(len(rows) / self.batch) * self.epochs
         optimizer = torch.optim.AdamW(trained, lr=self.rate, weight_decay=0.01)
         schedule = get_linear_schedule_with_warmup(optimizer, int(0.1 * steps), steps)
-        from torch.amp.grad_scaler import GradScaler
+        from torch.amp.grad_scaler import GradScaler  # pyright: ignore[reportMissingImports]
 
         scaler = GradScaler(enabled=self.device == "cuda")
         model.train()
@@ -172,7 +172,7 @@ class Trainer:
 
     def score(self, model, texts: list[str]) -> list[float]:
         """As the app scores: a long message by its highest window."""
-        import torch
+        import torch  # pyright: ignore[reportMissingImports]
 
         count = lambda part: len(self.tokenizer(mask(part), add_special_tokens=False)["input_ids"])
         pieces = [windows(text, count) for text in texts]
@@ -232,7 +232,7 @@ def main() -> None:
     print({"shield": len(shield), "shield_scams": sum(label for _, label in shield), "written": len(written), "real_dev": len(dev),
            "extra": len(extra), "extra_repeat": args.extra_repeat}, flush=True)
     if args.folds:
-        import torch
+        import torch  # pyright: ignore[reportMissingImports]
 
         scores, other, far = {}, [], []
         abroad = [text for text, _ in abroad_messages()]

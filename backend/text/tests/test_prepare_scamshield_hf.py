@@ -4,6 +4,9 @@ import random
 
 import pytest
 
+# The near-duplicate check uses scikit-learn (requirements-eval.txt), which the API's own install leaves out.
+pytest.importorskip("sklearn")
+
 from backend.text import prepare_scamshield_hf as hf
 
 GENUINE = "Legitimate / Benign"

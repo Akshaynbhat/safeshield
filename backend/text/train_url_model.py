@@ -110,7 +110,7 @@ class Links:
 
 
 def _matrix(urls: list[str]):
-    from scipy.sparse import csr_matrix
+    from scipy.sparse import csr_matrix  # pyright: ignore[reportMissingImports]
 
     indptr, indices, values = [0], [], []
     for url in urls:

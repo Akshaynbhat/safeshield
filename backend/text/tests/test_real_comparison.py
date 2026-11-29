@@ -1,11 +1,14 @@
 """Run the real comparison models when they are downloaded. Skipped otherwise, and offline either way."""
 
+from importlib.util import find_spec
+
 import pytest
 
 from backend.text.verify_models import HuggingFaceComparer
 
 comparer = HuggingFaceComparer()
-pytestmark = pytest.mark.skipif(comparer.is_ready() is not None, reason="The comparison models have not been downloaded")
+pytestmark = pytest.mark.skipif(find_spec("transformers") is None or comparer.is_ready() is not None,
+                                reason="The comparison models or their packages (requirements-model.txt) aren't installed")
 
 
 def test_related_passages_score_higher_than_unrelated_ones():

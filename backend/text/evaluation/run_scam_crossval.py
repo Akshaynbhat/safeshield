@@ -85,8 +85,8 @@ def balanced_sample(rows: list[tuple[str, int]], n: int, seed: int = SEED) -> li
 
 
 def load_model(recipe: Recipe | None, device: str):
-    import torch
-    from transformers import AutoModelForSequenceClassification, AutoTokenizer
+    import torch  # pyright: ignore[reportMissingImports]
+    from transformers import AutoModelForSequenceClassification, AutoTokenizer  # pyright: ignore[reportMissingImports]
 
     torch.manual_seed(SEED)
     options = {"revision": MODEL_REVISION, "local_files_only": True}
@@ -98,8 +98,8 @@ def load_model(recipe: Recipe | None, device: str):
 
 def train(recipe: Recipe, indian: list[tuple[str, int]], device: str = "cuda"):
     """Fine-tune the base model on Indian rows plus a sample of scam-shield training rows."""
-    import torch
-    from transformers import get_linear_schedule_with_warmup
+    import torch  # pyright: ignore[reportMissingImports]
+    from transformers import get_linear_schedule_with_warmup  # pyright: ignore[reportMissingImports]
 
     tokenizer, model = load_model(recipe, device)
     data = balanced_sample(shield("train"), recipe.shield_rows) + indian * recipe.indian_repeat
@@ -107,7 +107,7 @@ def train(recipe: Recipe, indian: list[tuple[str, int]], device: str = "cuda"):
     steps = recipe.epochs * ((len(data) + batch_size - 1) // batch_size)
     optimizer = torch.optim.AdamW(model.parameters(), lr=recipe.lr, weight_decay=0.01)
     schedule = get_linear_schedule_with_warmup(optimizer, int(0.1 * steps), steps)
-    from torch.amp.grad_scaler import GradScaler
+    from torch.amp.grad_scaler import GradScaler  # pyright: ignore[reportMissingImports]
 
     scaler = GradScaler(enabled=device == "cuda")
     loss_function = torch.nn.CrossEntropyLoss(label_smoothing=recipe.smoothing)
@@ -131,7 +131,7 @@ def train(recipe: Recipe, indian: list[tuple[str, int]], device: str = "cuda"):
 
 
 def predict(tokenizer, model, texts: list[str], device: str = "cuda") -> list[float]:
-    import torch
+    import torch  # pyright: ignore[reportMissingImports]
 
     out: list[float] = []
     with torch.inference_mode():
@@ -143,7 +143,7 @@ def predict(tokenizer, model, texts: list[str], device: str = "cuda") -> list[fl
 
 
 def release(*items) -> None:
-    import torch
+    import torch  # pyright: ignore[reportMissingImports]
 
     del items
     gc.collect()
