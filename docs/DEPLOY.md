@@ -36,7 +36,7 @@ The free plan is fine for a short live demo. For judges using it over several da
 
 ## 2. Deploy the dashboard on Vercel
 
-1. **If your Render address isn't** `https://safeshield-api.onrender.com`, change both addresses in
+1. **If your Render address isn't** `https://safeshield-api-j5fd.onrender.com`, change both addresses in
    `frontend/vercel.json`, then commit and push.
 2. Sign in at https://vercel.com with GitHub and click **Add New → Project**. Import `SafeShield`.
 3. Leave **Root Directory** as it is: the `vercel.json` at the top of the repository builds `frontend/`. (If you set it to `frontend`, `frontend/vercel.json` is used instead; both forward `/api` to Render.)

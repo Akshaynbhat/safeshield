@@ -4,8 +4,8 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://safeshield-api.onrender.com/api/:path*" },
-    { "source": "/health", "destination": "https://safeshield-api.onrender.com/health" },
+    { "source": "/api/:path*", "destination": "https://safeshield-api-j5fd.onrender.com/api/:path*" },
+    { "source": "/health", "destination": "https://safeshield-api-j5fd.onrender.com/health" },
     { "source": "/((?!assets/).*)", "destination": "/index.html" }
   ],
   "headers": [
