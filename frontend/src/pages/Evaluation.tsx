@@ -7,8 +7,9 @@ import { Loading, Problem, Section } from '../ui/ui';
 
 const percent = (value: number | null | undefined) => (value == null ? '–' : `${(value * 100).toFixed(1)}%`);
 const score = (value: number | null | undefined) => (value == null ? '–' : value.toFixed(3));
-const NAMES: Record<string, string> = { ...CLASS_WORDS, inconclusive: 'Inconclusive' };
-const COLUMNS = ['likely_safe', 'suspicious', 'potentially_fraudulent', 'inconclusive'];
+const NAMES: Record<string, string> = { ...CLASS_WORDS };
+// Three classes only: a result that can't be called safe counts as Suspicious.
+const COLUMNS = ['likely_safe', 'suspicious', 'potentially_fraudulent'];
 const ROWS = ['likely_safe', 'suspicious', 'potentially_fraudulent'];
 
 /** Precision, recall, F1 and the scam-versus-genuine confusion matrix. */
@@ -23,10 +24,9 @@ function Binary({ data }: { data: BinaryScores }) {
         <Card value={percent(data.accuracy)} label="Accuracy" />
         <Card value={percent(data.false_positive_rate)} label="False positive rate" tone="moderate" />
         <Card value={percent(data.false_negative_rate)} label="False negative rate" tone="high" />
-        <Card value={percent(data.inconclusive_rate)} label="Inconclusive" />
       </div>
       <div className="table-scroll"><table className="table confusion" aria-label="Confusion matrix, scam against genuine">
-        <thead><tr><th>Actual \ App said</th><th>Flagged (scam)</th><th>Likely safe</th></tr></thead>
+        <thead><tr><th>Actual \ App said</th><th>Flagged (scam)</th><th>Safe</th></tr></thead>
         <tbody>
           <tr><th>Scam</th><td className="hit">{tp}<small>true positives</small></td><td className="miss">{fn}<small>false negatives (missed scams)</small></td></tr>
           <tr><th>Genuine</th><td className="miss">{fp}<small>false positives (false alarms)</small></td><td className="hit">{tn}<small>true negatives</small></td></tr>
@@ -126,7 +126,7 @@ export default function Evaluation() {
           <Section title="Scam versus genuine" kind="estimate" lead={`Run ${utc(latest.run_at)} · ${latest.n} cases · ${latest.seconds}s · model ${latest.model || '–'} · contextual AI ${latest.contextual_ai || 'off'}. A scam counts as caught when the app says anything but Likely safe.`}>
             <Binary data={latest.binary} />
           </Section>
-          <Section title="Three-way classification" lead="Likely safe, Suspicious and Potentially fraudulent, as the brief names them, with Inconclusive kept apart.">
+          <Section title="Three-way classification" lead="Safe, Suspicious and Potentially fraudulent, as the brief names them.">
             <ThreeWay data={latest.three_way} />
           </Section>
           <Section title="By channel and language">

@@ -3,7 +3,7 @@ import { api } from '../api.js';
 import { AssessmentPanel } from '../case/ResultPanels';
 import { RISK_LEVELS, utc } from '../lib/format';
 import type { AdminAnalytics, AdminFeedback, AuditEntry, Classification, ResultsPage, ReviewCase, RiskLevel } from '../types';
-import { BarList, Card, CLASS_TONE, CLASS_WORDS, DayColumns, FEEDBACK_STATUSES, FEEDBACK_WORDS, Pager, SortHeader, TYPE_WORDS, words } from '../ui/charts';
+import { BarList, Card, CLASS_TONE, CLASS_WORDS, DayColumns, FEEDBACK_STATUSES, FEEDBACK_WORDS, Pager, SortHeader, THREE_CLASSES, TYPE_WORDS, words } from '../ui/charts';
 import { Loading, Problem, Section, Unknown } from '../ui/ui';
 import Evaluation from './Evaluation';
 import { useDebounced } from './MyResults';
@@ -23,7 +23,7 @@ function Overview() {
       <div className="stat-cards">
         <Card value={data.total} label="Total submissions" />
         <Card value={data.classification.potentially_fraudulent || 0} label="Scam (potentially fraudulent)" tone="high" />
-        <Card value={data.classification.likely_safe || 0} label="Genuine (likely safe)" tone="low" />
+        <Card value={data.classification.likely_safe || 0} label="Genuine (safe)" tone="low" />
         <Card value={(level.high || 0) + (level.critical || 0)} label="High risk" tone="high" />
         <Card value={level.moderate || 0} label="Moderate (medium) risk" tone="moderate" />
         <Card value={level.low || 0} label="Low risk" tone="low" />
@@ -38,7 +38,7 @@ function Overview() {
       <div className="chart-grid">
         <DayColumns title="Submissions per day" data={data.submissions_per_day} />
         <BarList title="Classification (scam versus genuine)" data={data.classification} labels={CLASS_WORDS} tones={CLASS_TONE} />
-        <BarList title="Risk level" data={data.risk_level} tones={{ low: 'low', moderate: 'moderate', high: 'high', critical: 'critical', inconclusive: 'inconclusive' }} />
+        <BarList title="Risk level" data={data.risk_level} tones={{ low: 'low', moderate: 'moderate', high: 'high', critical: 'critical' }} />
         <BarList title="Risk score (tenths)" data={Object.fromEntries((data.risk_score_histogram || []).map(item => [`${item.from.toFixed(1)}–${item.to.toFixed(1)}`, item.count]))} />
         <BarList title="Category" data={data.category || {}} />
         <BarList title="Language (script)" data={data.language || {}} />
@@ -114,7 +114,7 @@ function Results() {
     <>
       <section className="results-filters" aria-label="Filter results">
         <label className="field">User reference<input value={filters.user} onChange={event => set('user', event.target.value)} placeholder="u-…" /></label>
-        {select('classification', 'Classification', Object.entries(CLASS_WORDS))}
+        {select('classification', 'Classification', THREE_CLASSES.map(key => [key, CLASS_WORDS[key]]))}
         {select('risk_level', 'Risk level', RISK_LEVELS.map(level => [level, level]))}
         {select('submission_type', 'Type', ['text', 'url', 'text_and_url'].map(kind => [kind, TYPE_WORDS[kind]]))}
         {select('feedback_status', 'Feedback', FEEDBACK_STATUSES.map(status => [status, FEEDBACK_WORDS[status]]))}
@@ -307,7 +307,7 @@ function AdminCase({ caseId }: { caseId: string }) {
       <p><a href="#/admin/results">Back to all results</a> · submitted by <span className="mono">{data.user}</span> · <span className="mono">{report.case_id}</span></p>
       <div className="compare">
         <section><h2>Original AI result</h2>
-          <p><span className={`class-tag tone-${CLASS_TONE[report.classification || 'inconclusive']}`}>{CLASS_WORDS[report.classification || 'inconclusive']}</span> <span className={`risk risk-${report.overall_risk}`}>{report.overall_risk}</span></p>
+          <p><span className={`class-tag tone-${CLASS_TONE[report.classification || 'suspicious']}`}>{CLASS_WORDS[report.classification || 'suspicious']}</span> <span className={`risk risk-${report.overall_risk}`}>{report.overall_risk}</span></p>
           <p>Score {report.final_assessment?.risk_score == null ? '–' : Math.round(report.final_assessment.risk_score * 100)} · model {report.final_assessment?.model_version || '–'} · {utc(report.created_at)}</p>
         </section>
         <section><h2>User suggestion</h2>

@@ -43,10 +43,11 @@ _LINES = (0.3, 0.6, 0.8)
 BORDER = 0.05
 RISKY_REQUESTS = {"credential_request", "payment_request", "personal_data_request", "remote_access"}
 _NAMES = {
-    Classification.LIKELY_SAFE: "Likely safe",
+    Classification.LIKELY_SAFE: "Safe",
     Classification.SUSPICIOUS: "Suspicious",
     Classification.POTENTIALLY_FRAUDULENT: "Potentially fraudulent",
-    Classification.INCONCLUSIVE: "Inconclusive",
+    # Only for cases saved before 29 November 2026; three_way() turns them into Suspicious when shown.
+    Classification.INCONCLUSIVE: "Suspicious",
 }
 # A claim of authenticity, which no check here can make.
 _AUTHENTICITY = re.compile(r"\b(verified|authentic|confirmed|genuine|legitimate|official)\b.{0,40}\b(sender|domain|organi[sz]ation|source|company|bank)\b", re.IGNORECASE)
@@ -59,7 +60,26 @@ def classify(level: RiskLevel) -> Classification:
         return Classification.SUSPICIOUS
     if level in (RiskLevel.HIGH, RiskLevel.CRITICAL):
         return Classification.POTENTIALLY_FRAUDULENT
-    return Classification.INCONCLUSIVE
+    # Three classes only (AI-PS01: Safe, Suspicious or Potentially Fraudulent, 29 November 2026). A result that can't be
+    # called safe, because a check couldn't finish or needs a person, is Suspicious: never Safe (CLAUDE.md).
+    return Classification.SUSPICIOUS
+
+
+def three_way(final: FinalAssessment) -> FinalAssessment:
+    """A final assessment in the brief's three classes: an Inconclusive level becomes Suspicious, with its reason kept."""
+    if final.risk_level is not RiskLevel.INCONCLUSIVE and final.classification is not Classification.INCONCLUSIVE:
+        return final
+    step = DecisionStep(
+        stage="Three classes",
+        outcome="Not every check could reach a result, or one needs a person's review, so it counts as Suspicious rather than Safe.",
+        changed_level=final.risk_level is RiskLevel.INCONCLUSIVE,
+    )
+    explanation = final.explanation.replace("Inconclusive", "Suspicious", 1)
+    return final.model_copy(update={
+        "risk_level": RiskLevel.MODERATE if final.risk_level is RiskLevel.INCONCLUSIVE else final.risk_level,
+        "fusion_level": RiskLevel.MODERATE if final.fusion_level is RiskLevel.INCONCLUSIVE else final.fusion_level,
+        "classification": Classification.SUSPICIOUS, "explanation": explanation, "steps": [*final.steps, step],
+    })
 
 
 def classification_name(value: Classification | str) -> str:
@@ -273,7 +293,7 @@ def _explain(classification: Classification, level: RiskLevel, unified: UnifiedR
     elif classification is Classification.LIKELY_SAFE:
         lead = f"{name}: the checks found no warning sign. That isn't proof it is genuine."
     else:
-        lead = f"{name}: the checks can't tell either way."
+        lead = f"{name}: the checks couldn't reach a result, so it can't be called safe."
     top = next((item for item in evidence if not item.startswith("Ordinary")), None)
     return lead + (f" Main finding: {top}" if top else "") + " This is an automated signal, not a verdict."
 

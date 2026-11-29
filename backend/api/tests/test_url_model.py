@@ -136,7 +136,7 @@ def test_an_id_on_a_shared_platform_is_inconclusive_and_never_trusted(url):
     """docs.google.com belongs to Google. The form doesn't, so it must not read Low or score trust 90."""
     body = client.post("/api/cases/analyze", json={"url": url}).json()
     # Models are off in tests. Whether an address can be judged needs none.
-    assert body["link_analysis"]["address_unjudgeable"] is True and body["overall_risk"] == "inconclusive"
+    assert body["link_analysis"]["address_unjudgeable"] is True and body["overall_risk"] == "moderate"
     analysis = _analysis(url)
     assert analysis.address_unjudgeable and analysis.url_model_score is None
     unified = build_unified_risk(
@@ -164,7 +164,7 @@ def test_the_api_scores_a_link_with_the_url_model_when_models_are_on(monkeypatch
     link = next(item for item in body["unified_risk"]["components"] if item["name"] == "link")
     assert any("URL model" in line for line in link["evidence"])
     form = client.post("/api/cases/analyze", json={"url": "https://forms.gle/Ab12"}).json()
-    assert form["overall_risk"] == "inconclusive"
+    assert form["overall_risk"] == "moderate"
 
 
 def test_a_link_that_cannot_be_judged_gets_its_own_advice_without_an_alarm(monkeypatch):

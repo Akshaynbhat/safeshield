@@ -30,7 +30,8 @@ from typing import Any
 
 CASES_FILE = Path(__file__).resolve().parents[3] / "data" / "samples" / "evaluation_cases.json"
 CLASSES = ("likely_safe", "suspicious", "potentially_fraudulent")
-PREDICTED = (*CLASSES, "inconclusive")
+# Three classes only since 29 November 2026; a result that can't be called safe is Suspicious.
+PREDICTED = CLASSES
 SCAM = ("suspicious", "potentially_fraudulent")
 
 
@@ -74,7 +75,7 @@ def three_way(rows: Iterable[dict[str, Any]]) -> dict[str, Any]:
     rows = list(rows)
     matrix = {expected: {predicted: 0 for predicted in PREDICTED} for expected in CLASSES}
     for row in rows:
-        matrix[row["expected"]][row["predicted"]] += 1
+        matrix[row["expected"]]["suspicious" if row["predicted"] == "inconclusive" else row["predicted"]] += 1
     per_class = {}
     for name in CLASSES:
         hits = matrix[name][name]
@@ -137,6 +138,7 @@ def run(
     for case, result in zip(cases, results, strict=True):
         final = result.final_assessment
         predicted = (result.classification or final.classification).value
+        predicted = "suspicious" if predicted == "inconclusive" else predicted
         rows.append({
             "id": case["id"], "channel": case["channel"], "language": case["language"], "expected": case["expected"], "why": case.get("why", ""),
             "predicted": predicted, "risk_level": result.overall_risk.value,

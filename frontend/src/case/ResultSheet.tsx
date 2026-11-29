@@ -3,30 +3,31 @@ import { useEffect, useId, useState, type ReactNode } from 'react';
 import { plainVerdict } from './VerdictCard';
 import type { AnalysisResponse, Classification, RiskLevel, SenderCheck } from '../types';
 
-/** What a person reads first: the class in plain words. Inconclusive gets the words a worried reader needs. */
+/** What a person reads first: one of the brief's three classes. Older Inconclusive results read Suspicious. */
 export const VERDICT_WORDS: Record<Classification, string> = {
-  likely_safe: 'Likely safe',
+  likely_safe: 'Safe',
   suspicious: 'Suspicious',
   potentially_fraudulent: 'Potentially fraudulent',
-  inconclusive: "Can't tell yet",
+  inconclusive: 'Suspicious',
 };
 
 const STAMP_WORDS: Record<Classification, [string, string?]> = {
-  likely_safe: ['LIKELY', 'SAFE'],
+  likely_safe: ['SAFE'],
   suspicious: ['SUSPICIOUS'],
   potentially_fraudulent: ['LIKELY', 'FRAUD'],
-  inconclusive: ["CAN'T", 'TELL'],
+  inconclusive: ['SUSPICIOUS'],
 };
 
 const LEVEL_WORDS: Record<RiskLevel, string> = {
-  low: 'Low risk', moderate: 'Medium risk', high: 'High risk', critical: 'Critical risk', inconclusive: 'Risk unclear',
+  low: 'Low risk', moderate: 'Medium risk', high: 'High risk', critical: 'Critical risk', inconclusive: 'Medium risk',
 };
 
 // The app's own level lines (risk.py): Low below 30, Medium to 60, High to 80, Critical above.
 const BANDS: [RiskLevel, number, number][] = [['low', 0, 30], ['moderate', 30, 60], ['high', 60, 80], ['critical', 80, 100]];
 
 export function classOf(report: AnalysisResponse): Classification {
-  return report.classification || report.final_assessment?.classification || 'inconclusive';
+  const found = report.classification || report.final_assessment?.classification || 'suspicious';
+  return found === 'inconclusive' ? 'suspicious' : found;
 }
 
 function stampDate(value: string | undefined): string {
@@ -164,7 +165,7 @@ export function keyReasons(report: AnalysisResponse): string[] {
     const aiSafe = context.verdict === 'likely_safe';
     const resultSafe = kind === 'likely_safe';
     if (aiSafe === resultSafe) add(context.verdict_reason);
-    else if (aiSafe) add(`The AI reading thought it ${context.verdict_confidence != null ? `was likely safe (${Math.round(context.verdict_confidence * 100)}% sure)` : 'was likely safe'}, but the AI alone can't lower a result.`);
+    else if (aiSafe) add(`The AI reading thought it ${context.verdict_confidence != null ? `was safe (${Math.round(context.verdict_confidence * 100)}% sure)` : 'was safe'}, but the AI alone can't lower a result.`);
   }
   if (out.length < 2) plainVerdict(report).why.filter(item => !item.text.startsWith('Lowers') && !item.text.startsWith('Raises')).forEach(item => add(item.text));
   if (!out.length) add(report.final_assessment?.explanation);

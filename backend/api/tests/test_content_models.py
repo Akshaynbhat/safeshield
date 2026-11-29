@@ -68,7 +68,7 @@ def test_a_flag_never_raises_the_level_by_itself(monkeypatch):
     body = analyse({"html": PAGE})
     assert body["page_analysis"]["level"] == "high"
     # Nothing scored ran, so the level can't be more than Inconclusive however sure the page model is.
-    assert body["overall_risk"] == "inconclusive"
+    assert body["overall_risk"] == "moderate"
     assert not component(body, "page_model")["counted"]
 
 

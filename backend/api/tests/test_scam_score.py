@@ -75,7 +75,7 @@ def test_without_a_model_the_points_are_used_and_labelled(monkeypatch):
 def test_a_missing_model_can_never_read_low():
     body = analyze("The library opens at nine on weekdays.")
     assert body["scam_analysis"]["model_status"] == "unavailable"
-    assert body["overall_risk"] == "inconclusive"
+    assert body["overall_risk"] == "moderate"
     assert "Scam message checks" in body["unified_risk"]["reason"]
 
 
@@ -333,7 +333,7 @@ def test_a_bare_link_is_judged_by_the_link_checks_only(monkeypatch):
 @pytest.mark.parametrize("text", ["hi", "?", "123456", "12 34 56 78 90", "नमस्ते"])
 def test_too_few_words_is_inconclusive(monkeypatch, text):
     monkeypatch.setattr(scam_classifier, "_default_runner", Runner(0.83))
-    assert analyze(text)["overall_risk"] == "inconclusive"
+    assert analyze(text)["overall_risk"] == "moderate"
 
 
 def test_a_window_says_moderate_and_no_more():

@@ -66,7 +66,7 @@ def test_a_page_on_a_shared_platform_is_not_flagged_for_being_there(monkeypatch)
     fake(monkeypatch)
     body = analyse("https://pytorch.github.io/vision/stable/index.html")
     assert not body["link_analysis"]["url_classifier"]["counted"]
-    assert body["overall_risk"] in ("low", "inconclusive")
+    assert body["overall_risk"] in ("low", "moderate")
 
 
 def test_short_links_cant_be_judged(monkeypatch):

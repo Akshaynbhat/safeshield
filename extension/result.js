@@ -14,7 +14,7 @@ function verdict(report) {
 const TONES = {
   fake: ['#ff4f8b', 'High risk', "Don't act on it until you've checked with the real organisation."],
   careful: ['#ffa94d', 'Be careful', 'Check with the real organisation before you act on it.'],
-  unknown: ['#a9a6d8', "We can't tell", 'Treat it as unverified.'],
+  unknown: ['#ffa94d', 'Suspicious', 'Not every check could finish, so treat it with care.'],
   real: ['#5fe0b0', 'No strong warning signs', 'Still verify anything that asks for money or codes.'],
 };
 

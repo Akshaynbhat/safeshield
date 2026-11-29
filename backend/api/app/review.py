@@ -26,6 +26,7 @@ from backend.api.app.models import (
     PUBLISHED_STATUSES,
     AnalysisResponse,
     CaseSummary,
+    Classification,
     ReviewState,
     ReviewStatus,
     RiskLevel,
@@ -375,13 +376,40 @@ def _check_category(category: LabelCategory, final: RiskLevel | None) -> None:
 
 def for_viewer(case: AnalysisResponse, state: ReviewState | None, *, admin: bool = False) -> AnalysisResponse:
     """The case as saved, with an administrator's published decision beside it. The AI result is never replaced."""
+    case = three_way_case(case)
     if state is None or (not admin and not state.published):
         return case.model_copy(update={"review": None})
+    if state.final_risk is RiskLevel.INCONCLUSIVE or state.final_classification is Classification.INCONCLUSIVE:
+        state = state.model_copy(update={
+            "final_risk": RiskLevel.MODERATE if state.final_risk is RiskLevel.INCONCLUSIVE else state.final_risk,
+            "final_classification": Classification.SUSPICIOUS,
+        })
     return case.model_copy(update={"review": state})
 
 
+def three_way_case(case: AnalysisResponse) -> AnalysisResponse:
+    """A saved case in the brief's three classes (Safe, Suspicious, Potentially Fraudulent), whenever it was saved."""
+    from backend.api.app.decision import three_way
+
+    update: dict[str, Any] = {}
+    if case.final_assessment is not None:
+        final = three_way(case.final_assessment)
+        if final is not case.final_assessment:
+            update["final_assessment"] = final
+    if case.overall_risk is RiskLevel.INCONCLUSIVE:
+        update["overall_risk"] = RiskLevel.MODERATE
+    if case.classification is Classification.INCONCLUSIVE:
+        update["classification"] = Classification.SUSPICIOUS
+    return case.model_copy(update=update) if update else case
+
+
 def summary_for_viewer(summary: CaseSummary, state: ReviewState) -> CaseSummary:
-    return summary.model_copy(update={"review_status": state.status})
+    update: dict[str, Any] = {"review_status": state.status}
+    if summary.overall_risk is RiskLevel.INCONCLUSIVE:
+        update["overall_risk"] = RiskLevel.MODERATE
+    if summary.classification is Classification.INCONCLUSIVE:
+        update["classification"] = Classification.SUSPICIOUS
+    return summary.model_copy(update=update)
 
 
 def pipeline_versions() -> dict[str, Any]:

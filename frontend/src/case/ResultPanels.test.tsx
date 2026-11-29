@@ -37,7 +37,7 @@ describe('result panels', () => {
     const verified = { ...report, review: { status: 'corrected', published: true, final_classification: 'likely_safe', final_risk: 'low', original_risk: 'high', message: 'An administrator verified a different result.', reviewed_at: '2026-11-28T11:00:00Z' } } as unknown as AnalysisResponse;
     render(<VerifiedCorrection report={verified} />);
     expect(screen.getByText('Administrator-verified correction')).toBeTruthy();
-    expect(screen.getByText('Likely safe')).toBeTruthy();
+    expect(screen.getByText('Safe')).toBeTruthy();
     expect(screen.getByText(/kept as it was/)).toBeTruthy();
   });
 

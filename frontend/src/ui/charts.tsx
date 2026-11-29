@@ -3,18 +3,21 @@ import type { Classification, FeedbackStatus } from '../types';
 
 /** Words for the stored codes, shared by the dashboards. */
 export const CLASS_WORDS: Record<Classification, string> = {
-  likely_safe: 'Likely safe',
+  likely_safe: 'Safe',
   suspicious: 'Suspicious',
   potentially_fraudulent: 'Potentially fraudulent',
-  inconclusive: 'Inconclusive',
+  // Older results only: three classes since 29 November 2026, and one that can't be called safe is Suspicious.
+  inconclusive: 'Suspicious',
 };
 // The risk colours of the design system, so a classification looks like its level everywhere.
 export const CLASS_TONE: Record<Classification, string> = {
   likely_safe: 'low',
   suspicious: 'moderate',
   potentially_fraudulent: 'high',
-  inconclusive: 'inconclusive',
+  inconclusive: 'moderate',
 };
+/** The three classes the brief names, for filters and pickers. */
+export const THREE_CLASSES = ['likely_safe', 'suspicious', 'potentially_fraudulent'] as const;
 export const FEEDBACK_WORDS: Record<string, string> = {
   not_submitted: 'Not submitted',
   PENDING_REVIEW: 'Pending review',

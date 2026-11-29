@@ -427,6 +427,7 @@ def _store_case(
         examples=examples, link_alone=bool(url_kept) and not context_text.strip(), sender=sender_check,
     )
     final = decision.apply_verified(final, memory.lookup(input_hash(context_text or None, url_kept), masked), link_analysis)
+    final = decision.three_way(final)
     risk = final.risk_level
     if risk is not unified.level:
         summary = f"{final.explanation} {summary}"
@@ -695,7 +696,8 @@ def overview() -> dict[str, Any]:
 
 
 def _summary(item: CaseSummary, status: Any) -> CaseSummary:
-    return item.model_copy(update={"review_status": status, "classification": decision.classify(item.overall_risk)})
+    level = RiskLevel.MODERATE if item.overall_risk is RiskLevel.INCONCLUSIVE else item.overall_risk
+    return item.model_copy(update={"review_status": status, "overall_risk": level, "classification": decision.classify(level)})
 
 
 @app.get("/api/replay/scenarios", response_model=ReplayScenariosResponse)

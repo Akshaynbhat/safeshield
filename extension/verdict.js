@@ -21,11 +21,11 @@ function trustfeedHeadline(report) {
     return { tone, label: `${joined.charAt(0).toUpperCase()}${joined.slice(1)} found`, flagged };
   }
   if (!report.unified_risk) {
-    return { tone: risk === 'low' ? 'real' : risk === 'inconclusive' ? 'unknown' : 'careful', label: risk === 'inconclusive' ? "We can't tell" : 'Needs a closer look', flagged };
+    return { tone: risk === 'low' ? 'real' : 'careful', label: 'Needs a closer look', flagged };
   }
   if (risk === 'critical' || risk === 'high' || risk === 'moderate') return { tone: 'careful', label: 'Be careful', flagged };
   if (risk === 'low') return { tone: 'real', label: 'No warning signs found', flagged };
-  return { tone: 'unknown', label: "We can't tell", flagged };
+  return { tone: 'careful', label: 'Needs a closer look', flagged };
 }
 
 /** The figures beside the headline, as in scoreTiles in frontend/src/lib/headline.ts. */

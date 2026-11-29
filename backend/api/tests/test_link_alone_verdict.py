@@ -78,7 +78,7 @@ def test_youtube_sent_alone_no_longer_reads_suspicious(monkeypatch, clean_store)
     assert response.status_code == 200, response.text
     body = response.json()
     assert seen and "link was sent on its own" in seen[0]  # the AI still reads it
-    assert body["classification"] != Classification.SUSPICIOUS.value and body["overall_risk"] in ("low", "inconclusive")
+    assert body["classification"] != Classification.SUSPICIOUS.value and body["overall_risk"] in ("low", "moderate")
     assert any("link sent on its own" in step["outcome"] for step in body["final_assessment"]["steps"])
 
 

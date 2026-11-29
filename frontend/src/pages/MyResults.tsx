@@ -4,7 +4,7 @@ import { RISK_LEVELS, utc } from '../lib/format';
 import { caseHref } from '../lib/route';
 import type { Analytics, EvaluationSummary, ResultsPage } from '../types';
 import { AccuracyCard } from './Overview';
-import { BarList, Card, CLASS_TONE, CLASS_WORDS, DayColumns, Pager, SortHeader, TYPE_WORDS, USER_FEEDBACK_WORDS, words } from '../ui/charts';
+import { BarList, Card, CLASS_TONE, CLASS_WORDS, DayColumns, Pager, SortHeader, THREE_CLASSES, TYPE_WORDS, USER_FEEDBACK_WORDS, words } from '../ui/charts';
 import { Loading, Problem, Unknown } from '../ui/ui';
 
 const FEEDBACK_FILTERS = ['not_submitted', 'PENDING_REVIEW', 'UNDER_REVIEW', 'APPROVED', 'REJECTED', 'UNCERTAIN'];
@@ -26,7 +26,7 @@ function Summary({ data }: { data: Analytics }) {
       <div className="stat-cards">
         <Card value={data.total} label="Total submissions" />
         <Card value={data.classification.potentially_fraudulent || 0} label="Scam (potentially fraudulent)" tone="high" />
-        <Card value={data.classification.likely_safe || 0} label="Genuine (likely safe)" tone="low" />
+        <Card value={data.classification.likely_safe || 0} label="Genuine (safe)" tone="low" />
         <Card value={(level.high || 0) + (level.critical || 0)} label="High risk" tone="high" />
         <Card value={level.moderate || 0} label="Moderate (medium) risk" tone="moderate" />
         <Card value={level.low || 0} label="Low risk" tone="low" />
@@ -36,7 +36,7 @@ function Summary({ data }: { data: Analytics }) {
       <div className="chart-grid">
         <DayColumns title="Submissions per day" data={data.submissions_per_day} />
         <BarList title="Classification" data={data.classification} labels={CLASS_WORDS} tones={CLASS_TONE} />
-        <BarList title="Risk level" data={data.risk_level} tones={{ low: 'low', moderate: 'moderate', high: 'high', critical: 'critical', inconclusive: 'inconclusive' }} />
+        <BarList title="Risk level" data={data.risk_level} tones={{ low: 'low', moderate: 'moderate', high: 'high', critical: 'critical' }} />
         <BarList title="Submission type" data={data.submission_type} labels={TYPE_WORDS} />
         <BarList title="Feedback status" data={data.feedback_status} labels={USER_FEEDBACK_WORDS} />
       </div>
@@ -100,7 +100,7 @@ export default function MyResults({ signedIn }: { signedIn: boolean }) {
         <label className="select-field">Classification
           <select value={filters.classification} onChange={event => set('classification', event.target.value)}>
             <option value="">Any</option>
-            {Object.entries(CLASS_WORDS).map(([key, name]) => <option key={key} value={key}>{name}</option>)}
+            {THREE_CLASSES.map(key => [key, CLASS_WORDS[key]]).map(([key, name]) => <option key={key} value={key}>{name}</option>)}
           </select>
         </label>
         <label className="select-field">Risk level

@@ -26,9 +26,9 @@ def test_confirmed_rbi_email_with_ordinary_wording_reads_near_zero() -> None:
     final = result["final_assessment"]
     assert final["risk_score"] <= 0.1, final
     # Low where the scam-message model runs. In these tests it isn't downloaded, so the wording went unread, and an
-    # unfinished check never reads Low: then it is Inconclusive, still at a score near zero.
-    assert final["risk_level"] in ("low", "inconclusive"), final
-    assert final["classification"] in ("likely_safe", "inconclusive"), final
+    # unfinished check never reads Low: then it is Suspicious, still at a score near zero.
+    assert final["risk_level"] in ("low", "moderate"), final
+    assert final["classification"] in ("likely_safe", "suspicious"), final
 
 
 def test_forged_rbi_address_reads_high() -> None:

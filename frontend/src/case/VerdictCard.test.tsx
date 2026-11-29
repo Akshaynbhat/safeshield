@@ -11,8 +11,8 @@ describe('plain verdict', () => {
 
   it('never reads an inconclusive result as safe', () => {
     const plain = plainVerdict({ overall_risk: 'inconclusive', modules: {}, claims: [], unified_risk: { components: [{ name: 'scam', counted: true, score: 0.29 }] } } as unknown as AnalysisResponse);
-    expect(plain.tone).toBe('unknown');
-    expect(plain.label).toBe("We can't tell");
+    expect(plain.tone).toBe('careful');
+    expect(plain.label).toBe('Needs a closer look');
   });
 });
 

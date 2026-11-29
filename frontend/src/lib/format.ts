@@ -7,7 +7,7 @@ export const MODULE_NAMES: Record<string, string> = {
   url: 'Link',
 };
 
-export const RISK_LEVELS: RiskLevel[] = ['critical', 'high', 'moderate', 'low', 'inconclusive'];
+export const RISK_LEVELS: RiskLevel[] = ['critical', 'high', 'moderate', 'low'];
 
 export const STATUS_WORDS: Record<string, string> = {
   complete: 'Ran',
@@ -119,7 +119,7 @@ export function trustScore(report: AnalysisResponse): Trust {
     const value = unified.trust_score;
     const words = value == null
       ? 'No trust score'
-      : value > NEUTRAL_TRUST ? 'Looks legitimate so far' : value === NEUTRAL_TRUST ? 'Inconclusive: not enough evidence' : value > 25 ? 'Some warning signs' : 'Warning signs found: a person should review this';
+      : value > NEUTRAL_TRUST ? 'Looks legitimate so far' : value === NEUTRAL_TRUST ? 'Not enough evidence: treat with care' : value > 25 ? 'Some warning signs' : 'Warning signs found: a person should review this';
     return { score: value, words, strongest, counted: scored, capped: value === NEUTRAL_TRUST, fromOverallRisk: false };
   }
   const counted = TRUST_MODULES.flatMap(key => {
@@ -134,7 +134,7 @@ export function trustScore(report: AnalysisResponse): Trust {
   const ceiling = RISK_CEILING[report.overall_risk] ?? NEUTRAL_TRUST;
   const score = Math.min(measured, NEUTRAL_TRUST, ceiling);
   const words = score >= NEUTRAL_TRUST
-    ? 'Inconclusive: not enough evidence'
+    ? 'Not enough evidence: treat with care'
     : score > 25 ? 'Some warning signs' : 'Warning signs found: a person should review this';
   return { score, words, strongest, counted, capped: measured > NEUTRAL_TRUST, fromOverallRisk: ceiling < Math.min(measured, NEUTRAL_TRUST) };
 }

@@ -113,10 +113,13 @@ def _where(filters: dict[str, Any], *, owner: str | None, scoped: bool) -> tuple
         args.append(owner)
     simple = {"classification": "i.classification", "risk_level": "i.risk_level", "submission_type": "i.submission_type",
               "language": "i.language", "category": "i.category", "model_version": "i.model_version"}
+    # Older rows saved Inconclusive, which now reads as Suspicious at Moderate.
+    folded = {("classification", "suspicious"): "inconclusive", ("risk_level", "moderate"): "inconclusive"}
     for key, column in simple.items():
         if filters.get(key):
-            clauses.append(f"{column} = ?")
-            args.append(filters[key])
+            old = folded.get((key, filters[key]))
+            clauses.append(f"{column} IN (?, ?)" if old else f"{column} = ?")
+            args.extend([filters[key], old] if old else [filters[key]])
     if filters.get("user"):
         clauses.append("i.owner_ref = ?")
         args.append(filters["user"])
@@ -186,6 +189,10 @@ def query(
             item["user"] = owner_ref
         item["feedback_status"] = item["feedback_status"] or FEEDBACK_NONE
         item["is_replay"] = bool(item["is_replay"])
+        if item.get("classification") == "inconclusive":
+            item["classification"] = "suspicious"
+        if item.get("risk_level") == "inconclusive":
+            item["risk_level"] = "moderate"
         items.append(item)
     return {"items": items, "total": total, "page": page, "page_size": page_size, "pages": max(1, -(-total // page_size))}
 
@@ -211,8 +218,11 @@ def analytics(connection: sqlite3.Connection, *, owner: str | None, scoped: bool
     total = sum(levels.values())
     out: dict[str, Any] = {
         "total": total,
-        "classification": {name.value: classification.get(name.value, 0) for name in Classification},
-        "risk_level": {name.value: levels.get(name.value, 0) for name in RiskLevel},
+        # Three classes (29 November 2026): older Inconclusive rows count as Suspicious, at Moderate.
+        "classification": {name.value: classification.get(name.value, 0) + (classification.get("inconclusive", 0) if name is Classification.SUSPICIOUS else 0)
+                           for name in Classification if name is not Classification.INCONCLUSIVE},
+        "risk_level": {name.value: levels.get(name.value, 0) + (levels.get("inconclusive", 0) if name is RiskLevel.MODERATE else 0)
+                       for name in RiskLevel if name is not RiskLevel.INCONCLUSIVE},
         "submission_type": _counts(connection, "i.submission_type", where, args),
         "feedback_status": feedback,
         "submissions_per_day": series,

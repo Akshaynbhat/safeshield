@@ -59,8 +59,8 @@ export function AssessmentPanel({ report }: { report: AnalysisResponse }) {
   );
 }
 
-const VERDICT_NAMES: Record<string, string> = { likely_safe: 'likely safe', suspicious: 'suspicious', potentially_fraudulent: 'potentially fraudulent' };
-const LEVEL_NAMES: Record<string, string> = { low: 'Likely safe', moderate: 'Suspicious', high: 'Fraudulent', critical: 'Fraudulent' };
+const VERDICT_NAMES: Record<string, string> = { likely_safe: 'safe', suspicious: 'suspicious', potentially_fraudulent: 'potentially fraudulent' };
+const LEVEL_NAMES: Record<string, string> = { low: 'Safe', moderate: 'Suspicious', high: 'Fraudulent', critical: 'Fraudulent' };
 
 /** The contextual AI's own reading: its verdict, confidence and reason, and the administrator-verified examples it saw. */
 export function ContextualReading({ report }: { report: AnalysisResponse }) {

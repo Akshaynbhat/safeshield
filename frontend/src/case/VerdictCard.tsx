@@ -5,7 +5,7 @@ import type { AnalysisResponse } from '../types';
 
 export type PlainVerdict = { label: string; tone: Tone; why: { good: boolean; text: string }[]; action: string };
 
-const TONE_LABELS: Record<Tone, string> = { fake: 'High risk', careful: 'Be careful', unknown: "We can't tell", real: 'No strong warning signs' };
+const TONE_LABELS: Record<Tone, string> = { fake: 'High risk', careful: 'Be careful', unknown: 'Needs a closer look', real: 'No strong warning signs' };
 
 /** Put what the checks really found into plain words. It adds no finding of its own. */
 export function plainVerdict(report: AnalysisResponse): PlainVerdict {

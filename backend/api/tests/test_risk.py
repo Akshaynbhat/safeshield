@@ -63,7 +63,7 @@ def test_language_rule_alone_is_shown_not_scored_and_blocks_low():
     body = client.post("/api/cases/analyze", json={"text": "Officials are hiding the truth about this."}).json()
     language = components(body)["language"]
     assert language["evidence"] and not language["counted"] and "measured" in language["note"]
-    assert body["overall_risk"] == "inconclusive"
+    assert body["overall_risk"] == "moderate"
     assert "Language rules" in body["summary"]
 
 
@@ -80,7 +80,7 @@ def test_weights_are_configurable_and_bad_values_are_ignored(monkeypatch):
     monkeypatch.setenv("RISK_WEIGHTS", '{"link": 0}')
     body = client.post("/api/cases/analyze", json={"url": "https://paypa1.com/a"}).json()
     assert body["unified_risk"]["score"] == 0 and components(body)["link"]["weight"] == 0
-    assert body["overall_risk"] == "inconclusive"
+    assert body["overall_risk"] == "moderate"
     assert "Link checks" in body["summary"]
 
 
@@ -96,7 +96,7 @@ def test_a_live_check_that_failed_cannot_read_as_low(monkeypatch):
 
     monkeypatch.setattr(main, "investigate_link", crash)
     body = client.post("/api/cases/analyze", json={"url": "https://example.org/", "search_web": True}).json()
-    assert body["overall_risk"] == "inconclusive"
+    assert body["overall_risk"] == "moderate"
     assert "Could not finish" in components(body)["link"]["note"]
 
 
@@ -119,7 +119,7 @@ def test_dangerous_links_outside_the_brand_list_are_not_scored_as_nothing(url):
 def test_a_short_link_is_unknown_rather_than_risky_or_safe(url):
     """Short links are no commoner in reported scams than in genuine messages, and the address shows nothing else."""
     body = client.post("/api/cases/analyze", json={"url": url}).json()
-    assert body["overall_risk"] == "inconclusive"
+    assert body["overall_risk"] == "moderate"
     assert "short link" in components(body)["link"]["note"]
     assert body["safety_recommendations"][0]["id"] == "link-unjudgeable"
 

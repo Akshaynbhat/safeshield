@@ -28,7 +28,8 @@ const cases: [string, AnalysisResponse, string, string][] = [
   ['a likely scam', report('high', [{ name: 'scam', score: 0.8 }]), 'fake', 'Likely scam'],
   ['a dangerous link', report('high', [{ name: 'link', score: 0.7 }]), 'fake', 'Likely dangerous link'],
   ['several components flagged', report('critical', [{ name: 'scam', score: 0.9 }, { name: 'link', score: 0.95 }]), 'fake', 'A suspicious link and scam warning signs found'],
-  ['inconclusive with nothing flagged', report('inconclusive', [{ name: 'scam', score: 0 }]), 'unknown', "We can't tell"],
+  // Three classes only: a result that couldn't be finished is never Safe, and reads as needing a closer look.
+  ['inconclusive with nothing flagged', report('inconclusive', [{ name: 'scam', score: 0 }]), 'careful', 'Needs a closer look'],
   ['moderate scam only', report('moderate', [{ name: 'scam', score: 0.4 }]), 'careful', 'Possible scam: warning signs found'],
   ['low with nothing flagged', report('low', [{ name: 'scam', score: 0.02 }]), 'real', 'No warning signs found'],
 ];

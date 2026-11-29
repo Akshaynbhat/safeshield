@@ -67,7 +67,7 @@ def test_a_listed_link_stays_critical_however_polite_the_message(monkeypatch):
 def test_too_little_to_go_on_doesnt_read_as_safe():
     body = analyse("S7_insufficient_evidence")
     # Without the model it reads Inconclusive. With it, it reads Low (evaluation/scenarios/results.json): see ML_AND_RULE_AUDIT.md.
-    assert body["overall_risk"] == "inconclusive"
+    assert body["overall_risk"] == "moderate"
     assert body["contextual_analysis"]["evidence_sufficiency"] == "insufficient"
 
 

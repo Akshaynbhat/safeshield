@@ -87,7 +87,7 @@ def test_a_score_set_aside_reads_inconclusive_not_low(model):
     body = analyse(text="We tried to reach you about your application.")
     scam = next(item for item in body["unified_risk"]["components"] if item["name"] == "scam")
     assert scam["score"] == 0.29 and scam["blocks_low"]
-    assert body["overall_risk"] == "inconclusive"
+    assert body["overall_risk"] == "moderate"
 
 
 @pytest.mark.parametrize("text", ["Your payment is pending. Kindly do the needful.", "Please call me back regarding your account as soon as possible."])

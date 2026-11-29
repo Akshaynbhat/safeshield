@@ -30,7 +30,9 @@ def test_three_way_matrix_and_per_class_scores():
         ("potentially_fraudulent", "potentially_fraudulent"), ("potentially_fraudulent", "suspicious"),
         ("likely_safe", "likely_safe"), ("likely_safe", "inconclusive"),
     ))
-    assert found["matrix"]["potentially_fraudulent"]["suspicious"] == 1 and found["matrix"]["likely_safe"]["inconclusive"] == 1
+    # An old Inconclusive prediction counts as Suspicious: three classes only since 29 November 2026.
+    assert found["matrix"]["potentially_fraudulent"]["suspicious"] == 1 and found["matrix"]["likely_safe"]["suspicious"] == 1
+    assert "inconclusive" not in found["matrix"]["likely_safe"]
     assert found["per_class"]["potentially_fraudulent"] == {"support": 2, "precision": 1.0, "recall": 0.5, "f1": 0.6667}
     assert found["per_class"]["suspicious"]["support"] == 0 and found["accuracy"] == 0.5
 

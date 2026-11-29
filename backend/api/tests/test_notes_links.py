@@ -83,7 +83,7 @@ def test_a_harmless_note_reads_low(monkeypatch, fresh_store):
     _serve(monkeypatch, LinkPage(status=ModuleStatus.COMPLETE, http_status=200, text=PLAIN_NOTE))
     body = _analyse()
     assert body["link_analysis"]["note_read"]
-    assert body["overall_risk"] in ("low", "inconclusive") and body["classification"] != "potentially_fraudulent"
+    assert body["overall_risk"] in ("low", "moderate") and body["classification"] != "potentially_fraudulent"
     # The notes link is never what holds a result above Low once its note was read. (Without the message model, which
     # isn't in the repository, a message can't read Low by its own rule; with it, this note reads Low, 8 out of 100.)
     link = next(item for item in body["unified_risk"]["components"] if item["name"] == "link")
@@ -95,7 +95,7 @@ def test_an_unread_note_cant_be_told_and_says_what_to_do(monkeypatch, fresh_stor
     body = _analyse()
     link = body["link_analysis"]
     assert link["notes_site"] and not link["note_read"]
-    assert body["overall_risk"] == "inconclusive"
+    assert body["overall_risk"] == "moderate"
     assert any("opens a note on klipit.in" in line and "Paste the note's text" in line for line in link["limitations"])
 
 
