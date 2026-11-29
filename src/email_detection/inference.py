@@ -20,8 +20,10 @@ from src.email_detection.parsing import ParsedEmail, parse_bytes
 from src.email_detection.text_vectors import char_wb_ngrams, tfidf, word_ngrams
 
 ROOT = Path(__file__).resolve().parents[2]
-# The released, name-free version (people's names kept out of its vocabulary: training/privacy.py).
-DEFAULT_VERSION = "email-tfidf-svm-private-2026.11.29"
+# The name-free model continued on recent real phishing (Phishing Pot, CC BY-NC 4.0) and CEAS 2008 mail, 30 Nov 2026:
+# reports/email_pipeline_v2/EMAIL_CONTINUED_TRAINING_REPORT.md. EMAIL_CLASSIFIER_VERSION=email-tfidf-svm-private-2026.11.29
+# goes back to the version before it.
+DEFAULT_VERSION = "email-tfidf-svm-private-2026.11.30"
 MIN_WORDS = 5
 
 

@@ -1,0 +1,85 @@
+phishing_pot: 12862 records in 50 s
+cwl: 1501 records in 5 s
+phishmmf: 12000 records in 4 s
+ibm: 16672 records in 2 s
+dror_rabin: 30651 records in 4 s
+e_phishllm: 16616 records in 2 s
+spaphish: 1395 records in 0 s
+{
+ "records_read": 91697,
+ "by_dataset": {
+  "phishing_pot": 12862,
+  "cwl": 1501,
+  "phishmmf_ceas08": 3000,
+  "phishmmf_spamassassin": 3000,
+  "phishmmf_phishing_pot": 3000,
+  "phishmmf_datacon2023": 3000,
+  "ibm": 16672,
+  "dror_rabin": 30651,
+  "e_phishllm": 16616,
+  "spaphish": 1395
+ },
+ "conflicting_label_records": 27,
+ "role": {
+  "cwl|dropped|unwanted": 759,
+  "cwl|evaluation_only|unwanted": 736,
+  "cwl|quarantine|unwanted": 6,
+  "dror_rabin|dropped|None": 5500,
+  "dror_rabin|dropped|legitimate": 1906,
+  "dror_rabin|quarantine|None": 8309,
+  "dror_rabin|quarantine|legitimate": 219,
+  "dror_rabin|train_eligible|legitimate": 14717,
+  "e_phishllm|dropped|legitimate": 1,
+  "e_phishllm|quarantine|legitimate": 2891,
+  "e_phishllm|quarantine|phishing": 4748,
+  "e_phishllm|synthetic|legitimate": 5506,
+  "e_phishllm|synthetic|phishing": 3470,
+  "ibm|dropped|None": 2102,
+  "ibm|quarantine|None": 14570,
+  "phishing_pot|dropped|phishing": 5010,
+  "phishing_pot|quarantine|phishing": 6082,
+  "phishing_pot|train_eligible|phishing": 1770,
+  "phishmmf_ceas08|dropped|legitimate": 99,
+  "phishmmf_ceas08|quarantine|legitimate": 49,
+  "phishmmf_ceas08|train_eligible|legitimate": 2852,
+  "phishmmf_datacon2023|dropped|None": 2537,
+  "phishmmf_datacon2023|quarantine|None": 463,
+  "phishmmf_phishing_pot|dropped|phishing": 2674,
+  "phishmmf_phishing_pot|quarantine|phishing": 208,
+  "phishmmf_phishing_pot|train_eligible|phishing": 118,
+  "phishmmf_spamassassin|dropped|legitimate": 2686,
+  "phishmmf_spamassassin|quarantine|legitimate": 8,
+  "phishmmf_spamassassin|train_eligible|legitimate": 306,
+  "spaphish|dropped|legitimate": 10,
+  "spaphish|dropped|phishing": 185,
+  "spaphish|quarantine|legitimate": 654,
+  "spaphish|quarantine|phishing": 546
+ },
+ "split": {
+  "test|evaluation_only|cwl|unwanted": 92,
+  "test|synthetic|e_phishllm|legitimate": 850,
+  "test|synthetic|e_phishllm|phishing": 522,
+  "test|train_eligible|dror_rabin|legitimate": 773,
+  "test|train_eligible|phishing_pot|phishing": 311,
+  "test|train_eligible|phishmmf_ceas08|legitimate": 191,
+  "test|train_eligible|phishmmf_phishing_pot|phishing": 17,
+  "test|train_eligible|phishmmf_spamassassin|legitimate": 23,
+  "train|evaluation_only|cwl|unwanted": 516,
+  "train|synthetic|e_phishllm|legitimate": 3869,
+  "train|synthetic|e_phishllm|phishing": 2432,
+  "train|train_eligible|dror_rabin|legitimate": 13294,
+  "train|train_eligible|phishing_pot|phishing": 1173,
+  "train|train_eligible|phishmmf_ceas08|legitimate": 2535,
+  "train|train_eligible|phishmmf_phishing_pot|phishing": 58,
+  "train|train_eligible|phishmmf_spamassassin|legitimate": 230,
+  "validation|evaluation_only|cwl|unwanted": 128,
+  "validation|synthetic|e_phishllm|legitimate": 787,
+  "validation|synthetic|e_phishllm|phishing": 516,
+  "validation|train_eligible|dror_rabin|legitimate": 650,
+  "validation|train_eligible|phishing_pot|phishing": 286,
+  "validation|train_eligible|phishmmf_ceas08|legitimate": 126,
+  "validation|train_eligible|phishmmf_phishing_pot|phishing": 43,
+  "validation|train_eligible|phishmmf_spamassassin|legitimate": 53
+ },
+ "seconds": 170
+}

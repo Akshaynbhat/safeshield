@@ -51,9 +51,34 @@ links a person receives.
 
 ## Email phishing model (added 29 Nov 2026)
 
-`email-tfidf-svm-private-2026.11.29` is word 1–2-gram and character 3–5-gram TF-IDF with a linear SVM, Platt-calibrated.
-It is the app's default and the released version. The same recipe as `email-tfidf-svm-2026.11.29`, with people's names
-kept out of the vocabulary.
+**The default since 30 Nov 2026 is `email-tfidf-svm-private-2026.11.30`.** It's the model below, trained further on new
+mail only.
+
+| | |
+|---|---|
+| Vocabulary | The same as the 29 Nov model: people's names stay out |
+| Starting point | The saved weights, held close to them while training |
+| New training mail | 1,231 recent real phishing emails from [Phishing Pot](https://github.com/rf-peixoto/phishing_pot) (2022–2026, English, each one asking for a login, payment, account details or money), and 16,059 CEAS 2008 and SpamAssassin legitimate emails |
+| How the new mail was checked | Duplicates removed within the new batch and against the first model's data |
+| Weights | GitHub Release `email-tfidf-svm-private-2026.11.30` |
+| Licence | Phishing Pot is CC BY-NC 4.0, so this model is for **non-commercial use only** |
+
+Compared on the same sets as the 29 Nov model:
+
+| Set | 29 Nov model, High line | This model, High line |
+|---|---|---|
+| Recent real phishing test | 7.9% false positives | 2.5% false positives; recall unchanged at 89% |
+| First model's test set | 96.4% recall, 1.29% false positives | 90.1% recall, 0.30% false positives |
+
+The lower recall on the first model's test set comes from stricter lines, not weaker weights. Both models still flag
+some modern genuine receipts and delivery notices, because neither has modern legitimate mail to learn from. Full
+figures: `reports/email_pipeline_v2/EMAIL_CONTINUED_TRAINING_REPORT.md`.
+
+`EMAIL_CLASSIFIER_VERSION=email-tfidf-svm-private-2026.11.29` goes back to the earlier model.
+
+**The model it continues from:** `email-tfidf-svm-private-2026.11.29` is word 1–2-gram and character 3–5-gram TF-IDF with
+a linear SVM, Platt-calibrated. It uses the same recipe as `email-tfidf-svm-2026.11.29`, with people's names kept out of
+the vocabulary.
 
 - **Training data:** 3,460 Nazario phishing emails (2004–2022) and 5,727 legitimate emails from Enron and SpamAssassin.
 - **Masking:** corpus fingerprints are masked before the model reads anything.
@@ -61,7 +86,7 @@ kept out of the vocabulary.
 
 | | |
 |---|---|
-| Weights | `models/email_detection/email-tfidf-svm-private-2026.11.29/model.npz` (2.2 MB). Not in git: on GitHub Release `email-tfidf-svm-private-2026.11.29`, fetched by `python -m src.download_models`. The earlier `email-tfidf-svm-2026.11.29` isn't released: its vocabulary held name fragments of people in the Enron corpus |
+| Weights | `models/email_detection/email-tfidf-svm-private-2026.11.29/model.npz` (2.2 MB). Not in git: on GitHub Release `email-tfidf-svm-private-2026.11.29`, fetched by `python -m src.download_models` with the default above. The earlier `email-tfidf-svm-2026.11.29` isn't released: its vocabulary held name fragments of people in the Enron corpus |
 | Test (2024–2025 phishing, held-out legitimate groups) | Name-free version at High: recall 96.4%, precision 93.6%, false positives 1.29%, PR-AUC 0.988. Original: 96.7%, 93.4%, 1.34%, 0.989 |
 | Known faults | Legitimate mail is 1999–2003 office and list mail, so modern HTML newsletters (13% flagged on a set of only 23) and non-English mail may read high. 37% of spam reads High |
 | In the app | `email_analysis`: shown with the result, holds it above Low when it flags, never scored |

@@ -24,6 +24,8 @@ REPOSITORY = "bhuvanbapat/SafeShield"
 RELEASED = {
     "url_detection/url-charlr-2026.11.28": ("url-charlr-2026.11.28", {"model.npz": "weights_sha256"}),
     "html_detection/html-hybrid-2026.11.29": ("html-hybrid-2026.11.29", {"model.npz": "weights_sha256", "trees.json.gz": "trees_sha256"}),
+    "email_detection/email-tfidf-svm-private-2026.11.30": ("email-tfidf-svm-private-2026.11.30", {"model.npz": "weights_sha256"}),
+    # The version before it, kept so EMAIL_CLASSIFIER_VERSION can go back to it.
     "email_detection/email-tfidf-svm-private-2026.11.29": ("email-tfidf-svm-private-2026.11.29", {"model.npz": "weights_sha256"}),
 }
 # Trained but not released, and why.

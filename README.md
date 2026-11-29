@@ -73,7 +73,8 @@ Read [docs/EVALUATION.md](docs/EVALUATION.md) and [docs/DATASETS.md](docs/DATASE
 | Downloaded datasets, folds, annotation sheets | **No** | `local_data/` |
 | Dedicated URL classifier weights, `model.npz` (5.4 MB) | **No**: [GitHub Release `url-charlr-2026.11.28`](https://github.com/bhuvanbapat/SafeShield/releases/tag/url-charlr-2026.11.28) | `models/url_detection/url-charlr-2026.11.28/` |
 | Website HTML model weights, `model.npz` + `trees.json.gz` (8.2 MB) | **No**: [GitHub Release `html-hybrid-2026.11.29`](https://github.com/bhuvanbapat/SafeShield/releases/tag/html-hybrid-2026.11.29) | `models/html_detection/html-hybrid-2026.11.29/` |
-| Email model weights, name-free version, `model.npz` (2.2 MB) | **No**: [GitHub Release `email-tfidf-svm-private-2026.11.29`](https://github.com/bhuvanbapat/SafeShield/releases/tag/email-tfidf-svm-private-2026.11.29). People's names were removed from its vocabulary before release | `models/email_detection/email-tfidf-svm-private-2026.11.29/` |
+| Email model weights, `model.npz` (2.2 MB): the default | **No**: [GitHub Release `email-tfidf-svm-private-2026.11.30`](https://github.com/bhuvanbapat/SafeShield/releases/tag/email-tfidf-svm-private-2026.11.30). The name-free model continued on recent phishing | `models/email_detection/email-tfidf-svm-private-2026.11.30/` |
+| Email model weights, the version before (2.2 MB) | **No**: [GitHub Release `email-tfidf-svm-private-2026.11.29`](https://github.com/bhuvanbapat/SafeShield/releases/tag/email-tfidf-svm-private-2026.11.29). People's names were removed from its vocabulary before release | `models/email_detection/email-tfidf-svm-private-2026.11.29/` |
 
 **Released model weights:** after cloning, fetch them in one step. Each file is checked against the SHA-256 in its
 `metadata.json` (for the URL classifier, `weights_sha256` = `cc8923adfb8850fc374bce2bd30e194d1b9d91a5d20dffae551433a8343c71cd`),
@@ -88,6 +89,7 @@ Each model folder gets its files next to its `metadata.json`:
 - `models/url_detection/url-charlr-2026.11.28/model.npz`
 - `models/html_detection/html-hybrid-2026.11.29/model.npz`
 - `models/html_detection/html-hybrid-2026.11.29/trees.json.gz`
+- `models/email_detection/email-tfidf-svm-private-2026.11.30/model.npz`
 - `models/email_detection/email-tfidf-svm-private-2026.11.29/model.npz`
 
 `--list` shows what is present. The app checks the same checksums on load. Without the files, those models read
@@ -97,7 +99,11 @@ The release notes carry the training data licences and attributions:
 
 - URL classifier: CC0, MIT, Apache-2.0, CC BY 4.0, PhishTank.
 - Website HTML model: PhreshPhish, CC BY 4.0.
-- Email model: Nazario, CC BY 4.0; SpamAssassin public corpus; Enron, with names removed.
+- Email model: Nazario, CC BY 4.0; SpamAssassin public corpus; Enron, with names removed. The default version is
+  also trained on [Phishing Pot](https://github.com/rf-peixoto/phishing_pot) by
+  [rf-peixoto](https://www.linkedin.com/in/rf-peixoto) (CC BY-NC 4.0: **non-commercial use only**, so that model and its
+  weights are too), on CEAS 2008 legitimate mail (via Dror Rabin's Hugging Face set and PhishMMF, MIT), and on
+  SpamAssassin ham (via PhishMMF).
 
 `local_data/` exists only on the machine this project was created on. **Back it up**: without the model the app falls back
 to a weaker public one. [docs/ORIGIN.md](docs/ORIGIN.md) lists the hashes.

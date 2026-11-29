@@ -1,0 +1,7 @@
+second_batch_test {'old_as_deployed': (0.8902, 0.07903, 0.90173), 'old_relined': (0.6555, 0.02432, 0.90173), 'new': (0.8902, 0.02533, 0.97715)}
+first_build_test {'old_as_deployed': (0.9635, 0.01292, 0.988), 'old_relined': (0.9031, 0.00224, 0.988), 'new': (0.9006, 0.00298, 0.98884)}
+first_build_validation (used for choices) {'old_as_deployed': (0.9782, 0.01061, 0.99513), 'old_relined': (0.9515, 0.00199, 0.99513), 'new': (0.9393, 0.00199, 0.99553)}
+e_phishllm_generated (never trained on) {'old_as_deployed': (0.9153, 0.09844, 0.96358), 'old_relined': (0.8063, 0.00799, 0.96358), 'new': (0.8718, 0.04649, 0.95714)}
+spamassassin_spam {'old_as_deployed': {'n': 1788, 'high': 0.3417, 'moderate_or_above': 0.59}, 'new': {'n': 1788, 'high': 0.2097, 'moderate_or_above': 0.4211}}
+lingspam (cross-corpus) {'old_as_deployed': {'n': 2875, 'high': 0.0358, 'moderate_or_above': 0.0998}, 'new': {'n': 2875, 'high': 0.016, 'moderate_or_above': 0.0529}}
+cw-l_unwanted (spam, scam, phishing unsorted) {'old_as_deployed': {'n': 736, 'high': 0.2785, 'moderate_or_above': 0.6671}, 'new': {'n': 736, 'high': 0.5543, 'moderate_or_above': 0.9538}}

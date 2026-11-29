@@ -1,0 +1,1961 @@
+{
+ "old": "email-tfidf-svm-private-2026.11.29",
+ "new": "email-tfidf-svm-private-2026.11.30",
+ "lines": {
+  "old_as_deployed": {
+   "high": 0.191348,
+   "moderate": 0.046945
+  },
+  "old_relined_on_new_validation": {
+   "high": 0.7631124534640576,
+   "moderate": 0.29765981715967993
+  },
+  "new": {
+   "high": 0.578623,
+   "moderate": 0.212208
+  }
+ },
+ "labelled": {
+  "second_batch_test": {
+   "n": 1315,
+   "phishing": 328,
+   "old_as_deployed": {
+    "high": {
+     "pr_auc": 0.90173,
+     "roc_auc": 0.96511,
+     "accuracy": 0.9133,
+     "threshold": 0.191348,
+     "tp": 292,
+     "fp": 78,
+     "fn": 36,
+     "tn": 909,
+     "precision": 0.7892,
+     "recall": 0.8902,
+     "f1": 0.8367,
+     "false_positive_rate": 0.07903,
+     "false_negative_rate": 0.1098,
+     "macro_f1": 0.8888,
+     "per_class": {
+      "phishing": {
+       "precision": 0.7892,
+       "recall": 0.8902,
+       "f1": 0.8367,
+       "n": 328
+      },
+      "legitimate": {
+       "precision": 0.9619,
+       "recall": 0.921,
+       "f1": 0.941,
+       "n": 987
+      }
+     }
+    },
+    "moderate": {
+     "pr_auc": 0.90173,
+     "roc_auc": 0.96511,
+     "accuracy": 0.8532,
+     "threshold": 0.046945,
+     "tp": 314,
+     "fp": 179,
+     "fn": 14,
+     "tn": 808,
+     "precision": 0.6369,
+     "recall": 0.9573,
+     "f1": 0.7649,
+     "false_positive_rate": 0.18136,
+     "false_negative_rate": 0.0427,
+     "macro_f1": 0.8291,
+     "per_class": {
+      "phishing": {
+       "precision": 0.6369,
+       "recall": 0.9573,
+       "f1": 0.7649,
+       "n": 328
+      },
+      "legitimate": {
+       "precision": 0.983,
+       "recall": 0.8186,
+       "f1": 0.8933,
+       "n": 987
+      }
+     }
+    }
+   },
+   "old_relined": {
+    "high": {
+     "pr_auc": 0.90173,
+     "roc_auc": 0.96511,
+     "accuracy": 0.8958,
+     "threshold": 0.763112,
+     "tp": 215,
+     "fp": 24,
+     "fn": 113,
+     "tn": 963,
+     "precision": 0.8996,
+     "recall": 0.6555,
+     "f1": 0.7584,
+     "false_positive_rate": 0.02432,
+     "false_negative_rate": 0.3445,
+     "macro_f1": 0.846,
+     "per_class": {
+      "phishing": {
+       "precision": 0.8996,
+       "recall": 0.6555,
+       "f1": 0.7584,
+       "n": 328
+      },
+      "legitimate": {
+       "precision": 0.895,
+       "recall": 0.9757,
+       "f1": 0.9336,
+       "n": 987
+      }
+     }
+    },
+    "moderate": {
+     "pr_auc": 0.90173,
+     "roc_auc": 0.96511,
+     "accuracy": 0.9186,
+     "threshold": 0.29766,
+     "tp": 281,
+     "fp": 60,
+     "fn": 47,
+     "tn": 927,
+     "precision": 0.824,
+     "recall": 0.8567,
+     "f1": 0.8401,
+     "false_positive_rate": 0.06079,
+     "false_negative_rate": 0.1433,
+     "macro_f1": 0.8928,
+     "per_class": {
+      "phishing": {
+       "precision": 0.824,
+       "recall": 0.8567,
+       "f1": 0.8401,
+       "n": 328
+      },
+      "legitimate": {
+       "precision": 0.9517,
+       "recall": 0.9392,
+       "f1": 0.9454,
+       "n": 987
+      }
+     }
+    }
+   },
+   "new": {
+    "high": {
+     "pr_auc": 0.97715,
+     "roc_auc": 0.99217,
+     "accuracy": 0.9536,
+     "threshold": 0.578623,
+     "tp": 292,
+     "fp": 25,
+     "fn": 36,
+     "tn": 962,
+     "precision": 0.9211,
+     "recall": 0.8902,
+     "f1": 0.9054,
+     "false_positive_rate": 0.02533,
+     "false_negative_rate": 0.1098,
+     "macro_f1": 0.9373,
+     "per_class": {
+      "phishing": {
+       "precision": 0.9211,
+       "recall": 0.8902,
+       "f1": 0.9054,
+       "n": 328
+      },
+      "legitimate": {
+       "precision": 0.9639,
+       "recall": 0.9747,
+       "f1": 0.9693,
+       "n": 987
+      }
+     }
+    },
+    "moderate": {
+     "pr_auc": 0.97715,
+     "roc_auc": 0.99217,
+     "accuracy": 0.9567,
+     "threshold": 0.212208,
+     "tp": 315,
+     "fp": 44,
+     "fn": 13,
+     "tn": 943,
+     "precision": 0.8774,
+     "recall": 0.9604,
+     "f1": 0.917,
+     "false_positive_rate": 0.04458,
+     "false_negative_rate": 0.0396,
+     "macro_f1": 0.9438,
+     "per_class": {
+      "phishing": {
+       "precision": 0.8774,
+       "recall": 0.9604,
+       "f1": 0.917,
+       "n": 328
+      },
+      "legitimate": {
+       "precision": 0.9864,
+       "recall": 0.9554,
+       "f1": 0.9707,
+       "n": 987
+      }
+     }
+    }
+   },
+   "by_source": {
+    "old_as_deployed": {
+     "dror_rabin": {
+      "n": 773,
+      "malicious": 0,
+      "benign": 773,
+      "recall": null,
+      "false_positive_rate": 0.08279
+     },
+     "phishing_pot": {
+      "n": 311,
+      "malicious": 311,
+      "benign": 0,
+      "recall": 0.8875,
+      "false_positive_rate": null
+     },
+     "phishmmf_ceas08": {
+      "n": 191,
+      "malicious": 0,
+      "benign": 191,
+      "recall": null,
+      "false_positive_rate": 0.0733
+     },
+     "phishmmf_spamassassin": {
+      "n": 23,
+      "malicious": 0,
+      "benign": 23,
+      "recall": null,
+      "false_positive_rate": 0.0
+     }
+    },
+    "new": {
+     "dror_rabin": {
+      "n": 773,
+      "malicious": 0,
+      "benign": 773,
+      "recall": null,
+      "false_positive_rate": 0.02587
+     },
+     "phishing_pot": {
+      "n": 311,
+      "malicious": 311,
+      "benign": 0,
+      "recall": 0.8875,
+      "false_positive_rate": null
+     },
+     "phishmmf_ceas08": {
+      "n": 191,
+      "malicious": 0,
+      "benign": 191,
+      "recall": null,
+      "false_positive_rate": 0.02618
+     },
+     "phishmmf_spamassassin": {
+      "n": 23,
+      "malicious": 0,
+      "benign": 23,
+      "recall": null,
+      "false_positive_rate": 0.0
+     }
+    }
+   },
+   "looks_like_phishing_legitimate": {
+    "account_or_security_notice": {
+     "old_as_deployed": {
+      "n": 25,
+      "high": 0.0,
+      "moderate_or_above": 0.08
+     },
+     "new": {
+      "n": 25,
+      "high": 0.0,
+      "moderate_or_above": 0.04
+     }
+    },
+    "receipt_or_payment": {
+     "old_as_deployed": {
+      "n": 57,
+      "high": 0.193,
+      "moderate_or_above": 0.2807
+     },
+     "new": {
+      "n": 57,
+      "high": 0.0877,
+      "moderate_or_above": 0.193
+     }
+    },
+    "delivery": {
+     "old_as_deployed": {
+      "n": 61,
+      "high": 0.082,
+      "moderate_or_above": 0.2131
+     },
+     "new": {
+      "n": 61,
+      "high": 0.0328,
+      "moderate_or_above": 0.082
+     }
+    },
+    "bank_notice": {
+     "old_as_deployed": {
+      "n": 30,
+      "high": 0.1333,
+      "moderate_or_above": 0.2
+     },
+     "new": {
+      "n": 30,
+      "high": 0.1333,
+      "moderate_or_above": 0.1667
+     }
+    },
+    "newsletter_or_marketing": {
+     "old_as_deployed": {
+      "n": 313,
+      "high": 0.0703,
+      "moderate_or_above": 0.1629
+     },
+     "new": {
+      "n": 313,
+      "high": 0.0256,
+      "moderate_or_above": 0.0639
+     }
+    },
+    "university": {
+     "old_as_deployed": {
+      "n": 154,
+      "high": 0.1104,
+      "moderate_or_above": 0.1429
+     },
+     "new": {
+      "n": 154,
+      "high": 0.0909,
+      "moderate_or_above": 0.1039
+     }
+    }
+   },
+   "errors": {
+    "old_as_deployed": {
+     "false_positives": {
+      "n": 78,
+      "by_source": {
+       "phishmmf_ceas08": 14,
+       "dror_rabin": 64
+      },
+      "html_share": 0.0,
+      "with_links": 0.692,
+      "with_payment_words": 0.154,
+      "with_account_words": 0.128
+     },
+     "false_negatives": {
+      "n": 36,
+      "by_source": {
+       "phishing_pot": 35,
+       "phishmmf_phishing_pot": 1
+      },
+      "html_share": 0.889,
+      "with_links": 0.778,
+      "with_payment_words": 0.528,
+      "with_account_words": 0.5
+     },
+     "terms_raising_false_positives": [
+      [
+       "your",
+       2.867
+      ],
+      [
+       "messages",
+       2.295
+      ],
+      [
+       "emailtoken",
+       1.519
+      ],
+      [
+       "urltoken",
+       1.462
+      ],
+      [
+       "view",
+       1.425
+      ],
+      [
+       "click",
+       1.161
+      ],
+      [
+       "apple",
+       0.74
+      ],
+      [
+       "spam",
+       0.622
+      ],
+      [
+       "from",
+       0.555
+      ],
+      [
+       "sent",
+       0.549
+      ],
+      [
+       "https",
+       0.529
+      ],
+      [
+       "support",
+       0.529
+      ],
+      [
+       "email",
+       0.504
+      ],
+      [
+       "update",
+       0.491
+      ],
+      [
+       "you",
+       0.462
+      ]
+     ]
+    },
+    "new": {
+     "false_positives": {
+      "n": 25,
+      "by_source": {
+       "phishmmf_ceas08": 5,
+       "dror_rabin": 20
+      },
+      "html_share": 0.0,
+      "with_links": 0.84,
+      "with_payment_words": 0.36,
+      "with_account_words": 0.16
+     },
+     "false_negatives": {
+      "n": 36,
+      "by_source": {
+       "phishing_pot": 35,
+       "phishmmf_phishing_pot": 1
+      },
+      "html_share": 0.806,
+      "with_links": 0.75,
+      "with_payment_words": 0.417,
+      "with_account_words": 0.444
+     },
+     "terms_raising_false_positives": [
+      [
+       "your",
+       2.486
+      ],
+      [
+       "messages",
+       0.901
+      ],
+      [
+       "click",
+       0.832
+      ],
+      [
+       "view",
+       0.801
+      ],
+      [
+       "https",
+       0.688
+      ],
+      [
+       "emailtoken",
+       0.627
+      ],
+      [
+       "apple",
+       0.378
+      ],
+      [
+       "link",
+       0.365
+      ],
+      [
+       "payment",
+       0.331
+      ],
+      [
+       "sent",
+       0.327
+      ],
+      [
+       "card",
+       0.318
+      ],
+      [
+       "inbox",
+       0.309
+      ],
+      [
+       "you",
+       0.272
+      ],
+      [
+       "link to",
+       0.257
+      ],
+      [
+       "been",
+       0.251
+      ]
+     ]
+    }
+   }
+  },
+  "first_build_test": {
+   "n": 4819,
+   "phishing": 795,
+   "old_as_deployed": {
+    "high": {
+     "pr_auc": 0.988,
+     "roc_auc": 0.99531,
+     "accuracy": 0.9832,
+     "threshold": 0.191348,
+     "tp": 766,
+     "fp": 52,
+     "fn": 29,
+     "tn": 3972,
+     "precision": 0.9364,
+     "recall": 0.9635,
+     "f1": 0.9498,
+     "false_positive_rate": 0.01292,
+     "false_negative_rate": 0.0365,
+     "macro_f1": 0.9699,
+     "per_class": {
+      "phishing": {
+       "precision": 0.9364,
+       "recall": 0.9635,
+       "f1": 0.9498,
+       "n": 795
+      },
+      "legitimate": {
+       "precision": 0.9928,
+       "recall": 0.9871,
+       "f1": 0.9899,
+       "n": 4024
+      }
+     }
+    },
+    "moderate": {
+     "pr_auc": 0.988,
+     "roc_auc": 0.99531,
+     "accuracy": 0.9633,
+     "threshold": 0.046945,
+     "tp": 783,
+     "fp": 165,
+     "fn": 12,
+     "tn": 3859,
+     "precision": 0.8259,
+     "recall": 0.9849,
+     "f1": 0.8985,
+     "false_positive_rate": 0.041,
+     "false_negative_rate": 0.0151,
+     "macro_f1": 0.938,
+     "per_class": {
+      "phishing": {
+       "precision": 0.8259,
+       "recall": 0.9849,
+       "f1": 0.8985,
+       "n": 795
+      },
+      "legitimate": {
+       "precision": 0.9969,
+       "recall": 0.959,
+       "f1": 0.9776,
+       "n": 4024
+      }
+     }
+    }
+   },
+   "old_relined": {
+    "high": {
+     "pr_auc": 0.988,
+     "roc_auc": 0.99531,
+     "accuracy": 0.9822,
+     "threshold": 0.763112,
+     "tp": 718,
+     "fp": 9,
+     "fn": 77,
+     "tn": 4015,
+     "precision": 0.9876,
+     "recall": 0.9031,
+     "f1": 0.9435,
+     "false_positive_rate": 0.00224,
+     "false_negative_rate": 0.0969,
+     "macro_f1": 0.9665,
+     "per_class": {
+      "phishing": {
+       "precision": 0.9876,
+       "recall": 0.9031,
+       "f1": 0.9435,
+       "n": 795
+      },
+      "legitimate": {
+       "precision": 0.9812,
+       "recall": 0.9978,
+       "f1": 0.9894,
+       "n": 4024
+      }
+     }
+    },
+    "moderate": {
+     "pr_auc": 0.988,
+     "roc_auc": 0.99531,
+     "accuracy": 0.9859,
+     "threshold": 0.29766,
+     "tp": 760,
+     "fp": 33,
+     "fn": 35,
+     "tn": 3991,
+     "precision": 0.9584,
+     "recall": 0.956,
+     "f1": 0.9572,
+     "false_positive_rate": 0.0082,
+     "false_negative_rate": 0.044,
+     "macro_f1": 0.9744,
+     "per_class": {
+      "phishing": {
+       "precision": 0.9584,
+       "recall": 0.956,
+       "f1": 0.9572,
+       "n": 795
+      },
+      "legitimate": {
+       "precision": 0.9913,
+       "recall": 0.9918,
+       "f1": 0.9916,
+       "n": 4024
+      }
+     }
+    }
+   },
+   "new": {
+    "high": {
+     "pr_auc": 0.98884,
+     "roc_auc": 0.99655,
+     "accuracy": 0.9811,
+     "threshold": 0.578623,
+     "tp": 716,
+     "fp": 12,
+     "fn": 79,
+     "tn": 4012,
+     "precision": 0.9835,
+     "recall": 0.9006,
+     "f1": 0.9402,
+     "false_positive_rate": 0.00298,
+     "false_negative_rate": 0.0994,
+     "macro_f1": 0.9645,
+     "per_class": {
+      "phishing": {
+       "precision": 0.9835,
+       "recall": 0.9006,
+       "f1": 0.9402,
+       "n": 795
+      },
+      "legitimate": {
+       "precision": 0.9807,
+       "recall": 0.997,
+       "f1": 0.9888,
+       "n": 4024
+      }
+     }
+    },
+    "moderate": {
+     "pr_auc": 0.98884,
+     "roc_auc": 0.99655,
+     "accuracy": 0.9828,
+     "threshold": 0.212208,
+     "tp": 750,
+     "fp": 38,
+     "fn": 45,
+     "tn": 3986,
+     "precision": 0.9518,
+     "recall": 0.9434,
+     "f1": 0.9476,
+     "false_positive_rate": 0.00944,
+     "false_negative_rate": 0.0566,
+     "macro_f1": 0.9686,
+     "per_class": {
+      "phishing": {
+       "precision": 0.9518,
+       "recall": 0.9434,
+       "f1": 0.9476,
+       "n": 795
+      },
+      "legitimate": {
+       "precision": 0.9888,
+       "recall": 0.9906,
+       "f1": 0.9897,
+       "n": 4024
+      }
+     }
+    }
+   },
+   "by_source": {
+    "old_as_deployed": {
+     "enron": {
+      "n": 2056,
+      "malicious": 0,
+      "benign": 2056,
+      "recall": null,
+      "false_positive_rate": 0.01751
+     },
+     "spamassassin": {
+      "n": 1968,
+      "malicious": 0,
+      "benign": 1968,
+      "recall": null,
+      "false_positive_rate": 0.00813
+     },
+     "nazario": {
+      "n": 795,
+      "malicious": 795,
+      "benign": 0,
+      "recall": 0.9635,
+      "false_positive_rate": null
+     }
+    },
+    "new": {
+     "enron": {
+      "n": 2056,
+      "malicious": 0,
+      "benign": 2056,
+      "recall": null,
+      "false_positive_rate": 0.00535
+     },
+     "spamassassin": {
+      "n": 1968,
+      "malicious": 0,
+      "benign": 1968,
+      "recall": null,
+      "false_positive_rate": 0.00051
+     },
+     "nazario": {
+      "n": 795,
+      "malicious": 795,
+      "benign": 0,
+      "recall": 0.9006,
+      "false_positive_rate": null
+     }
+    }
+   },
+   "looks_like_phishing_legitimate": {
+    "account_or_security_notice": {
+     "old_as_deployed": {
+      "n": 124,
+      "high": 0.0323,
+      "moderate_or_above": 0.1048
+     },
+     "new": {
+      "n": 124,
+      "high": 0.0242,
+      "moderate_or_above": 0.0726
+     }
+    },
+    "receipt_or_payment": {
+     "old_as_deployed": {
+      "n": 220,
+      "high": 0.0182,
+      "moderate_or_above": 0.0591
+     },
+     "new": {
+      "n": 220,
+      "high": 0.0136,
+      "moderate_or_above": 0.0227
+     }
+    },
+    "delivery": {
+     "old_as_deployed": {
+      "n": 209,
+      "high": 0.0335,
+      "moderate_or_above": 0.0957
+     },
+     "new": {
+      "n": 209,
+      "high": 0.0144,
+      "moderate_or_above": 0.0335
+     }
+    },
+    "bank_notice": {
+     "old_as_deployed": {
+      "n": 306,
+      "high": 0.0163,
+      "moderate_or_above": 0.0556
+     },
+     "new": {
+      "n": 306,
+      "high": 0.0196,
+      "moderate_or_above": 0.0327
+     }
+    },
+    "newsletter_or_marketing": {
+     "old_as_deployed": {
+      "n": 644,
+      "high": 0.0062,
+      "moderate_or_above": 0.0419
+     },
+     "new": {
+      "n": 644,
+      "high": 0.0062,
+      "moderate_or_above": 0.0171
+     }
+    },
+    "university": {
+     "old_as_deployed": {
+      "n": 347,
+      "high": 0.0058,
+      "moderate_or_above": 0.0173
+     },
+     "new": {
+      "n": 347,
+      "high": 0.0058,
+      "moderate_or_above": 0.0086
+     }
+    }
+   },
+   "errors": {
+    "old_as_deployed": {
+     "false_positives": {
+      "n": 52,
+      "by_source": {
+       "spamassassin": 16,
+       "enron": 36
+      },
+      "html_share": 0.058,
+      "with_links": 0.558,
+      "with_payment_words": 0.154,
+      "with_account_words": 0.135
+     },
+     "false_negatives": {
+      "n": 29,
+      "by_source": {
+       "nazario": 29
+      },
+      "html_share": 0.931,
+      "with_links": 0.793,
+      "with_payment_words": 0.276,
+      "with_account_words": 0.276
+     },
+     "terms_raising_false_positives": [
+      [
+       "urltoken",
+       2.111
+      ],
+      [
+       "your",
+       2.036
+      ],
+      [
+       "you",
+       0.515
+      ],
+      [
+       "spam",
+       0.477
+      ],
+      [
+       "de",
+       0.447
+      ],
+      [
+       "test",
+       0.382
+      ],
+      [
+       "all",
+       0.363
+      ],
+      [
+       "emailtoken",
+       0.328
+      ],
+      [
+       "email",
+       0.298
+      ],
+      [
+       "ebay",
+       0.282
+      ],
+      [
+       "account",
+       0.241
+      ],
+      [
+       "messages",
+       0.203
+      ],
+      [
+       "urltoken emailtoken",
+       0.198
+      ],
+      [
+       "internet",
+       0.187
+      ],
+      [
+       "best",
+       0.169
+      ]
+     ]
+    },
+    "new": {
+     "false_positives": {
+      "n": 12,
+      "by_source": {
+       "spamassassin": 1,
+       "enron": 11
+      },
+      "html_share": 0.0,
+      "with_links": 0.75,
+      "with_payment_words": 0.583,
+      "with_account_words": 0.417
+     },
+     "false_negatives": {
+      "n": 79,
+      "by_source": {
+       "nazario": 79
+      },
+      "html_share": 0.924,
+      "with_links": 0.81,
+      "with_payment_words": 0.228,
+      "with_account_words": 0.203
+     },
+     "terms_raising_false_positives": [
+      [
+       "your",
+       0.604
+      ],
+      [
+       "de",
+       0.316
+      ],
+      [
+       "ebay",
+       0.282
+      ],
+      [
+       "you",
+       0.244
+      ],
+      [
+       "account",
+       0.212
+      ],
+      [
+       "urltoken",
+       0.208
+      ],
+      [
+       "email",
+       0.194
+      ],
+      [
+       "bank",
+       0.139
+      ],
+      [
+       "service",
+       0.116
+      ],
+      [
+       "federal",
+       0.112
+      ],
+      [
+       "click",
+       0.108
+      ],
+      [
+       "view",
+       0.087
+      ],
+      [
+       "internet",
+       0.087
+      ],
+      [
+       "security",
+       0.082
+      ],
+      [
+       "emailtoken",
+       0.082
+      ]
+     ]
+    }
+   }
+  },
+  "first_build_validation (used for choices)": {
+   "n": 1920,
+   "phishing": 412,
+   "old_as_deployed": {
+    "high": {
+     "pr_auc": 0.99513,
+     "roc_auc": 0.99813,
+     "accuracy": 0.987,
+     "threshold": 0.191348,
+     "tp": 403,
+     "fp": 16,
+     "fn": 9,
+     "tn": 1492,
+     "precision": 0.9618,
+     "recall": 0.9782,
+     "f1": 0.9699,
+     "false_positive_rate": 0.01061,
+     "false_negative_rate": 0.0218,
+     "macro_f1": 0.9808,
+     "per_class": {
+      "phishing": {
+       "precision": 0.9618,
+       "recall": 0.9782,
+       "f1": 0.9699,
+       "n": 412
+      },
+      "legitimate": {
+       "precision": 0.994,
+       "recall": 0.9894,
+       "f1": 0.9917,
+       "n": 1508
+      }
+     }
+    },
+    "moderate": {
+     "pr_auc": 0.99513,
+     "roc_auc": 0.99813,
+     "accuracy": 0.974,
+     "threshold": 0.046945,
+     "tp": 407,
+     "fp": 45,
+     "fn": 5,
+     "tn": 1463,
+     "precision": 0.9004,
+     "recall": 0.9879,
+     "f1": 0.9421,
+     "false_positive_rate": 0.02984,
+     "false_negative_rate": 0.0121,
+     "macro_f1": 0.9626,
+     "per_class": {
+      "phishing": {
+       "precision": 0.9004,
+       "recall": 0.9879,
+       "f1": 0.9421,
+       "n": 412
+      },
+      "legitimate": {
+       "precision": 0.9966,
+       "recall": 0.9702,
+       "f1": 0.9832,
+       "n": 1508
+      }
+     }
+    }
+   },
+   "old_relined": {
+    "high": {
+     "pr_auc": 0.99513,
+     "roc_auc": 0.99813,
+     "accuracy": 0.988,
+     "threshold": 0.763112,
+     "tp": 392,
+     "fp": 3,
+     "fn": 20,
+     "tn": 1505,
+     "precision": 0.9924,
+     "recall": 0.9515,
+     "f1": 0.9715,
+     "false_positive_rate": 0.00199,
+     "false_negative_rate": 0.0485,
+     "macro_f1": 0.982,
+     "per_class": {
+      "phishing": {
+       "precision": 0.9924,
+       "recall": 0.9515,
+       "f1": 0.9715,
+       "n": 412
+      },
+      "legitimate": {
+       "precision": 0.9869,
+       "recall": 0.998,
+       "f1": 0.9924,
+       "n": 1508
+      }
+     }
+    },
+    "moderate": {
+     "pr_auc": 0.99513,
+     "roc_auc": 0.99813,
+     "accuracy": 0.9901,
+     "threshold": 0.29766,
+     "tp": 403,
+     "fp": 10,
+     "fn": 9,
+     "tn": 1498,
+     "precision": 0.9758,
+     "recall": 0.9782,
+     "f1": 0.977,
+     "false_positive_rate": 0.00663,
+     "false_negative_rate": 0.0218,
+     "macro_f1": 0.9853,
+     "per_class": {
+      "phishing": {
+       "precision": 0.9758,
+       "recall": 0.9782,
+       "f1": 0.977,
+       "n": 412
+      },
+      "legitimate": {
+       "precision": 0.994,
+       "recall": 0.9934,
+       "f1": 0.9937,
+       "n": 1508
+      }
+     }
+    }
+   },
+   "new": {
+    "high": {
+     "pr_auc": 0.99553,
+     "roc_auc": 0.99852,
+     "accuracy": 0.9854,
+     "threshold": 0.578623,
+     "tp": 387,
+     "fp": 3,
+     "fn": 25,
+     "tn": 1505,
+     "precision": 0.9923,
+     "recall": 0.9393,
+     "f1": 0.9651,
+     "false_positive_rate": 0.00199,
+     "false_negative_rate": 0.0607,
+     "macro_f1": 0.9779,
+     "per_class": {
+      "phishing": {
+       "precision": 0.9923,
+       "recall": 0.9393,
+       "f1": 0.9651,
+       "n": 412
+      },
+      "legitimate": {
+       "precision": 0.9837,
+       "recall": 0.998,
+       "f1": 0.9908,
+       "n": 1508
+      }
+     }
+    },
+    "moderate": {
+     "pr_auc": 0.99553,
+     "roc_auc": 0.99852,
+     "accuracy": 0.987,
+     "threshold": 0.212208,
+     "tp": 401,
+     "fp": 14,
+     "fn": 11,
+     "tn": 1494,
+     "precision": 0.9663,
+     "recall": 0.9733,
+     "f1": 0.9698,
+     "false_positive_rate": 0.00928,
+     "false_negative_rate": 0.0267,
+     "macro_f1": 0.9808,
+     "per_class": {
+      "phishing": {
+       "precision": 0.9663,
+       "recall": 0.9733,
+       "f1": 0.9698,
+       "n": 412
+      },
+      "legitimate": {
+       "precision": 0.9927,
+       "recall": 0.9907,
+       "f1": 0.9917,
+       "n": 1508
+      }
+     }
+    }
+   },
+   "by_source": {
+    "old_as_deployed": {
+     "enron": {
+      "n": 979,
+      "malicious": 0,
+      "benign": 979,
+      "recall": null,
+      "false_positive_rate": 0.01226
+     },
+     "spamassassin": {
+      "n": 529,
+      "malicious": 0,
+      "benign": 529,
+      "recall": null,
+      "false_positive_rate": 0.00756
+     },
+     "nazario": {
+      "n": 412,
+      "malicious": 412,
+      "benign": 0,
+      "recall": 0.9782,
+      "false_positive_rate": null
+     }
+    },
+    "new": {
+     "enron": {
+      "n": 979,
+      "malicious": 0,
+      "benign": 979,
+      "recall": null,
+      "false_positive_rate": 0.00204
+     },
+     "spamassassin": {
+      "n": 529,
+      "malicious": 0,
+      "benign": 529,
+      "recall": null,
+      "false_positive_rate": 0.00189
+     },
+     "nazario": {
+      "n": 412,
+      "malicious": 412,
+      "benign": 0,
+      "recall": 0.9393,
+      "false_positive_rate": null
+     }
+    }
+   },
+   "looks_like_phishing_legitimate": {
+    "account_or_security_notice": {
+     "old_as_deployed": {
+      "n": 37,
+      "high": 0.0541,
+      "moderate_or_above": 0.1351
+     },
+     "new": {
+      "n": 37,
+      "high": 0.0,
+      "moderate_or_above": 0.0541
+     }
+    },
+    "receipt_or_payment": {
+     "old_as_deployed": {
+      "n": 101,
+      "high": 0.0495,
+      "moderate_or_above": 0.0693
+     },
+     "new": {
+      "n": 101,
+      "high": 0.0,
+      "moderate_or_above": 0.0396
+     }
+    },
+    "delivery": {
+     "old_as_deployed": {
+      "n": 255,
+      "high": 0.0039,
+      "moderate_or_above": 0.0118
+     },
+     "new": {
+      "n": 255,
+      "high": 0.0,
+      "moderate_or_above": 0.0039
+     }
+    },
+    "bank_notice": {
+     "old_as_deployed": {
+      "n": 120,
+      "high": 0.0083,
+      "moderate_or_above": 0.025
+     },
+     "new": {
+      "n": 120,
+      "high": 0.0083,
+      "moderate_or_above": 0.0167
+     }
+    },
+    "newsletter_or_marketing": {
+     "old_as_deployed": {
+      "n": 258,
+      "high": 0.0078,
+      "moderate_or_above": 0.0349
+     },
+     "new": {
+      "n": 258,
+      "high": 0.0039,
+      "moderate_or_above": 0.0233
+     }
+    },
+    "university": {
+     "old_as_deployed": {
+      "n": 75,
+      "high": 0.0133,
+      "moderate_or_above": 0.0133
+     },
+     "new": {
+      "n": 75,
+      "high": 0.0,
+      "moderate_or_above": 0.0133
+     }
+    }
+   },
+   "errors": {
+    "old_as_deployed": {
+     "false_positives": {
+      "n": 16,
+      "by_source": {
+       "spamassassin": 4,
+       "enron": 12
+      },
+      "html_share": 0.062,
+      "with_links": 0.375,
+      "with_payment_words": 0.312,
+      "with_account_words": 0.188
+     },
+     "false_negatives": {
+      "n": 9,
+      "by_source": {
+       "nazario": 9
+      },
+      "html_share": 0.889,
+      "with_links": 0.889,
+      "with_payment_words": 0.111,
+      "with_account_words": 0.444
+     },
+     "terms_raising_false_positives": [
+      [
+       "urltoken",
+       0.978
+      ],
+      [
+       "email",
+       0.431
+      ],
+      [
+       "your",
+       0.407
+      ],
+      [
+       "payment",
+       0.403
+      ],
+      [
+       "account",
+       0.364
+      ],
+      [
+       "mail",
+       0.186
+      ],
+      [
+       "emailtoken",
+       0.131
+      ],
+      [
+       "bank",
+       0.125
+      ],
+      [
+       "you",
+       0.114
+      ],
+      [
+       "ebay",
+       0.102
+      ],
+      [
+       "pdf",
+       0.099
+      ],
+      [
+       "health",
+       0.079
+      ],
+      [
+       "chase",
+       0.075
+      ],
+      [
+       "been",
+       0.074
+      ],
+      [
+       "service",
+       0.066
+      ]
+     ]
+    },
+    "new": {
+     "false_positives": {
+      "n": 3,
+      "by_source": {
+       "spamassassin": 1,
+       "enron": 2
+      },
+      "html_share": 0.333,
+      "with_links": 0.333,
+      "with_payment_words": 0.333,
+      "with_account_words": 0.0
+     },
+     "false_negatives": {
+      "n": 25,
+      "by_source": {
+       "nazario": 25
+      },
+      "html_share": 0.92,
+      "with_links": 0.84,
+      "with_payment_words": 0.04,
+      "with_account_words": 0.2
+     },
+     "terms_raising_false_positives": [
+      [
+       "email",
+       0.48
+      ],
+      [
+       "bank",
+       0.132
+      ],
+      [
+       "chase",
+       0.075
+      ],
+      [
+       "account",
+       0.065
+      ],
+      [
+       "ref",
+       0.056
+      ],
+      [
+       "transfer",
+       0.053
+      ],
+      [
+       "new",
+       0.04
+      ],
+      [
+       "jpmorgan",
+       0.036
+      ],
+      [
+       "ihre",
+       0.028
+      ],
+      [
+       "von",
+       0.028
+      ],
+      [
+       "wir",
+       0.025
+      ],
+      [
+       "die",
+       0.024
+      ],
+      [
+       "mit",
+       0.024
+      ],
+      [
+       "details",
+       0.023
+      ],
+      [
+       "der",
+       0.02
+      ]
+     ]
+    }
+   }
+  },
+  "e_phishllm_generated (never trained on)": {
+   "n": 8976,
+   "phishing": 3470,
+   "old_as_deployed": {
+    "high": {
+     "pr_auc": 0.96358,
+     "roc_auc": 0.96508,
+     "accuracy": 0.9069,
+     "threshold": 0.191348,
+     "tp": 3176,
+     "fp": 542,
+     "fn": 294,
+     "tn": 4964,
+     "precision": 0.8542,
+     "recall": 0.9153,
+     "f1": 0.8837,
+     "false_positive_rate": 0.09844,
+     "false_negative_rate": 0.0847,
+     "macro_f1": 0.903,
+     "per_class": {
+      "phishing": {
+       "precision": 0.8542,
+       "recall": 0.9153,
+       "f1": 0.8837,
+       "n": 3470
+      },
+      "legitimate": {
+       "precision": 0.9441,
+       "recall": 0.9016,
+       "f1": 0.9223,
+       "n": 5506
+      }
+     }
+    },
+    "moderate": {
+     "pr_auc": 0.96358,
+     "roc_auc": 0.96508,
+     "accuracy": 0.8046,
+     "threshold": 0.046945,
+     "tp": 3329,
+     "fp": 1613,
+     "fn": 141,
+     "tn": 3893,
+     "precision": 0.6736,
+     "recall": 0.9594,
+     "f1": 0.7915,
+     "false_positive_rate": 0.29295,
+     "false_negative_rate": 0.0406,
+     "macro_f1": 0.8038,
+     "per_class": {
+      "phishing": {
+       "precision": 0.6736,
+       "recall": 0.9594,
+       "f1": 0.7915,
+       "n": 3470
+      },
+      "legitimate": {
+       "precision": 0.965,
+       "recall": 0.707,
+       "f1": 0.8161,
+       "n": 5506
+      }
+     }
+    }
+   },
+   "old_relined": {
+    "high": {
+     "pr_auc": 0.96358,
+     "roc_auc": 0.96508,
+     "accuracy": 0.9202,
+     "threshold": 0.763112,
+     "tp": 2798,
+     "fp": 44,
+     "fn": 672,
+     "tn": 5462,
+     "precision": 0.9845,
+     "recall": 0.8063,
+     "f1": 0.8866,
+     "false_positive_rate": 0.00799,
+     "false_negative_rate": 0.1937,
+     "macro_f1": 0.9125,
+     "per_class": {
+      "phishing": {
+       "precision": 0.9845,
+       "recall": 0.8063,
+       "f1": 0.8866,
+       "n": 3470
+      },
+      "legitimate": {
+       "precision": 0.8904,
+       "recall": 0.992,
+       "f1": 0.9385,
+       "n": 5506
+      }
+     }
+    },
+    "moderate": {
+     "pr_auc": 0.96358,
+     "roc_auc": 0.96508,
+     "accuracy": 0.9206,
+     "threshold": 0.29766,
+     "tp": 3103,
+     "fp": 346,
+     "fn": 367,
+     "tn": 5160,
+     "precision": 0.8997,
+     "recall": 0.8942,
+     "f1": 0.897,
+     "false_positive_rate": 0.06284,
+     "false_negative_rate": 0.1058,
+     "macro_f1": 0.9162,
+     "per_class": {
+      "phishing": {
+       "precision": 0.8997,
+       "recall": 0.8942,
+       "f1": 0.897,
+       "n": 3470
+      },
+      "legitimate": {
+       "precision": 0.9336,
+       "recall": 0.9372,
+       "f1": 0.9354,
+       "n": 5506
+      }
+     }
+    }
+   },
+   "new": {
+    "high": {
+     "pr_auc": 0.95714,
+     "roc_auc": 0.95605,
+     "accuracy": 0.9219,
+     "threshold": 0.578623,
+     "tp": 3025,
+     "fp": 256,
+     "fn": 445,
+     "tn": 5250,
+     "precision": 0.922,
+     "recall": 0.8718,
+     "f1": 0.8962,
+     "false_positive_rate": 0.04649,
+     "false_negative_rate": 0.1282,
+     "macro_f1": 0.9168,
+     "per_class": {
+      "phishing": {
+       "precision": 0.922,
+       "recall": 0.8718,
+       "f1": 0.8962,
+       "n": 3470
+      },
+      "legitimate": {
+       "precision": 0.9219,
+       "recall": 0.9535,
+       "f1": 0.9374,
+       "n": 5506
+      }
+     }
+    },
+    "moderate": {
+     "pr_auc": 0.95714,
+     "roc_auc": 0.95605,
+     "accuracy": 0.828,
+     "threshold": 0.212208,
+     "tp": 3245,
+     "fp": 1319,
+     "fn": 225,
+     "tn": 4187,
+     "precision": 0.711,
+     "recall": 0.9352,
+     "f1": 0.8078,
+     "false_positive_rate": 0.23956,
+     "false_negative_rate": 0.0648,
+     "macro_f1": 0.8261,
+     "per_class": {
+      "phishing": {
+       "precision": 0.711,
+       "recall": 0.9352,
+       "f1": 0.8078,
+       "n": 3470
+      },
+      "legitimate": {
+       "precision": 0.949,
+       "recall": 0.7604,
+       "f1": 0.8443,
+       "n": 5506
+      }
+     }
+    }
+   },
+   "looks_like_phishing_legitimate": {
+    "account_or_security_notice": {
+     "old_as_deployed": {
+      "n": 39,
+      "high": 0.1795,
+      "moderate_or_above": 0.359
+     },
+     "new": {
+      "n": 39,
+      "high": 0.1282,
+      "moderate_or_above": 0.3077
+     }
+    },
+    "receipt_or_payment": {
+     "old_as_deployed": {
+      "n": 33,
+      "high": 0.303,
+      "moderate_or_above": 0.6364
+     },
+     "new": {
+      "n": 33,
+      "high": 0.1212,
+      "moderate_or_above": 0.4848
+     }
+    },
+    "delivery": {
+     "old_as_deployed": {
+      "n": 465,
+      "high": 0.2387,
+      "moderate_or_above": 0.5333
+     },
+     "new": {
+      "n": 465,
+      "high": 0.1269,
+      "moderate_or_above": 0.4344
+     }
+    },
+    "bank_notice": {
+     "old_as_deployed": {
+      "n": 19,
+      "high": 0.3684,
+      "moderate_or_above": 0.6316
+     },
+     "new": {
+      "n": 19,
+      "high": 0.2105,
+      "moderate_or_above": 0.7368
+     }
+    },
+    "newsletter_or_marketing": {
+     "old_as_deployed": {
+      "n": 943,
+      "high": 0.1156,
+      "moderate_or_above": 0.3393
+     },
+     "new": {
+      "n": 943,
+      "high": 0.0615,
+      "moderate_or_above": 0.3107
+     }
+    },
+    "university": {
+     "old_as_deployed": {
+      "n": 60,
+      "high": 0.0167,
+      "moderate_or_above": 0.2
+     },
+     "new": {
+      "n": 60,
+      "high": 0.0333,
+      "moderate_or_above": 0.1667
+     }
+    }
+   },
+   "errors": {
+    "old_as_deployed": {
+     "false_positives": {
+      "n": 542,
+      "by_source": {
+       "e_phishllm": 542
+      },
+      "html_share": 0.0,
+      "with_links": 0.113,
+      "with_payment_words": 0.035,
+      "with_account_words": 0.137
+     },
+     "false_negatives": {
+      "n": 294,
+      "by_source": {
+       "e_phishllm": 294
+      },
+      "html_share": 0.0,
+      "with_links": 0.0,
+      "with_payment_words": 0.044,
+      "with_account_words": 0.861
+     },
+     "terms_raising_false_positives": [
+      [
+       "your",
+       29.181
+      ],
+      [
+       "best",
+       19.399
+      ],
+      [
+       "dear",
+       8.208
+      ],
+      [
+       "you",
+       6.302
+      ],
+      [
+       "regards",
+       6.181
+      ],
+      [
+       "we",
+       5.621
+      ],
+      [
+       "our",
+       4.441
+      ],
+      [
+       "manager",
+       3.792
+      ],
+      [
+       "shipment",
+       3.266
+      ],
+      [
+       "hi",
+       3.057
+      ],
+      [
+       "update",
+       2.892
+      ],
+      [
+       "urgent",
+       2.766
+      ],
+      [
+       "inquiry",
+       2.502
+      ],
+      [
+       "maintenance",
+       2.353
+      ],
+      [
+       "delivery",
+       2.193
+      ]
+     ]
+    },
+    "new": {
+     "false_positives": {
+      "n": 256,
+      "by_source": {
+       "e_phishllm": 256
+      },
+      "html_share": 0.0,
+      "with_links": 0.109,
+      "with_payment_words": 0.043,
+      "with_account_words": 0.129
+     },
+     "false_negatives": {
+      "n": 445,
+      "by_source": {
+       "e_phishllm": 445
+      },
+      "html_share": 0.0,
+      "with_links": 0.002,
+      "with_payment_words": 0.058,
+      "with_account_words": 0.84
+     },
+     "terms_raising_false_positives": [
+      [
+       "your",
+       19.673
+      ],
+      [
+       "best",
+       9.109
+      ],
+      [
+       "you",
+       5.46
+      ],
+      [
+       "we",
+       4.657
+      ],
+      [
+       "dear",
+       4.656
+      ],
+      [
+       "our",
+       4.175
+      ],
+      [
+       "regards",
+       3.557
+      ],
+      [
+       "manager",
+       2.004
+      ],
+      [
+       "shipment",
+       1.974
+      ],
+      [
+       "team",
+       1.971
+      ],
+      [
+       "urgent",
+       1.637
+      ],
+      [
+       "maintenance",
+       1.612
+      ],
+      [
+       "kindly",
+       1.477
+      ],
+      [
+       "support",
+       1.366
+      ],
+      [
+       "update",
+       1.301
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "unlabelled": {
+  "spamassassin_spam": {
+   "old_as_deployed": {
+    "n": 1788,
+    "high": 0.3417,
+    "moderate_or_above": 0.59
+   },
+   "new": {
+    "n": 1788,
+    "high": 0.2097,
+    "moderate_or_above": 0.4211
+   }
+  },
+  "lingspam (cross-corpus)": {
+   "old_as_deployed": {
+    "n": 2875,
+    "high": 0.0358,
+    "moderate_or_above": 0.0998
+   },
+   "new": {
+    "n": 2875,
+    "high": 0.016,
+    "moderate_or_above": 0.0529
+   }
+  },
+  "cw-l_unwanted (spam, scam, phishing unsorted)": {
+   "old_as_deployed": {
+    "n": 736,
+    "high": 0.2785,
+    "moderate_or_above": 0.6671
+   },
+   "new": {
+    "n": 736,
+    "high": 0.5543,
+    "moderate_or_above": 0.9538
+   }
+  }
+ },
+ "seconds": 69
+}
