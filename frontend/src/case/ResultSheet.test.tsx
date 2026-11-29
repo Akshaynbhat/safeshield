@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { AnalysisResponse } from '../types';
-import { keyReasons } from './ResultSheet';
+import { keyReasons, readings } from './ResultSheet';
 
 // The Internshala case of 29 November 2026: wording alone at 55, the AI 95% sure it is safe.
 const report = {
@@ -23,5 +23,14 @@ describe('key reasons', () => {
   it('gives the AI reason when it agrees with the result', () => {
     const safe = { ...report, classification: 'likely_safe', unified_risk: { ...report.unified_risk, components: [] } } as unknown as AnalysisResponse;
     expect(keyReasons(safe)).toContain('This is a legitimate marketing email.');
+  });
+});
+
+describe('readings', () => {
+  it("shows every check's own number, uncapped", () => {
+    const items = Object.fromEntries(readings(report).map(item => [item.name, item.value]));
+    expect(items['Wording model']).toBe('86/100');
+    expect(items['Scam rules']).toBe('none found');
+    expect(items['AI reading']).toBe('safe · 95% sure');
   });
 });

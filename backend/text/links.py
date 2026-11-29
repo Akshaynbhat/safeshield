@@ -142,6 +142,16 @@ def _host(url: str) -> str:
         return ""
 
 
+def _real_host(host: str) -> bool:
+    """A host a browser could reach: an IP address, localhost, or a dotted name of letters, digits and hyphens."""
+    if not host:
+        return False
+    if _is_ip(host) or host == "localhost":
+        return True
+    labels = host.split(".")
+    return len(labels) >= 2 and all(re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", label) for label in labels) and not labels[-1].isdigit()
+
+
 def _join(base: str, target: str) -> str | None:
     """Resolve an address the page wrote, which can be malformed on purpose."""
     try:
@@ -509,6 +519,7 @@ def _follow(url: str, budget: _Budget) -> tuple[LinkRedirects, HttpResponse | No
     response: HttpResponse | None = None
     reader: _PageReader | None = None
     failure: str | None = None
+    placeholder: str | None = None
     reached_failed = False
     unreadable = False
     for _ in range(_MAX_HOPS):
@@ -533,6 +544,11 @@ def _follow(url: str, budget: _Budget) -> tuple[LinkRedirects, HttpResponse | No
                 failure = "The link redirects to a malformed address."
                 response = None
                 break
+            if not _real_host(_host(next_url)):
+                # A mailer's unfilled template (___mirrorurlmultimid___) or a bare word: there is no site to go to, so the
+                # link ends where it is. Until 29 November 2026 this read as "redirects to a different domain".
+                placeholder = f"The last redirect pointed to {_host(next_url) or 'an empty address'}, which isn't a website, so the link ends at {_host(current)}."
+                next_url = None
         elif response.status == 200 and _is_html(response):
             reader = _read_page(response)
             if reader is None:
@@ -556,7 +572,7 @@ def _follow(url: str, budget: _Budget) -> tuple[LinkRedirects, HttpResponse | No
     final = _safe_url(current) if known else None
     status = ModuleStatus.COMPLETE if failure is None else ModuleStatus.UNAVAILABLE
     return (
-        LinkRedirects(status=status, reason=failure, hops=hops, final_url=final, final_host=_host(current) if final else None),
+        LinkRedirects(status=status, reason=failure or placeholder, hops=hops, final_url=final, final_host=_host(current) if final else None),
         response,
         reader,
         current,

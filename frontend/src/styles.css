@@ -250,6 +250,12 @@ input[type='checkbox'] { width: 18px; height: 18px; accent-color: var(--red); fl
 .score-band + .score-band { border-left: 2px solid var(--ink); }
 .score-band:first-child, .score-band:last-child { border-radius: 0; }
 .score-legend { display: grid; grid-template-columns: 30fr 30fr 20fr 20fr; color: var(--muted); font-size: .8rem; }
+.readings { display: grid; gap: 8px; }
+.readings ul { display: flex; flex-wrap: wrap; gap: 8px; }
+.readings li { display: inline-flex; align-items: baseline; gap: 6px; padding: 5px 10px; background: var(--paper-2); border: 2px solid var(--ink); border-radius: var(--radius); font-size: .92rem; }
+.readings li span { color: var(--muted); }
+.readings li b { font-variant-numeric: tabular-nums; }
+.readings li small { color: var(--muted); font-style: italic; }
 .sheet-label { margin-top: 4px; font-size: .82rem; text-transform: uppercase; letter-spacing: .1em; color: var(--ink); font-family: var(--body); font-weight: 800; }
 .sheet-reasons { display: grid; gap: 8px; max-width: 70ch; }
 .sheet-reasons li { position: relative; padding-left: 20px; font-size: 1.08rem; }

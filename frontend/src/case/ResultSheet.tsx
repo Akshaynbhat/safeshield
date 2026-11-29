@@ -96,6 +96,44 @@ export function ScoreScale({ score, level }: { score: number | null | undefined;
   );
 }
 
+/** Every check's own reading, as it came out: model scores out of 100, the AI's verdict and how sure it was. */
+export function readings(report: AnalysisResponse): { name: string; value: string; note?: string }[] {
+  const out: { name: string; value: string; note?: string }[] = [];
+  const pct = (value: number | null | undefined) => (value == null ? null : `${Math.round(value * 100)}`);
+  const scam = report.scam_analysis;
+  if (scam && scam.scam_score != null && scam.score_basis !== 'rule_points') out.push({ name: 'Wording model', value: `${pct(scam.scam_score)}/100` });
+  const signs = (scam?.signs || []).filter(sign => sign.strength !== 'context').length;
+  if (scam) out.push({ name: 'Scam rules', value: signs ? `${signs} sign${signs > 1 ? 's' : ''}` : 'none found' });
+  const link = report.link_analysis;
+  if (link?.url_classifier?.risk_score != null) out.push({ name: 'URL classifier', value: `${pct(link.url_classifier.risk_score)}/100` });
+  else if (link?.url_model_score != null) out.push({ name: 'URL model', value: `${pct(link.url_model_score)}/100` });
+  if (link) {
+    const linkSigns = link.signs.filter(sign => sign.strength !== 'context').length;
+    out.push({ name: 'Link rules', value: linkSigns ? `${linkSigns} sign${linkSigns > 1 ? 's' : ''}` : 'none found' });
+  }
+  if (report.email_analysis?.status === 'complete' && report.email_analysis.risk_score != null) out.push({ name: 'Email model', value: `${pct(report.email_analysis.risk_score)}/100`, note: 'note only' });
+  if (report.page_analysis?.status === 'complete' && report.page_analysis.risk_score != null) out.push({ name: 'Page model', value: `${pct(report.page_analysis.risk_score)}/100` });
+  const sender = report.sender_check;
+  if (sender) out.push({ name: 'Sender', value: sender.authenticated ? 'confirmed' : sender.status === 'ordinary' ? 'not confirmed' : sender.status });
+  const ai = report.contextual_analysis;
+  if (ai?.is_language_model && ai.verdict) {
+    const words: Record<string, string> = { likely_safe: 'safe', suspicious: 'suspicious', potentially_fraudulent: 'fraud' };
+    out.push({ name: 'AI reading', value: `${words[ai.verdict] || ai.verdict}${ai.verdict_confidence != null ? ` · ${Math.round(ai.verdict_confidence * 100)}% sure` : ''}` });
+  }
+  return out;
+}
+
+function Readings({ report }: { report: AnalysisResponse }) {
+  const items = readings(report);
+  if (!items.length) return null;
+  return (
+    <div className="readings">
+      <h2 className="sheet-label">What each check read</h2>
+      <ul>{items.map(item => <li key={item.name}><span>{item.name}</span><b>{item.value}</b>{item.note && <small>{item.note}</small>}</li>)}</ul>
+    </div>
+  );
+}
+
 /** At most three reasons, the strongest first, in plain words. Every one comes from a check the user can open below. */
 export function keyReasons(report: AnalysisResponse): string[] {
   const out: string[] = [];
@@ -149,6 +187,7 @@ export function ResultSheet({ report }: { report: AnalysisResponse }) {
       <div className="sheet-body">
         <h1 id="verdict-heading" className="sheet-verdict">{VERDICT_WORDS[kind]}</h1>
         <ScoreScale score={score} level={level} />
+        <Readings report={report} />
         <h2 className="sheet-label">Why</h2>
         <ul className="sheet-reasons">{reasons.map(item => <li key={item}>{item}</li>)}</ul>
         <p className="sheet-todo"><ShieldCheck size={20} aria-hidden="true" /><span><strong>What to do: </strong>{nextStep(report)}</span></p>

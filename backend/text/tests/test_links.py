@@ -435,3 +435,11 @@ def test_one_letter_from_an_official_address_is_a_strong_lookalike(host):
 @pytest.mark.parametrize("host", ["icicibank.com", "onlinesbi.com", "netbanking.hdfcbank.com"])
 def test_an_official_address_is_never_its_own_lookalike(host):
     assert find_lookalike(host).strength is None
+
+
+def test_a_redirect_to_a_mailers_unfilled_placeholder_ends_the_link_where_it_is():
+    # An HDFC alert's "view in browser" link answered with Location: http://___mirrorurlmultimid___ (29 November 2026).
+    report = run("https://t13.mailer.bank.example/r/?id=1", {"https://t13.mailer.bank.example/r/?id=1": redirect("", "http://___mirrorurlmultimid___")})
+    assert report.redirects.final_host == "t13.mailer.bank.example"
+    assert "redirects_elsewhere" not in {sign.sign for sign in report.signs}
+    assert "isn't a website" in (report.redirects.reason or "")
