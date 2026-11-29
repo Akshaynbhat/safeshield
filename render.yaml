@@ -18,6 +18,10 @@ services:
         value: "true"
       - key: AUTH_SIGNUP_ENABLED
         value: "true"
+      - key: DB_SYNC_REPO       # private Hugging Face dataset that keeps the database, e.g. yourname/safeshield-db
+        sync: false
+      - key: DB_SYNC_TOKEN      # a Hugging Face token with write access
+        sync: false
       - key: CASE_STORE_PATH    # wiped on every restart unless the disk below is added (paid plans only)
         value: /var/data/cases.db
       - key: TEXT_SCAM_CLASSIFIER_WARMUP

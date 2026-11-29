@@ -13,7 +13,7 @@ WORKDIR /app
 COPY backend/api/requirements.txt backend/api/requirements.txt
 COPY backend/text/requirements-model.txt backend/text/requirements-model.txt
 COPY requirements-lock-py312.txt .
-RUN pip install -r backend/api/requirements.txt -c requirements-lock-py312.txt \
+RUN pip install -r backend/api/requirements.txt huggingface-hub -c requirements-lock-py312.txt \
  && if [ "$FULL_MODELS" = "true" ]; then \
       pip install torch --index-url https://download.pytorch.org/whl/cpu \
       && pip install -r backend/text/requirements-model.txt -c requirements-lock-py312.txt; \
@@ -24,7 +24,7 @@ COPY src src
 COPY models models
 COPY data data
 COPY evaluation evaluation
-COPY deploy/start.sh deploy/start.sh
+COPY deploy/start.sh deploy/db_sync.py deploy/
 RUN if [ "$FULL_MODELS" = "true" ]; then python -m src.download_models; fi \
  && useradd --create-home safeshield && mkdir -p /var/data && chown -R safeshield /app /var/data
 USER safeshield

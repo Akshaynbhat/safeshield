@@ -42,7 +42,27 @@ The free plan is fine for a short live demo. For judges using it over several da
 3. Leave **Root Directory** as it is: the `vercel.json` at the top of the repository builds `frontend/`. (If you set it to `frontend`, `frontend/vercel.json` is used instead; both forward `/api` to Render.)
 4. Click **Deploy**. You get an address like `https://safeshield.vercel.app`.
 
-## 3. The administrator account
+## 3. Keep accounts and history across restarts (free)
+
+Render's free plan wipes the database whenever it restarts or sleeps. To keep it, the server saves the database to a
+**private Hugging Face dataset** every 15 seconds, and once more when it stops, then loads it back on every start
+(`deploy/db_sync.py`). The database itself and its queries are unchanged.
+
+1. At https://huggingface.co/settings/tokens, create a token with **Write** access.
+2. In Render, open **safeshield-api → Environment** and add:
+
+| Key | Value |
+|---|---|
+| `DB_SYNC_REPO` | `<your Hugging Face username>/safeshield-db`. It's created private on first start |
+| `DB_SYNC_TOKEN` | the token from step 1 |
+
+3. Click **Save, rebuild, and deploy**. The log says `db_sync: nothing saved yet` the first time, and
+   `restored the saved database` after every later restart.
+
+The dataset holds accounts (passwords only as hashes), checked messages and feedback, so keep it **private**.
+Changes in the last few seconds before a hard stop can be lost.
+
+## 4. The administrator account
 
 In Render, open **safeshield-api → Environment** and set two secrets:
 
