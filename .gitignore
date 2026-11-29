@@ -80,6 +80,8 @@ models/url_detection/**/*.txt
 SafeShield_Email_HTML_Datasets/
 # Second batch of email datasets (29 Nov 2026): real mail, and one file of personal data. Never commit.
 SafeShield_Email_Datasets_New/
+# Hand-made submission bundles (they hold a copy of cases.db). The APK is shared through a GitHub Release instead.
+/SafeShield*.zip
 data/processed/email/
 data/processed/html/
 # Email and website HTML model weights (metadata.json is kept)

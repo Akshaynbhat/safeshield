@@ -76,6 +76,12 @@ This takes a while once, mostly downloading about 4 GB.
 **Every later start** checks the models in a second or two. If one is missing or damaged, it lists it and asks yes or no
 before installing it, then starts the app.
 
+What it looks like on a fresh clone. Both images were captured from a real terminal, with the folder path shortened:
+
+![First start of a fresh clone: one yes-or-no question before anything is installed](docs/images/setup_first_run.png)
+
+![A later start with models missing: each is listed with its size, then one yes-or-no question](docs/images/setup_missing_models.png)
+
 | | Address |
 |---|---|
 | Dashboard | http://localhost:5183 |
@@ -148,8 +154,8 @@ dashboard.
 
 | | |
 |---|---|
-| File | `app-debug.apk` (about 17 MB, a debug build). It isn't stored in this repository; ask the team for it, or attach it to a GitHub Release to share it |
-| Package and version | `com.safeshield.app`, version 1.0.0 |
+| Download | [`SafeShield-v1.0.apk`](https://github.com/bhuvanbapat/SafeShield/releases/download/android-app-v1.0/SafeShield-v1.0.apk) (17.7 MB), from the GitHub Release [`android-app-v1.0`](https://github.com/bhuvanbapat/SafeShield/releases/tag/android-app-v1.0). Signed with the Android debug certificate, for testing and demos. SHA-256 `419ae168b4ce2906eb8f14634bea216f834996b1421323d57a9316f74a44f8a7` |
+| Package and version | `com.safeshield.app`, version 1.0 |
 | Android | 8.0 or later (API 26); built for Android 14 (API 34) |
 | Built with | Kotlin and Jetpack Compose; Retrofit and OkHttp for the server, Room for local history, WorkManager for background checks |
 | Source code | Not in this repository |
@@ -203,7 +209,7 @@ The phone must reach the computer running SafeShield. On the same Wi-Fi:
 
 ### Install the APK
 
-1. Copy `app-debug.apk` to the phone.
+1. Download [`SafeShield-v1.0.apk`](https://github.com/bhuvanbapat/SafeShield/releases/download/android-app-v1.0/SafeShield-v1.0.apk) and copy it to the phone.
 2. Open it and allow **Install unknown apps** for your file manager.
 
 Android treats `RECEIVE_SMS` as a restricted permission. It works on a test phone with a sideloaded build, but an app on
@@ -477,7 +483,8 @@ before quoting any figure.
 | `docs` | Brief, mapping, datasets, models, evaluation, history |
 | `tools` | `start_demo.py` and `setup.py` |
 
-The Android app's source code isn't in this repository.
+The Android app's source code isn't in this repository; the built app is on the GitHub Release
+[`android-app-v1.0`](https://github.com/bhuvanbapat/SafeShield/releases/tag/android-app-v1.0).
 
 ---
 

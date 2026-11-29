@@ -102,5 +102,45 @@ The results file also holds `dev_after`, a run on 25 November 2026 on the same 1
 | High or above | precision 34.1%, recall 79.6%, false positives 4.9% | precision 33.1%, recall 81.5%, false positives 5.3% |
 
 The High line has barely moved. **The Moderate line now flags twice as many genuine messages, mostly adverts and
-service messages.** Several changes landed in between, including the move to three classes, decision rules and link
-scoring. This measurement doesn't say which one caused it; that needs its own investigation on the development split.
+service messages.**
+
+### Why, found on the development split
+
+**The scoring didn't get worse. Results that used to read Inconclusive now read Suspicious.**
+
+The same evaluation was run on earlier commits:
+
+| Commit | Moderate-or-above false positives | Note |
+|---|---:|---|
+| `94a3de3`, the first commit | 11.4% | Matches the 25 November run |
+| `1b64343` | 12.3% | |
+| `235e086` | 12.3% | |
+| `2f3d21a` | 12.3% | |
+| `d6eea1c` "Three classes only" | **23.4%** | |
+
+In that commit an Inconclusive level, meaning a check that couldn't finish, became Moderate ("Suspicious"), as the brief's
+three classes and the rule "an unfinished check never reads as Safe" require. Before it, Inconclusive wasn't counted in
+"Moderate or above", but users still didn't see those messages as Safe. Genuine messages shown as anything but Safe went
+from 20.0% (25 November: 336 of 1,679) to 23.3% now (392).
+
+**What holds the 166 genuine messages that read Suspicious with a scam score under 0.3:**
+
+| Reason | Messages |
+|---|---:|
+| A short link (bit.ly, 1kx.in, fkrt.it, smsd.in and others) the address can't be judged from | about 110 |
+| Phrase-list hits that are shown but not scored | 49 |
+| Inconsistency hits that are shown but not scored | 7 |
+
+The other 26 are held by the scam-message check itself, such as wording scoring about 59 out of 100 with no link or
+number in it.
+
+**The short-link count depends on how the test was run.** This evaluation runs with live link checks off, so short
+links are never followed. In the app, links are opened on the server and the destination is judged, so some of these
+would be decided either way. Real scam links can't be opened while testing (CLAUDE.md), so that effect isn't measured
+here.
+
+**If fewer genuine messages should read Suspicious,** these are product decisions, each to be checked on the development
+split:
+
+- follow short links in adverts;
+- let shown-only phrase and inconsistency hits stop holding a result above Low on their own.
