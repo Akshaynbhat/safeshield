@@ -26,7 +26,9 @@ services:
         value: openai
       - key: CONTEXTUAL_AI_API_KEY
         sync: false
-      - key: ADMIN_EMAIL        # your own sign-up address; made an administrator on the next restart
+      - key: ADMIN_EMAIL        # the administrator's sign-in address, for example admin@safeshield.app
+        sync: false
+      - key: ADMIN_PASSWORD     # with ADMIN_EMAIL: the administrator is created on every start (survives wipes)
         sync: false
     # Paid plans only: keeps accounts, history and feedback across restarts and deploys.
     # disk:

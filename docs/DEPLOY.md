@@ -42,14 +42,20 @@ The free plan is fine for a short live demo. For judges using it over several da
 3. Leave **Root Directory** as it is: the `vercel.json` at the top of the repository builds `frontend/`. (If you set it to `frontend`, `frontend/vercel.json` is used instead; both forward `/api` to Render.)
 4. Click **Deploy**. You get an address like `https://safeshield.vercel.app`.
 
-## 3. Make yourself an administrator
+## 3. The administrator account
 
-1. Open your Vercel address and **sign up** with the `ADMIN_EMAIL` address.
-2. In Render, open the service and click **Manual Deploy → Restart service**. On start, that account becomes an
-   administrator. The log says `Role set to admin.`
-3. Sign in again. The admin pages appear.
+In Render, open **safeshield-api → Environment** and set two secrets:
 
-On the free plan, a restart wipes the accounts. Sign up and restart again after each one.
+| Key | Value |
+|---|---|
+| `ADMIN_EMAIL` | the admin's sign-in address, for example `admin@safeshield.app`. It needn't be a real mailbox |
+| `ADMIN_PASSWORD` | a strong password, at least 10 characters. Keep it to yourself |
+
+Click **Save, rebuild, and deploy**. On every start the server creates that account if it's missing and makes it an
+administrator; the log says `Administrator … created` or `already existed`. Because it's made on every start, it
+comes back even after the free plan wipes the database. Sign in with it on the website.
+
+With `ADMIN_EMAIL` alone, an account you already signed up with is made an administrator on the next restart.
 
 **Never** run `seed-demo-admin` on the online server: its password is public in this repository.
 

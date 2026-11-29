@@ -1,9 +1,21 @@
 #!/bin/sh
-# Starts the API on Render's port. If ADMIN_EMAIL is set and that account exists, it is made an administrator:
-# sign up in the dashboard first, then restart the service. No password is ever set from here.
+# Starts the API on Render's port.
+#
+# Administrator, made on every start so it survives the free plan's wiped database:
+#   ADMIN_EMAIL + ADMIN_PASSWORD (both Render secrets): the account is created if missing and given the admin role.
+#     An existing account keeps its password.
+#   ADMIN_EMAIL alone: an account you signed up with is given the admin role.
 set -e
 case "$TEXT_SCAM_CLASSIFIER" in true) export TEXT_SCAM_CLASSIFIER=on ;; false|"") export TEXT_SCAM_CLASSIFIER=off ;; esac
-if [ -n "$ADMIN_EMAIL" ]; then
+if [ -n "$ADMIN_EMAIL" ] && [ -n "$ADMIN_PASSWORD" ]; then
+  python - <<'PY' || echo "ADMIN_EMAIL/ADMIN_PASSWORD: the administrator wasn't made (see the line above)."
+import os
+from backend.api.app.auth import AuthStore, seed_demo_admin
+from backend.api.app.store import default_store
+store = AuthStore(default_store().path)
+print("Administrator", os.environ["ADMIN_EMAIL"], seed_demo_admin(store, os.environ["ADMIN_EMAIL"], os.environ["ADMIN_PASSWORD"]))
+PY
+elif [ -n "$ADMIN_EMAIL" ]; then
   python -m backend.api.app.auth grant-admin "$ADMIN_EMAIL" || echo "ADMIN_EMAIL: no account yet. Sign up, then restart."
 fi
 exec python -m uvicorn backend.api.app.main:app --host 0.0.0.0 --port "${PORT:-8010}" --proxy-headers
