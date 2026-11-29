@@ -250,8 +250,8 @@ function FeedbackActions({ item, mine, onDone }: { item: AdminFeedback; mine: bo
   }));
   return (
     <div className="decision">
-      {mine && <Problem>This is your own submission, so another administrator must decide it.</Problem>}
-      {open && !mine && (
+      {mine && <p className="attention">This is your own submission. You can decide it; the audit log marks it as a self-review.</p>}
+      {open && (
         <>
           {item.status === 'PENDING_REVIEW' && <button type="button" className="button button-small" disabled={busy} onClick={() => run(() => api.startFeedbackReview(item.id))}>Start review</button>}
           <label className="select-field">Verified classification (for approval)
@@ -279,7 +279,7 @@ function FeedbackActions({ item, mine, onDone }: { item: AdminFeedback; mine: bo
       )}
       {item.status === 'APPROVED' && (
         <>
-          <p>Approved: the verified sample is <strong>not</strong> eligible for training until an administrator other than the verifier says so.</p>
+          <p>Approved: the verified sample is <strong>not</strong> eligible for training until an administrator approves it for training below.</p>
           <label className="field">Reason (required)<input value={reason} onChange={event => setReason(event.target.value)} maxLength={1000} /></label>
           <div className="decision-buttons">
             <button type="button" className="button button-primary" disabled={busy || reason.trim().length < 5} onClick={() => run(() => api.decideTraining(item.id, 'training_approved', reason))}>Approve for training</button>

@@ -22,6 +22,7 @@ from uuid import uuid4
 from pydantic import BaseModel, Field, field_validator
 
 from backend.api.app import migrations
+from backend.api.app.auth import self_review_allowed
 from backend.api.app.models import (
     PUBLISHED_STATUSES,
     AnalysisResponse,
@@ -251,7 +252,7 @@ class ReviewStore:
         final_classification: str | None = None,
     ) -> tuple[ReviewState, dict[str, Any], dict[str, Any] | None]:
         """Record a decision. Returns the new state, the event, and the feedback record when one was written."""
-        if owner_id is not None and owner_id == reviewer_id:
+        if owner_id is not None and owner_id == reviewer_id and not self_review_allowed():
             raise ReviewError(403, "A reviewer can't decide a case they submitted. Ask another reviewer.")
         original = case.overall_risk
         status, final = _resolve(decision, original)
@@ -295,7 +296,8 @@ class ReviewStore:
                 connection, actor_id=reviewer_id, actor_role="admin", action=f"case_{decision.action.value}", target_type="case",
                 target_id=case.case_id,
                 details={"status": status.value, "original_risk": original.value, "final_risk": event["final_risk"],
-                         "final_classification": event["final_classification"], "reason": decision.reason, "user_feedback_id": user_feedback_id},
+                         "final_classification": event["final_classification"], "reason": decision.reason, "user_feedback_id": user_feedback_id,
+                         "self_review": owner_id is not None and owner_id == reviewer_id},
             )
             record = None
             if status in PUBLISHED_STATUSES and final is not None:

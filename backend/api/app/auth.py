@@ -65,6 +65,15 @@ def current_is_admin() -> bool:
     return bool(user and user.is_admin)
 
 
+def self_review_allowed() -> bool:
+    """Whether an administrator may decide their own feedback, their own case, and training for a sample they verified.
+
+    On by default since 29 November 2026, so one administrator can run the whole review. ADMIN_SELF_REVIEW=off brings back
+    the two-person rule. Every self-review is marked as one in the audit log either way.
+    """
+    return os.getenv("ADMIN_SELF_REVIEW", "on").strip().casefold() not in {"0", "off", "false", "no"}
+
+
 def auth_required() -> bool:
     """Set by whoever runs the server. Off keeps the offline demo working with no account."""
     return os.getenv("AUTH_REQUIRED", "").casefold() in {"1", "true", "yes"}

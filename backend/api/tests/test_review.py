@@ -194,7 +194,9 @@ def test_s7_approved_is_not_training_approved(tmp_path):
     assert exported_training_rows(tmp_path) == 0
 
 
-def test_s8_explicit_training_approval_needs_a_second_administrator_and_deploys_nothing(tmp_path):
+def test_s8_explicit_training_approval_needs_a_second_administrator_and_deploys_nothing(tmp_path, monkeypatch):
+    # The two-person rule, with ADMIN_SELF_REVIEW=off. One administrator may self-review by default since 29 November 2026.
+    monkeypatch.setenv("ADMIN_SELF_REVIEW", "off")
     from backend.text import model_registry, scam_classifier
 
     _, admin, _, feedback_id = _disputed()
@@ -233,7 +235,9 @@ def test_requesting_information_and_the_users_answer():
     assert user.post(f"/api/cases/{case_id}/feedback/messages", json={"body": "More."}).status_code == 409
 
 
-def test_bad_verification_requests_are_refused():
+def test_bad_verification_requests_are_refused(monkeypatch):
+    # The two-person rule, with ADMIN_SELF_REVIEW=off. One administrator may self-review by default since 29 November 2026.
+    monkeypatch.setenv("ADMIN_SELF_REVIEW", "off")
     _, admin, _, feedback_id = _disputed()
     assert decide(admin, feedback_id, action="approve", explanation="no").status_code == 422, "an explanation is required"
     assert decide(admin, feedback_id, action="approve", verified_classification="inconclusive", explanation="Not sure at all.").status_code == 422
@@ -392,7 +396,9 @@ def test_admin_results_analytics_and_detail():
 # --- Scenario 10 is in backend/text/tests/test_model_registry.py; direct case verification and samples follow ----------
 
 
-def test_an_administrator_can_verify_a_case_directly_and_not_their_own():
+def test_an_administrator_can_verify_a_case_directly_and_not_their_own(monkeypatch):
+    # The two-person rule, with ADMIN_SELF_REVIEW=off. One administrator may self-review by default since 29 November 2026.
+    monkeypatch.setenv("ADMIN_SELF_REVIEW", "off")
     user, admin = account(), account(admin=True)
     case_id = submit(user)["case_id"]
     before = stored(case_id)
@@ -401,6 +407,20 @@ def test_an_administrator_can_verify_a_case_directly_and_not_their_own():
     assert stored(case_id) == before
     own = submit(admin)["case_id"]
     assert admin.post(f"/api/admin/cases/{own}/review", json={"action": "approve"}).status_code == 403
+
+
+def test_by_default_one_administrator_may_decide_their_own_case_and_it_is_marked():
+    admin = account(admin=True)
+    own = submit(admin)["case_id"]
+    response = admin.post(f"/api/admin/cases/{own}/review", json={"action": "approve"})
+    assert response.status_code == 200
+    import sqlite3
+
+    with sqlite3.connect(CASE_STORE.path) as connection:
+        details = connection.execute(
+            "SELECT details FROM audit_log WHERE target_id = ? AND action = 'case_approve' ORDER BY rowid DESC LIMIT 1", (own,)
+        ).fetchone()[0]
+    assert '"self_review": true' in details
 
 
 def test_a_stale_case_decision_is_refused():

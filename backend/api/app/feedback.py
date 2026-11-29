@@ -26,6 +26,7 @@ from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
+from backend.api.app.auth import self_review_allowed
 from backend.api.app.models import AnalysisResponse, RiskLevel
 
 NEAR_DUPLICATE = 0.8
@@ -237,7 +238,7 @@ def set_state(path: str, record_id: str, state: DataState, reason: str | None, w
         if state not in _ALLOWED[current]:
             raise FeedbackError(409, f"A record that is {current.value} can't become {state.value}.")
         if state is DataState.TRAINING_APPROVED:
-            if who == row["reviewer_id"]:
+            if who == row["reviewer_id"] and not self_review_allowed():
                 raise FeedbackError(403, "The reviewer who labelled a case can't also approve it for training. Ask another reviewer.")
             blocking = [flag for flag in json.loads(row["quality_flags"]) if flag.split(":", 1)[0] in BLOCKING]
             if blocking:

@@ -27,6 +27,7 @@ from uuid import uuid4
 from pydantic import BaseModel, Field, field_validator, model_validator
 
 from backend.api.app import audit
+from backend.api.app.auth import self_review_allowed
 from backend.api.app.models import AnalysisResponse, Classification, RiskLevel
 
 
@@ -235,13 +236,13 @@ def start_review(path: str, feedback_id: str, admin_id: str) -> dict[str, Any]:
         row = connection.execute("SELECT status, user_id FROM user_feedback WHERE id = ?", (feedback_id,)).fetchone()
         if row is None:
             raise FeedbackError(404, "No such feedback.")
-        if row["user_id"] == admin_id:
+        if row["user_id"] == admin_id and not self_review_allowed():
             raise FeedbackError(403, "You can't review your own feedback.")
         if row["status"] != FeedbackStatus.PENDING_REVIEW.value:
             raise FeedbackError(409, f"It is {row['status']}, not pending.")
         connection.execute("UPDATE user_feedback SET status = ?, updated_at = ? WHERE id = ?", (FeedbackStatus.UNDER_REVIEW.value, _now(), feedback_id))
         audit.record(connection, actor_id=admin_id, actor_role="admin", action="feedback_review_started", target_type="user_feedback",
-                     target_id=feedback_id, details={})
+                     target_id=feedback_id, details={"self_review": row["user_id"] == admin_id})
     return get(path, feedback_id)
 
 
@@ -252,7 +253,7 @@ def decide(path: str, feedback_id: str, admin_id: str, body: FeedbackDecision, *
 
     record = get(path, feedback_id)
     status = FeedbackStatus(record["status"])
-    if record["user_id"] == admin_id or owner_id == admin_id:
+    if (record["user_id"] == admin_id or owner_id == admin_id) and not self_review_allowed():
         raise FeedbackError(403, "You can't verify feedback on your own submission. Ask another administrator.")
     if status not in (*OPEN, FeedbackStatus.UNCERTAIN):
         raise FeedbackError(409, f"This feedback is already {status.value}.")
@@ -301,7 +302,8 @@ def decide(path: str, feedback_id: str, admin_id: str, body: FeedbackDecision, *
             )
         audit.record(connection, actor_id=admin_id, actor_role="admin", action=f"feedback_{body.action}", target_type="user_feedback",
                      target_id=feedback_id, details={"from": status.value, "to": new_status.value, "verified_classification": verified.value if verified else None,
-                                                     "explanation": body.explanation, "verified_sample_id": sample_id})
+                                                     "explanation": body.explanation, "verified_sample_id": sample_id,
+                                                     "self_review": record["user_id"] == admin_id or owner_id == admin_id})
     return get(path, feedback_id)
 
 
@@ -326,7 +328,8 @@ def decide_training(path: str, feedback_id: str, admin_id: str, body: TrainingDe
             (new_status.value, admin_id, _now(), _now(), feedback_id),
         )
         audit.record(connection, actor_id=admin_id, actor_role="admin", action=body.decision, target_type="user_feedback",
-                     target_id=feedback_id, details={"verified_sample_id": record["verified_sample_id"], "reason": body.reason})
+                     target_id=feedback_id, details={"verified_sample_id": record["verified_sample_id"], "reason": body.reason,
+                                                     "self_review": record.get("decided_by") == admin_id or record.get("user_id") == admin_id})
     return get(path, feedback_id)
 
 
