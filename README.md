@@ -56,6 +56,8 @@ More detail: [docs/MAPPING.md](docs/MAPPING.md) and [docs/PROBLEM_STATEMENT_COMP
 
 ## Run it
 
+**To put it online** (API on Render, dashboard on Vercel), follow [docs/DEPLOY.md](docs/DEPLOY.md).
+
 **You need:** any Python 3 and Node 18 or later. Windows is what the team uses; the commands below are PowerShell.
 
 **One command**, from this folder:
@@ -532,6 +534,7 @@ Measured on 62 invented SMS, email and URL cases (`data/samples/evaluation_cases
 | `data` | Invented sample cases (no real messages) |
 | `docs` | Brief, mapping, datasets, models, evaluation, history |
 | `tools` | `start_demo.py` and `setup.py` |
+| `deploy`, `render.yaml`, `frontend/vercel.json` | Online deployment: the API's Docker image for Render and the dashboard for Vercel ([docs/DEPLOY.md](docs/DEPLOY.md)) |
 
 The Android app's source code isn't in this repository; the built app is on the GitHub Release
 [`android-app-v1.0`](https://github.com/bhuvanbapat/SafeShield/releases/tag/android-app-v1.0).

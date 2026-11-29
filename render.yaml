@@ -1,0 +1,35 @@
+# Render Blueprint for the SafeShield API. In Render: New -> Blueprint -> pick this repository.
+# Secrets marked sync: false are typed into Render's dashboard, never written here.
+services:
+  - type: web
+    name: safeshield-api
+    runtime: docker
+    dockerfilePath: ./deploy/Dockerfile
+    dockerContext: .
+    plan: free                  # paid plan: "standard" (2 GB), with FULL_MODELS true and the disk below
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: FULL_MODELS        # build argument: "true" adds PyTorch and every model (needs 2 GB or more)
+        value: "false"
+      - key: AUTH_REQUIRED      # other devices are only answered when sign-in is required
+        value: "true"
+      - key: AUTH_COOKIE_SECURE
+        value: "true"
+      - key: AUTH_SIGNUP_ENABLED
+        value: "true"
+      - key: CASE_STORE_PATH    # wiped on every restart unless the disk below is added (paid plans only)
+        value: /var/data/cases.db
+      - key: TEXT_SCAM_CLASSIFIER_WARMUP
+        value: "off"
+      - key: CONTEXTUAL_AI_PROVIDER
+        value: openai
+      - key: CONTEXTUAL_AI_API_KEY
+        sync: false
+      - key: ADMIN_EMAIL        # your own sign-up address; made an administrator on the next restart
+        sync: false
+    # Paid plans only: keeps accounts, history and feedback across restarts and deploys.
+    # disk:
+    #   name: safeshield-data
+    #   mountPath: /var/data
+    #   sizeGB: 1

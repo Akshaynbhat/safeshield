@@ -1,0 +1,20 @@
+# Never sent to a Docker build: secrets, accounts, datasets, local environments and the dashboard.
+.env
+.env.*
+!.env.example
+*.db
+*.db-journal
+local_data/
+.venv*/
+**/__pycache__/
+**/node_modules/
+frontend/
+extension/
+reports/
+docs/
+tests/
+.git/
+*.zip
+*.apk
+SafeShield_Email*/
+safeshield_url_dataset_downloader/
