@@ -220,6 +220,20 @@ export interface SenderCheck {
   auth_seen: boolean;
 }
 
+/** A UPI payment request read from the message (backend payments.py). payee_name is what the request says, not the bank's record. */
+export interface PaymentRequest {
+  kind: 'pay_link' | 'collect_link' | 'mandate_link' | 'upi_id' | 'collect_notice';
+  payee_id?: string | null;
+  payee_name?: string | null;
+  amount?: string | null;
+  note?: string | null;
+  merchant: boolean;
+  signed: boolean;
+  personal?: boolean | null;
+  known_handle?: boolean | null;
+  notes: string[];
+}
+
 export interface ScamAnalysis {
   assessment: string;
   categories?: string[];
@@ -236,6 +250,7 @@ export interface ScamAnalysis {
   nothing_asked?: boolean;
   too_little_text?: boolean;
   has_specifics?: boolean;
+  payment_requests?: PaymentRequest[];
   model_results_file?: string | null;
   sources?: { source: string; characters: number; confidence?: number | null; uncertain: boolean }[];
   limitations: string[];

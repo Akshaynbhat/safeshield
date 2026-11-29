@@ -16,6 +16,7 @@ from dataclasses import replace
 from backend.api.app.models import (
     MessageSource,
     ModuleStatus,
+    PaymentRequestRecord,
     ScamAnalysis,
     ScamFactor,
     ScamInfluence,
@@ -32,6 +33,7 @@ from backend.text.message import (
 )
 from backend.text.message_evidence import has_specifics, nothing_asked, too_little
 from backend.text.normalise import for_reading
+from backend.text.payments import check as payment_check
 from backend.text.scam_score import BASE, FINETUNED, POINTS, scam_score
 from backend.text.scams import find_signs
 
@@ -80,6 +82,22 @@ def _influences(joined: str, raw: float | None, score: float, segments: list[Seg
     return [ScamInfluence(quote=quote[:200], alone=round(alone, 4), source=source_of(quote, segments)) for quote, alone in found[:_MAX_INFLUENCES]]
 
 
+def _payment_requests(reading: str) -> list[PaymentRequestRecord]:
+    """The UPI requests in the message, each with the points to check that the rules show but don't count."""
+    report = payment_check(reading)
+    context = [sign for sign in report.signs if sign.strength == "context"]
+    records = []
+    for item in report.requests:
+        raw = " ".join(item.raw.split())
+        notes = [sign.why for sign in context if sign.sign == "upi_bank_mobile" or sign.quote in (item.payee_id, raw[:120])]
+        records.append(PaymentRequestRecord(
+            kind=item.kind, payee_id=item.payee_id, payee_name=item.payee_name, amount=item.amount, note=item.note,
+            merchant=bool(item.merchant_code and item.merchant_code != "0000"), signed=item.signed, personal=item.personal,
+            known_handle=item.known_handle, notes=notes,
+        ))
+    return records
+
+
 def build_scam_analysis(text: str | list[Segment]) -> ScamAnalysis:
     segments = [Segment(USER_TEXT, text)] if isinstance(text, str) else [segment for segment in text if segment.text.strip()]
     joined = combined_text(segments)
@@ -118,6 +136,7 @@ def build_scam_analysis(text: str | list[Segment]) -> ScamAnalysis:
         nothing_asked=nothing_asked(reading),
         too_little_text=too_little(reading),
         has_specifics=has_specifics(reading),
+        payment_requests=_payment_requests(reading),
         has_link=bool(extract_urls(joined)),
         influences=_influences(joined, raw, score.value, segments) if score.basis != POINTS else [],
         score_meaning=MEANING_POINTS if score.basis == POINTS else MEANING,

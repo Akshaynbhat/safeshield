@@ -11,6 +11,9 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
+from backend.text.payments import KNOWN_HANDLES
+from backend.text.payments import check as payment_check
+
 STRONG = "strong"
 WEAK = "weak"
 WARNING_SIGNS = "warning_signs_found"
@@ -276,7 +279,8 @@ _RULES = (
     ),
     _Rule(
         "payment_handle", "payment_request", STRONG,
-        re.compile(r"\b[\w.-]+@(?:ybl|oksbi|okhdfcbank|okaxis|okicici|paytm|upi|ibl|axl)\b", _FLAGS),
+        # Any of the main apps' and banks' UPI handles; not an email address on the same word ("help@paytm.com").
+        re.compile(rf"\b[\w.-]+@(?:{'|'.join(sorted(KNOWN_HANDLES, key=len, reverse=True))})\b(?!\.[A-Za-z])", _FLAGS),
         "Asks for money to a personal payment handle.",
         _ASKS_PAYMENT, False,
     ),
@@ -440,6 +444,13 @@ def find_signs(text: str) -> ScamRuleReport:
                     # "Visit your branch or your account may be blocked", with no link or number to fall for.
                     strength = WEAK
                 signs.append(ScamSign(rule.sign, rule.category, strength, rule.why, match.group(0).strip()[:120]))
+
+    # UPI payment requests checked against RBI and NPCI guidance (payments.py). Context notes are shown with the request,
+    # not counted; a sign the phrase rules above already found isn't added twice.
+    for item in payment_check(post).signs:
+        if item.strength == "context" or (item.sign == "upi_pay_to_receive" and "pay_to_receive" in seen):
+            continue
+        signs.append(ScamSign(item.sign, "payment_request", item.strength, item.why, item.quote))
 
     if any(sign.strength == STRONG for sign in signs) or len(signs) >= 2:
         assessment = WARNING_SIGNS

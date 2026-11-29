@@ -135,6 +135,26 @@ class ScamSignRecord(BaseModel):
     source: str = "user_text"
 
 
+class PaymentRequestRecord(BaseModel):
+    """A UPI payment request read from the message (backend/text/payments.py): what paying it would do. Who owns the ID
+    can't be checked from outside UPI; the user's UPI app shows the bank-registered name before they pay."""
+
+    # pay_link, collect_link, mandate_link, upi_id or collect_notice.
+    kind: str
+    payee_id: str | None = None
+    # What the request calls the payee. Anyone can type this; it isn't the bank-registered name.
+    payee_name: str | None = None
+    amount: str | None = None
+    note: str | None = None
+    merchant: bool = False
+    signed: bool = False
+    # True: a phone-number ID or a request with no merchant code. None: can't tell.
+    personal: bool | None = None
+    known_handle: bool | None = None
+    # Points to check that aren't counted (an unfamiliar handle, a merchant collect request, a mobile number).
+    notes: list[str] = Field(default_factory=list)
+
+
 class MessageSource(BaseModel):
     """One channel of message text that the scam checks read."""
 
@@ -198,6 +218,8 @@ class ScamAnalysis(BaseModel):
     has_link: bool = False
     # Something to act on: a link, a number, an amount, a handle or a request for a code. True for cases saved before it existed.
     has_specifics: bool = True
+    # UPI payment requests found in the message. Empty for cases saved before this field existed.
+    payment_requests: list[PaymentRequestRecord] = Field(default_factory=list)
     score_meaning: str | None = None
     model_results_file: str | None = None
     # The text channels that were read, so a finding can be traced to typed text or OCR.

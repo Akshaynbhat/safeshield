@@ -1,6 +1,6 @@
 import { scoreText } from '../lib/format';
 import { SOURCE_WORDS } from '../lib/headline';
-import type { AnalysisResponse, ContentModelReading, ExplanationCheck, LinkPart, UnifiedRisk } from '../types';
+import type { AnalysisResponse, ContentModelReading, ExplanationCheck, LinkPart, PaymentRequest, UnifiedRisk } from '../types';
 import { Limits, Lines, Section } from '../ui/ui';
 
 const HOST_WORDS: Record<string, string> = {
@@ -146,6 +146,51 @@ export function ContentModelPanels({ report }: { report: AnalysisResponse }) {
       {email && <ContentReading title="Email model" reading={email} read={[email.subject && `Subject: ${email.subject}`, email.sender && `From: ${email.sender}`, email.links.length ? `${email.links.length} link(s)` : ''].filter(Boolean)} />}
       {page && <ContentReading title="Website HTML model" reading={page} read={[page.title && `Title: ${page.title}`, page.url ? `Address: ${page.url}` : 'Address not given'].filter(Boolean)} />}
     </>
+  );
+}
+
+function rupees(amount?: string | null) {
+  return amount ? `₹${amount}` : 'an amount not given';
+}
+
+/** What paying or approving one request would do. IDs, names and notes come from the message and are shown as text. */
+export function describePayment(item: PaymentRequest): string {
+  const named = item.payee_name ? `, which calls itself “${item.payee_name}”` : '';
+  const who = item.payee_id ? `${item.payee_id}${named}` : 'an ID not given';
+  const kind = item.merchant ? ' (a merchant)' : item.personal ? ' (a personal ID)' : '';
+  switch (item.kind) {
+    case 'collect_link':
+      return `A collect request: approving it sends ${rupees(item.amount)} from your account to ${who}${kind}. It never brings money in.`;
+    case 'collect_notice':
+      return `A money request for ${rupees(item.amount)}. Approving it sends your money out; it never brings money in.`;
+    case 'mandate_link':
+      return `A standing payment (mandate) to ${who}${kind}: approving it lets them take ${rupees(item.amount)}, possibly again and again.`;
+    case 'upi_id':
+      return `A UPI ID to pay: ${who}${item.amount ? `, with ${rupees(item.amount)} mentioned nearby` : ''}.`;
+    default:
+      return `Paying this sends ${rupees(item.amount)} to ${who}${kind}${item.note ? `, with the note “${item.note}”` : ''}.`;
+  }
+}
+
+/** UPI requests found in the message, and how to check one before paying. */
+export function PaymentPanel({ report }: { report: AnalysisResponse }) {
+  const requests = report.scam_analysis?.payment_requests || [];
+  if (!requests.length) return null;
+  return (
+    <Section title="Payment requests" kind="observed" lead="UPI requests read from the message. Who owns a UPI ID can't be checked from here; the warning signs above say what didn't fit.">
+      <ul className="lines">
+        {requests.map((item, index) => (
+          <li key={`${item.kind}-${item.payee_id || index}`}>
+            {describePayment(item)}
+            {item.notes.map(note => <span key={note} className="fineprint"> {note}</span>)}
+          </li>
+        ))}
+      </ul>
+      <p className="fineprint">
+        Before you pay, read the name your UPI app shows: since 30 June 2025 apps must show the payee's bank-registered name (NPCI). If it isn't who you
+        expected, stop. You never need to pay, scan a QR code or enter your UPI PIN to receive money, and the police, CBI, RBI or courts never take money over UPI.
+      </p>
+    </Section>
   );
 }
 
