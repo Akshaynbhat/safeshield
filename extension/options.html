@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SafeShield options</title>
+  <style>
+    body { font: 15px/1.5 'Segoe UI', system-ui, sans-serif; color: #1d1b1a; background: #f6eddd; max-width: 560px; margin: 32px auto; padding: 0 16px; }
+    h1 { font: 900 24px/1.1 'Arial Black', sans-serif; text-transform: uppercase; }
+    label { display: grid; gap: 4px; margin: 14px 0; font-weight: 600; }
+    input[type=url] { padding: 8px 10px; border: 2px solid #1d1b1a; border-radius: 4px; font: inherit; }
+    .check { display: flex; gap: 8px; align-items: flex-start; font-weight: 400; }
+    small { color: #5d544a; }
+    button { padding: 8px 18px; border: 2px solid #1d1b1a; border-radius: 4px; background: #c8302a; color: #fff; font-weight: 700; box-shadow: 3px 3px 0 #1d1b1a; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>SafeShield</h1>
+  <label>SafeShield server<input id="api" type="url" placeholder="http://localhost:8010"></label>
+  <label>Dashboard<input id="dashboard" type="url" placeholder="http://localhost:5183"></label>
+  <label class="check"><input id="auto" type="checkbox"> <span>Check each email I open in Gmail<br><small>The email, with its headers, goes only to the server above.</small></span></label>
+  <label class="check"><input id="openLinks" type="checkbox"> <span>Also open the email's links on the server and compare them with public sources<br><small>Slower, up to a few minutes. The links are opened by the server, never on this computer.</small></span></label>
+  <button id="save" type="button">Save</button> <span id="saved" hidden>Saved.</span>
+  <script src="options.js"></script>
+</body>
+</html>

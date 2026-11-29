@@ -1,4 +1,4 @@
-// Sends the content to the local TrustFeed API and shows the result. Everything from the API or a
+// Sends the content to the local SafeShield API and shows the result. Everything from the API or a
 // page is set as plain text, never as HTML.
 const API = 'http://localhost:8010';
 const DASHBOARD = 'http://localhost:5183';
@@ -71,7 +71,7 @@ async function analyze(item, search) {
   try {
     response = await request;
   } catch {
-    throw new Error(`The TrustFeed server isn't answering at ${API}. Start it and try again.`);
+    throw new Error(`The SafeShield server isn't answering at ${API}. Start it and try again.`);
   }
   if (!response.ok) throw new Error(await readError(response));
   return response.json();
