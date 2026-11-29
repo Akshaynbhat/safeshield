@@ -232,12 +232,21 @@ function Audit() {
 }
 
 const VERIFIABLE: Classification[] = ['likely_safe', 'suspicious', 'potentially_fraudulent'];
+const LEVEL_WORDS: Record<RiskLevel, string> = { low: 'Low', moderate: 'Moderate', high: 'High', critical: 'Critical' } as Record<RiskLevel, string>;
+const DEFAULT_LEVEL: Record<string, RiskLevel> = { likely_safe: 'low', suspicious: 'moderate', potentially_fraudulent: 'high' };
+
+/** Says which risk level the chosen result will get, the same way the server picks it. */
+function levelNote(verified: string, original: string, originalLevel: RiskLevel): string {
+  if (!verified) return 'The risk level follows from the result you choose.';
+  if (verified === original) return `Risk level: ${LEVEL_WORDS[originalLevel] ?? originalLevel}, kept from the original check because the result is unchanged.`;
+  return `Risk level: ${LEVEL_WORDS[DEFAULT_LEVEL[verified]]}, set automatically from the result you chose.`;
+}
 
 function FeedbackActions({ item, mine, onDone }: { item: AdminFeedback; mine: boolean; onDone: () => void }) {
   const [verified, setVerified] = useState<string>(item.suggested_classification || (item.verdict === 'correct' ? item.original_classification : ''));
   const [level, setLevel] = useState('');
   const [explanation, setExplanation] = useState('');
-  const [reason, setReason] = useState('');
+  const trainingReason = (item.decision_explanation || '').trim().length >= 5 ? item.decision_explanation!.trim() : 'Same as the approval decision.';
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const run = async (work: () => Promise<unknown>) => {
@@ -254,18 +263,22 @@ function FeedbackActions({ item, mine, onDone }: { item: AdminFeedback; mine: bo
       {open && (
         <>
           {item.status === 'PENDING_REVIEW' && <button type="button" className="button button-small" disabled={busy} onClick={() => run(() => api.startFeedbackReview(item.id))}>Start review</button>}
-          <label className="select-field">Verified classification (for approval)
+          <label className="select-field">Correct result (needed to approve)
             <select value={verified} onChange={event => setVerified(event.target.value)}>
               <option value="">Choose</option>
               {VERIFIABLE.map(choice => <option key={choice} value={choice}>{CLASS_WORDS[choice]}</option>)}
             </select>
           </label>
-          <label className="select-field">Verified level (optional)
-            <select value={level} onChange={event => setLevel(event.target.value)}>
-              <option value="">From the classification</option>
-              {(['low', 'moderate', 'high', 'critical'] as RiskLevel[]).map(value => <option key={value} value={value}>{value}</option>)}
-            </select>
-          </label>
+          <p className="fineprint">{levelNote(verified, item.original_classification, item.original_risk_level)}</p>
+          <details className="advanced">
+            <summary>Set the risk level yourself (rarely needed)</summary>
+            <label className="select-field">Risk level
+              <select value={level} onChange={event => setLevel(event.target.value)}>
+                <option value="">Automatic, as above</option>
+                {(['low', 'moderate', 'high', 'critical'] as RiskLevel[]).map(value => <option key={value} value={value}>{LEVEL_WORDS[value]}</option>)}
+              </select>
+            </label>
+          </details>
           <label className="field">Explanation of your decision (required; a request for information is shown to the user)
             <textarea value={explanation} onChange={event => setExplanation(event.target.value)} rows={3} maxLength={2000} />
           </label>
@@ -279,11 +292,10 @@ function FeedbackActions({ item, mine, onDone }: { item: AdminFeedback; mine: bo
       )}
       {item.status === 'APPROVED' && (
         <>
-          <p>Approved: the verified sample is <strong>not</strong> eligible for training until an administrator approves it for training below.</p>
-          <label className="field">Reason (required)<input value={reason} onChange={event => setReason(event.target.value)} maxLength={1000} /></label>
+          <p>Approved. New checks already use this correction. Choose whether it may also be used to train the next model; your explanation above is recorded as the reason.</p>
           <div className="decision-buttons">
-            <button type="button" className="button button-primary" disabled={busy || reason.trim().length < 5} onClick={() => run(() => api.decideTraining(item.id, 'training_approved', reason))}>Approve for training</button>
-            <button type="button" className="button" disabled={busy || reason.trim().length < 5} onClick={() => run(() => api.decideTraining(item.id, 'evaluation_locked', reason))}>Lock for evaluation only</button>
+            <button type="button" className="button button-primary" disabled={busy} onClick={() => run(() => api.decideTraining(item.id, 'training_approved', trainingReason))}>Approve for training</button>
+            <button type="button" className="button" disabled={busy} onClick={() => run(() => api.decideTraining(item.id, 'evaluation_locked', trainingReason))}>Lock for evaluation only</button>
           </div>
         </>
       )}

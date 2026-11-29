@@ -516,6 +516,9 @@ input[type='checkbox'] { width: 18px; height: 18px; accent-color: var(--red); fl
 .two-lists { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .decision { display: grid; gap: 12px; padding: 18px; background: var(--sheet); border: 2px solid var(--ink); box-shadow: var(--hard); border-radius: var(--radius); }
 .decision fieldset { display: grid; gap: 6px; border: 0; padding: 0; }
+.decision .advanced summary { cursor: pointer; font-weight: 600; font-size: 0.9rem; }
+.decision .advanced[open] summary { margin-bottom: 8px; }
+.decision > .fineprint { margin-top: -6px; }
 .decision-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
 .audit-details { max-width: 48ch; font-size: .8rem; }
 .pending { display: grid; gap: 14px; max-width: 72ch; }
