@@ -26,7 +26,7 @@ The same steps by hand, if you'd rather run them yourself:
 | 2. Core | `uv pip install --python .venv312/Scripts/python.exe -r backend/api/requirements-dev.txt -c requirements-lock-py312.txt` |
 | 3. PyTorch with an NVIDIA GPU | `uv pip install --python .venv312/Scripts/python.exe torch==2.6.0 --index-url https://download.pytorch.org/whl/cu124`. Without a GPU, leave out `--index-url` and what follows |
 | 4. Models | `uv pip install --python .venv312/Scripts/python.exe -r backend/text/requirements-model.txt -c requirements-lock-py312.txt` |
-| 5. Every model (about 1.6 GB the first time) | `.venv312/Scripts/python -m src.download_models` |
+| 5. Every model (about 1.3 GB the first time) | `.venv312/Scripts/python -m src.download_models` |
 | 6. Dashboard | `npm --prefix frontend ci` |
 | 7. Start | `.venv312/Scripts/python tools/start_demo.py` |
 
@@ -44,9 +44,8 @@ install it from a zip by hand, or move it to another machine:
 | Install | `.venv312/Scripts/python -m backend.text install-scam-classifier scam.zip` |
 | Check | `.venv312/Scripts/python -m backend.text check-scam-classifier` |
 
-Every file is checked by size and SHA-256. Until that release is published, the automatic install says so and the
-public fallback model reads messages. Publishing it needs a decision about the licences
-of its training text (docs/DATASETS.md). `SCAM_DATA_DIR` moves `local_data` elsewhere.
+Every file is checked by size and SHA-256. The release notes and docs/DATASETS.md list the licences of its training text.
+`SCAM_DATA_DIR` moves `local_data` elsewhere.
 
 ## Retrain the message model
 

@@ -85,7 +85,6 @@ and a file that doesn't match is never kept.
 | Website HTML model `html-hybrid-2026.11.29` | Pasted or uploaded web pages | 8.0 MB | **In the repository** (`models/html_detection/`) |
 | Older URL model and host-name model | Links on popular sites and platforms; host names | 3.0 MB | **In the repository** (`backend/text/`) |
 | Trained scam-message model (MuRIL, 17 Indian languages) | SMS, WhatsApp and message text | 463 MB | Offered at start (yes or no), then downloaded once from GitHub Release `scam-classifier-in-2026.11.25` |
-| `rasheq/scam-shield-distilbert` | Message fallback if the model above can't load | 257 MB | Offered at start (yes or no), then downloaded once from Hugging Face (pinned revision) |
 | `dslim/bert-base-NER` | Names, places and organisations in claims | 414 MB | Offered at start (yes or no), then downloaded once from Hugging Face (pinned revision) |
 | `all-MiniLM-L6-v2` and `DeBERTa-v3-base-mnli-fever-anli` | Checking claims against sources | 451 MB | Offered at start (yes or no), then downloaded once from Hugging Face (pinned revisions) |
 
@@ -105,6 +104,11 @@ unavailable instead of guessing.
 
 Training data licences and attributions:
 
+- Scam-message model: scam-shield SMS and Gemini-written Indian messages, both CC BY 4.0, plus real Indian messages:
+  - IMC 2025 reports, CC BY 4.0;
+  - junioralive, MIT;
+  - IIIT-Delhi 2011 and one person's SMS, no licence stated;
+  - pennywise bank alerts, AGPL-3.0.
 - URL classifier: CC0, MIT, Apache-2.0, CC BY 4.0, PhishTank.
 - Website HTML model: PhreshPhish, CC BY 4.0.
 - Email model: Nazario, CC BY 4.0; SpamAssassin public corpus; Enron, with names removed. The default version is

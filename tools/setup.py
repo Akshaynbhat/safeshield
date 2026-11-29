@@ -12,7 +12,7 @@ Steps:
   2. the API's packages and the model packages, pinned by requirements-lock-py312.txt. PyTorch comes as the CUDA 12.4
      build when an NVIDIA GPU is found (nvidia-smi), otherwise as the CPU build;
   3. every model (src/download_models.py): the small ones come with the repository and are checked; the large ones,
-     about 1.6 GB, are downloaded once and checked;
+     about 1.3 GB, are downloaded once and checked;
   4. the dashboard's packages (npm ci), which needs Node 18 or later.
 """
 
@@ -87,7 +87,7 @@ def install_packages() -> None:
 
 
 def install_models(ask: bool) -> int:
-    print("3. Models (the large ones download once, about 1.6 GB)")
+    print("3. Models (the large ones download once, about 1.3 GB)")
     return subprocess.call([str(VENV_PYTHON), "-m", "src.download_models", *(["--ask"] if ask else [])], cwd=ROOT)
 
 

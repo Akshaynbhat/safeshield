@@ -8,7 +8,7 @@ this check on every start and, when something is missing, lists it and asks yes 
 Two kinds of model:
   * small ones (URL classifier, website HTML model, email model; about 18 MB) come with the repository itself. They are
     only checked here; a missing or damaged one (a partial clone, say) is fetched again from its GitHub Release;
-  * large ones (about 1.6 GB) are downloaded once when missing: the trained scam-message model from this repository's
+  * large ones (about 1.3 GB) are downloaded once when missing: the trained scam-message model from this repository's
     GitHub Release, and the public models it relies on from Hugging Face at pinned revisions.
 Every file is checked by SHA-256 (or by size and SHA-256 for the message model's files) before it is used. A file that
 doesn't match is never kept. What is already present and right is left alone, so later runs take a few seconds.
@@ -115,7 +115,7 @@ def _install_message_model(zip_path: Path | None = None) -> str:
             download(f"https://github.com/{REPOSITORY}/releases/download/{tag}/{name}", zip_path)
         except urllib.error.HTTPError as error:
             if error.code == 404:
-                raise RuntimeError(f"release {tag} has no {name} yet, so the public fallback model reads messages") from error
+                raise RuntimeError(f"release {tag} has no {name}; run this again later") from error
             raise
         try:
             return str(model_bundle.install(zip_path))
@@ -126,12 +126,11 @@ def _install_message_model(zip_path: Path | None = None) -> str:
 
 def large_models(message_zip: Path | None = None) -> list[tuple[str, str, Callable[[], bool], Callable[[], object]]]:
     """(name, size, is it here and right, install it) for each large model, in the order they are installed."""
-    from backend.text import ner, scam_classifier, verify_models
+    from backend.text import ner, verify_models
 
     return [
+        # The public fallback model (rasheq/scam-shield-distilbert) isn't installed: the trained one is the model.
         ("Trained scam-message model (MuRIL, 17 Indian languages)", "463 MB", _message_model_ready, lambda: _install_message_model(message_zip)),
-        ("Public scam-message model, the fallback (rasheq/scam-shield-distilbert)", "257 MB",
-         lambda: scam_classifier.weights_path().exists(), scam_classifier.download_model),
         ("Names and places in claims (dslim/bert-base-NER)", "414 MB", lambda: ner.weights_path().exists(), ner.download_model),
         ("Claim checking against sources (all-MiniLM-L6-v2 and DeBERTa-v3 NLI)", "451 MB",
          lambda: verify_models.HuggingFaceComparer().is_ready() is None, verify_models.download_models),
