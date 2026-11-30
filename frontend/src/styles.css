@@ -178,6 +178,7 @@ input[type='checkbox'] { width: 18px; height: 18px; accent-color: var(--red); fl
 .drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .file-chosen { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid var(--rule-strong); border-radius: var(--radius); overflow-wrap: anywhere; }
 .file-chosen span { flex: 1; }
+.qr-read { margin: 0; padding: 10px 14px; border: 2px solid var(--ink); border-left-width: 6px; border-left-color: var(--saffron); border-radius: var(--radius); background: var(--ground); overflow-wrap: anywhere; }
 .demos { display: grid; gap: 8px; color: var(--muted); }
 .demo-links { display: flex; flex-wrap: wrap; gap: 8px; }
 .working { display: flex; gap: 20px; flex-wrap: wrap; padding: 22px; background: var(--sheet); border: 2px solid var(--ink); box-shadow: var(--hard); border-radius: var(--radius); box-shadow: var(--lift); }
@@ -451,6 +452,7 @@ input[type='checkbox'] { width: 18px; height: 18px; accent-color: var(--red); fl
 .filters, .results-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 16px; }
 .filters { justify-content: space-between; }
 .results-filters .select-field, .results-filters .field { min-width: 140px; }
+.results-export { margin-left: auto; }
 .results-search { flex: 1 1 220px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chips button, .chip-link { padding: 6px 14px; background: var(--sheet); border: 2px solid var(--ink); transition: transform .12s; border-radius: 999px; color: var(--rail); text-decoration: none; font-weight: 600; cursor: pointer; }
@@ -585,3 +587,20 @@ input[type='checkbox'] { width: 18px; height: 18px; accent-color: var(--red); fl
 .field-details { margin: 4px 0 8px; }
 .field-details > summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
 .field-details[open] > summary { margin-bottom: 8px; }
+
+/* How this kind of scam usually goes (ScamStory.tsx): shown only when warning signs were found. */
+.story { display: grid; gap: 12px; padding: 18px 20px; background: var(--sheet); border: 3px solid var(--ink); border-radius: var(--radius); box-shadow: var(--hard); }
+.story h2 { margin: 0; font-weight: 900; font-stretch: 110%; text-transform: uppercase; font-size: 1.12rem; }
+.story-note { margin: 0; color: var(--muted); font-size: .94rem; }
+.story-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.story-step { position: relative; display: grid; gap: 6px; align-content: start; padding: 12px 14px; border: 2px dashed var(--rule-strong); border-radius: var(--radius); color: var(--muted); }
+.story-step.is-seen { border: 2px solid var(--red); background: var(--danger-bg); color: var(--ink); }
+.story-step h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; font-size: 1rem; color: var(--ink); }
+.story-step p { margin: 0; font-size: .92rem; }
+.story-step ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.story-step mark { padding: 1px 6px; background: var(--sheet); border: 1.5px dashed var(--red); border-radius: 3px; color: var(--ink); font-size: .88rem; overflow-wrap: anywhere; }
+.story-number { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: var(--sheet); font-weight: 800; font-size: .85rem; }
+.story-step.is-seen .story-number { background: var(--red); }
+.story-seen { padding: 1px 6px; border-radius: 3px; background: var(--red); color: #fff; font-style: normal; font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; }
+@media (max-width: 860px) { .story-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .story-steps { grid-template-columns: 1fr; } }

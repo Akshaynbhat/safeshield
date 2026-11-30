@@ -52,6 +52,16 @@ The brief is in [docs/PROBLEM_STATEMENT.md](docs/PROBLEM_STATEMENT.md).
 | *Stretch:* admin feedback, correct or incorrect | Users mark a result correct or incorrect; an administrator verifies it in **Admin → Feedback queue** |
 | *Stretch:* false positives and false negatives | **Admin → Evaluation**: precision, recall, F1, false positive and false negative rates, and confusion matrices |
 
+**Beyond the brief:**
+
+| Feature | Where |
+|---|---|
+| **QR code pictures** | Drop a photo or screenshot of a QR code on the Check page. It is read in the browser (jsQR) and never uploaded or paid. A UPI code goes through the UPI rules (personal ID posing as a bank, "pay to receive", fee first); a link goes through the link checks |
+| **How this scam usually goes** | On a result with warning signs: the four usual steps of that kind of scam (bait, pressure, ask, what happens next), with the steps this message was seen doing marked and quoted. Never shown on a result with no warning sign |
+| **Read it aloud** | A button on each result reads the verdict, the reasons and what to do, with the device's own voice. Nothing is sent anywhere |
+| **CSV export** | **My results → Download CSV**: every result the filters match, with masked previews. Cells a spreadsheet would run as formulas are written as text |
+| **PDF report** | **Download PDF** on each result |
+
 More detail: [docs/MAPPING.md](docs/MAPPING.md) and [docs/PROBLEM_STATEMENT_COMPLIANCE.md](docs/PROBLEM_STATEMENT_COMPLIANCE.md).
 
 ---
@@ -559,7 +569,8 @@ The Android app's source code isn't in this repository; the built app is on the 
   [Datasets](#1-messages-sms-and-whatsapp-the-scam-message-model).
 
 **This project's code** is under the [MIT License](LICENSE). The training data and the model weights keep their own
-licences, listed above: in particular, the default email model's weights are non-commercial only.
+licences, listed above: in particular, the default email model's weights are non-commercial only. QR codes are read with
+[jsQR](https://github.com/cozmo/jsQR) (Apache-2.0).
 
 **Model and file hashes:** [docs/ORIGIN.md](docs/ORIGIN.md).
 

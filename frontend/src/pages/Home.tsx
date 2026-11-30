@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type CSSProperties, type DragEvent } from 
 import { api } from '../api.js';
 import { utc } from '../lib/format';
 import { caseHref, go } from '../lib/route';
+import { readQrImage, type QrContent } from '../lib/qr';
 import { rememberResult } from '../lib/session';
 import type { CaseSummary, Scenario } from '../types';
 import { Problem } from '../ui/ui';
@@ -63,7 +64,7 @@ const KINDS: { kind: IntakeKind; name: string; tone: string; Icon: typeof Mail }
 const TEXT_FIELD: Record<Exclude<IntakeKind, 'link'>, [string, string]> = {
   sms: ['SMS or WhatsApp message', 'Paste the whole message, for example one saying your account will be blocked unless you share an OTP.'],
   email: ['Email text', 'Paste the email with its headers (From, To, Subject) if you can, so the email model reads it too. Links inside it are checked as well.'],
-  payment: ['Payment request', 'Paste the UPI collect request, QR text or message asking you to pay, or to "receive" money.'],
+  payment: ['Payment request', 'Paste the UPI collect request or message asking you to pay, or to "receive" money. Or drop a picture of the QR code below.'],
 };
 
 /** The four tiles: each one picks what you're checking and takes you to the box to paste it in. */
@@ -94,9 +95,9 @@ const TEXT_FILE = /\.(txt|eml|mbox|text)$/i;
 
 // What each tile asks for. Nothing picked yet: just the message box, which also takes an email or a bare link.
 const SHOWS: Record<IntakeKind | 'any', { text: boolean; link: boolean; file: string | null }> = {
-  any: { text: true, link: false, file: 'An email saved as .eml, a .txt file or a saved web page (.html).' },
+  any: { text: true, link: false, file: 'A photo or screenshot of a QR code, an email saved as .eml, a .txt file or a saved web page (.html).' },
   sms: { text: true, link: false, file: null },
-  payment: { text: true, link: false, file: null },
+  payment: { text: true, link: false, file: 'A photo or screenshot of the QR code (PNG or JPG). It is read on this device and never paid.' },
   email: { text: true, link: false, file: 'An email saved as .eml (in Gmail: ⋮ → Download message), or a .txt file.' },
   link: { text: false, link: true, file: 'A saved web page (.html).' },
 };
@@ -110,6 +111,7 @@ function Intake({ kind, nonce, onKind }: { kind: IntakeKind | null; nonce: numbe
   const [working, setWorking] = useState<null | { search: boolean }>(null);
   const [message, setMessage] = useState('');
   const [dragging, setDragging] = useState(false);
+  const [qr, setQr] = useState<QrContent | null>(null);
   const abort = useRef<AbortController | null>(null);
   const textRef = useRef<HTMLTextAreaElement>(null);
   const linkRef = useRef<HTMLInputElement>(null);
@@ -165,7 +167,19 @@ function Intake({ kind, nonce, onKind }: { kind: IntakeKind | null; nonce: numbe
   const readFile = async (file: File | undefined) => {
     if (!file) return;
     if (file.type.startsWith('image/') || /\.(png|jpe?g|gif|webp|heic|bmp)$/i.test(file.name)) {
-      setMessage("Pictures and screenshots can't be checked yet. Copy the message's words or the link and paste them here.");
+      // A picture is read for a QR code, here in the browser. What the code holds goes into the box to be checked like
+      // anything pasted: nothing in it is opened or paid.
+      if (file.size > 15_000_000) { setMessage(`${file.name} is larger than 15 MB. Crop it to the QR code and try again.`); return; }
+      let found: QrContent | null = null;
+      try { found = await readQrImage(file); } catch { found = null; }
+      if (!found) {
+        setMessage(`No QR code could be read in ${file.name}. Crop the picture closer to the code, or copy the message's words and paste them here. Text in screenshots isn't read yet.`);
+        return;
+      }
+      setQr(found);
+      if (found.kind === 'link') { setUrl(found.content); onKind('link'); }
+      else { setText(found.content); if (kind !== 'payment' && found.kind === 'upi') onKind('payment'); else if (kind === 'link') onKind('sms'); }
+      setMessage('');
       return;
     }
     const isPage = PAGE_FILE.test(file.name) || file.type === 'text/html';
@@ -206,7 +220,7 @@ function Intake({ kind, nonce, onKind }: { kind: IntakeKind | null; nonce: numbe
       {shows.text && (
         <label className={`field${pointed === 'text' ? ' is-pointed' : ''}`}>
           <span className="field-name">{kind && kind !== 'link' ? textLabel : 'Message or email text'}{pointed === 'text' && <em className="paste-here">Paste it here</em>}</span>
-          <textarea id="intake-text" ref={textRef} className="textarea resize-none" value={text} onChange={event => setText(event.target.value)} maxLength={1000000} rows={kind === 'email' ? 6 : 4}
+          <textarea id="intake-text" ref={textRef} className="textarea resize-none" value={text} onChange={event => { setText(event.target.value); setQr(null); }} maxLength={1000000} rows={kind === 'email' ? 6 : 4}
             placeholder={kind && kind !== 'link' ? textHint : 'Paste a suspicious SMS, WhatsApp message, email or link. Links inside it are checked too.'} />
         </label>
       )}
@@ -214,7 +228,7 @@ function Intake({ kind, nonce, onKind }: { kind: IntakeKind | null; nonce: numbe
         <>
           <label className={`field${pointed === 'link' ? ' is-pointed' : ''}`}>
             <span className="field-name">Link{pointed === 'link' && <em className="paste-here">Paste it here</em>}</span>
-            <input id="intake-link" ref={linkRef} type="text" inputMode="url" autoComplete="off" spellCheck={false} value={url} onChange={event => setUrl(event.target.value)}
+            <input id="intake-link" ref={linkRef} type="text" inputMode="url" autoComplete="off" spellCheck={false} value={url} onChange={event => { setUrl(event.target.value); setQr(null); }}
               placeholder="Paste the link exactly as you got it, such as a short link from an SMS" />
           </label>
           <details className="field-details">
@@ -230,8 +244,15 @@ function Intake({ kind, nonce, onKind }: { kind: IntakeKind | null; nonce: numbe
           <Upload size={20} aria-hidden="true" />
           <span><strong>Or drop a file here</strong>, or choose one</span>
           <small>{shows.file}</small>
-          <input type="file" accept=".txt,.eml,.mbox,.html,.htm,text/plain,text/html,message/rfc822" onChange={event => { void readFile(event.target.files?.[0]); event.target.value = ''; }} />
+          <input type="file" accept={`${kind === 'link' || kind === 'email' ? '' : 'image/png,image/jpeg,image/webp,image/gif,image/bmp,'}.txt,.eml,.mbox,.html,.htm,text/plain,text/html,message/rfc822`}
+            onChange={event => { void readFile(event.target.files?.[0]); event.target.value = ''; }} />
         </label>
+      )}
+      {qr && (
+        <p className="qr-read" role="status">
+          <strong>QR code read{qr.kind === 'upi' ? ': a UPI payment request' : qr.kind === 'link' ? ': a link' : ''}.</strong>{' '}
+          It's in the {qr.kind === 'link' ? 'Link' : 'message'} box above. Press Check it. Don't pay or scan it in a payment app until you've seen the result.
+        </p>
       )}
       {message && <Problem>{message}</Problem>}
       <div className="intake-go">

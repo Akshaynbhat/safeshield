@@ -7,6 +7,8 @@ import type { AnalysisResponse, Explanation } from '../types';
 import { Loading, Problem, Tape, Unknown } from '../ui/ui';
 import ReportTab from './ReportTab';
 import FindingsTab from './FindingsTab';
+import ListenButton from './ListenButton';
+import ScamStory from './ScamStory';
 import TextLinkTab from './TextLinkTab';
 import { AssessmentPanel, ContextualReading, FeedbackPanel, VerifiedCorrection } from './ResultPanels';
 import { classOf, DecisionSteps, Disclosure, ResultSheet, WarningSigns } from './ResultSheet';
@@ -88,6 +90,7 @@ export default function CaseFile({ caseId, tab, signedIn = false }: { caseId: st
       <ResultSheet report={report} />
       <VerifiedCorrection report={report} />
       <WarningSigns report={report} />
+      <ScamStory report={report} />
       <p className="result-caveat">This is an automated signal, not proof. Checked {utc(report.created_at)}.</p>
 
       {partial && <Problem>{partial}</Problem>}
@@ -114,6 +117,7 @@ export default function CaseFile({ caseId, tab, signedIn = false }: { caseId: st
 
       <div className="result-actions no-print">
         <a className="button" href={api.reportPdfUrl(caseId)} download><FileText size={17} aria-hidden="true" />Download PDF</a>
+        <ListenButton report={report} />
         <button type="button" className="button" onClick={() => setPrinting(true)}><Printer size={17} aria-hidden="true" />Print</button>
         <button type="button" className="button button-quiet" onClick={exportCase}><Download size={17} aria-hidden="true" />Export data</button>
       </div>

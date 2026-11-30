@@ -830,6 +830,31 @@ def my_results(
         return results.query(connection, filters, owner=user.id, scoped=True, page=page, page_size=page_size, sort=sort, order=order)
 
 
+@app.get("/api/me/results.csv")
+def my_results_csv(
+    sort: Literal["created_at", "risk_score", "risk_level", "classification"] = "created_at",
+    order: Literal["asc", "desc"] = "desc",
+    classification: Annotated[str | None, Query(max_length=40)] = None,
+    risk_level: RiskLevel | None = None,
+    submission_type: Annotated[str | None, Query(max_length=20)] = None,
+    feedback_status: Annotated[str | None, Query(max_length=30)] = None,
+    date_from: Annotated[str | None, Query(max_length=10)] = None,
+    date_to: Annotated[str | None, Query(max_length=10)] = None,
+    q: Annotated[str | None, Query(max_length=200)] = None,
+) -> Response:
+    """The signed-in user's results as a CSV file, with the same filters as the table. Message previews are masked."""
+    user = _signed_in()
+    filters = {"classification": classification, "risk_level": risk_level.value if risk_level else None, "submission_type": submission_type,
+               "feedback_status": feedback_status, "date_from": date_from, "date_to": date_to, "q": q}
+    with REVIEW_STORE._connect() as connection:
+        body, rows, cut = results.export_csv(connection, filters, owner=user.id, scoped=True, sort=sort, order=order)
+    stamp = datetime.now(UTC).strftime("%Y%m%d-%H%M")
+    headers = {"Content-Disposition": f'attachment; filename="safeshield-results-{stamp}.csv"', "X-Rows": str(rows), "X-Truncated": "yes" if cut else "no",
+               "Access-Control-Expose-Headers": "Content-Disposition, X-Rows, X-Truncated", "Cache-Control": "no-store"}
+    # The byte-order mark lets Excel open the file as UTF-8, so Hindi and the rupee sign survive.
+    return Response(content="﻿" + body, media_type="text/csv; charset=utf-8", headers=headers)
+
+
 @app.get("/api/me/analytics")
 def my_analytics(days: int = Query(default=30, ge=7, le=365)) -> dict[str, Any]:
     user = _signed_in()

@@ -197,6 +197,52 @@ def query(
     return {"items": items, "total": total, "page": page, "page_size": page_size, "pages": max(1, -(-total // page_size))}
 
 
+EXPORT_MAX = 10_000
+# Column title -> field of a query() row, in the order they are written.
+EXPORT_COLUMNS = {
+    "case_id": "case_id", "submitted_utc": "created_at", "type": "submission_type", "classification": "classification",
+    "risk_level": "risk_level", "risk_score_0_100": "risk_score", "category": "category", "language": "language",
+    "model_version": "model_version", "preview_masked": "preview", "demo_replay": "is_replay", "feedback_status": "feedback_status",
+    "feedback_verdict": "feedback_verdict", "admin_verification": "verification_status", "admin_verified_classification": "verified_classification",
+}
+_FORMULA = ("=", "+", "-", "@", "\t", "\r")
+
+
+def _cell(name: str, value: Any) -> str:
+    if value is None:
+        return ""
+    if name == "risk_score_0_100":
+        return str(round(float(value) * 100))
+    if isinstance(value, bool):
+        return "yes" if value else "no"
+    text = str(value)
+    # A cell starting with = + - @ is run as a formula by Excel and Sheets, so it is written as plain text.
+    return "'" + text if text.startswith(_FORMULA) else text
+
+
+def export_csv(
+    connection: sqlite3.Connection, filters: dict[str, Any], *, owner: str | None, scoped: bool, sort: str = "created_at", order: str = "desc"
+) -> tuple[str, int, bool]:
+    """Every row the filters match (up to EXPORT_MAX) as CSV text. Returns (csv, rows written, cut short)."""
+    import csv
+    import io
+
+    out = io.StringIO()
+    writer = csv.writer(out, lineterminator="\r\n")
+    writer.writerow(EXPORT_COLUMNS)
+    written, page, total = 0, 1, 0
+    while written < EXPORT_MAX:
+        found = query(connection, filters, owner=owner, scoped=scoped, page=page, page_size=PAGE_SIZE_MAX, sort=sort, order=order)
+        total = found["total"]
+        for item in found["items"][: EXPORT_MAX - written]:
+            writer.writerow([_cell(name, item.get(field)) for name, field in EXPORT_COLUMNS.items()])
+            written += 1
+        if page >= found["pages"]:
+            break
+        page += 1
+    return out.getvalue(), written, total > written
+
+
 def _counts(connection: sqlite3.Connection, column: str, where: str, args: list[Any]) -> dict[str, int]:
     return {str(row[0]): row[1] for row in connection.execute(f"SELECT {column}, COUNT(*) FROM case_index i {_FEEDBACK_JOIN} {where} GROUP BY 1", args)}
 

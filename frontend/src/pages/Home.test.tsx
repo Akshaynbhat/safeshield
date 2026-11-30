@@ -3,6 +3,9 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { api } from '../api.js';
 import Home from './Home';
 
+const { readQrImage } = vi.hoisted(() => ({ readQrImage: vi.fn() }));
+vi.mock('../lib/qr', () => ({ readQrImage }));
+
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
 describe('check page tiles', () => {
@@ -105,12 +108,24 @@ describe('check page', () => {
     expect(analyze.mock.calls[0][0]).toMatchObject({ searchWeb: false });
   });
 
-  it('turns a picture away with a reason instead of pretending to check it', async () => {
+  it('reads a picture for a QR code and says so plainly when there is none, instead of pretending to check it', async () => {
     const analyze = setup();
+    readQrImage.mockResolvedValueOnce(null);
     const { container } = render(<Home />);
     const input = container.querySelector('input[type=file]') as HTMLInputElement;
     fireEvent.change(input, { target: { files: [new File(['x'], 'screenshot.png', { type: 'image/png' })] } });
-    expect(await screen.findByText(/Pictures and screenshots can't be checked yet/)).toBeTruthy();
+    expect(await screen.findByText(/No QR code could be read in screenshot.png/)).toBeTruthy();
+    expect(analyze).not.toHaveBeenCalled();
+  });
+
+  it('puts a UPI QR code into the payment box to be checked, without paying or checking it on its own', async () => {
+    const analyze = setup();
+    readQrImage.mockResolvedValueOnce({ kind: 'upi', content: 'upi://pay?pa=sbi.refund@ybl&am=4999' });
+    const { container } = render(<Home />);
+    const input = container.querySelector('input[type=file]') as HTMLInputElement;
+    fireEvent.change(input, { target: { files: [new File(['x'], 'qr.png', { type: 'image/png' })] } });
+    expect(await screen.findByText(/QR code read: a UPI payment request/)).toBeTruthy();
+    expect((screen.getByRole('textbox', { name: /Payment request/ }) as HTMLTextAreaElement).value).toBe('upi://pay?pa=sbi.refund@ybl&am=4999');
     expect(analyze).not.toHaveBeenCalled();
   });
 });

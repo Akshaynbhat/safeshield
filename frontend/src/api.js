@@ -145,6 +145,8 @@ export const api = {
   // My Results and feedback. The server returns only the signed-in user's own records.
   /** @param {Record<string, string | number>} params @returns {Promise<import('./types').ResultsPage>} */
   myResults(params) { return request(`/api/me/results?${query(params)}`); },
+  /** Every result the filters match, as a CSV file (opened as a download, like the PDF report). @param {Record<string, string | number>} params */
+  myResultsCsvUrl(params) { return `${API_BASE_URL}/api/me/results.csv?${query(params)}`; },
   /** @returns {Promise<import('./types').Analytics>} */
   myAnalytics() { return request('/api/me/analytics'); },
   /** @param {string} caseId @returns {Promise<{feedback: import('./types').MyFeedback | null}>} */

@@ -125,6 +125,12 @@ export default function MyResults({ signedIn }: { signedIn: boolean }) {
         <label className="field">To<input type="date" value={filters.date_to} onChange={event => set('date_to', event.target.value)} /></label>
         <label className="field results-search">Search<input type="search" value={search} onChange={event => { setSearch(event.target.value); setPage(1); }} placeholder="Words in a message or summary" /></label>
         {filtered && <button type="button" className="text-button" onClick={() => { setFilters(EMPTY); setSearch(''); setPage(1); }}>Clear filters</button>}
+        {rows && rows.total > 0 && (
+          <a className="button results-export" href={api.myResultsCsvUrl({ ...filters, q, sort, order })} download
+            title="Every result these filters match, not only this page. Message previews are masked.">
+            Download CSV ({rows.total.toLocaleString()})
+          </a>
+        )}
       </section>
 
       {!rows && !error && <Loading>Opening your results</Loading>}
