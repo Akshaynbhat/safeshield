@@ -1,4 +1,4 @@
-# SafeShield: scam, phishing and fraud detection for India (AI-PS01)
+# SafeShield: scam, phishing and fraud detection system for India
 
 SafeShield checks a suspicious **SMS, WhatsApp message, email, link or payment request**. You get:
 - a result: **Safe**, **Suspicious** or **Potentially fraudulent**;
@@ -19,6 +19,8 @@ There are three ways to use it, all talking to the same SafeShield server:
 | **Web dashboard** | Paste or upload a message, email, link or saved web page, and see the result | [Run it](#run-it) |
 | **Gmail extension** (Chrome) | Checks each email you open in Gmail and shows its risk beside it | [Gmail extension](#gmail-extension) |
 | **Android app** | Checks each SMS (and Google Messages RCS chat) as it arrives, and alerts you when it's risky | [Android app](#android-app-real-time-sms) |
+
+**Live Link**: https://safeshield-rho.vercel.app/
 
 **Contents:**
 - [What the problem statement asks, and where it is](#what-the-problem-statement-asks-and-where-it-is)
