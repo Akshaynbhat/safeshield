@@ -50,12 +50,15 @@ def test_an_approved_correction_decides_the_next_check_of_the_same_message():
     assert user.get(f"/api/cases/{before['case_id']}").json()["classification"] == before["classification"]
 
 
-def test_the_same_scam_with_another_number_matches_too():
+def test_the_same_message_with_another_number_matches_but_isnt_lowered():
+    """Since 1 December 2026 (security assessment C1): a near match ignores phone numbers and links, so it may no longer
+    lower a message that has its own. Until then a verified message sent again with a scammer's number read Safe."""
     user, _ = _verify(SCAM.replace("today", "today, call 9876501234"))
     again = submit(user, text=SCAM.replace("today", "today, call 9123409876"))
-    assert again["classification"] == "likely_safe"
+    assert again["classification"] != "likely_safe"
     step = next(item for item in again["final_assessment"]["steps"] if item["stage"] == "Verified memory")
-    assert "near-identical" in step["outcome"]
+    assert "near-identical" in step["outcome"] and "isn't used to lower the level" in step["outcome"]
+    assert submit(user, text=SCAM.replace("today", "today, call 9876501234"))["classification"] == "likely_safe", "the exact message still is"
 
 
 def test_rejected_feedback_changes_nothing():

@@ -198,6 +198,17 @@ class AuthStore:
             changed = connection.execute("UPDATE users SET role = ? WHERE email = ?", (role, email.strip().casefold())).rowcount
         return changed > 0
 
+    def reset_password(self, email: str, password: str) -> bool:
+        """Set a new password and end every session of that account. Returns False when no account has that address."""
+        salt = secrets.token_bytes(16)
+        with self._connect() as connection:
+            row = connection.execute("SELECT id FROM users WHERE email = ?", (email,)).fetchone()
+            if row is None:
+                return False
+            connection.execute("UPDATE users SET salt = ?, password_hash = ? WHERE id = ?", (salt, _hash_password(password, salt), row["id"]))
+            connection.execute("DELETE FROM sessions WHERE user_id = ?", (row["id"],))
+        return True
+
     def delete_user(self, user_id: str) -> None:
         """Remove the account and every session it has (27 November 2026). Its cases are removed by the caller."""
         with self._connect() as connection:
@@ -337,6 +348,11 @@ def build_router(store: AuthStore) -> APIRouter:
             raise HTTPException(status_code=403, detail="Sign-up is turned off on this server.")
         if len(credentials.password) < MIN_PASSWORD:
             raise HTTPException(status_code=422, detail=f"Use a password of at least {MIN_PASSWORD} characters.")
+        # The administrator's address is kept for the administrator (1 December 2026): signing it up first would otherwise
+        # be a way in. The answer is the one a taken address gets.
+        if reserved_admin_email() == credentials.email:
+            event("signup_reserved_refused", request)
+            raise HTTPException(status_code=409, detail="An account with this email already exists.")
         user = store.create_user(credentials.email, credentials.password)
         if user is None:
             raise HTTPException(status_code=409, detail="An account with this email already exists.")
@@ -380,6 +396,38 @@ def seed_demo_admin(store: AuthStore, email: str = DEMO_ADMIN_EMAIL, password: s
     created = store.create_user(email, password) is not None
     store.set_role(email, ROLE_ADMIN)
     return "created" if created else "already existed (password unchanged)"
+
+
+def reserved_admin_email() -> str | None:
+    """ADMIN_EMAIL, cleaned, when the server sets one. Nobody can sign up with it."""
+    value = os.getenv("ADMIN_EMAIL", "").strip()
+    if not value:
+        return None
+    try:
+        return Credentials.clean_email(value)
+    except ValueError:
+        return None
+
+
+def ensure_admin(store: AuthStore, email: str, password: str) -> str:
+    """Make sure the deployment's administrator exists, holds ``password`` and has the admin role (deploy/start.sh).
+
+    Since 1 December 2026 an existing account with that address is given ``password`` and signed out everywhere when its
+    password differs: until then it kept its own, so whoever signed the address up first became the administrator.
+    """
+    email = Credentials.clean_email(email)
+    if len(password) < MIN_PASSWORD:
+        raise ValueError(f"Use a password of at least {MIN_PASSWORD} characters.")
+    if store.create_user(email, password) is not None:
+        outcome = "created"
+    elif store.check_password(email, password) is not None:
+        outcome = "already existed"
+    else:
+        store.reset_password(email, password)
+        event("admin_password_reset")
+        outcome = "already existed with another password: reset to ADMIN_PASSWORD and signed out everywhere"
+    store.set_role(email, ROLE_ADMIN)
+    return outcome
 
 
 def main() -> None:

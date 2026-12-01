@@ -52,6 +52,7 @@ from backend.api.app.contextual import analyse as contextual_analyse
 from backend.api.app.explanation import build_explanation
 from backend.api.app.fusion import disagreement_note
 from backend.api.app.judge_report import build_sections, render_report_pdf
+from backend.api.app.limits import RequestLimits
 from backend.api.app.models import (
     AnalysisResponse,
     AnalyzeRequest,
@@ -110,6 +111,20 @@ from backend.text.scams import WARNING_SIGNS
 # Never log submitted text or links: they can reveal what a user submitted.
 logger = logging.getLogger(__name__)
 
+
+class _NoQueryInAccessLog(logging.Filter):
+    """Uvicorn's access log printed whole addresses, so searches (?q=words from a message) reached the server log.
+    Since 1 December 2026 the query string is cut off; the path and status stay."""
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        args = record.args
+        if isinstance(args, tuple) and len(args) >= 3 and isinstance(args[2], str) and "?" in args[2]:
+            record.args = (*args[:2], args[2].split("?", 1)[0], *args[3:])
+        return True
+
+
+logging.getLogger("uvicorn.access").addFilter(_NoQueryInAccessLog())
+
 NO_EXTERNAL_CHECK = "No external fact-checking or domain reputation source was queried."
 
 
@@ -138,9 +153,20 @@ _DOCS_PATHS = ("/docs", "/docs/oauth2-redirect", "/redoc", "/openapi.json")
 _env_flag = env_flag
 
 
+def _extension_ids() -> set[str]:
+    """EXTENSION_IDS: the SafeShield extension's IDs, comma separated. Empty trusts any extension, as an unpacked copy's ID
+    differs on each computer."""
+    return {item.strip().casefold() for item in os.getenv("EXTENSION_IDS", "").split(",") if item.strip()}
+
+
 def _trusted_origin(origin: str) -> bool:
-    """The dashboard's own origins, and the browser extension (any unpacked extension ID)."""
-    return origin in cors_origins or (origin.startswith("chrome-extension://") and not env_flag("REFUSE_EXTENSION_ORIGINS"))
+    """The dashboard's own origins, and the browser extension: any extension, or only those in EXTENSION_IDS."""
+    if origin in cors_origins:
+        return True
+    if not origin.startswith("chrome-extension://") or env_flag("REFUSE_EXTENSION_ORIGINS"):
+        return False
+    allowed = _extension_ids()
+    return not allowed or origin.removeprefix("chrome-extension://").rstrip("/").casefold() in allowed
 
 
 @app.middleware("http")
@@ -179,7 +205,10 @@ async def accounts(request: Request, call_next):
     found = _CASE_PATH.match(request.url.path)
     if found:
         saved, owner = await run_in_threadpool(CASE_STORE.owner_of, unquote(found.group(1)))
-        if saved and owner is not None and owner != (user.id if user else None):
+        # With accounts required, a case saved signed out (before accounts were turned on) belongs to nobody, so only an
+        # administrator may open it (1 December 2026). Until then any signed-in user could read or delete it.
+        orphan = saved and owner is None and auth_required() and not (user and user.is_admin)
+        if orphan or (saved and owner is not None and owner != (user.id if user else None)):
             # The same answer as a case that doesn't exist, so an ID can't be probed.
             return JSONResponse(status_code=404, content={"detail": CASE_NOT_FOUND})
     if limits_enabled():
@@ -225,6 +254,8 @@ app.add_middleware(
     allow_methods=["GET", "POST", "DELETE"],
     allow_headers=["Content-Type"],
 )
+# Outermost: an oversized body is refused before anything reads it, and checks in flight are capped (limits.py).
+app.add_middleware(RequestLimits)
 
 # Every case is saved in SQLite. The latest are also kept in memory, up to CASES_IN_MEMORY (256 by default).
 CASES = RecentCases(recent_cases_limit())
@@ -426,7 +457,7 @@ def _store_case(
         outside_allowed=search_web and not _replay_mode(), model_version=pipeline.get("model_version") or pipeline.get("model_label"),
         examples=examples, link_alone=bool(url_kept) and not context_text.strip(), sender=sender_check,
     )
-    final = decision.apply_verified(final, memory.lookup(input_hash(context_text or None, url_kept), masked), link_analysis)
+    final = decision.apply_verified(final, memory.lookup(input_hash(context_text or None, url_kept), masked), link_analysis, masked)
     final = decision.three_way(final)
     risk = final.risk_level
     if risk is not unified.level:

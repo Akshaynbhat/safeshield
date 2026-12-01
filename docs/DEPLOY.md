@@ -28,7 +28,7 @@ The free plan is fine for a short live demo. For judges using it over several da
 2. Click **New → Blueprint** and pick the `SafeShield` repository. Render reads `render.yaml`.
 3. When asked, fill in the two secrets:
    - `CONTEXTUAL_AI_API_KEY`: your Nemotron key. Leave it empty to skip the AI reading.
-   - `ADMIN_EMAIL`: the address you'll sign up with, for example `you@example.com`.
+   - `ADMIN_EMAIL` and `ADMIN_PASSWORD`: the administrator's sign-in address and a strong password (see below).
 4. **For the Standard plan:** in `render.yaml`, change `plan: free` to `plan: standard`, set `FULL_MODELS` to `"true"`,
    and uncomment the `disk:` block. Do this before step 2, or change the same settings in Render's dashboard.
    The full build takes about 10 to 15 minutes, because it downloads about 1.5 GB of models.
@@ -72,10 +72,13 @@ In Render, open **safeshield-api → Environment** and set two secrets:
 | `ADMIN_PASSWORD` | a strong password, at least 10 characters. Keep it to yourself |
 
 Click **Save, rebuild, and deploy**. On every start the server creates that account if it's missing and makes it an
-administrator; the log says `Administrator … created` or `already existed`. Because it's made on every start, it
-comes back even after the free plan wipes the database. Sign in with it on the website.
+administrator; the log says `Administrator … created` or `already existed`. If an account with that address holds
+another password, it is given `ADMIN_PASSWORD` and signed out everywhere. Because it's made on every start, it comes
+back even after the free plan wipes the database. Sign in with it on the website. Nobody can sign up with
+`ADMIN_EMAIL`.
 
-With `ADMIN_EMAIL` alone, an account you already signed up with is made an administrator on the next restart.
+Both settings are needed (since 1 December 2026). With `ADMIN_EMAIL` alone, no administrator role is granted: sign-up
+checks no mailbox, so whoever signed that address up first would otherwise have become the administrator.
 
 **Never** run `seed-demo-admin` on the online server: its password is public in this repository.
 

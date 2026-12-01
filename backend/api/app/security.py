@@ -28,19 +28,41 @@ def trusted_proxies() -> set[str]:
     return {item.strip() for item in os.getenv("TRUSTED_PROXIES", "").split(",") if item.strip()}
 
 
+def trusted_proxy_hops() -> int:
+    """TRUSTED_PROXY_HOPS: how many proxies always stand in front of the API and append to X-Forwarded-For (1 on Render,
+    whose load balancer addresses change, so they can't be listed in TRUSTED_PROXIES). 0, the default, trusts none."""
+    try:
+        return max(0, min(5, int(os.getenv("TRUSTED_PROXY_HOPS", "0"))))
+    except ValueError:
+        return 0
+
+
+def _is_ip(value: str) -> bool:
+    try:
+        ipaddress.ip_address(value)
+    except ValueError:
+        return False
+    return True
+
+
 def client_ip(request: Request) -> str:
     """The caller's address. Forwarded headers count only when the direct peer is a trusted proxy.
 
     Then the right-most address that isn't a trusted proxy is used, because a client can write anything into the
-    left of X-Forwarded-For.
+    left of X-Forwarded-For. With TRUSTED_PROXY_HOPS=n (1 December 2026), the n-th address from the right is used: what
+    the last of n proxies saw connecting. Behind Render every request came from its load balancer, so every user
+    shared one address and one set of address limits: 20 wrong passwords locked everyone out.
     """
     peer = request.client.host if request.client else "unknown"
     proxies = trusted_proxies()
+    hops = [hop.strip() for hop in request.headers.get("x-forwarded-for", "").split(",") if hop.strip()]
     if peer in proxies:
-        hops = [hop.strip() for hop in request.headers.get("x-forwarded-for", "").split(",") if hop.strip()]
         for hop in reversed(hops):
             if hop not in proxies:
                 return hop
+    count = trusted_proxy_hops()
+    if count and not is_local(peer) and len(hops) >= count and _is_ip(hops[-count]):
+        return hops[-count]
     return peer
 
 

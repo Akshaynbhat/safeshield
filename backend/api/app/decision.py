@@ -334,8 +334,17 @@ def _relabel(final: FinalAssessment, level: RiskLevel, score: float | None, step
     })
 
 
-def apply_verified(final: FinalAssessment, found, link: LinkAnalysis | None) -> FinalAssessment:
-    """An administrator-verified exact or near match decides the level (verified_memory.py). ``found`` is a Lookup."""
+# What a near match masks away and so never compared: where the message sends its reader (1 December 2026).
+_CONTACT_TAGS = ("<URL>", "<PHONE_NUMBER>", "<EMAIL_ADDRESS>")
+
+
+def apply_verified(final: FinalAssessment, found, link: LinkAnalysis | None, masked: str | None = None) -> FinalAssessment:
+    """An administrator-verified exact or near match decides the level (verified_memory.py). ``found`` is a Lookup.
+
+    A near match ignores links, phone numbers and email addresses, so since 1 December 2026 it may raise a level but not
+    lower one when the new message has any of them: a genuine template verified as Low, sent again with a scammer's link
+    or number, read Low. An exact match (the same text and link) still decides either way. ``masked`` is the message as
+    verified_memory compared it."""
     if found.conflict:
         levels = ", ".join(sorted({sample.risk.value for sample in found.conflict}))
         return final.model_copy(update={"steps": [*final.steps, DecisionStep(
@@ -347,7 +356,16 @@ def apply_verified(final: FinalAssessment, found, link: LinkAnalysis | None) -> 
     if link is not None and link.threat_lists.listed and _rank(verified) < _rank(final.risk_level):
         return final.model_copy(update={"steps": [*final.steps, DecisionStep(
             stage="Verified memory", outcome=f"A verified {verified.value} match was found, but the link is on a public threat list, which outweighs it.")]})
-    how = "this exact message" if match.kind == "exact" else f"a near-identical message ({match.similarity:.0%} the same once links and numbers are masked)"
+    contacts = link is not None or any(tag in (masked or "") for tag in _CONTACT_TAGS)
+    # Inconclusive ranks with Low, but it reads as Suspicious, so Low is lower than it.
+    lowers = _rank(verified) < _rank(final.risk_level) or (final.risk_level is RiskLevel.INCONCLUSIVE and verified is RiskLevel.LOW)
+    if match.kind != "exact" and contacts and lowers:
+        return final.model_copy(update={"steps": [*final.steps, DecisionStep(
+            stage="Verified memory",
+            outcome=f"An administrator verified a near-identical message ({match.similarity:.0%} the same once links and numbers are masked) as "
+                    f"{verified.value}, but this one's links, phone numbers or email addresses weren't part of what was verified, "
+                    "so it isn't used to lower the level.")]})
+    how ="this exact message" if match.kind == "exact" else f"a near-identical message ({match.similarity:.0%} the same once links and numbers are masked)"
     date = match.sample.verified_at[:10]
     step = DecisionStep(stage="Verified memory", outcome=f"An administrator verified {how} as {verified.value} on {date}.", changed_level=verified is not final.risk_level)
     return _relabel(final, verified, VERIFIED_SCORE.get(verified, final.risk_score), step,
@@ -430,6 +448,11 @@ def apply_model_verdict(
         return _relabel(final, wanted, _band_score(final.risk_score, wanted), step, f"The contextual AI raised it: {context.verdict_reason or seen}.")
     if _rank(wanted) == _rank(now) or now is RiskLevel.INCONCLUSIVE:
         return final.model_copy(update={"steps": [*final.steps, DecisionStep(stage="Contextual AI", outcome=f"{seen}, which agrees with the level.")]})
+    # Text that tries to steer an automated reader mustn't be able to lower its own result through that reader
+    # (1 December 2026). Raising, above, is still allowed.
+    if context.injection_suspected:
+        return final.model_copy(update={"steps": [*final.steps, DecisionStep(
+            stage="Contextual AI", outcome=f"{seen}. The level stays, as the message seems written to steer an automated check.")]})
     # A confirmed sender with nothing found stands in for a verified example: Suspicious to Low only, at higher confidence.
     # Mild observations (eager wording, big numbers) don't stop it, as the model weighed them and still judged it safe.
     # A risky request does: payment, sign-in details, personal data or remote access.

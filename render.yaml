@@ -18,6 +18,8 @@ services:
         value: "true"
       - key: AUTH_SIGNUP_ENABLED
         value: "true"
+      - key: TRUSTED_PROXY_HOPS # Render's load balancer appends the caller's address; without this every user shares one
+        value: "1"              # address, so 20 wrong passwords from anyone locked out everyone's sign-in
       - key: DB_SYNC_REPO       # private Hugging Face dataset that keeps the database, e.g. yourname/safeshield-db
         sync: false
       - key: DB_SYNC_TOKEN      # a Hugging Face token with write access

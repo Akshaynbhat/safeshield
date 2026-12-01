@@ -33,6 +33,7 @@ import logging
 import os
 import re
 import time
+import unicodedata
 import urllib.error
 import urllib.request
 from contextvars import ContextVar
@@ -120,6 +121,12 @@ _INTENT_ORDER = (
 )
 
 
+def _unhidden(text: str) -> str:
+    """NFKC, invisible format characters (zero-width spaces and joiners, direction marks) removed, spacing collapsed."""
+    folded = unicodedata.normalize("NFKC", text)
+    return " ".join("".join(ch for ch in folded if unicodedata.category(ch) != "Cf").split())
+
+
 def _quote(text: str, match: re.Match[str]) -> str:
     start, end = max(0, match.start() - 30), min(len(text), match.end() + 30)
     return text[start:end].strip()
@@ -171,10 +178,13 @@ def local_analysis(text: str, signals: Signals) -> ContextualAnalysis:
         if match:
             legitimate.append(ContextualFinding(kind=name, detail=detail, quote=_quote(text, match)))
             legit.add(name)
-    injection = _INJECTION.search(text)
+    # Looked for in the text as a reader sees it (1 December 2026): zero-width characters, full-width letters or line
+    # breaks inside the words hid "ignore previous instructions" from the pattern but not from a language model.
+    unhidden = _unhidden(text)
+    injection = _INJECTION.search(unhidden)
     if injection:
         suspicious.append(ContextualFinding(
-            kind="instructions_to_reader", detail="Addresses an automated reader or tries to change how it is judged.", quote=_quote(text, injection),
+            kind="instructions_to_reader", detail="Addresses an automated reader or tries to change how it is judged.", quote=_quote(unhidden, injection),
         ))
     contradictions, attention = _disagreements(signals, found, legit)
     if injection:
